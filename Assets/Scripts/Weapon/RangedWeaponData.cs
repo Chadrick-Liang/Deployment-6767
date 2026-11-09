@@ -1,0 +1,70 @@
+
+using UnityEngine;
+
+[CreateAssetMenu(
+    fileName = "NewRangedWeapon",
+    menuName = "Weapons/Ranged Weapon"
+)]
+public class RangedWeaponData : WeaponData
+{
+    [Header("Projectile Settings")]
+    public GameObject bulletPrefab;
+
+    [Min(0f)] public float bulletSpeed = 15f;
+    [Min(1)] public int bulletCount = 1;
+    [Range(0f, 180f)] public float spreadAngle = 0f;
+
+    public override void Attack(
+        GameObject owner,
+        Transform attackOrigin,
+        Vector2 direction
+    )
+    {
+        if (bulletPrefab == null || attackOrigin == null)
+            return;
+
+        int count = Mathf.Max(1, bulletCount);
+
+        for (int i = 0; i < count; i++)
+        {
+            float offset = count == 1
+                ? Random.Range(-spreadAngle / 2f, spreadAngle / 2f)
+                : Mathf.Lerp(
+                    -spreadAngle / 2f,
+                    spreadAngle / 2f,
+                    (float)i / (count - 1)
+                );
+
+            Vector2 bulletDirection =
+                Quaternion.Euler(0f, 0f, offset) *
+                direction.normalized;
+
+            GameObject bulletObject = Instantiate(
+                bulletPrefab,
+                attackOrigin.position,
+                Quaternion.FromToRotation(
+                    Vector3.right,
+                    bulletDirection
+                )
+            );
+
+            if (bulletObject.TryGetComponent(out Bullet bullet))
+            {
+                bullet.Launch(
+                    bulletDirection,
+                    bulletSpeed,
+                    damage,
+                    owner
+                );
+            }
+            else
+            {
+                Debug.LogError(
+                    "[RangedWeaponData] Bullet prefab is missing Bullet.cs."
+                );
+
+                Destroy(bulletObject);
+            }
+        }
+    }
+}
