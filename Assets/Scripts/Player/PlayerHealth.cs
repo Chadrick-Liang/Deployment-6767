@@ -1,0 +1,155 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.Events;
+
+/// <summary>
+/// Player health. Implements IDamageable, so boss attacks, projectiles and anything else that calls
+/// TakeDamage() work with it automatically. Put it on the ROOT of the player (the same object that
+/// has the Player tag and sits on the Player layer).
+/// </summary>
+public class PlayerHealth : MonoBehaviour, IDamageable
+{
+    [Header("Health")]
+    [SerializeField] private int maxHealth = 5;
+
+    [Header("Invulnerability Frames")]
+    [Tooltip("After being hit the player can't be hurt for this many seconds (stops multi-hits).")]
+    [SerializeField] private float invulnerabilityDuration = 1f;
+    [Tooltip("How fast the sprite blinks while invulnerable.")]
+    [SerializeField] private float blinkInterval = 0.1f;
+    [Tooltip("Sprite alpha during the 'faded' blink frames (0 = invisible, 1 = solid).")]
+    [SerializeField, Range(0f, 1f)] private float blinkAlpha = 0.35f;
+
+    [Header("Hit Feedback")]
+    [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private Color hitFlashColor = Color.red;
+    [SerializeField] private float flashDuration = 0.1f;
+
+    [Header("Death")]
+    [Tooltip("Scripts to switch off when the player dies (movement, weapon...).")]
+    [SerializeField] private Behaviour[] disableOnDeath;
+    [SerializeField] private bool destroyOnDeath = false;
+    [SerializeField] private float destroyDelay = 1f;
+
+    [Header("Events")]
+    [Tooltip("Invoked with (current health, max health) whenever health changes. Hook up your UI here.")]
+    public UnityEvent<int, int> OnHealthChanged = new UnityEvent<int, int>();
+    public UnityEvent OnDamaged = new UnityEvent();
+    public UnityEvent OnHealed = new UnityEvent();
+    public UnityEvent OnDied = new UnityEvent();
+
+    public int Current { get; private set; }
+    public int Max => maxHealth;
+    public bool IsDead => Current <= 0;
+
+    /// <summary>True during hit invulnerability OR when set externally (e.g. a dodge roll).</summary>
+    public bool IsInvulnerable => hitInvulnerable || externalInvulnerable;
+
+    private bool hitInvulnerable;       // from i-frames after a hit
+    private bool externalInvulnerable;  // set by other scripts via SetInvulnerable
+    private Color originalColor = Color.white;
+    private Coroutine hitRoutine;
+
+    void Awake()
+    {
+        Current = maxHealth;
+
+        if (spriteRenderer == null)
+            spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+
+        if (spriteRenderer != null)
+            originalColor = spriteRenderer.color;
+    }
+
+    // Tell listeners (health UI) the starting values.
+    void Start()
+    {
+        OnHealthChanged.Invoke(Current, maxHealth);
+    }
+
+    /// <summary>Called by anything that hurts the player.</summary>
+    public void TakeDamage(int amount)
+    {
+        if (IsDead || IsInvulnerable || amount <= 0) return;
+
+        Current = Mathf.Max(0, Current - amount);
+        Debug.Log("Player health at " + Current.ToString());
+        OnHealthChanged.Invoke(Current, maxHealth);
+
+        if (IsDead)
+        {
+            Debug.Log("Player Died");
+            Die();
+            return;
+        }
+
+        OnDamaged.Invoke();
+
+        // Flash red, then blink while invulnerable.
+        if (hitRoutine != null) StopCoroutine(hitRoutine);
+        hitRoutine = StartCoroutine(HitRoutine());
+    }
+
+    /// <summary>Restores health (clamped to max). Does nothing if dead.</summary>
+    public void Heal(int amount)
+    {
+        if (IsDead || amount <= 0) return;
+
+        Current = Mathf.Min(maxHealth, Current + amount);
+        OnHealthChanged.Invoke(Current, maxHealth);
+        OnHealed.Invoke();
+    }
+
+    /// <summary>Lets other scripts grant invulnerability (e.g. during a dodge roll).</summary>
+    public void SetInvulnerable(bool value)
+    {
+        externalInvulnerable = value;
+    }
+
+    // Red flash, then blink until the i-frames run out.
+    private IEnumerator HitRoutine()
+    {
+        hitInvulnerable = true;
+
+        SetSpriteColor(hitFlashColor);
+        yield return new WaitForSeconds(flashDuration);
+
+        float elapsed = flashDuration;
+        bool faded = false;
+        while (elapsed < invulnerabilityDuration)
+        {
+            faded = !faded;
+            Color c = originalColor;
+            if (faded) c.a = originalColor.a * blinkAlpha;
+            SetSpriteColor(c);
+
+            yield return new WaitForSeconds(blinkInterval);
+            elapsed += blinkInterval;
+        }
+
+        SetSpriteColor(originalColor);
+        hitInvulnerable = false;
+        hitRoutine = null;
+    }
+
+    private void Die()
+    {
+        if (hitRoutine != null) StopCoroutine(hitRoutine);
+        hitRoutine = null;
+        SetSpriteColor(originalColor);
+
+        // Switch off controls so the player can't act while dead.
+        foreach (Behaviour b in disableOnDeath)
+            if (b != null) b.enabled = false;
+
+        OnDied.Invoke();
+
+        if (destroyOnDeath)
+            Destroy(gameObject, destroyDelay);
+    }
+
+    private void SetSpriteColor(Color c)
+    {
+        if (spriteRenderer != null) spriteRenderer.color = c;
+    }
+}
