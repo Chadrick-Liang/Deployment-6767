@@ -1,0 +1,72 @@
+{
+ "sheet": "warning_signs",
+ "w": 192,
+ "h": 64,
+ "sprites": [
+  {
+   "name": "sign_hazard",
+   "x": 4,
+   "y": 35,
+   "w": 24,
+   "h": 26,
+   "glow": false,
+   "lights": []
+  },
+  {
+   "name": "sign_electric",
+   "x": 36,
+   "y": 35,
+   "w": 24,
+   "h": 26,
+   "glow": false,
+   "lights": []
+  },
+  {
+   "name": "sign_radiation",
+   "x": 68,
+   "y": 35,
+   "w": 24,
+   "h": 26,
+   "glow": false,
+   "lights": []
+  },
+  {
+   "name": "sign_noentry",
+   "x": 100,
+   "y": 35,
+   "w": 24,
+   "h": 26,
+   "glow": false,
+   "lights": []
+  },
+  {
+   "name": "sign_biohazard",
+   "x": 132,
+   "y": 35,
+   "w": 24,
+   "h": 26,
+   "glow": false,
+   "lights": []
+  },
+  {
+   "name": "sign_strip",
+   "x": 8,
+   "y": 9,
+   "w": 48,
+   "h": 14,
+   "glow": true,
+   "lights": [
+    {
+     "x": 0.0,
+     "y": -1.0,
+     "color": [
+      240,
+      176,
+      58
+     ],
+     "r": 20
+    }
+   ]
+  }
+ ]
+}

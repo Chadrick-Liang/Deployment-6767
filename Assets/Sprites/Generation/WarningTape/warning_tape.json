@@ -1,0 +1,97 @@
+{
+ "sheet": "warning_tape",
+ "w": 256,
+ "h": 256,
+ "sprites": [
+  {
+   "name": "tape_h",
+   "x": 16,
+   "y": 208,
+   "w": 32,
+   "h": 32,
+   "glow": false,
+   "lights": []
+  },
+  {
+   "name": "tape_v",
+   "x": 80,
+   "y": 208,
+   "w": 32,
+   "h": 32,
+   "glow": false,
+   "lights": []
+  },
+  {
+   "name": "tape_ne",
+   "x": 144,
+   "y": 208,
+   "w": 32,
+   "h": 32,
+   "glow": false,
+   "lights": []
+  },
+  {
+   "name": "tape_nw",
+   "x": 208,
+   "y": 208,
+   "w": 32,
+   "h": 32,
+   "glow": false,
+   "lights": []
+  },
+  {
+   "name": "tape_se",
+   "x": 16,
+   "y": 144,
+   "w": 32,
+   "h": 32,
+   "glow": false,
+   "lights": []
+  },
+  {
+   "name": "tape_sw",
+   "x": 80,
+   "y": 144,
+   "w": 32,
+   "h": 32,
+   "glow": false,
+   "lights": []
+  },
+  {
+   "name": "tape_cross",
+   "x": 144,
+   "y": 144,
+   "w": 32,
+   "h": 32,
+   "glow": false,
+   "lights": []
+  },
+  {
+   "name": "tape_t",
+   "x": 208,
+   "y": 144,
+   "w": 32,
+   "h": 32,
+   "glow": false,
+   "lights": []
+  },
+  {
+   "name": "hazard_floor",
+   "x": 16,
+   "y": 80,
+   "w": 32,
+   "h": 32,
+   "glow": false,
+   "lights": []
+  },
+  {
+   "name": "hazard_edge",
+   "x": 80,
+   "y": 80,
+   "w": 32,
+   "h": 32,
+   "glow": false,
+   "lights": []
+  }
+ ]
+}

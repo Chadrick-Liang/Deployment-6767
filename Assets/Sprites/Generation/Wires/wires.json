@@ -1,0 +1,160 @@
+{
+ "sheet": "wires",
+ "w": 256,
+ "h": 512,
+ "sprites": [
+  {
+   "name": "cable_h",
+   "x": 16,
+   "y": 464,
+   "w": 32,
+   "h": 32,
+   "glow": false,
+   "lights": []
+  },
+  {
+   "name": "cable_v",
+   "x": 80,
+   "y": 464,
+   "w": 32,
+   "h": 32,
+   "glow": false,
+   "lights": []
+  },
+  {
+   "name": "cable_ne",
+   "x": 144,
+   "y": 464,
+   "w": 32,
+   "h": 32,
+   "glow": false,
+   "lights": []
+  },
+  {
+   "name": "cable_nw",
+   "x": 208,
+   "y": 464,
+   "w": 32,
+   "h": 32,
+   "glow": false,
+   "lights": []
+  },
+  {
+   "name": "cable_se",
+   "x": 16,
+   "y": 400,
+   "w": 32,
+   "h": 32,
+   "glow": false,
+   "lights": []
+  },
+  {
+   "name": "cable_sw",
+   "x": 80,
+   "y": 400,
+   "w": 32,
+   "h": 32,
+   "glow": false,
+   "lights": []
+  },
+  {
+   "name": "cable_t",
+   "x": 144,
+   "y": 400,
+   "w": 32,
+   "h": 32,
+   "glow": false,
+   "lights": []
+  },
+  {
+   "name": "cable_cross",
+   "x": 208,
+   "y": 400,
+   "w": 32,
+   "h": 32,
+   "glow": false,
+   "lights": []
+  },
+  {
+   "name": "cable_plug",
+   "x": 16,
+   "y": 336,
+   "w": 32,
+   "h": 32,
+   "glow": true,
+   "lights": []
+  },
+  {
+   "name": "conduit_h",
+   "x": 80,
+   "y": 336,
+   "w": 32,
+   "h": 32,
+   "glow": false,
+   "lights": []
+  },
+  {
+   "name": "conduit_v",
+   "x": 144,
+   "y": 336,
+   "w": 32,
+   "h": 32,
+   "glow": false,
+   "lights": []
+  },
+  {
+   "name": "conduit_ne",
+   "x": 208,
+   "y": 336,
+   "w": 32,
+   "h": 32,
+   "glow": false,
+   "lights": []
+  },
+  {
+   "name": "conduit_nw",
+   "x": 16,
+   "y": 272,
+   "w": 32,
+   "h": 32,
+   "glow": false,
+   "lights": []
+  },
+  {
+   "name": "conduit_se",
+   "x": 80,
+   "y": 272,
+   "w": 32,
+   "h": 32,
+   "glow": false,
+   "lights": []
+  },
+  {
+   "name": "conduit_sw",
+   "x": 144,
+   "y": 272,
+   "w": 32,
+   "h": 32,
+   "glow": false,
+   "lights": []
+  },
+  {
+   "name": "conduit_t",
+   "x": 208,
+   "y": 272,
+   "w": 32,
+   "h": 32,
+   "glow": true,
+   "lights": []
+  },
+  {
+   "name": "conduit_end",
+   "x": 16,
+   "y": 208,
+   "w": 32,
+   "h": 32,
+   "glow": false,
+   "lights": []
+  }
+ ]
+}

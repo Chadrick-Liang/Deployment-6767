@@ -1,0 +1,165 @@
+{
+ "sheet": "control_panels",
+ "w": 256,
+ "h": 256,
+ "sprites": [
+  {
+   "name": "wall_screen_on",
+   "x": 16,
+   "y": 208,
+   "w": 64,
+   "h": 32,
+   "glow": true,
+   "lights": [
+    {
+     "x": -8.0,
+     "y": -1.0,
+     "color": [
+      19,
+      178,
+      242
+     ],
+     "r": 26
+    }
+   ]
+  },
+  {
+   "name": "wall_screen_off",
+   "x": 112,
+   "y": 208,
+   "w": 64,
+   "h": 32,
+   "glow": false,
+   "lights": []
+  },
+  {
+   "name": "console_desk_on",
+   "x": 16,
+   "y": 138,
+   "w": 64,
+   "h": 44,
+   "glow": true,
+   "lights": [
+    {
+     "x": 0.0,
+     "y": 12.0,
+     "color": [
+      19,
+      178,
+      242
+     ],
+     "r": 30
+    }
+   ]
+  },
+  {
+   "name": "console_desk_off",
+   "x": 112,
+   "y": 138,
+   "w": 64,
+   "h": 44,
+   "glow": false,
+   "lights": []
+  },
+  {
+   "name": "keypad_on",
+   "x": 200,
+   "y": 164,
+   "w": 16,
+   "h": 24,
+   "glow": true,
+   "lights": [
+    {
+     "x": 0.264705882352942,
+     "y": 4.088235294117647,
+     "color": [
+      11,
+      74,
+      102
+     ],
+     "r": 16
+    }
+   ]
+  },
+  {
+   "name": "keypad_off",
+   "x": 232,
+   "y": 164,
+   "w": 16,
+   "h": 24,
+   "glow": true,
+   "lights": [
+    {
+     "x": 4.5,
+     "y": -10.5,
+     "color": [
+      237,
+      82,
+      89
+     ],
+     "r": 16
+    }
+   ]
+  },
+  {
+   "name": "lever_panel_on",
+   "x": 16,
+   "y": 80,
+   "w": 32,
+   "h": 32,
+   "glow": true,
+   "lights": [
+    {
+     "x": 0.0,
+     "y": -11.0,
+     "color": [
+      19,
+      178,
+      242
+     ],
+     "r": 14
+    }
+   ]
+  },
+  {
+   "name": "lever_panel_off",
+   "x": 80,
+   "y": 80,
+   "w": 32,
+   "h": 32,
+   "glow": true,
+   "lights": [
+    {
+     "x": 0.0,
+     "y": -11.0,
+     "color": [
+      237,
+      82,
+      89
+     ],
+     "r": 14
+    }
+   ]
+  },
+  {
+   "name": "monitor_bank",
+   "x": 144,
+   "y": 74,
+   "w": 96,
+   "h": 44,
+   "glow": true,
+   "lights": [
+    {
+     "x": 0.0,
+     "y": 5.0,
+     "color": [
+      19,
+      178,
+      242
+     ],
+     "r": 36
+    }
+   ]
+  }
+ ]
+}
