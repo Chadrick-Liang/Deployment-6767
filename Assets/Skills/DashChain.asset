@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: DashChain
   m_EditorClassIdentifier: Assembly-CSharp::DashSkill
   skillName: DashChain
-  description: 
-  skillIcon: {fileID: 0}
+  description: Gain additional consecutive dashes for greater mobility.
+  skillIcon: {fileID: 2548476826613344209, guid: cda4592414e845941957ca7c3e2e0d06, type: 3}
   maxLevel: 3
   dashesPerLevel: 020000000300000004000000

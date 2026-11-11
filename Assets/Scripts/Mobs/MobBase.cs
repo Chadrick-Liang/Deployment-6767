@@ -9,6 +9,9 @@ public abstract class MobBase : MonoBehaviour, IDamageable
     [SerializeField] protected float moveSpeed = 1.5f;
     [SerializeField] protected int damage = 5;
 
+    [Header("Experience")]
+    [SerializeField, Min(0)] protected int xpReward = 1;
+
     [Header("Damage Flash")]
     [SerializeField] protected Color flashColor = Color.red;
     [Tooltip("Total time the flicker lasts.")]
@@ -96,7 +99,22 @@ public abstract class MobBase : MonoBehaviour, IDamageable
 
     protected virtual void Die()
     {
+        if (isDead) return;
+
         isDead = true;
+
+        // Award XP to the player
+        if (player != null)
+        {
+            PlayerExperience experience =
+                player.GetComponent<PlayerExperience>();
+
+            if (experience != null)
+            {
+                experience.AddXP(xpReward);
+            }
+        }
+
         Destroy(gameObject);
     }
 }
