@@ -1,0 +1,72 @@
+
+using UnityEngine;
+using UnityEngine.Events;
+
+public class PlayerExperience : MonoBehaviour
+{
+    [Header("Level Settings")]
+    [SerializeField] private int startingLevel = 1;
+    [SerializeField] private int startingXPRequirement = 5;
+    [SerializeField] private int xpIncreasePerLevel = 2;
+
+    [Header("Events")]
+    public UnityEvent<int> OnLevelUp = new();
+    public UnityEvent<int, int> OnXPChanged = new();
+
+    public int Level { get; private set; }
+    public int CurrentXP { get; private set; }
+    public int XPToNextLevel { get; private set; }
+
+
+    void Awake()
+    {
+        Level = Mathf.Max(1, startingLevel);
+        CurrentXP = 0;
+        XPToNextLevel = Mathf.Max(1,
+            startingXPRequirement +
+            (Level - 1) * xpIncreasePerLevel);
+    }
+
+    void Start()
+    {
+        OnXPChanged.Invoke(CurrentXP, XPToNextLevel);
+    }
+
+    public void AddXP(int amount)
+    {
+        if (amount <= 0)
+            return;
+
+        CurrentXP += amount;
+
+        Debug.Log(
+            $"[XP] +{amount} XP | " +
+            $"{CurrentXP}/{XPToNextLevel}"
+        );
+
+        // Allow multiple level-ups if enough XP is gained
+        while (CurrentXP >= XPToNextLevel)
+        {
+            CurrentXP -= XPToNextLevel;
+            Level++;
+
+            XPToNextLevel = Mathf.Max(
+                1,
+                startingXPRequirement +
+                (Level - 1) * xpIncreasePerLevel
+            );
+
+            Debug.Log($"[XP] Level Up! Level {Level}");
+
+            OnLevelUp.Invoke(Level);
+        }
+
+        OnXPChanged.Invoke(CurrentXP, XPToNextLevel);
+    }
+
+    [ContextMenu("Test: Gain Enough XP To Level Up")]
+    private void TestLevelUp()
+    {
+        AddXP(XPToNextLevel - CurrentXP);
+    }
+}

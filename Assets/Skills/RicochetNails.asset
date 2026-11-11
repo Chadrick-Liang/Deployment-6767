@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: RicochetNails
   m_EditorClassIdentifier: Assembly-CSharp::RicochetSkill
   skillName: RicochetNails
-  description: 
-  skillIcon: {fileID: 0}
+  description: Nails bounce between enemies, hitting additional targets.
+  skillIcon: {fileID: 2424114111590857257, guid: a2a71b6f78cf62446939b3008dc7f6b7, type: 3}
   maxLevel: 3
   bouncesPerLevel: 010000000200000003000000
