@@ -1,10 +1,4 @@
 using UnityEngine;
-
-/// <summary>
-/// Roams around its spawn point. When the player lines up on roughly the same Y,
-/// it plays an alert, then charges horizontally at them for a short distance.
-/// Animator parameters: Bool "IsMoving", Trigger "Alert", Bool "IsCharging".
-/// </summary>
 public class RammerMob : MobBase
 {
     private enum State { Roam, Alert, Charge, Recover }
@@ -73,8 +67,6 @@ public class RammerMob : MobBase
 
         lastPos = rb.position;
     }
-
-    // ---------------- States ----------------
 
     private void Roam()
     {
@@ -182,8 +174,6 @@ public class RammerMob : MobBase
         }
     }
 
-    // ---------------- Helpers ----------------
-
     private bool PlayerInLine()
     {
         // Compare body centers, not pivots (the rammer's pivot is at its feet).
@@ -191,7 +181,6 @@ public class RammerMob : MobBase
         return Mathf.Abs(toPlayer.y) <= yTolerance && Mathf.Abs(toPlayer.x) <= detectRange;
     }
 
-    /// <summary>Middle of a collider, or the transform's position if there's no collider.</summary>
     private static Vector2 Center(Collider2D col, Transform fallback)
     {
         return col != null ? (Vector2)col.bounds.center : (Vector2)fallback.position;
@@ -207,8 +196,6 @@ public class RammerMob : MobBase
     {
         if (anim != null) anim.SetBool("IsMoving", moving);
     }
-
-    // ---------------- Ram damage ----------------
 
     private void OnCollisionEnter2D(Collision2D col) => TryRam(col.collider);
     private void OnCollisionStay2D(Collision2D col) => TryRam(col.collider);
