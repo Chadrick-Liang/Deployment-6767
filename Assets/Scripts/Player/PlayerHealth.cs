@@ -40,6 +40,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
     public int Current { get; private set; }
     public int Max => maxHealth;
+    private int baseMaxHealth; // for health bonus skill
     public bool IsDead => Current <= 0;
 
     /// <summary>True during hit invulnerability OR when set externally (e.g. a dodge roll).</summary>
@@ -53,6 +54,8 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
     void Awake()
     {
+        baseMaxHealth = maxHealth;
+
         Current = maxHealth;
         playerAnimation = GetComponent<PlayerAnimationController>();
 
@@ -155,6 +158,43 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         if (destroyOnDeath)
             Destroy(gameObject, destroyDelay);
     }
+    
+    // to set health bonus skill
+    public void SetMaxHealthBonus(float percentage)
+{
+    percentage = Mathf.Max(0f, percentage);
+
+    // Calculate bonus from ORIGINAL maximum HP
+    int bonus = Mathf.CeilToInt(
+        baseMaxHealth * percentage
+    );
+
+    int newMaxHealth = baseMaxHealth + bonus;
+
+    // Find how much maximum health changed
+    int difference = newMaxHealth - maxHealth;
+
+    maxHealth = newMaxHealth;
+
+    // Increase current HP when max HP increases.
+    // When max HP decreases, clamp current HP.
+    if (!IsDead)
+    {
+        Current = Mathf.Clamp(
+            Current + Mathf.Max(0, difference),
+            0,
+            maxHealth
+        );
+    }
+
+    // Update the health UI
+    OnHealthChanged.Invoke(Current, maxHealth);
+
+    Debug.Log(
+        $"Health: {Current}/{maxHealth}"
+    );
+}
+
 
     private void SetSpriteColor(Color c)
     {

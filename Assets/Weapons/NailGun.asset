@@ -21,4 +21,4 @@ MonoBehaviour:
   bulletPrefab: {fileID: 5405991212645378959, guid: ef97c510667eadc48a49879b7b7a44b7, type: 3}
   bulletSpeed: 15
   bulletCount: 1
-  spreadAngle: 0
+  spreadAngle: 20

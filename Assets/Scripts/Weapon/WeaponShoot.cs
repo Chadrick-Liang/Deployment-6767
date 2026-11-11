@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -15,12 +14,6 @@ public class WeaponShoot : MonoBehaviour
     [SerializeField] private AudioSource gunAudioSource;
     private WeaponData currentWeapon;
     private float nextAttackTime;
-    private PlayerAnimationController playerAnimation;
-
-    void Awake()
-    {
-        playerAnimation = GetComponentInParent<PlayerAnimationController>();
-    }
 
     void Start()
     {
@@ -31,6 +24,8 @@ public class WeaponShoot : MonoBehaviour
             : startingWeapon;
 
         SetWeapon(selectedWeapon);
+
+        skillManager = GetComponentInParent<PlayerSkillManager>();
     }
 
     void Update()
@@ -84,11 +79,23 @@ public class WeaponShoot : MonoBehaviour
             ? firePoint
             : weaponPivot;
 
-        currentWeapon.Attack(
-            gameObject,
-            origin,
-            direction
-        );
+        // Check for skill overrides for ranged weapons
+        if (currentWeapon is RangedWeaponData rangedWeapon &&
+            skillManager != null)
+        {
+            int nailCount = skillManager.MultiNailCount > 0
+                ? skillManager.MultiNailCount
+                : rangedWeapon.bulletCount;
+
+            int bounceCount = skillManager.RicochetCount;
+
+            rangedWeapon.AttackWithBulletCount(
+                gameObject, origin, direction, nailCount, bounceCount);
+        }
+        else
+        {
+            currentWeapon.Attack(gameObject, origin, direction);
+        }
 
         if (playerAnimation != null)
             playerAnimation.PlayShoot();

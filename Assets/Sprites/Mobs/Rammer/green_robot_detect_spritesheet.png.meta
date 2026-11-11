@@ -1,0 +1,401 @@
+fileFormatVersion: 2
+guid: 537217f612ac22b4e806a57b510c3930
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2672281477419936440
+    second: green_robot_detect_spritesheet_0
+  - first:
+      213: -1503855348415249554
+    second: green_robot_detect_spritesheet_1
+  - first:
+      213: 2415901767808446219
+    second: green_robot_detect_spritesheet_2
+  - first:
+      213: -2685570192537980448
+    second: green_robot_detect_spritesheet_3
+  - first:
+      213: -2067818781764312198
+    second: green_robot_detect_spritesheet_4
+  - first:
+      213: 7753541735616269578
+    second: green_robot_detect_spritesheet_5
+  - first:
+      213: -797195464981056926
+    second: green_robot_detect_spritesheet_6
+  - first:
+      213: -3698914892490701581
+    second: green_robot_detect_spritesheet_7
+  - first:
+      213: 5240097477214763331
+    second: green_robot_detect_spritesheet_8
+  - first:
+      213: 8856613373550458012
+    second: green_robot_detect_spritesheet_9
+  - first:
+      213: -5525888514610870957
+    second: green_robot_detect_spritesheet_10
+  - first:
+      213: 4376491257245126242
+    second: green_robot_detect_spritesheet_11
+  - first:
+      213: 7305056755743308740
+    second: green_robot_detect_spritesheet_12
+  - first:
+      213: -2962853670079489364
+    second: green_robot_detect_spritesheet_13
+  - first:
+      213: 7233840637418853197
+    second: green_robot_detect_spritesheet_14
+  - first:
+      213: 8709884021721170408
+    second: green_robot_detect_spritesheet_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1000
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: green_robot_detect_spritesheet_2
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 1247
+        width: 1106
+        height: 842
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0fe57a9bd1078120800000000000000
+      internalID: 2415901767808446219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: green_robot_detect_spritesheet_3
+      rect:
+        serializedVersion: 2
+        x: 1679
+        y: 1247
+        width: 1106
+        height: 842
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e1756e7320fabad0800000000000000
+      internalID: -2685570192537980448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: green_robot_detect_spritesheet_4
+      rect:
+        serializedVersion: 2
+        x: 3095
+        y: 1247
+        width: 1106
+        height: 830
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a73ae0516c1ad43e0800000000000000
+      internalID: -2067818781764312198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: green_robot_detect_spritesheet_5
+      rect:
+        serializedVersion: 2
+        x: 4511
+        y: 1259
+        width: 1106
+        height: 1059
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0dc296e02d1a9b60800000000000000
+      internalID: 7753541735616269578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: green_robot_detect_spritesheet_6
+      rect:
+        serializedVersion: 2
+        x: 5927
+        y: 1271
+        width: 1106
+        height: 1164
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2627045c2facfe4f0800000000000000
+      internalID: -797195464981056926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: green_robot_detect_spritesheet_11
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 23
+        width: 1106
+        height: 1130
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26ec2be5c9b6cbc30800000000000000
+      internalID: 4376491257245126242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: green_robot_detect_spritesheet_12
+      rect:
+        serializedVersion: 2
+        x: 1679
+        y: 23
+        width: 1106
+        height: 1125
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cbb52e5a66c06560800000000000000
+      internalID: 7305056755743308740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: green_robot_detect_spritesheet_13
+      rect:
+        serializedVersion: 2
+        x: 3095
+        y: 18
+        width: 1106
+        height: 1134
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caa1371f844d1e6d0800000000000000
+      internalID: -2962853670079489364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: green_robot_detect_spritesheet_14
+      rect:
+        serializedVersion: 2
+        x: 4511
+        y: 23
+        width: 1106
+        height: 1064
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d43d223bbb3c36460800000000000000
+      internalID: 7233840637418853197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: green_robot_detect_spritesheet_15
+      rect:
+        serializedVersion: 2
+        x: 5927
+        y: 23
+        width: 1106
+        height: 842
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e18a8dee59bfd870800000000000000
+      internalID: 8709884021721170408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 43a40b2bf70fb804cbf9dc0394d87222
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      green_robot_detect_spritesheet_0: -2672281477419936440
+      green_robot_detect_spritesheet_1: -1503855348415249554
+      green_robot_detect_spritesheet_10: -5525888514610870957
+      green_robot_detect_spritesheet_11: 4376491257245126242
+      green_robot_detect_spritesheet_12: 7305056755743308740
+      green_robot_detect_spritesheet_13: -2962853670079489364
+      green_robot_detect_spritesheet_14: 7233840637418853197
+      green_robot_detect_spritesheet_15: 8709884021721170408
+      green_robot_detect_spritesheet_2: 2415901767808446219
+      green_robot_detect_spritesheet_3: -2685570192537980448
+      green_robot_detect_spritesheet_4: -2067818781764312198
+      green_robot_detect_spritesheet_5: 7753541735616269578
+      green_robot_detect_spritesheet_6: -797195464981056926
+      green_robot_detect_spritesheet_7: -3698914892490701581
+      green_robot_detect_spritesheet_8: 5240097477214763331
+      green_robot_detect_spritesheet_9: 8856613373550458012
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
