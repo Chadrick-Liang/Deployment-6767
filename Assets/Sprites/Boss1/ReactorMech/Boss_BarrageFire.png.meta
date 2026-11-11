@@ -1,0 +1,450 @@
+fileFormatVersion: 2
+guid: 9101ea4250c3d714f8432bd883cbe11b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8747124763777176488
+    second: Boss_BarrageFire_0
+  - first:
+      213: -5457308421016493445
+    second: Boss_BarrageFire_1
+  - first:
+      213: -7195583261972432614
+    second: Boss_BarrageFire_2
+  - first:
+      213: 8631406446400511550
+    second: Boss_BarrageFire_3
+  - first:
+      213: -1389385833567969504
+    second: Boss_BarrageFire_4
+  - first:
+      213: -5711798046156350851
+    second: Boss_BarrageFire_5
+  - first:
+      213: -4874065442071637640
+    second: Boss_BarrageFire_6
+  - first:
+      213: -8352023694108141758
+    second: Boss_BarrageFire_7
+  - first:
+      213: 7929983677920192849
+    second: Boss_BarrageFire_8
+  - first:
+      213: 7886357644223217626
+    second: Boss_BarrageFire_9
+  - first:
+      213: -5753410041694542818
+    second: Boss_BarrageFire_10
+  - first:
+      213: -5191313707446246551
+    second: Boss_BarrageFire_11
+  - first:
+      213: -89604302568985859
+    second: Boss_BarrageFire_12
+  - first:
+      213: 4212161145529887010
+    second: Boss_BarrageFire_13
+  - first:
+      213: 3128783755019324334
+    second: Boss_BarrageFire_14
+  - first:
+      213: 1637435242393424218
+    second: Boss_BarrageFire_15
+  - first:
+      213: 1093595045513452269
+    second: Boss_BarrageFire_16
+  - first:
+      213: -3797577698315178556
+    second: Boss_BarrageFire_17
+  - first:
+      213: -5464233226709116114
+    second: Boss_BarrageFire_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 500
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Boss_BarrageFire_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 260
+        width: 304
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5, y: 0.31923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f6fe80904e41b44b93ef71a53869cd4
+      internalID: 8747124763777176488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_BarrageFire_1
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 260
+        width: 304
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5, y: 0.31923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69ecaa65b7b0f4540be73454a6ba0407
+      internalID: -5457308421016493445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_BarrageFire_2
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 260
+        width: 304
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5, y: 0.31923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0cb4fa39a42e0c44a8479bcfbb7e4ac4
+      internalID: -7195583261972432614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_BarrageFire_3
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 260
+        width: 304
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5, y: 0.31923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9796285f25846ba48b12b1d6d0104648
+      internalID: 8631406446400511550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_BarrageFire_4
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 260
+        width: 304
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5, y: 0.31923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e7b7902a25c38a4ba909ed9c779ba2e
+      internalID: -1389385833567969504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_BarrageFire_5
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 260
+        width: 304
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5, y: 0.31923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7ad727d5d4eddd48b6db63c5c31e5fd
+      internalID: -5711798046156350851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_BarrageFire_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 304
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5, y: 0.31923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d2562fd8f1610449a3c40f8e586eb85
+      internalID: -4874065442071637640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_BarrageFire_7
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 0
+        width: 304
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5, y: 0.31923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 869a593765abdfc4aa8b68d101473534
+      internalID: -8352023694108141758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_BarrageFire_8
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 0
+        width: 304
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5, y: 0.31923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60068dd75bd406e42a47099f9158c317
+      internalID: 7929983677920192849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_BarrageFire_9
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 0
+        width: 304
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5, y: 0.31923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51f9316922738d3448d71c36aa024684
+      internalID: 7886357644223217626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_BarrageFire_10
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 0
+        width: 304
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5, y: 0.31923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2032376365af2e94ab8871a3890dc1fd
+      internalID: -5753410041694542818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_BarrageFire_11
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 0
+        width: 304
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5, y: 0.31923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2170b504c45ebe54dab46485fa629110
+      internalID: -5191313707446246551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ae1acba5b30cddd40932a34c1489acea
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Boss_BarrageFire_0: 8747124763777176488
+      Boss_BarrageFire_1: -5457308421016493445
+      Boss_BarrageFire_10: -5753410041694542818
+      Boss_BarrageFire_11: -5191313707446246551
+      Boss_BarrageFire_2: -7195583261972432614
+      Boss_BarrageFire_3: 8631406446400511550
+      Boss_BarrageFire_4: -1389385833567969504
+      Boss_BarrageFire_5: -5711798046156350851
+      Boss_BarrageFire_6: -4874065442071637640
+      Boss_BarrageFire_7: -8352023694108141758
+      Boss_BarrageFire_8: 7929983677920192849
+      Boss_BarrageFire_9: 7886357644223217626
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,545 @@
+fileFormatVersion: 2
+guid: 967a2e9896458244ab875ad7cc489c9d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 122705322204239365
+    second: Boss_SlamWindup_0
+  - first:
+      213: -1748929687952567590
+    second: Boss_SlamWindup_1
+  - first:
+      213: -2153527339569257854
+    second: Boss_SlamWindup_2
+  - first:
+      213: -4657914159961004476
+    second: Boss_SlamWindup_3
+  - first:
+      213: -1169307119334572048
+    second: Boss_SlamWindup_4
+  - first:
+      213: -4302017857439060513
+    second: Boss_SlamWindup_5
+  - first:
+      213: -1660120801724274610
+    second: Boss_SlamWindup_6
+  - first:
+      213: -7423513657271869813
+    second: Boss_SlamWindup_7
+  - first:
+      213: 6569636782750948032
+    second: Boss_SlamWindup_8
+  - first:
+      213: 3753167304233819735
+    second: Boss_SlamWindup_9
+  - first:
+      213: 3148952393219302524
+    second: Boss_SlamWindup_10
+  - first:
+      213: 6209141053127736496
+    second: Boss_SlamWindup_11
+  - first:
+      213: 7274496405205546354
+    second: Boss_SlamWindup_12
+  - first:
+      213: -8122704828054629533
+    second: Boss_SlamWindup_13
+  - first:
+      213: -4335105984638707126
+    second: Boss_SlamWindup_14
+  - first:
+      213: 312063850052327239
+    second: Boss_SlamWindup_15
+  - first:
+      213: -6001688041194908764
+    second: Boss_SlamWindup_16
+  - first:
+      213: 3957919254726810204
+    second: Boss_SlamWindup_17
+  - first:
+      213: 7704097260950623229
+    second: Boss_SlamWindup_18
+  - first:
+      213: 8782097113925247920
+    second: Boss_SlamWindup_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 500
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Boss_SlamWindup_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 520
+        width: 304
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5, y: 0.31923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc0531eec428d1c4a9c960904b17de62
+      internalID: 122705322204239365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_SlamWindup_1
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 520
+        width: 304
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5, y: 0.31923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6669084ab777b0a409bdd3f0fc35ca3d
+      internalID: -1748929687952567590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_SlamWindup_2
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 520
+        width: 304
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5, y: 0.31923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0f0b4725e7dc8e42a5995dadcbaab07
+      internalID: -2153527339569257854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_SlamWindup_3
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 520
+        width: 304
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5, y: 0.31923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbb98cced1efcdf4d9aff8230a467a3b
+      internalID: -4657914159961004476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_SlamWindup_4
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 520
+        width: 304
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5, y: 0.31923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f4efd7fcdc4d164c9e4f2d3c7fbb614
+      internalID: -1169307119334572048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_SlamWindup_5
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 520
+        width: 304
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5, y: 0.31923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b36aedbe388054469ee3eeb92e71b79
+      internalID: -4302017857439060513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_SlamWindup_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 260
+        width: 304
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5, y: 0.31923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 407710d6b4f221546ad4c65543616c94
+      internalID: -1660120801724274610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_SlamWindup_7
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 260
+        width: 304
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5, y: 0.31923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42a6edf47da30ed48afd2f0cad340594
+      internalID: -7423513657271869813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_SlamWindup_8
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 260
+        width: 304
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5, y: 0.31923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: acd93b50202fa4249bb40fe1a8df6bb6
+      internalID: 6569636782750948032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_SlamWindup_9
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 260
+        width: 304
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5, y: 0.31923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 567b203dfee3b3145902b3320fb5e586
+      internalID: 3753167304233819735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_SlamWindup_10
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 260
+        width: 304
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5, y: 0.31923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5b7cf991ffc55d41b1ef8dc65af441a
+      internalID: 3148952393219302524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_SlamWindup_11
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 260
+        width: 304
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5, y: 0.31923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 583b92e2a2f089e4cbde408d8299d2f9
+      internalID: 6209141053127736496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_SlamWindup_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 304
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5, y: 0.31923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ef162b5bf661ca4c85cc18a84c5fa78
+      internalID: 7274496405205546354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_SlamWindup_13
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 0
+        width: 304
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5, y: 0.31923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7085ecc352c7f943a959c51b1e7633b
+      internalID: -8122704828054629533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_SlamWindup_14
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 0
+        width: 304
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5, y: 0.31923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8eb41402f4952b34b8ce6c9837d053bc
+      internalID: -4335105984638707126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_SlamWindup_15
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 0
+        width: 304
+        height: 260
+      alignment: 9
+      pivot: {x: 0.5, y: 0.31923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 381a9f261fc4e504b97758f6e5349cf7
+      internalID: 312063850052327239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0c852588430704345baf74eac8acfc07
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Boss_SlamWindup_0: 122705322204239365
+      Boss_SlamWindup_1: -1748929687952567590
+      Boss_SlamWindup_10: 3148952393219302524
+      Boss_SlamWindup_11: 6209141053127736496
+      Boss_SlamWindup_12: 7274496405205546354
+      Boss_SlamWindup_13: -8122704828054629533
+      Boss_SlamWindup_14: -4335105984638707126
+      Boss_SlamWindup_15: 312063850052327239
+      Boss_SlamWindup_2: -2153527339569257854
+      Boss_SlamWindup_3: -4657914159961004476
+      Boss_SlamWindup_4: -1169307119334572048
+      Boss_SlamWindup_5: -4302017857439060513
+      Boss_SlamWindup_6: -1660120801724274610
+      Boss_SlamWindup_7: -7423513657271869813
+      Boss_SlamWindup_8: 6569636782750948032
+      Boss_SlamWindup_9: 3753167304233819735
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

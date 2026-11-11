@@ -202,7 +202,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 4723107735738678597, guid: 987b118ac7acd174b9dc3cb1e87a3a2e, type: 3}
+  m_Sprite: {fileID: -6051521588232645407, guid: 428bb241a41d03b47977229030eb0527, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -276,8 +276,8 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.34, y: 0.27}
+    pivot: {x: 0.5, y: 0.31923077}
+    oldSize: {x: 0.608, y: 0.52}
     newSize: {x: 0.34, y: 0.27}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -345,7 +345,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossController
   spriteRenderer: {fileID: 97548521325728232}
   animator: {fileID: 7456084956629097168}
-  spriteFacesRight: 0
+  spriteFacesRight: 1
   playerTag: Player
   damageLayers:
     serializedVersion: 2
@@ -603,7 +603,7 @@ Animator:
   m_GameObject: {fileID: 4442459185634023606}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 8907e116457c42149a9b0df4742ad5ad, type: 2}
+  m_Controller: {fileID: 9100000, guid: 389a09a0c726e094086c368473302c39, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

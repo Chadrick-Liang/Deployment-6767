@@ -1,0 +1,481 @@
+fileFormatVersion: 2
+guid: 1c556e46bcda81d44a8120dce799e5e8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7876341580814847649
+    second: Boss_BarrageCharge_0
+  - first:
+      213: 205622788921382647
+    second: Boss_BarrageCharge_1
+  - first:
+      213: 639468948315341958
+    second: Boss_BarrageCharge_2
+  - first:
+      213: -2166315062692926089
+    second: Boss_BarrageCharge_3
+  - first:
+      213: -7759750236948546389
+    second: Boss_BarrageCharge_4
+  - first:
+      213: 2071214371966735885
+    second: Boss_BarrageCharge_5
+  - first:
+      213: 5590207193086533014
+    second: Boss_BarrageCharge_6
+  - first:
+      213: -1857513068645544923
+    second: Boss_BarrageCharge_7
+  - first:
+      213: -8229534058829775035
+    second: Boss_BarrageCharge_8
+  - first:
+      213: -978213028562968528
+    second: Boss_BarrageCharge_9
+  - first:
+      213: 3112886246548823596
+    second: Boss_BarrageCharge_10
+  - first:
+      213: -2646535785748013994
+    second: Boss_BarrageCharge_11
+  - first:
+      213: -7285133293267788385
+    second: Boss_BarrageCharge_12
+  - first:
+      213: 8661284472704087292
+    second: Boss_BarrageCharge_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 500
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Boss_BarrageCharge_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 394
+        width: 304
+        height: 197
+      alignment: 9
+      pivot: {x: 0.5, y: 0.42131978}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eab95a494ce886348ad75af343e76fcb
+      internalID: 7876341580814847649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_BarrageCharge_1
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 394
+        width: 304
+        height: 197
+      alignment: 9
+      pivot: {x: 0.5, y: 0.42131978}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c21b2fb599ce3540aebd5fc130711b6
+      internalID: 205622788921382647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_BarrageCharge_2
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 394
+        width: 304
+        height: 197
+      alignment: 9
+      pivot: {x: 0.5, y: 0.42131978}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ddbed75c4b04564c8622189abea698b
+      internalID: 639468948315341958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_BarrageCharge_3
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 394
+        width: 304
+        height: 197
+      alignment: 9
+      pivot: {x: 0.5, y: 0.42131978}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fde7f7689f71b6145a62beb876631eee
+      internalID: -2166315062692926089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_BarrageCharge_4
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 394
+        width: 304
+        height: 197
+      alignment: 9
+      pivot: {x: 0.5, y: 0.42131978}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 242b2f9b9f6b4a04caca980592589f86
+      internalID: -7759750236948546389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_BarrageCharge_5
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 394
+        width: 304
+        height: 197
+      alignment: 9
+      pivot: {x: 0.5, y: 0.42131978}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e2ae1255c46e7440ab661201fbad004
+      internalID: 2071214371966735885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_BarrageCharge_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 197
+        width: 304
+        height: 197
+      alignment: 9
+      pivot: {x: 0.5, y: 0.42131978}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f506d108cc69bc49835f1dd3612cbd9
+      internalID: 5590207193086533014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_BarrageCharge_7
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 197
+        width: 304
+        height: 197
+      alignment: 9
+      pivot: {x: 0.5, y: 0.42131978}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41e338b5bd7b050469f8badd9097d798
+      internalID: -1857513068645544923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_BarrageCharge_8
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 197
+        width: 304
+        height: 197
+      alignment: 9
+      pivot: {x: 0.5, y: 0.42131978}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8db24b0f6e96964da9698bf38cdbda0
+      internalID: -8229534058829775035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_BarrageCharge_9
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 197
+        width: 304
+        height: 197
+      alignment: 9
+      pivot: {x: 0.5, y: 0.42131978}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9ba2273f8f00254083f69a635411e54
+      internalID: -978213028562968528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_BarrageCharge_10
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 197
+        width: 304
+        height: 197
+      alignment: 9
+      pivot: {x: 0.5, y: 0.42131978}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47c4ce12bc20cec43866e02a152f13b4
+      internalID: 3112886246548823596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_BarrageCharge_11
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 197
+        width: 304
+        height: 197
+      alignment: 9
+      pivot: {x: 0.5, y: 0.42131978}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f6bdce3c2d937143b11280b5030c0c9
+      internalID: -2646535785748013994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_BarrageCharge_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 304
+        height: 197
+      alignment: 9
+      pivot: {x: 0.5, y: 0.42131978}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f824910bfe9ead4886eee7752d7ad8e
+      internalID: -7285133293267788385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_BarrageCharge_13
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 0
+        width: 304
+        height: 197
+      alignment: 9
+      pivot: {x: 0.5, y: 0.42131978}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15c5495aefa5247448ac488785bfc0db
+      internalID: 8661284472704087292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4f45d670974c03a48b7235412facfa3c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Boss_BarrageCharge_0: 7876341580814847649
+      Boss_BarrageCharge_1: 205622788921382647
+      Boss_BarrageCharge_10: 3112886246548823596
+      Boss_BarrageCharge_11: -2646535785748013994
+      Boss_BarrageCharge_12: -7285133293267788385
+      Boss_BarrageCharge_13: 8661284472704087292
+      Boss_BarrageCharge_2: 639468948315341958
+      Boss_BarrageCharge_3: -2166315062692926089
+      Boss_BarrageCharge_4: -7759750236948546389
+      Boss_BarrageCharge_5: 2071214371966735885
+      Boss_BarrageCharge_6: 5590207193086533014
+      Boss_BarrageCharge_7: -1857513068645544923
+      Boss_BarrageCharge_8: -8229534058829775035
+      Boss_BarrageCharge_9: -978213028562968528
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -257,12 +257,14 @@ public class BossController : MonoBehaviour
     public void SetVelocity(Vector2 velocity)
     {
         body.linearVelocity = velocity;
+        if (animator != null && animParams.Contains("Speed"))
+            animator.SetFloat("Speed", velocity.magnitude);
     }
 
     /// <summary>Stops the boss.</summary>
     public void Stop()
     {
-        body.linearVelocity = Vector2.zero;
+        SetVelocity(Vector2.zero);
     }
 
     /// <summary>Instantly moves the boss.</summary>
