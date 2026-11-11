@@ -1932,11 +1932,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1105639084}
   m_CullTransparentMesh: 1
---- !u!1 &1155072417 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5493540855583637931, guid: f0f5a76f1f8a09e49af47fc6474acbcd, type: 3}
-  m_PrefabInstance: {fileID: 4474553617299684076}
-  m_PrefabAsset: {fileID: 0}
 --- !u!224 &1155072420 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2323394368742442351, guid: f0f5a76f1f8a09e49af47fc6474acbcd, type: 3}
@@ -2059,13 +2054,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b96e0895b9927f45b68d7c2c189afb5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SkillSelectionUI
-  playerExperience: {fileID: 1446562681}
-  skillManager: {fileID: 1446562679}
-  skillSelectionPanel: {fileID: 1155072417}
+  playerExperience: {fileID: 0}
+  skillManager: {fileID: 0}
+  skillSelectionPanel: {fileID: 0}
   skillButtons:
-  - {fileID: 1701228140}
-  - {fileID: 1461273202}
-  - {fileID: 1722518894}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   availableSkills:
   - {fileID: 11400000, guid: 8d8a33da226f140e78c5f228430ab4fa, type: 2}
   - {fileID: 11400000, guid: 224e14ce0951b4b4cb7ba605ca075c52, type: 2}
@@ -2963,28 +2958,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 030b57dfc42fdc84aa3465342740af9d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
---- !u!114 &1446562681 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7782545773533107782, guid: 3bf3791b8a92c8d4abee111bf8a7470d, type: 3}
-  m_PrefabInstance: {fileID: 5929826433059662118}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ce4f5f00b05f9d04fb2344f338459c5c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerExperience
---- !u!114 &1461273202 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8217660487854429841, guid: f0f5a76f1f8a09e49af47fc6474acbcd, type: 3}
-  m_PrefabInstance: {fileID: 4474553617299684076}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ef5d7ff6a75dcc04f91084170229817f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SkillChoiceButton
 --- !u!1 &1544551163
 GameObject:
   m_ObjectHideFlags: 0
@@ -3291,28 +3264,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1647501753}
   m_CullTransparentMesh: 1
---- !u!114 &1701228140 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5903517597491676012, guid: f0f5a76f1f8a09e49af47fc6474acbcd, type: 3}
-  m_PrefabInstance: {fileID: 4474553617299684076}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ef5d7ff6a75dcc04f91084170229817f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SkillChoiceButton
---- !u!114 &1722518894 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 84503243185486829, guid: f0f5a76f1f8a09e49af47fc6474acbcd, type: 3}
-  m_PrefabInstance: {fileID: 4474553617299684076}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ef5d7ff6a75dcc04f91084170229817f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SkillChoiceButton
 --- !u!1 &1749026692
 GameObject:
   m_ObjectHideFlags: 0
