@@ -15,6 +15,15 @@ public class WeaponShoot : MonoBehaviour
     private WeaponData currentWeapon;
     private float nextAttackTime;
 
+    private PlayerSkillManager skillManager;
+
+    private PlayerAnimationController playerAnimation;
+
+    void Awake()
+    {
+        playerAnimation = GetComponentInParent<PlayerAnimationController>();
+    }
+
     void Start()
     {
         // Use selected weapon, otherwise use Inspector default
@@ -99,6 +108,7 @@ public class WeaponShoot : MonoBehaviour
 
         if (playerAnimation != null)
             playerAnimation.PlayShoot();
+
 
         // Play weapon attack sound
         if (gunAudioSource != null &&
