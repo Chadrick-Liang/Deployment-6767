@@ -9,10 +9,14 @@ using UnityEngine;
 /// </summary>
 public class Telegraph : MonoBehaviour
 {
-    // Draw order (higher = on top). Negative so they sit under characters on the default layer.
-    private const int SortingOrderOuter = -10;
-    private const int SortingOrderInner = -9;
-    private const int SortingOrderOutline = -8;
+    // Dedicated sorting layer so telegraphs render above room floors/props.
+    // Create this layer in Project Settings > Tags and Layers (added automatically by tooling).
+    private const string SortingLayerName = "Telegraph";
+
+    // Relative draw order WITHIN the Telegraph layer (higher = on top).
+    private const int SortingOrderOuter = 0;
+    private const int SortingOrderInner = 1;
+    private const int SortingOrderOutline = 2;
 
     // Ring thickness as a fraction of the radius.
     private const float RingThickness = 0.06f;
@@ -130,6 +134,7 @@ public class Telegraph : MonoBehaviour
 
         SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
         sr.sprite = sprite;
+        sr.sortingLayerName = SortingLayerName;
         sr.sortingOrder = order;
         return sr;
     }

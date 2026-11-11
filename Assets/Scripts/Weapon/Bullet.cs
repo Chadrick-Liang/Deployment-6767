@@ -139,11 +139,17 @@ public class Bullet : MonoBehaviour
             if (component is IDamageable damageable)
             {
                 damageable.TakeDamage(damage);
-                break;
+                Destroy(gameObject);
+                return;
             }
         }
 
-        // Preserve existing trigger-impact behavior
-        Destroy(gameObject);
+        // Not a damageable target. Only stop on solid obstacles
+        // (non-trigger colliders). Ignore unrelated trigger volumes
+        // such as room-encounter zones so the bullet keeps flying.
+        if (!other.isTrigger)
+        {
+            Destroy(gameObject);
+        }
     }
 }
