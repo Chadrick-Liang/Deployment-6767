@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 20337633}
   - component: {fileID: 20337632}
   - component: {fileID: 20337631}
+  - component: {fileID: 20337634}
   m_Layer: 6
   m_Name: Body
   m_TagString: Player
@@ -236,6 +237,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bfc0be4df341a774781101b4754dd5dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFacing
+--- !u!95 &20337634
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 20337629}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 414fe5dcfb5c21d45831a34f1a14e1f7, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &516479728
 GameObject:
   m_ObjectHideFlags: 0
@@ -249,6 +272,7 @@ GameObject:
   - component: {fileID: 516479730}
   - component: {fileID: 516479729}
   - component: {fileID: 516479733}
+  - component: {fileID: 516479734}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -393,6 +417,21 @@ MonoBehaviour:
   OnDied:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &516479734
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 516479728}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb8d767ec2371f458ce3e4db176f6f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimationController
+  animator: {fileID: 0}
+  body: {fileID: 0}
+  movingThreshold: 0.05
 --- !u!1 &520825532
 GameObject:
   m_ObjectHideFlags: 0
@@ -559,7 +598,7 @@ Transform:
   m_GameObject: {fileID: 1061818334}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.52, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

@@ -49,10 +49,12 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     private bool externalInvulnerable;  // set by other scripts via SetInvulnerable
     private Color originalColor = Color.white;
     private Coroutine hitRoutine;
+    private PlayerAnimationController playerAnimation;
 
     void Awake()
     {
         Current = maxHealth;
+        playerAnimation = GetComponent<PlayerAnimationController>();
 
         if (spriteRenderer == null)
             spriteRenderer = GetComponentInChildren<SpriteRenderer>();
@@ -84,6 +86,9 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         }
 
         OnDamaged.Invoke();
+
+        if (playerAnimation != null)
+            playerAnimation.PlayHit();
 
         // Flash red, then blink while invulnerable.
         if (hitRoutine != null) StopCoroutine(hitRoutine);
@@ -137,6 +142,9 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         if (hitRoutine != null) StopCoroutine(hitRoutine);
         hitRoutine = null;
         SetSpriteColor(originalColor);
+
+        if (playerAnimation != null)
+            playerAnimation.PlayDeath();
 
         // Switch off controls so the player can't act while dead.
         foreach (Behaviour b in disableOnDeath)

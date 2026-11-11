@@ -15,6 +15,12 @@ public class WeaponShoot : MonoBehaviour
     [SerializeField] private AudioSource gunAudioSource;
     private WeaponData currentWeapon;
     private float nextAttackTime;
+    private PlayerAnimationController playerAnimation;
+
+    void Awake()
+    {
+        playerAnimation = GetComponentInParent<PlayerAnimationController>();
+    }
 
     void Start()
     {
@@ -83,6 +89,10 @@ public class WeaponShoot : MonoBehaviour
             origin,
             direction
         );
+
+        if (playerAnimation != null)
+            playerAnimation.PlayShoot();
+
         // Play weapon attack sound
         if (gunAudioSource != null &&
             currentWeapon.attackSound != null)

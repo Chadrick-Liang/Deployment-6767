@@ -1,0 +1,533 @@
+fileFormatVersion: 2
+guid: 43e016ef3be91d845b5e765749002aae
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7949108445307268997
+    second: Rammer_Alert_0
+  - first:
+      213: 3860906658106389633
+    second: Rammer_Alert_1
+  - first:
+      213: -1559051561760433186
+    second: Rammer_Alert_2
+  - first:
+      213: -1290701210702810439
+    second: Rammer_Alert_3
+  - first:
+      213: -4069119186293584225
+    second: Rammer_Alert_4
+  - first:
+      213: -4376584145789750552
+    second: Rammer_Alert_5
+  - first:
+      213: 2193207789832199828
+    second: Rammer_Alert_6
+  - first:
+      213: -7043447560234032039
+    second: Rammer_Alert_7
+  - first:
+      213: 4998132901999128710
+    second: Rammer_Alert_8
+  - first:
+      213: 156176959568028359
+    second: Rammer_Alert_9
+  - first:
+      213: 3554925270637022475
+    second: Rammer_Alert_10
+  - first:
+      213: -3037604078794071486
+    second: Rammer_Alert_11
+  - first:
+      213: 2845004288964397626
+    second: Rammer_Alert_12
+  - first:
+      213: 404168282577185687
+    second: Rammer_Alert_13
+  - first:
+      213: 4087729482422167599
+    second: Rammer_Alert_14
+  - first:
+      213: -2880195106894816627
+    second: Rammer_Alert_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Rammer_Alert_0
+      rect:
+        serializedVersion: 2
+        x: 5039
+        y: 2123
+        width: 86
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58fe89bc308e05e60800000000000000
+      internalID: 7949108445307268997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rammer_Alert_1
+      rect:
+        serializedVersion: 2
+        x: 6443
+        y: 2135
+        width: 110
+        height: 290
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1843f5b4622b49530800000000000000
+      internalID: 3860906658106389633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rammer_Alert_2
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 1247
+        width: 1106
+        height: 842
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edb50c26dd22d5ae0800000000000000
+      internalID: -1559051561760433186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rammer_Alert_3
+      rect:
+        serializedVersion: 2
+        x: 1679
+        y: 1247
+        width: 1106
+        height: 842
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b274e85612861ee0800000000000000
+      internalID: -1290701210702810439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rammer_Alert_4
+      rect:
+        serializedVersion: 2
+        x: 3095
+        y: 1247
+        width: 1106
+        height: 830
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9e8e30c8a59787c0800000000000000
+      internalID: -4069119186293584225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rammer_Alert_5
+      rect:
+        serializedVersion: 2
+        x: 4511
+        y: 1259
+        width: 1106
+        height: 842
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e2789458ef3343c0800000000000000
+      internalID: -4376584145789750552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rammer_Alert_6
+      rect:
+        serializedVersion: 2
+        x: 5927
+        y: 1271
+        width: 1106
+        height: 842
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49e519f5dd6df6e10800000000000000
+      internalID: 2193207789832199828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rammer_Alert_7
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 887
+        width: 86
+        height: 242
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 954a82203c5a04e90800000000000000
+      internalID: -7043447560234032039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rammer_Alert_8
+      rect:
+        serializedVersion: 2
+        x: 2207
+        y: 887
+        width: 86
+        height: 242
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 680b9d3a46fec5540800000000000000
+      internalID: 4998132901999128710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rammer_Alert_9
+      rect:
+        serializedVersion: 2
+        x: 3623
+        y: 887
+        width: 86
+        height: 242
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c227250e1ada2200800000000000000
+      internalID: 156176959568028359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rammer_Alert_10
+      rect:
+        serializedVersion: 2
+        x: 5039
+        y: 887
+        width: 74
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0d0167e2b1a55130800000000000000
+      internalID: 3554925270637022475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rammer_Alert_11
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 23
+        width: 1106
+        height: 830
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 242a33b2f2348d5d0800000000000000
+      internalID: -3037604078794071486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rammer_Alert_12
+      rect:
+        serializedVersion: 2
+        x: 1679
+        y: 23
+        width: 1106
+        height: 842
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3a8f2cc35c7b7720800000000000000
+      internalID: 2845004288964397626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rammer_Alert_13
+      rect:
+        serializedVersion: 2
+        x: 3095
+        y: 23
+        width: 1106
+        height: 842
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79b2e7069e4eb9500800000000000000
+      internalID: 404168282577185687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rammer_Alert_14
+      rect:
+        serializedVersion: 2
+        x: 4511
+        y: 23
+        width: 1106
+        height: 842
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f282aa97e488ab830800000000000000
+      internalID: 4087729482422167599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Rammer_Alert_15
+      rect:
+        serializedVersion: 2
+        x: 5927
+        y: 23
+        width: 1106
+        height: 842
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8a57b96fcd7708d0800000000000000
+      internalID: -2880195106894816627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Rammer_Alert_0: 7949108445307268997
+      Rammer_Alert_1: 3860906658106389633
+      Rammer_Alert_10: 3554925270637022475
+      Rammer_Alert_11: -3037604078794071486
+      Rammer_Alert_12: 2845004288964397626
+      Rammer_Alert_13: 404168282577185687
+      Rammer_Alert_14: 4087729482422167599
+      Rammer_Alert_15: -2880195106894816627
+      Rammer_Alert_2: -1559051561760433186
+      Rammer_Alert_3: -1290701210702810439
+      Rammer_Alert_4: -4069119186293584225
+      Rammer_Alert_5: -4376584145789750552
+      Rammer_Alert_6: 2193207789832199828
+      Rammer_Alert_7: -7043447560234032039
+      Rammer_Alert_8: 4998132901999128710
+      Rammer_Alert_9: 156176959568028359
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

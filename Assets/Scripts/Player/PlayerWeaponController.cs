@@ -14,6 +14,12 @@ public class PlayerWeaponController : MonoBehaviour
 
     private WeaponData currentWeapon;
     private float nextAttackTime;
+    private PlayerAnimationController playerAnimation;
+
+    void Awake()
+    {
+        playerAnimation = GetComponentInParent<PlayerAnimationController>();
+    }
 
     void Start()
     {
@@ -73,6 +79,9 @@ public class PlayerWeaponController : MonoBehaviour
             origin,
             direction
         );
+
+        if (playerAnimation != null)
+            playerAnimation.PlayShoot();
 
         nextAttackTime = Time.time +
             1f / Mathf.Max(0.1f, currentWeapon.attackRate);

@@ -11,6 +11,9 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody2D rb;
     private Vector2 movementInput;
 
+    /// <summary>The normalized movement input read during the current frame.</summary>
+    public Vector2 MovementInput => movementInput;
+
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();

@@ -1,0 +1,429 @@
+fileFormatVersion: 2
+guid: caf40537497c18f43af043a9adab8656
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3521646278264365047
+    second: Ranged_Shoot_0
+  - first:
+      213: -6842863892528633994
+    second: Ranged_Shoot_1
+  - first:
+      213: -5342532650131259205
+    second: Ranged_Shoot_2
+  - first:
+      213: -7145916491559670771
+    second: Ranged_Shoot_3
+  - first:
+      213: 1718872939068056737
+    second: Ranged_Shoot_4
+  - first:
+      213: 8370124742461923041
+    second: Ranged_Shoot_5
+  - first:
+      213: 8694133661124433094
+    second: Ranged_Shoot_6
+  - first:
+      213: 7554092641584045900
+    second: Ranged_Shoot_7
+  - first:
+      213: -5851353365083988182
+    second: Ranged_Shoot_8
+  - first:
+      213: -8470988753861093563
+    second: Ranged_Shoot_9
+  - first:
+      213: 7934284211037824091
+    second: Ranged_Shoot_10
+  - first:
+      213: 3660618745135387236
+    second: Ranged_Shoot_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Ranged_Shoot_0
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 603
+        height: 759
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ff1680b1a66fd030800000000000000
+      internalID: 3521646278264365047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ranged_Shoot_1
+      rect:
+        serializedVersion: 2
+        x: 699
+        y: 0
+        width: 602
+        height: 750
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 677eb777b834901a0800000000000000
+      internalID: -6842863892528633994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ranged_Shoot_2
+      rect:
+        serializedVersion: 2
+        x: 1365
+        y: 0
+        width: 603
+        height: 741
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb000045cd28bd5b0800000000000000
+      internalID: -5342532650131259205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ranged_Shoot_3
+      rect:
+        serializedVersion: 2
+        x: 2041
+        y: 0
+        width: 601
+        height: 741
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0ceaf5cfca94dc90800000000000000
+      internalID: -7145916491559670771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ranged_Shoot_4
+      rect:
+        serializedVersion: 2
+        x: 2690
+        y: 0
+        width: 602
+        height: 741
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a4ee23c4d9aad710800000000000000
+      internalID: 1718872939068056737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ranged_Shoot_5
+      rect:
+        serializedVersion: 2
+        x: 3365
+        y: 0
+        width: 603
+        height: 750
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ee96204b18a82470800000000000000
+      internalID: 8370124742461923041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ranged_Shoot_6
+      rect:
+        serializedVersion: 2
+        x: 4005
+        y: 14
+        width: 603
+        height: 763
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c496155084c7a870800000000000000
+      internalID: 8694133661124433094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ranged_Shoot_7
+      rect:
+        serializedVersion: 2
+        x: 4681
+        y: 5
+        width: 601
+        height: 763
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4f5206fb3785d860800000000000000
+      internalID: 7554092641584045900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ranged_Shoot_8
+      rect:
+        serializedVersion: 2
+        x: 5358
+        y: 0
+        width: 601
+        height: 741
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2fd1e2cd11dbcea0800000000000000
+      internalID: -5851353365083988182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ranged_Shoot_9
+      rect:
+        serializedVersion: 2
+        x: 6032
+        y: 0
+        width: 603
+        height: 750
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 547d7cd0c90017a80800000000000000
+      internalID: -8470988753861093563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ranged_Shoot_10
+      rect:
+        serializedVersion: 2
+        x: 6708
+        y: 0
+        width: 602
+        height: 759
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5466e9c37d3c1e60800000000000000
+      internalID: 7934284211037824091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ranged_Shoot_11
+      rect:
+        serializedVersion: 2
+        x: 7365
+        y: 0
+        width: 603
+        height: 759
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4625ee99a512dc230800000000000000
+      internalID: 3660618745135387236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Ranged_Shoot_0: 3521646278264365047
+      Ranged_Shoot_1: -6842863892528633994
+      Ranged_Shoot_10: 7934284211037824091
+      Ranged_Shoot_11: 3660618745135387236
+      Ranged_Shoot_2: -5342532650131259205
+      Ranged_Shoot_3: -7145916491559670771
+      Ranged_Shoot_4: 1718872939068056737
+      Ranged_Shoot_5: 8370124742461923041
+      Ranged_Shoot_6: 8694133661124433094
+      Ranged_Shoot_7: 7554092641584045900
+      Ranged_Shoot_8: -5851353365083988182
+      Ranged_Shoot_9: -8470988753861093563
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

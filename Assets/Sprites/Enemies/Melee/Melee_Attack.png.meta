@@ -1,0 +1,429 @@
+fileFormatVersion: 2
+guid: f38d8e9eec11a5747add49b8b8e0c011
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3429589787062419904
+    second: Melee_Attack_0
+  - first:
+      213: 9130259613496508808
+    second: Melee_Attack_1
+  - first:
+      213: -2681606734314021259
+    second: Melee_Attack_2
+  - first:
+      213: -4290470037570586739
+    second: Melee_Attack_3
+  - first:
+      213: 6202585519856500101
+    second: Melee_Attack_4
+  - first:
+      213: 1574517251901025449
+    second: Melee_Attack_5
+  - first:
+      213: -1871666584230494441
+    second: Melee_Attack_6
+  - first:
+      213: 5982766408939862699
+    second: Melee_Attack_7
+  - first:
+      213: 7170685495285659825
+    second: Melee_Attack_8
+  - first:
+      213: -8606908350778931710
+    second: Melee_Attack_9
+  - first:
+      213: 4977607119970277315
+    second: Melee_Attack_10
+  - first:
+      213: 8295714542417470144
+    second: Melee_Attack_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Melee_Attack_0
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 2543
+        width: 1154
+        height: 1034
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04e36d86246a760d0800000000000000
+      internalID: -3429589787062419904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Melee_Attack_1
+      rect:
+        serializedVersion: 2
+        x: 1823
+        y: 2543
+        width: 1010
+        height: 1082
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8810e898eb235be70800000000000000
+      internalID: 9130259613496508808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Melee_Attack_2
+      rect:
+        serializedVersion: 2
+        x: 3623
+        y: 2543
+        width: 878
+        height: 1082
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57edae502e409cad0800000000000000
+      internalID: -2681606734314021259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Melee_Attack_3
+      rect:
+        serializedVersion: 2
+        x: 5423
+        y: 2543
+        width: 854
+        height: 1082
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d87f5239b303574c0800000000000000
+      internalID: -4290470037570586739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Melee_Attack_4
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 1295
+        width: 1478
+        height: 1142
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58d3708eaa2041650800000000000000
+      internalID: 6202585519856500101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Melee_Attack_5
+      rect:
+        serializedVersion: 2
+        x: 1847
+        y: 1295
+        width: 1658
+        height: 1154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ace844391fc9d510800000000000000
+      internalID: 1574517251901025449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Melee_Attack_6
+      rect:
+        serializedVersion: 2
+        x: 3647
+        y: 1247
+        width: 1670
+        height: 878
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71ff8fc78218606e0800000000000000
+      internalID: -1871666584230494441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Melee_Attack_7
+      rect:
+        serializedVersion: 2
+        x: 5447
+        y: 1247
+        width: 1574
+        height: 878
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baafff2d95e070350800000000000000
+      internalID: 5982766408939862699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Melee_Attack_8
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 11
+        width: 1550
+        height: 866
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b83c8e4774638360800000000000000
+      internalID: 7170685495285659825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Melee_Attack_9
+      rect:
+        serializedVersion: 2
+        x: 1835
+        y: 47
+        width: 1526
+        height: 842
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2068a71d47e1e8880800000000000000
+      internalID: -8606908350778931710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Melee_Attack_10
+      rect:
+        serializedVersion: 2
+        x: 3635
+        y: 47
+        width: 1334
+        height: 926
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c798499d43041540800000000000000
+      internalID: 4977607119970277315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Melee_Attack_11
+      rect:
+        serializedVersion: 2
+        x: 5435
+        y: 47
+        width: 1154
+        height: 1034
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c2e5da7c6c402370800000000000000
+      internalID: 8295714542417470144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Melee_Attack_0: -3429589787062419904
+      Melee_Attack_1: 9130259613496508808
+      Melee_Attack_10: 4977607119970277315
+      Melee_Attack_11: 8295714542417470144
+      Melee_Attack_2: -2681606734314021259
+      Melee_Attack_3: -4290470037570586739
+      Melee_Attack_4: 6202585519856500101
+      Melee_Attack_5: 1574517251901025449
+      Melee_Attack_6: -1871666584230494441
+      Melee_Attack_7: 5982766408939862699
+      Melee_Attack_8: 7170685495285659825
+      Melee_Attack_9: -8606908350778931710
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
