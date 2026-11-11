@@ -1,0 +1,325 @@
+fileFormatVersion: 2
+guid: 10e1973600057d84aab7529824894f3a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1577701092642065114
+    second: orange_robot_walk_spritesheet_0
+  - first:
+      213: -4410980381272934179
+    second: orange_robot_walk_spritesheet_1
+  - first:
+      213: -5553056501825178797
+    second: orange_robot_walk_spritesheet_2
+  - first:
+      213: -425867524347201731
+    second: orange_robot_walk_spritesheet_3
+  - first:
+      213: 3991041518163714155
+    second: orange_robot_walk_spritesheet_4
+  - first:
+      213: -6229656503533512057
+    second: orange_robot_walk_spritesheet_5
+  - first:
+      213: 7245936727185871314
+    second: orange_robot_walk_spritesheet_6
+  - first:
+      213: 6334366431538892692
+    second: orange_robot_walk_spritesheet_7
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1000
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: orange_robot_walk_spritesheet_0
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 1067
+        width: 1154
+        height: 1022
+      alignment: 9
+      pivot: {x: 0.42129454, y: 0.013548849}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 625f25b1731ea1ae0800000000000000
+      internalID: -1577701092642065114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: orange_robot_walk_spritesheet_1
+      rect:
+        serializedVersion: 2
+        x: 1271
+        y: 1067
+        width: 1154
+        height: 1022
+      alignment: 9
+      pivot: {x: 0.40058252, y: 0.013548849}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd8720fa6bc09c2c0800000000000000
+      internalID: -4410980381272934179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: orange_robot_walk_spritesheet_2
+      rect:
+        serializedVersion: 2
+        x: 2495
+        y: 1067
+        width: 1154
+        height: 1034
+      alignment: 9
+      pivot: {x: 0.39643994, y: 0.00994814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 353790f68849fe2b0800000000000000
+      internalID: -5553056501825178797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: orange_robot_walk_spritesheet_3
+      rect:
+        serializedVersion: 2
+        x: 3719
+        y: 1072
+        width: 1154
+        height: 1034
+      alignment: 9
+      pivot: {x: 0.39229718, y: 0.014571229}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d37f8e13eb3071af0800000000000000
+      internalID: -425867524347201731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: orange_robot_walk_spritesheet_4
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 0
+        width: 1154
+        height: 1021
+      alignment: 9
+      pivot: {x: 0.40058258, y: 0.008390649}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b60ebf58d17036730800000000000000
+      internalID: 3991041518163714155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: orange_robot_walk_spritesheet_5
+      rect:
+        serializedVersion: 2
+        x: 1247
+        y: 0
+        width: 1154
+        height: 1021
+      alignment: 9
+      pivot: {x: 0.4295793, y: 0.013072643}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78ade2a8a60db89a0800000000000000
+      internalID: -6229656503533512057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: orange_robot_walk_spritesheet_6
+      rect:
+        serializedVersion: 2
+        x: 2471
+        y: 0
+        width: 1154
+        height: 1033
+      alignment: 9
+      pivot: {x: 0.43372154, y: 0.018729014}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d1ded0101dbe8460800000000000000
+      internalID: 7245936727185871314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: orange_robot_walk_spritesheet_7
+      rect:
+        serializedVersion: 2
+        x: 3695
+        y: 0
+        width: 1154
+        height: 1033
+      alignment: 9
+      pivot: {x: 0.4171517, y: 0.02335662}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49fc80565b038e750800000000000000
+      internalID: 6334366431538892692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 73bd875ad5788dc4aa8799bc1329cb73
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      orange_robot_walk_spritesheet_0: -1577701092642065114
+      orange_robot_walk_spritesheet_1: -4410980381272934179
+      orange_robot_walk_spritesheet_2: -5553056501825178797
+      orange_robot_walk_spritesheet_3: -425867524347201731
+      orange_robot_walk_spritesheet_4: 3991041518163714155
+      orange_robot_walk_spritesheet_5: -6229656503533512057
+      orange_robot_walk_spritesheet_6: 7245936727185871314
+      orange_robot_walk_spritesheet_7: 6334366431538892692
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

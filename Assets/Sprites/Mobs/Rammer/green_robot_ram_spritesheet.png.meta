@@ -1,0 +1,689 @@
+fileFormatVersion: 2
+guid: 63ee7599ce9c90e46a2b6bcfd52223b6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -77065859036980767
+    second: green_robot_ram_spritesheet_0
+  - first:
+      213: -5362257525291925770
+    second: green_robot_ram_spritesheet_1
+  - first:
+      213: 8616115174682763480
+    second: green_robot_ram_spritesheet_2
+  - first:
+      213: -4339411716864309238
+    second: green_robot_ram_spritesheet_3
+  - first:
+      213: 7612488119760657214
+    second: green_robot_ram_spritesheet_4
+  - first:
+      213: 5404521919141704676
+    second: green_robot_ram_spritesheet_5
+  - first:
+      213: 2839841801867713163
+    second: green_robot_ram_spritesheet_6
+  - first:
+      213: 131030178312513938
+    second: green_robot_ram_spritesheet_7
+  - first:
+      213: -473369517249685534
+    second: green_robot_ram_spritesheet_8
+  - first:
+      213: -7934196238093982357
+    second: green_robot_ram_spritesheet_9
+  - first:
+      213: 145655429383560571
+    second: green_robot_ram_spritesheet_10
+  - first:
+      213: -8969822172951395871
+    second: green_robot_ram_spritesheet_11
+  - first:
+      213: 6883716476230380999
+    second: green_robot_ram_spritesheet_12
+  - first:
+      213: -9172507629978185433
+    second: green_robot_ram_spritesheet_13
+  - first:
+      213: 6129786827328700226
+    second: green_robot_ram_spritesheet_14
+  - first:
+      213: 5103505403518260090
+    second: green_robot_ram_spritesheet_15
+  - first:
+      213: 1997889315851691787
+    second: green_robot_ram_spritesheet_16
+  - first:
+      213: 7566334715573951326
+    second: green_robot_ram_spritesheet_17
+  - first:
+      213: -9078892541706980684
+    second: green_robot_ram_spritesheet_18
+  - first:
+      213: -2481722975606204222
+    second: green_robot_ram_spritesheet_19
+  - first:
+      213: 4393940692178771107
+    second: green_robot_ram_spritesheet_20
+  - first:
+      213: -3752317178284188177
+    second: green_robot_ram_spritesheet_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1000
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: green_robot_ram_spritesheet_0
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 3575
+        width: 1106
+        height: 842
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e95acf62053eeef0800000000000000
+      internalID: -77065859036980767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: green_robot_ram_spritesheet_1
+      rect:
+        serializedVersion: 2
+        x: 1691
+        y: 3579
+        width: 1106
+        height: 830
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fe3fc2f03f6595b0800000000000000
+      internalID: -5362257525291925770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: green_robot_ram_spritesheet_2
+      rect:
+        serializedVersion: 2
+        x: 3083
+        y: 3582
+        width: 1106
+        height: 818
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d0a1dae917929770800000000000000
+      internalID: 8616115174682763480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: green_robot_ram_spritesheet_3
+      rect:
+        serializedVersion: 2
+        x: 4523
+        y: 3575
+        width: 1106
+        height: 818
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a088222e80057c3c0800000000000000
+      internalID: -4339411716864309238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: green_robot_ram_spritesheet_4
+      rect:
+        serializedVersion: 2
+        x: 5915
+        y: 3575
+        width: 1106
+        height: 830
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3b173bbc9df4a960800000000000000
+      internalID: 7612488119760657214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: green_robot_ram_spritesheet_5
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 2687
+        width: 1202
+        height: 842
+      alignment: 9
+      pivot: {x: 0.54457873, y: 0.0048947004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e3f0431d08b00b40800000000000000
+      internalID: 5404521919141704676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: green_robot_ram_spritesheet_6
+      rect:
+        serializedVersion: 2
+        x: 1439
+        y: 2687
+        width: 1346
+        height: 842
+      alignment: 9
+      pivot: {x: 0.5949304, y: 0.0048949905}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8a51aa9215296720800000000000000
+      internalID: 2839841801867713163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: green_robot_ram_spritesheet_7
+      rect:
+        serializedVersion: 2
+        x: 2855
+        y: 2687
+        width: 1346
+        height: 830
+      alignment: 9
+      pivot: {x: 0.59799254, y: -0.00000029414534}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2996c21c04381d100800000000000000
+      internalID: 131030178312513938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: green_robot_ram_spritesheet_8
+      rect:
+        serializedVersion: 2
+        x: 4271
+        y: 2687
+        width: 1346
+        height: 842
+      alignment: 9
+      pivot: {x: 0.5918676, y: 0.0048947004}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e795dc9ee04e69f0800000000000000
+      internalID: -473369517249685534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: green_robot_ram_spritesheet_9
+      rect:
+        serializedVersion: 2
+        x: 5687
+        y: 2687
+        width: 1346
+        height: 830
+      alignment: 9
+      pivot: {x: 0.6010546, y: -0.00496635}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b65ea220f8214e190800000000000000
+      internalID: -7934196238093982357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: green_robot_ram_spritesheet_10
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 1799
+        width: 1346
+        height: 842
+      alignment: 9
+      pivot: {x: 0.58574367, y: 0.009790126}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7d930067d8750200800000000000000
+      internalID: 145655429383560571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: green_robot_ram_spritesheet_11
+      rect:
+        serializedVersion: 2
+        x: 1439
+        y: 1799
+        width: 1346
+        height: 830
+      alignment: 9
+      pivot: {x: 0.59186816, y: -0.00000029414534}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e14fc2024ac48380800000000000000
+      internalID: -8969822172951395871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: green_robot_ram_spritesheet_12
+      rect:
+        serializedVersion: 2
+        x: 2855
+        y: 1799
+        width: 1346
+        height: 842
+      alignment: 9
+      pivot: {x: 0.59493023, y: -0.00000028995325}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cd2734e9afd78f50800000000000000
+      internalID: 6883716476230380999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: green_robot_ram_spritesheet_13
+      rect:
+        serializedVersion: 2
+        x: 4271
+        y: 1799
+        width: 1346
+        height: 830
+      alignment: 9
+      pivot: {x: 0.59493005, y: 0.0049657617}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 721179798e4b4b080800000000000000
+      internalID: -9172507629978185433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: green_robot_ram_spritesheet_14
+      rect:
+        serializedVersion: 2
+        x: 5687
+        y: 1799
+        width: 1346
+        height: 842
+      alignment: 9
+      pivot: {x: 0.591868, y: 0.0048949905}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24fbbc774a0611550800000000000000
+      internalID: 6129786827328700226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: green_robot_ram_spritesheet_15
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 911
+        width: 1346
+        height: 830
+      alignment: 9
+      pivot: {x: 0.5918682, y: -0.009932258}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a731efdff1b43d640800000000000000
+      internalID: 5103505403518260090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: green_robot_ram_spritesheet_16
+      rect:
+        serializedVersion: 2
+        x: 1439
+        y: 911
+        width: 1346
+        height: 842
+      alignment: 9
+      pivot: {x: 0.59186816, y: 0.0048951353}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0763eb5fbde9bb10800000000000000
+      internalID: 1997889315851691787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: green_robot_ram_spritesheet_17
+      rect:
+        serializedVersion: 2
+        x: 2855
+        y: 911
+        width: 1346
+        height: 830
+      alignment: 9
+      pivot: {x: 0.5888057, y: -0.0049662027}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5bdd7de555010960800000000000000
+      internalID: 7566334715573951326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: green_robot_ram_spritesheet_18
+      rect:
+        serializedVersion: 2
+        x: 4403
+        y: 911
+        width: 1226
+        height: 830
+      alignment: 9
+      pivot: {x: 0.54706776, y: -0.00000014707267}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b2bc99d55b410280800000000000000
+      internalID: -9078892541706980684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: green_robot_ram_spritesheet_19
+      rect:
+        serializedVersion: 2
+        x: 5867
+        y: 911
+        width: 1142
+        height: 842
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c811183a162f8dd0800000000000000
+      internalID: -2481722975606204222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: green_robot_ram_spritesheet_20
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 23
+        width: 1106
+        height: 842
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ac137987c96afc30800000000000000
+      internalID: 4393940692178771107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: green_robot_ram_spritesheet_21
+      rect:
+        serializedVersion: 2
+        x: 1679
+        y: 23
+        width: 1106
+        height: 842
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fed56cf28671debc0800000000000000
+      internalID: -3752317178284188177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 97319c07c394c1446b5404a9733f0104
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      green_robot_ram_spritesheet_0: -77065859036980767
+      green_robot_ram_spritesheet_1: -5362257525291925770
+      green_robot_ram_spritesheet_10: 145655429383560571
+      green_robot_ram_spritesheet_11: -8969822172951395871
+      green_robot_ram_spritesheet_12: 6883716476230380999
+      green_robot_ram_spritesheet_13: -9172507629978185433
+      green_robot_ram_spritesheet_14: 6129786827328700226
+      green_robot_ram_spritesheet_15: 5103505403518260090
+      green_robot_ram_spritesheet_16: 1997889315851691787
+      green_robot_ram_spritesheet_17: 7566334715573951326
+      green_robot_ram_spritesheet_18: -9078892541706980684
+      green_robot_ram_spritesheet_19: -2481722975606204222
+      green_robot_ram_spritesheet_2: 8616115174682763480
+      green_robot_ram_spritesheet_20: 4393940692178771107
+      green_robot_ram_spritesheet_21: -3752317178284188177
+      green_robot_ram_spritesheet_3: -4339411716864309238
+      green_robot_ram_spritesheet_4: 7612488119760657214
+      green_robot_ram_spritesheet_5: 5404521919141704676
+      green_robot_ram_spritesheet_6: 2839841801867713163
+      green_robot_ram_spritesheet_7: 131030178312513938
+      green_robot_ram_spritesheet_8: -473369517249685534
+      green_robot_ram_spritesheet_9: -7934196238093982357
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
