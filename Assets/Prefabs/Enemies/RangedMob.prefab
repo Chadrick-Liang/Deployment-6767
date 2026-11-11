@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1693356037615379408}
   - component: {fileID: 4070749585041688656}
   - component: {fileID: 2233743587244369049}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: RangedMob
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -226,7 +226,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6425116191771958194}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: FirePoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -20,10 +20,27 @@ public class RangedWeaponData : WeaponData
         Vector2 direction
     )
     {
+    // Normal attack without skill overrides
+    AttackWithBulletCount(
+        owner,
+        attackOrigin,
+        direction,
+        bulletCount
+    );
+}
+
+public void AttackWithBulletCount(
+    GameObject owner,
+    Transform attackOrigin,
+    Vector2 direction,
+    int requestedBulletCount,
+    int ricochetCount = 0
+)
+{
         if (bulletPrefab == null || attackOrigin == null)
             return;
 
-        int count = Mathf.Max(1, bulletCount);
+        int count = Mathf.Max(1, requestedBulletCount);
 
         for (int i = 0; i < count; i++)
         {
@@ -54,7 +71,8 @@ public class RangedWeaponData : WeaponData
                     bulletDirection,
                     bulletSpeed,
                     damage,
-                    owner
+                    owner,
+                    ricochetCount
                 );
             }
             else

@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -16,6 +15,8 @@ public class WeaponShoot : MonoBehaviour
     private WeaponData currentWeapon;
     private float nextAttackTime;
 
+    private PlayerSkillManager skillManager;
+
     void Start()
     {
         // Use selected weapon, otherwise use Inspector default
@@ -25,6 +26,8 @@ public class WeaponShoot : MonoBehaviour
             : startingWeapon;
 
         SetWeapon(selectedWeapon);
+
+        skillManager = GetComponentInParent<PlayerSkillManager>();
     }
 
     void Update()
@@ -78,11 +81,34 @@ public class WeaponShoot : MonoBehaviour
             ? firePoint
             : weaponPivot;
 
-        currentWeapon.Attack(
-            gameObject,
-            origin,
-            direction
-        );
+     // Check for skill overrides for ranged weapons   
+
+if (currentWeapon is RangedWeaponData rangedWeapon &&
+    skillManager != null)
+{
+    int nailCount = skillManager.MultiNailCount > 0
+        ? skillManager.MultiNailCount
+        : rangedWeapon.bulletCount;
+
+    int bounceCount = skillManager.RicochetCount;
+
+    rangedWeapon.AttackWithBulletCount(
+        gameObject,
+        origin,
+        direction,
+        nailCount,
+        bounceCount
+    );
+}
+else
+{
+    currentWeapon.Attack(
+        gameObject,
+        origin,
+        direction
+    );
+}
+
         // Play weapon attack sound
         if (gunAudioSource != null &&
             currentWeapon.attackSound != null)

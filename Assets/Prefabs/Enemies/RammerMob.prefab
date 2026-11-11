@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 976114071757819724}
   - component: {fileID: 4831963450582182361}
   - component: {fileID: 2023028806193043930}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: RammerMob
   m_TagString: Untagged
   m_Icon: {fileID: 0}

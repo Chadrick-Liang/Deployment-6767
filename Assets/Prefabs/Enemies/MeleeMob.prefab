@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3802742733799948366}
   - component: {fileID: 608258424008085587}
   - component: {fileID: 6526930989092069451}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: MeleeMob
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -222,7 +222,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5705502691815028206}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: Pivot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -256,7 +256,7 @@ GameObject:
   - component: {fileID: 2181213449403512880}
   - component: {fileID: 2481715671824954353}
   - component: {fileID: 794678438502349628}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: Arm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
