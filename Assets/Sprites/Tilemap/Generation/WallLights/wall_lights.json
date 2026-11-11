@@ -1,0 +1,337 @@
+{
+ "sheet": "wall_lights",
+ "w": 256,
+ "h": 512,
+ "sprites": [
+  {
+   "name": "walllight_top_cyan",
+   "x": 16,
+   "y": 489,
+   "w": 64,
+   "h": 14,
+   "glow": true,
+   "facing": "down",
+   "anchor": "top",
+   "lights": [
+    {
+     "x": 0.0,
+     "y": -5.0,
+     "color": [
+      19,
+      178,
+      242
+     ],
+     "r": 44
+    }
+   ]
+  },
+  {
+   "name": "walllight_bottom_cyan",
+   "x": 112,
+   "y": 491,
+   "w": 64,
+   "h": 10,
+   "glow": true,
+   "facing": "up",
+   "anchor": "bottom",
+   "lights": [
+    {
+     "x": 0.0,
+     "y": 3.0,
+     "color": [
+      19,
+      178,
+      242
+     ],
+     "r": 44
+    }
+   ]
+  },
+  {
+   "name": "walllight_left_cyan",
+   "x": 203,
+   "y": 432,
+   "w": 10,
+   "h": 64,
+   "glow": true,
+   "facing": "right",
+   "anchor": "left",
+   "lights": [
+    {
+     "x": 3.0,
+     "y": 0.0,
+     "color": [
+      19,
+      178,
+      242
+     ],
+     "r": 44
+    }
+   ]
+  },
+  {
+   "name": "walllight_right_cyan",
+   "x": 235,
+   "y": 432,
+   "w": 10,
+   "h": 64,
+   "glow": true,
+   "facing": "left",
+   "anchor": "right",
+   "lights": [
+    {
+     "x": -3.0,
+     "y": 0.0,
+     "color": [
+      19,
+      178,
+      242
+     ],
+     "r": 44
+    }
+   ]
+  },
+  {
+   "name": "walllamp_top_cyan",
+   "x": 16,
+   "y": 393,
+   "w": 32,
+   "h": 14,
+   "glow": true,
+   "facing": "down",
+   "anchor": "top",
+   "lights": [
+    {
+     "x": 0.0,
+     "y": -5.0,
+     "color": [
+      19,
+      178,
+      242
+     ],
+     "r": 30
+    }
+   ]
+  },
+  {
+   "name": "walllight_top_red",
+   "x": 80,
+   "y": 393,
+   "w": 64,
+   "h": 14,
+   "glow": true,
+   "facing": "down",
+   "anchor": "top",
+   "lights": [
+    {
+     "x": 0.0,
+     "y": -5.0,
+     "color": [
+      196,
+      44,
+      54
+     ],
+     "r": 44
+    }
+   ]
+  },
+  {
+   "name": "walllight_bottom_red",
+   "x": 176,
+   "y": 395,
+   "w": 64,
+   "h": 10,
+   "glow": true,
+   "facing": "up",
+   "anchor": "bottom",
+   "lights": [
+    {
+     "x": 0.0,
+     "y": 3.0,
+     "color": [
+      196,
+      44,
+      54
+     ],
+     "r": 44
+    }
+   ]
+  },
+  {
+   "name": "walllight_left_red",
+   "x": 11,
+   "y": 304,
+   "w": 10,
+   "h": 64,
+   "glow": true,
+   "facing": "right",
+   "anchor": "left",
+   "lights": [
+    {
+     "x": 3.0,
+     "y": 0.0,
+     "color": [
+      196,
+      44,
+      54
+     ],
+     "r": 44
+    }
+   ]
+  },
+  {
+   "name": "walllight_right_red",
+   "x": 43,
+   "y": 304,
+   "w": 10,
+   "h": 64,
+   "glow": true,
+   "facing": "left",
+   "anchor": "right",
+   "lights": [
+    {
+     "x": -3.0,
+     "y": 0.0,
+     "color": [
+      196,
+      44,
+      54
+     ],
+     "r": 44
+    }
+   ]
+  },
+  {
+   "name": "walllamp_top_red",
+   "x": 80,
+   "y": 361,
+   "w": 32,
+   "h": 14,
+   "glow": true,
+   "facing": "down",
+   "anchor": "top",
+   "lights": [
+    {
+     "x": 0.0,
+     "y": -5.0,
+     "color": [
+      196,
+      44,
+      54
+     ],
+     "r": 30
+    }
+   ]
+  },
+  {
+   "name": "walllight_top_amber",
+   "x": 144,
+   "y": 361,
+   "w": 64,
+   "h": 14,
+   "glow": true,
+   "facing": "down",
+   "anchor": "top",
+   "lights": [
+    {
+     "x": 0.0,
+     "y": -5.0,
+     "color": [
+      184,
+      116,
+      31
+     ],
+     "r": 44
+    }
+   ]
+  },
+  {
+   "name": "walllight_bottom_amber",
+   "x": 16,
+   "y": 267,
+   "w": 64,
+   "h": 10,
+   "glow": true,
+   "facing": "up",
+   "anchor": "bottom",
+   "lights": [
+    {
+     "x": 0.0,
+     "y": 3.0,
+     "color": [
+      184,
+      116,
+      31
+     ],
+     "r": 44
+    }
+   ]
+  },
+  {
+   "name": "walllight_left_amber",
+   "x": 107,
+   "y": 208,
+   "w": 10,
+   "h": 64,
+   "glow": true,
+   "facing": "right",
+   "anchor": "left",
+   "lights": [
+    {
+     "x": 3.0,
+     "y": 0.0,
+     "color": [
+      184,
+      116,
+      31
+     ],
+     "r": 44
+    }
+   ]
+  },
+  {
+   "name": "walllight_right_amber",
+   "x": 139,
+   "y": 208,
+   "w": 10,
+   "h": 64,
+   "glow": true,
+   "facing": "left",
+   "anchor": "right",
+   "lights": [
+    {
+     "x": -3.0,
+     "y": 0.0,
+     "color": [
+      184,
+      116,
+      31
+     ],
+     "r": 44
+    }
+   ]
+  },
+  {
+   "name": "walllamp_top_amber",
+   "x": 176,
+   "y": 265,
+   "w": 32,
+   "h": 14,
+   "glow": true,
+   "facing": "down",
+   "anchor": "top",
+   "lights": [
+    {
+     "x": 0.0,
+     "y": -5.0,
+     "color": [
+      184,
+      116,
+      31
+     ],
+     "r": 30
+    }
+   ]
+  }
+ ]
+}

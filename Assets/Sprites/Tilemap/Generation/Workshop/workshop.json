@@ -1,0 +1,95 @@
+{
+ "sheet": "workshop",
+ "w": 192,
+ "h": 256,
+ "sprites": [
+  {
+   "name": "workbench",
+   "x": 16,
+   "y": 206,
+   "w": 64,
+   "h": 36,
+   "glow": true,
+   "lights": [
+    {
+     "x": 0.0,
+     "y": 12.0,
+     "color": [
+      19,
+      178,
+      242
+     ],
+     "r": 16
+    }
+   ],
+   "facing": "omni",
+   "anchor": ""
+  },
+  {
+   "name": "vice_bench",
+   "x": 112,
+   "y": 206,
+   "w": 64,
+   "h": 36,
+   "glow": false,
+   "lights": [],
+   "facing": "omni",
+   "anchor": ""
+  },
+  {
+   "name": "welding_station",
+   "x": 16,
+   "y": 136,
+   "w": 32,
+   "h": 48,
+   "glow": true,
+   "lights": [
+    {
+     "x": 6.0,
+     "y": 0.0,
+     "color": [
+      240,
+      176,
+      58
+     ],
+     "r": 18
+    }
+   ],
+   "facing": "omni",
+   "anchor": ""
+  },
+  {
+   "name": "tool_rack",
+   "x": 80,
+   "y": 144,
+   "w": 64,
+   "h": 32,
+   "glow": false,
+   "lights": [],
+   "facing": "down",
+   "anchor": ""
+  },
+  {
+   "name": "stool",
+   "x": 168,
+   "y": 167,
+   "w": 16,
+   "h": 18,
+   "glow": false,
+   "lights": [],
+   "facing": "omni",
+   "anchor": ""
+  },
+  {
+   "name": "toolbox",
+   "x": 16,
+   "y": 102,
+   "w": 32,
+   "h": 20,
+   "glow": false,
+   "lights": [],
+   "facing": "omni",
+   "anchor": ""
+  }
+ ]
+}

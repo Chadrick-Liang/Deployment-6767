@@ -1,0 +1,51 @@
+{
+ "sheet": "carts",
+ "w": 192,
+ "h": 128,
+ "sprites": [
+  {
+   "name": "tool_cart",
+   "x": 16,
+   "y": 78,
+   "w": 32,
+   "h": 36,
+   "glow": true,
+   "lights": [
+    {
+     "x": 9.5,
+     "y": -6.5,
+     "color": [
+      240,
+      176,
+      58
+     ],
+     "r": 16
+    }
+   ],
+   "facing": "omni",
+   "anchor": ""
+  },
+  {
+   "name": "cargo_cart",
+   "x": 80,
+   "y": 76,
+   "w": 64,
+   "h": 40,
+   "glow": false,
+   "lights": [],
+   "facing": "omni",
+   "anchor": ""
+  },
+  {
+   "name": "canister_cart",
+   "x": 14,
+   "y": 8,
+   "w": 36,
+   "h": 48,
+   "glow": false,
+   "lights": [],
+   "facing": "omni",
+   "anchor": ""
+  }
+ ]
+}
