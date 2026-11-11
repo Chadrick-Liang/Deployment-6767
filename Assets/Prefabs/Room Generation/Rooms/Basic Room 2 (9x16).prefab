@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 6405330478388451838}
   - component: {fileID: 7997703999994678508}
   - component: {fileID: 7532417560702188890}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Walls
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2257,7 +2257,7 @@ GameObject:
   - component: {fileID: 8340599746172673540}
   - component: {fileID: 267613568516891713}
   - component: {fileID: 7326925503971537058}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: DoorJambColliders
   m_TagString: Untagged
   m_Icon: {fileID: 0}
