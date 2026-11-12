@@ -12,10 +12,20 @@ public class MeleeHitbox : MonoBehaviour
     private Transform owner;
     private readonly HashSet<IDamageable> hitThisSwing = new HashSet<IDamageable>(); // to track if the swing is hitting once
 
+    /// <summary>Fired each time the swing damages a target.</summary>
+    public event System.Action<IDamageable> Hit;
+
     public void Init(int swingDamage, Transform swingOwner)
     {
         damage = swingDamage;
         owner = swingOwner;
+    }
+
+    /// <summary>Same as Init, but also overrides the hit mask (e.g. with the boss' Damage Layers).</summary>
+    public void Init(int swingDamage, Transform swingOwner, LayerMask mask)
+    {
+        Init(swingDamage, swingOwner);
+        hitMask = mask;
     }
 
     private void Awake()
@@ -38,6 +48,9 @@ public class MeleeHitbox : MonoBehaviour
 
         IDamageable target = other.GetComponentInParent<IDamageable>();
         if (target != null && hitThisSwing.Add(target))
+        {
             target.TakeDamage(damage);
+            Hit?.Invoke(target);
+        }
     }
 }

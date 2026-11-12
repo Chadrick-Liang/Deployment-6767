@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public abstract class MobBase : MonoBehaviour, IDamageable
@@ -19,29 +20,48 @@ public abstract class MobBase : MonoBehaviour, IDamageable
     [Tooltip("How many times it blinks red during the flicker.")]
     [SerializeField] protected int flashCount = 3;
 
+    [Header("Health Events")]
+    [Tooltip("Invoked with (current health, max health) after every hit.")]
+    public UnityEvent<int, int> OnHealthChanged = new UnityEvent<int, int>();
+    [Tooltip("Invoked once when the mob dies.")]
+    public UnityEvent OnDied = new UnityEvent();
+
+    public int Current => currentHealth;
+    public int Max => maxHealth;
+    public bool IsDead => isDead;
+
+    /// <summary>While true, TakeDamage is ignored.</summary>
+    public bool Invulnerable { get; set; }
+
     protected int currentHealth;
     protected Transform player;
     protected Rigidbody2D rb;
     protected bool isDead;
 
     private SpriteRenderer[] renderers;
-    private Color[] originalColors;
+    private Color[] originalColors;   // colours at startup
+    private Color[] restColors;       // colours to return to after a flash (original or tinted)
     private Coroutine flashRoutine;
 
     protected virtual void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
 
-        renderers = GetComponentsInChildren<SpriteRenderer>(true);
+        // Set here (not Start) so health bars reading Current in their Start always see the right value.
+        currentHealth = maxHealth;
+
+        renderers = GetFlashRenderers();
         originalColors = new Color[renderers.Length];
+        restColors = new Color[renderers.Length];
         for (int i = 0; i < renderers.Length; i++)
+        {
             originalColors[i] = renderers[i].color;
+            restColors[i] = originalColors[i];
+        }
     }
 
     protected virtual void Start()
     {
-        currentHealth = maxHealth;
-
         GameObject p = GameObject.FindGameObjectWithTag("Player");
         if (p != null) player = p.transform;
         else Debug.LogWarning($"{name}: no object tagged 'Player' found.");
@@ -56,11 +76,18 @@ public abstract class MobBase : MonoBehaviour, IDamageable
 
     protected abstract void HandleAI();
 
+    /// <summary>The sprites that flash/tint. Defaults to every SpriteRenderer under this object.</summary>
+    protected virtual SpriteRenderer[] GetFlashRenderers()
+    {
+        return GetComponentsInChildren<SpriteRenderer>(true);
+    }
+
     public virtual void TakeDamage(int amount)
     {
-        if (isDead) return;
+        if (isDead || Invulnerable || amount <= 0) return;
 
-        currentHealth -= amount;
+        currentHealth = Mathf.Max(0, currentHealth - amount);
+        OnHealthChanged.Invoke(currentHealth, maxHealth);
 
         if (currentHealth <= 0)
         {
@@ -70,6 +97,8 @@ public abstract class MobBase : MonoBehaviour, IDamageable
 
         Flash();
     }
+
+    // ------------------------------------------------------------ flash / tint
 
     protected void Flash()
     {
@@ -89,32 +118,78 @@ public abstract class MobBase : MonoBehaviour, IDamageable
             foreach (SpriteRenderer r in renderers)
                 if (r != null) r.color = flashColor;
             yield return wait;
-            for (int i = 0; i < renderers.Length; i++)
-                if (renderers[i] != null) renderers[i].color = originalColors[i];
+            ApplyRestColors();
             yield return wait;
         }
 
         flashRoutine = null;
     }
 
-    protected virtual void Die()
+    /// <summary>Tints the mob's sprites until ClearTint is called. Damage flashes return to this tint.</summary>
+    public void SetTint(Color tint)
+    {
+        for (int i = 0; i < restColors.Length; i++)
+            restColors[i] = tint;
+
+        if (flashRoutine == null) ApplyRestColors();
+    }
+
+    /// <summary>Restores the sprites' original colours.</summary>
+    public void ClearTint()
+    {
+        for (int i = 0; i < restColors.Length; i++)
+            restColors[i] = originalColors[i];
+
+        if (flashRoutine == null) ApplyRestColors();
+    }
+
+    private void ApplyRestColors()
+    {
+        for (int i = 0; i < renderers.Length; i++)
+            if (renderers[i] != null) renderers[i].color = restColors[i];
+    }
+
+    // ------------------------------------------------------------ death
+
+    protected void Die()
     {
         if (isDead) return;
 
         isDead = true;
 
-        // Award XP to the player
-        if (player != null)
+        if (flashRoutine != null)
         {
-            PlayerExperience experience =
-                player.GetComponent<PlayerExperience>();
-
-            if (experience != null)
-            {
-                experience.AddXP(xpReward);
-            }
+            StopCoroutine(flashRoutine);
+            flashRoutine = null;
+            ApplyRestColors();
         }
 
+        AwardXP();
+        OnDied.Invoke();
+        OnDeath();
+    }
+
+    /// <summary>What happens to the body after death. Default: removed immediately.</summary>
+    protected virtual void OnDeath()
+    {
         Destroy(gameObject);
+    }
+
+    private void AwardXP()
+    {
+        if (xpReward <= 0) return;
+
+        if (player == null)
+        {
+            GameObject p = GameObject.FindGameObjectWithTag("Player");
+            if (p != null) player = p.transform;
+        }
+        if (player == null) return;
+
+        PlayerExperience experience = player.GetComponentInParent<PlayerExperience>();
+        if (experience == null) experience = player.GetComponentInChildren<PlayerExperience>();
+
+        if (experience != null) experience.AddXP(xpReward);
+        else Debug.LogWarning($"{name}: PlayerExperience not found on {player.name} or its parents/children.");
     }
 }

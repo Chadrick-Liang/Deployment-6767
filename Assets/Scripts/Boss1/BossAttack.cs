@@ -233,7 +233,7 @@ public abstract class BossAttack : MonoBehaviour
         foreach (Collider2D col in cols)
         {
             IDamageable target = col.GetComponentInParent<IDamageable>();
-            if (target == null || target is BossHealth || alreadyHit.Contains(target)) continue;
+            if (target == null || target is BossController || alreadyHit.Contains(target)) continue;
 
             alreadyHit.Add(target);
             target.TakeDamage(damage);

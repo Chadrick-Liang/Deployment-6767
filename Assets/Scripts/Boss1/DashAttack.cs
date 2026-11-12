@@ -1,11 +1,10 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Attack 1 (phase 1+): dash to the player, then slash 360 degrees while creeping toward them.
+/// Attack 1 (phase 1+): dash to the player, then slash with the sword hitbox while creeping toward them.
 ///
-/// Sequence:  wind-up  ->  dash  ->  range circle fills (telegraph)  ->  swing (outline shows range)  ->  recovery
+/// Sequence:  wind-up  ->  dash  ->  charge pause  ->  swing  ->  recovery
 /// </summary>
 public class DashAttack : BossAttack
 {
@@ -19,9 +18,7 @@ public class DashAttack : BossAttack
     [SerializeField] private float dashStopDistance = 1f;
 
     [Header("Slash")]
-    [Tooltip("Radius of the slash. Also the size of the telegraph and the range outline.")]
-    [SerializeField] private float slashRadius = 2.2f;
-    [Tooltip("How long the range circle takes to fill before the swing (the player's time to react).")]
+    [Tooltip("Pause (SlashCharge animation) between the dash and the swing — the player's time to react.")]
     [SerializeField] private float slashChargeTime = 0.6f;
     [SerializeField] private float swingDuration = 0.45f;
     [Tooltip("Speed the boss creeps toward the player during the swing.")]
@@ -29,12 +26,13 @@ public class DashAttack : BossAttack
     [SerializeField] private int damage = 1;
     [SerializeField] private float recoveryTime = 0.6f;
 
-    [Header("Range Indicators")]
-    [Tooltip("Colour of the filling circle shown before the swing.")]
-    [SerializeField] private Color chargeColor = new Color(1f, 0.15f, 0.15f, 0.6f);
-    [Tooltip("Show a ring outline of the slash range for the whole swing, so the player can see if they're in range.")]
-    [SerializeField] private bool showSwingOutline = true;
-    [SerializeField] private Color swingOutlineColor = new Color(1f, 0.9f, 0.2f, 0.95f);
+    [Header("Sword Hitbox")]
+    [Tooltip("Arm/sword hitbox under the boss. The Slash animation turns its GameObject on/off (like the melee mob's Arm).")]
+    [SerializeField] private MeleeHitbox swordHitbox;
+    [Tooltip("Parent of the hitbox. Its X scale is flipped to -1 when the boss faces left.")]
+    [SerializeField] private Transform swordPivot;
+    [Tooltip("Tick if the hitbox is authored on the RIGHT side of the boss.")]
+    [SerializeField] private bool pivotAuthoredFacingRight = true;
 
     [Header("Visuals / Animation (per stage)")]
     [Tooltip("Pause before the dash (e.g. crouch animation).")]
@@ -50,6 +48,31 @@ public class DashAttack : BossAttack
     {
         base.Awake();
         InitFeedbacks(windupFeedback, dashFeedback, chargeFeedback, swingFeedback);
+
+        if (swordHitbox == null || swordPivot == null)
+        {
+            Debug.LogError("DashAttack: assign the Sword Hitbox and Sword Pivot. The attack is disabled until then.", this);
+            enabled = false;   // the controller never picks a disabled attack
+            return;
+        }
+
+        swordHitbox.Init(damage, Boss.transform, Boss.DamageLayers);
+        swordHitbox.Hit += _ => onHitTarget.Invoke();
+        swordHitbox.gameObject.SetActive(false);   // only the Slash animation turns it on
+    }
+
+    // Mirrors the hitbox to the side the boss is facing.
+    private void UpdateSwordFacing()
+    {
+        bool flip = Boss.FacingRight != pivotAuthoredFacingRight;
+        Vector3 s = swordPivot.localScale;
+        s.x = Mathf.Abs(s.x) * (flip ? -1f : 1f);
+        swordPivot.localScale = s;
+    }
+
+    private void DisableSword()
+    {
+        if (swordHitbox != null) swordHitbox.gameObject.SetActive(false);
     }
 
     public override IEnumerator Execute()
@@ -78,19 +101,16 @@ public class DashAttack : BossAttack
         Boss.Stop();
         dashFeedback.Stop();
 
-        // ---- 3. Telegraph: a circle around the boss fills up, showing the slash range ----
+        // ---- 3. Charge: short pause with the SlashCharge animation before the swing ----
         chargeFeedback.Play(Boss, Boss.Position, Boss.transform);
-        Telegraph fill = SpawnFillTelegraph(Boss.Position, slashRadius, chargeColor, Boss.transform);
-        yield return FillTelegraph(fill, slashChargeTime);
-        CloseTelegraph();
+        yield return new WaitForSeconds(slashChargeTime);
         chargeFeedback.Stop();
 
-        // ---- 4. Swing: damage everything in range, creep toward the player, show the range outline ----
+        // ---- 4. Swing: creep toward the player ----
+        // The Slash animation enables the sword hitbox on the frames that should hit.
+        UpdateSwordFacing();
         swingFeedback.Play(Boss, Boss.Position, Boss.transform);
-        if (showSwingOutline)
-            SpawnOutlineTelegraph(Boss.Position, slashRadius, swingOutlineColor, Boss.transform);
 
-        var alreadyHit = new HashSet<IDamageable>();   // each target is hit once per swing
         float elapsed = 0f;
         while (elapsed < swingDuration)
         {
@@ -100,14 +120,12 @@ public class DashAttack : BossAttack
                 ? toPlayer.normalized * swingMoveSpeed
                 : Vector2.zero);
 
-            DealAreaDamage(Boss.Position, slashRadius, damage, alreadyHit);
-
             elapsed += Time.deltaTime;
             yield return null;
         }
 
         Boss.Stop();
-        CloseTelegraph();        // removes the outline
+        DisableSword();          // safety net in case the animation left it on
         swingFeedback.Stop();
 
         // ---- 5. Recovery: the boss is open for a moment ----
@@ -117,12 +135,7 @@ public class DashAttack : BossAttack
     public override void Cancel()
     {
         base.Cancel();
+        DisableSword();
         ForceStopFeedbacks(windupFeedback, dashFeedback, chargeFeedback, swingFeedback);
-    }
-
-    void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, slashRadius);
     }
 }

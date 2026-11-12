@@ -15,7 +15,7 @@ public sealed class BossRoomEncounter : MonoBehaviour
     [Header("Completion")]
     [SerializeField] private bool reopenDoorsOnBossDeath = true;
 
-    private BossHealth bossHealth;
+    private MobBase boss;
     private bool started;
 
     private void Awake()
@@ -30,7 +30,7 @@ public sealed class BossRoomEncounter : MonoBehaviour
             return;
         }
 
-        bossHealth = bossRoot.GetComponentInChildren<BossHealth>(true);
+        boss = bossRoot.GetComponentInChildren<BossController>(true);
         bossRoot.SetActive(false);
     }
 
@@ -48,16 +48,16 @@ public sealed class BossRoomEncounter : MonoBehaviour
         started = true;
         SetDoors(DoorState.Locked);
 
-        if (bossHealth != null)
-            bossHealth.OnDied.AddListener(HandleBossDied);
+        if (boss != null)
+            boss.OnDied.AddListener(HandleBossDied);
 
         bossRoot.SetActive(true);
     }
 
     private void HandleBossDied()
     {
-        if (bossHealth != null)
-            bossHealth.OnDied.RemoveListener(HandleBossDied);
+        if (boss != null)
+            boss.OnDied.RemoveListener(HandleBossDied);
 
         if (reopenDoorsOnBossDeath)
             SetDoors(DoorState.Open);
@@ -75,7 +75,7 @@ public sealed class BossRoomEncounter : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (bossHealth != null)
-            bossHealth.OnDied.RemoveListener(HandleBossDied);
+        if (boss != null)
+            boss.OnDied.RemoveListener(HandleBossDied);
     }
 }
