@@ -1,6 +1,9 @@
 
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class SkillSelectionUI : MonoBehaviour
 {
@@ -15,9 +18,22 @@ public class SkillSelectionUI : MonoBehaviour
     [Header("Available Skills")]
     [SerializeField] private List<SkillData> availableSkills = new();
 
+    [Header("Level Up Transition")]
+    [SerializeField, Min(0f)]
+    private float slowDownDuration = 0.6f;
+
+    [SerializeField, Min(0f)]
+    private float selectionInputDelay = 0.2f;
+
     private int pendingSelections = 0;
     private bool selectionOpen = false;
+    private bool transitioning = false;
+    private bool buttonsReady = false;
+
     private float previousTimeScale = 1f;
+
+    private Coroutine slowdownRoutine;
+    private Coroutine unlockRoutine;
 
     private void Awake()
     {
@@ -27,20 +43,69 @@ public class SkillSelectionUI : MonoBehaviour
 
     private void OnEnable()
     {
+        // Find the player in the current scene if not assigned
+        if (playerExperience == null)
+        {
+            playerExperience =
+                FindFirstObjectByType<PlayerExperience>();
+        }
+
+        if (skillManager == null)
+        {
+            skillManager =
+                FindFirstObjectByType<PlayerSkillManager>();
+        }
+
         if (playerExperience != null)
+        {
             playerExperience.OnLevelUp.AddListener(HandleLevelUp);
+        }
+        else
+        {
+            Debug.LogError(
+                "[SkillSelectionUI] PlayerExperience not found!"
+            );
+        }
+
+        if (skillManager == null)
+        {
+            Debug.LogError(
+                "[SkillSelectionUI] PlayerSkillManager not found!"
+            );
+        }
     }
 
     private void OnDisable()
     {
         if (playerExperience != null)
+        {
             playerExperience.OnLevelUp.RemoveListener(HandleLevelUp);
+        }
 
-        if (selectionOpen)
+        if (slowdownRoutine != null)
+        {
+            StopCoroutine(slowdownRoutine);
+            slowdownRoutine = null;
+        }
+
+        if (unlockRoutine != null)
+        {
+            StopCoroutine(unlockRoutine);
+            unlockRoutine = null;
+        }
+
+        if (selectionOpen || transitioning)
         {
             Time.timeScale = previousTimeScale;
-            selectionOpen = false;
         }
+
+        selectionOpen = false;
+        transitioning = false;
+        buttonsReady = false;
+        pendingSelections = 0;
+
+        if (skillSelectionPanel != null)
+            skillSelectionPanel.SetActive(false);
     }
 
     private void HandleLevelUp(int newLevel)
@@ -51,8 +116,53 @@ public class SkillSelectionUI : MonoBehaviour
             $"[SkillSelection] Level {newLevel} reached."
         );
 
-        if (!selectionOpen)
-            ShowNextSelection();
+        // Prevent multiple slowdown coroutines
+        if (!selectionOpen && !transitioning)
+        {
+            previousTimeScale = Time.timeScale;
+            transitioning = true;
+
+            slowdownRoutine = StartCoroutine(
+                SlowDownAndShow()
+            );
+        }
+    }
+
+    private IEnumerator SlowDownAndShow()
+    {
+        float elapsed = 0f;
+        float startingScale = Time.timeScale;
+
+        // Gradually slow gameplay using unscaled time
+        while (elapsed < slowDownDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+
+            float progress = Mathf.Clamp01(
+                elapsed / Mathf.Max(0.001f, slowDownDuration)
+            );
+
+            // Smoothstep easing
+            float smoothProgress =
+                progress * progress * (3f - 2f * progress);
+
+            Time.timeScale = Mathf.Lerp(
+                startingScale,
+                0f,
+                smoothProgress
+            );
+
+            yield return null;
+        }
+
+        // Completely pause the game
+        Time.timeScale = 0f;
+
+        transitioning = false;
+        selectionOpen = true;
+        slowdownRoutine = null;
+
+        ShowNextSelection();
     }
 
     private void ShowNextSelection()
@@ -63,8 +173,20 @@ public class SkillSelectionUI : MonoBehaviour
             return;
         }
 
-        List<SkillData> eligibleSkills =
-            GetEligibleSkills();
+        if (skillSelectionPanel == null ||
+            skillManager == null ||
+            skillButtons == null ||
+            skillButtons.Length == 0)
+        {
+            Debug.LogError(
+                "[SkillSelectionUI] Missing UI or SkillManager references!"
+            );
+
+            CloseSelection();
+            return;
+        }
+
+        List<SkillData> eligibleSkills = GetEligibleSkills();
 
         if (eligibleSkills.Count == 0)
         {
@@ -78,23 +200,16 @@ public class SkillSelectionUI : MonoBehaviour
         }
 
         pendingSelections--;
-
-        // Pause only when opening the first selection
-        if (!selectionOpen)
-        {
-            previousTimeScale = Time.timeScale;
-            Time.timeScale = 0f;
-            selectionOpen = true;
-        }
+        buttonsReady = false;
 
         skillSelectionPanel.SetActive(true);
 
-        // Randomly select skills without duplicates
         int choiceCount = Mathf.Min(
             skillButtons.Length,
             eligibleSkills.Count
         );
 
+        // Randomly select skills without duplicates
         for (int i = 0; i < choiceCount; i++)
         {
             int randomIndex = Random.Range(
@@ -102,29 +217,77 @@ public class SkillSelectionUI : MonoBehaviour
                 eligibleSkills.Count
             );
 
-            // Swap a random skill into the current position
+            // Swap a random skill into this position
             SkillData temp = eligibleSkills[i];
             eligibleSkills[i] = eligibleSkills[randomIndex];
             eligibleSkills[randomIndex] = temp;
 
             SkillData skill = eligibleSkills[i];
+            SkillChoiceButton choiceButton = skillButtons[i];
 
-            skillButtons[i].gameObject.SetActive(true);
+            if (choiceButton == null)
+                continue;
 
-            skillButtons[i].Setup(
+            choiceButton.gameObject.SetActive(true);
+
+            choiceButton.Setup(
                 skill,
                 skillManager.GetSkillLevel(skill),
                 SelectSkill
             );
+
+            // Disable button until the input delay finishes
+            Button button = choiceButton.GetComponent<Button>();
+
+            if (button != null)
+                button.interactable = false;
         }
 
-        // Hide unused buttons when fewer than 3 remain
-        for (int i = choiceCount;
-             i < skillButtons.Length;
-             i++)
+        // Hide unused buttons
+        for (int i = choiceCount; i < skillButtons.Length; i++)
         {
-            skillButtons[i].gameObject.SetActive(false);
+            if (skillButtons[i] != null)
+                skillButtons[i].gameObject.SetActive(false);
         }
+
+        if (unlockRoutine != null)
+            StopCoroutine(unlockRoutine);
+
+        unlockRoutine = StartCoroutine(
+            EnableSkillButtonsAfterDelay()
+        );
+    }
+
+    private IEnumerator EnableSkillButtonsAfterDelay()
+    {
+        // Wait in real time even while Time.timeScale is zero
+        yield return new WaitForSecondsRealtime(
+            selectionInputDelay
+        );
+
+        // Wait until the player releases left-click
+        while (Mouse.current != null &&
+               Mouse.current.leftButton.isPressed)
+        {
+            yield return null;
+        }
+
+        // Wait one extra frame after release
+        yield return null;
+
+        foreach (SkillChoiceButton choice in skillButtons)
+        {
+            if (choice == null || !choice.gameObject.activeSelf)
+                continue;
+
+            Button button = choice.GetComponent<Button>();
+
+            if (button != null)
+                button.interactable = true;
+        }
+
+        buttonsReady = true;
+        unlockRoutine = null;
     }
 
     private List<SkillData> GetEligibleSkills()
@@ -140,7 +303,7 @@ public class SkillSelectionUI : MonoBehaviour
             int currentLevel =
                 skillManager.GetSkillLevel(skill);
 
-            // Exclude skills that are already max level
+            // Exclude skills already at maximum level
             if (currentLevel >= skill.maxLevel)
                 continue;
 
@@ -152,8 +315,15 @@ public class SkillSelectionUI : MonoBehaviour
 
     private void SelectSkill(SkillData selectedSkill)
     {
-        if (!selectionOpen || selectedSkill == null)
+        if (!selectionOpen ||
+            !buttonsReady ||
+            selectedSkill == null)
+        {
             return;
+        }
+
+        // Prevent processing multiple selections
+        buttonsReady = false;
 
         skillManager.UpgradeSkill(selectedSkill);
 
@@ -163,7 +333,7 @@ public class SkillSelectionUI : MonoBehaviour
 
         skillSelectionPanel.SetActive(false);
 
-        // Handle multiple queued level-ups
+        // Process queued level-ups
         if (pendingSelections > 0)
         {
             ShowNextSelection();
@@ -176,13 +346,23 @@ public class SkillSelectionUI : MonoBehaviour
 
     private void CloseSelection()
     {
+        if (unlockRoutine != null)
+        {
+            StopCoroutine(unlockRoutine);
+            unlockRoutine = null;
+        }
+
         if (skillSelectionPanel != null)
             skillSelectionPanel.SetActive(false);
 
-        if (selectionOpen)
+        if (selectionOpen || transitioning)
         {
             Time.timeScale = previousTimeScale;
-            selectionOpen = false;
         }
+
+        selectionOpen = false;
+        transitioning = false;
+        buttonsReady = false;
+        pendingSelections = 0;
     }
 }

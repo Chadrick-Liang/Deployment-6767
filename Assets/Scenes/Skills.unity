@@ -2581,6 +2581,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 224e14ce0951b4b4cb7ba605ca075c52, type: 2}
   - {fileID: 11400000, guid: b38aac96fdbaf408a9ff5912ecd7ca69, type: 2}
   - {fileID: 11400000, guid: a9978b5b6a0ec47b49f1c9c5d51802e0, type: 2}
+  slowDownDuration: 1
+  selectionInputDelay: 0.2
 --- !u!1 &1233709128
 GameObject:
   m_ObjectHideFlags: 0
