@@ -189,7 +189,23 @@ public abstract class MobBase : MonoBehaviour, IDamageable
         PlayerExperience experience = player.GetComponentInParent<PlayerExperience>();
         if (experience == null) experience = player.GetComponentInChildren<PlayerExperience>();
 
-        if (experience != null) experience.AddXP(xpReward);
-        else Debug.LogWarning($"{name}: PlayerExperience not found on {player.name} or its parents/children.");
+        if (experience != null)
+        {
+            Debug.Log(
+                $"[Mob XP] {gameObject.name} " +
+                $"(Instance ID: {GetInstanceID()}) " +
+                $"awarding {xpReward} XP.",
+                gameObject
+            );
+
+            experience.AddXP(xpReward);
+        }
+        else
+        {
+            Debug.LogWarning(
+                $"{name}: PlayerExperience not found on " +
+                $"{player.name} or its parents/children."
+            );
+        }
     }
 }
