@@ -14,6 +14,12 @@ public class WeaponShoot : MonoBehaviour
     [SerializeField] private AudioSource gunAudioSource;
     private WeaponData currentWeapon;
     private float nextAttackTime;
+    public bool IsRangedWeapon => currentWeapon is RangedWeaponData;
+
+    public bool IsAttacking =>
+        Mouse.current != null &&
+        Mouse.current.leftButton.isPressed &&
+        currentWeapon != null;
 
     private PlayerSkillManager skillManager;
 
