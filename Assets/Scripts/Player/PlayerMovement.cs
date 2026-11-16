@@ -30,6 +30,7 @@ public class PlayerMovement : MonoBehaviour
     private float chainEndTime;
     private float nextDashReadyTime;
 
+
     /// <summary>The normalized movement input read during the current frame.</summary>
     public Vector2 MovementInput => movementInput;
 
@@ -198,4 +199,7 @@ public class PlayerMovement : MonoBehaviour
         if (rb != null)
             rb.linearVelocity = Vector2.zero;
     }
+
+
+    
 }

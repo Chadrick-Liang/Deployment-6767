@@ -7,6 +7,7 @@ public class PlayerFacing : MonoBehaviour
 {
     private SpriteRenderer spriteRenderer;
     private Camera mainCamera;
+    public AudioSource footstepAudio;
 
     void Awake()
     {
@@ -43,5 +44,10 @@ public class PlayerFacing : MonoBehaviour
         {
             spriteRenderer.flipX = false;
         }
+    }
+
+    void PlayFootstepAudio()
+    {
+        footstepAudio.Play();
     }
 }

@@ -37,6 +37,7 @@ public class Door : MonoBehaviour
     public Animator animator;
     [Tooltip("Player within this distance makes an open door slide open.")]
     public float openRadius = 2f;
+    public AudioSource audioSource;
 
     [Header("Colliders")]
     [Tooltip("Solid collider that stops the player while Locked.")]
@@ -120,6 +121,10 @@ public class Door : MonoBehaviour
     {
         if (animator == null) animator = GetComponent<Animator>();
         ApplyState();
+    }
+
+    void PlayAudio(){
+        audioSource.Play();
     }
 
     void OnDrawGizmos()

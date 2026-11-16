@@ -51,6 +51,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     private Color originalColor = Color.white;
     private Coroutine hitRoutine;
     private PlayerAnimationController playerAnimation;
+    public AudioSource hurtAudioSource;
 
     void Awake()
     {
@@ -89,6 +90,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         }
 
         OnDamaged.Invoke();
+        PlayHurtAudio();
 
         if (playerAnimation != null)
             playerAnimation.PlayHit();
@@ -199,5 +201,9 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     private void SetSpriteColor(Color c)
     {
         if (spriteRenderer != null) spriteRenderer.color = c;
+    }
+
+    void PlayHurtAudio(){
+        hurtAudioSource.Play();
     }
 }

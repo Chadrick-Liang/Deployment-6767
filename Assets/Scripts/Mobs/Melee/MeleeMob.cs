@@ -3,6 +3,7 @@ using UnityEngine;
 [RequireComponent(typeof(BoxCollider2D))]
 public class MeleeMob : MobBase
 {
+    public AudioSource audioSource;
     [Header("Melee")]
     [SerializeField] private float attackRange = 0.8f;
     [SerializeField] private float attackCooldown = 2f;
@@ -79,5 +80,5 @@ public class MeleeMob : MobBase
     public void OnAttackEnd()
     {
         attacking = false;
-    }
+    }    
 }
