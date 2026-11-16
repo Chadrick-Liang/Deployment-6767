@@ -147,9 +147,9 @@ public class LevelGeneration : MonoBehaviour
                     MarkDirty(door);
                     gen.doors[i] = door;
                 }
-                else if (walls != null)
+                else
                 {
-                    SealGap(walls, dir);
+                    SealGap(room, dir);
                 }
             }
             spawned.Add(gen);
@@ -157,17 +157,30 @@ public class LevelGeneration : MonoBehaviour
     }
 
     /// <summary>
-    /// The prefab's door gap is 3 visual wall tiles with no collider. Replace them with the solid
-    /// wall tile two cells further along the same wall, so an unused side is a normal wall.
+    /// Brick up an unused door gap. The gap is 3 cells wide: wall tiles with no collider, plus a
+    /// walkway tile on the Floor layer. On every tilemap layer of the room, copy whatever sits two
+    /// cells further along the same wall (solid wall on Walls, nothing on Floor) into the gap cells.
     /// </summary>
-    static void SealGap(Tilemap walls, DoorDirection dir)
+    static void SealGap(GameObject room, DoorDirection dir)
     {
         Vector3Int gap = GapCell[(int)dir];
         bool horizontal = dir == DoorDirection.Up || dir == DoorDirection.Down;
         Vector3Int step = horizontal ? Vector3Int.right : Vector3Int.up;
-        TileBase solid = walls.GetTile(gap + step * 2) ?? walls.GetTile(gap - step * 2);
-        if (solid == null) return;
-        for (int k = -1; k <= 1; k++) walls.SetTile(gap + step * k, solid);
+
+        foreach (Tilemap tm in room.GetComponentsInChildren<Tilemap>())
+        {
+            Vector3Int src = gap + step * 2;
+            if (!tm.HasTile(src) && tm.HasTile(gap - step * 2)) src = gap - step * 2;
+            TileBase tile = tm.GetTile(src);
+            Matrix4x4 m = tm.GetTransformMatrix(src);
+            Color c = tm.GetColor(src);
+            for (int k = -1; k <= 1; k++)
+            {
+                Vector3Int cell = gap + step * k;
+                tm.SetTile(cell, tile);
+                if (tile != null) { tm.SetTransformMatrix(cell, m); tm.SetColor(cell, c); }
+            }
+        }
     }
 
     static Tilemap FindWalls(GameObject room)
