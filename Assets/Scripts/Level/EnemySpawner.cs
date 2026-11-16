@@ -29,6 +29,9 @@ public class EnemyPoolEntry
 ///  3. Unspent budget (rooms that were full or had nothing affordable) is handed to other rooms.
 ///  4. Spawned enemies are registered with each room's <see cref="RoomEncounter"/> (created if missing),
 ///     so they stay inactive until the player enters and the doors lock/unlock as usual.
+///  5. If a Boss Prefab is assigned, it is spawned in the boss room (at a child named "BossSpawnPoint" if the
+///     room has one, otherwise the room centre) and registered with that room's RoomEncounter the same way.
+///     The boss is separate from the XP budget and the enemy pool.
 ///
 /// Put this on the same GameObject as LevelGeneration.
 /// </summary>
@@ -40,7 +43,7 @@ public sealed class EnemySpawner : MonoBehaviour
     LevelGeneration generator;
 
     [Header("Stage XP budget")]
-    [Tooltip("Total XP of all enemies spawned this stage. Enemies are chosen so their xpReward values add up to at most this.")]
+    [Tooltip("Total XP of all enemies(EXCLUSIVE of BOSS) spawned this stage. Enemies are chosen so their xpReward values add up to at most this.")]
     [SerializeField, Min(0)] int stageXpBudget = 300;
 
     [Tooltip("0 = every Normal room gets an equal share. Higher = rooms further from the start get a bigger share.")]
@@ -55,6 +58,11 @@ public sealed class EnemySpawner : MonoBehaviour
 
     [Tooltip("Cap per room. Can be overridden per room with RoomSpawnSettings.")]
     [SerializeField, Min(1)] int defaultMaxEnemiesPerRoom = 6;
+
+    [Header("Boss")]
+    [Tooltip("Spawned in the boss room. Needs a MobBase-derived component. Not part of the XP budget or the enemy pool. " +
+             "Leave empty for no boss. Add an empty child named 'BossSpawnPoint' to the boss room prefab to choose the exact position.")]
+    [SerializeField] MobBase bossPrefab;
 
     [Header("Placement validation")]
     [Tooltip("Layers that block spawning: walls, decoration, props, doors, other solid things. " +
@@ -92,7 +100,12 @@ public sealed class EnemySpawner : MonoBehaviour
     /// <summary>Total xpReward of everything spawned by the last run.</summary>
     public int PlannedXp { get; private set; }
 
+    /// <summary>The spawned boss (null if there's no boss prefab, or after the boss has died).</summary>
+    public MobBase Boss { get; private set; }
+
     // ---------------------------------------------------------------- internals
+
+    const string BossSpawnPointName = "BossSpawnPoint";
 
     struct Footprint { public Vector2 center; public Vector2 size; public float radius; }
     struct Spawn { public int entry; public Vector2 pos; }
@@ -149,8 +162,8 @@ public sealed class EnemySpawner : MonoBehaviour
     void Distribute()
     {
         PlannedXp = 0;
-        if (stageXpBudget <= 0 || generator.Layout == null) return;
-        if (!PreparePool()) return;
+        Boss = null;
+        if (generator.Layout == null) return;
 
         if (obstacleMask.value == 0)
             Debug.LogWarning("[Enemies] Obstacle Mask is empty, so enemies can spawn inside walls and decoration.", this);
@@ -161,6 +174,17 @@ public sealed class EnemySpawner : MonoBehaviour
         rng = new System.Random(generator.Layout.seed ^ 0x2545F491); // same seed = same enemy layout
         filter = new ContactFilter2D { useTriggers = false };
         filter.SetLayerMask(obstacleMask);
+
+        SpawnNormalEnemies();
+        SpawnBoss(); // independent of the budget/pool, so it still spawns if those are empty
+    }
+
+    // ---------------------------------------------------------------- normal rooms
+
+    void SpawnNormalEnemies()
+    {
+        if (stageXpBudget <= 0) return;
+        if (!PreparePool()) return;
 
         // ---- build a plan per Normal room ----
         int maxDepth = 1;
@@ -402,8 +426,14 @@ public sealed class EnemySpawner : MonoBehaviour
         }
 
         // 4. The enemy's collider footprint must not overlap walls, decoration or anything else on the obstacle mask
+        return !OverlapsObstacle(center, fp);
+    }
+
+    // True if a box the size of the footprint, centred on 'center', touches anything on the obstacle mask.
+    bool OverlapsObstacle(Vector2 center, Footprint fp)
+    {
         Vector2 size = fp.size + Vector2.one * (obstaclePadding * 2f);
-        return Physics2D.OverlapBox(center, size, 0f, filter, hitBuffer) == 0;
+        return Physics2D.OverlapBox(center, size, 0f, filter, hitBuffer) > 0;
     }
 
     // Reads the prefab's solid colliders (without instantiating it) and merges them into one box.
@@ -454,7 +484,65 @@ public sealed class EnemySpawner : MonoBehaviour
         return new Footprint { center = (min + max) * 0.5f, size = sz, radius = sz.magnitude * 0.5f };
     }
 
+    // ---------------------------------------------------------------- boss
+
+    void SpawnBoss()
+    {
+        if (bossPrefab == null) return;
+
+        RoomNode bossNode = generator.Layout.boss;
+        GeneratedRoom room = bossNode != null ? generator.GetRoom(bossNode.gridPos) : null;
+        if (room == null)
+        {
+            Debug.LogWarning("[Enemies] A boss prefab is assigned, but the layout has no boss room.", this);
+            return;
+        }
+
+        // A hand-placed spawn point wins. Otherwise use the room centre, or the nearest free spot if that's blocked.
+        Transform point = room.transform.Find(BossSpawnPointName);
+        Vector3 pos = point != null ? point.position : (Vector3)FindBossPosition(room);
+        pos.z = bossPrefab.transform.position.z;
+
+        MobBase boss = Instantiate(bossPrefab, pos, bossPrefab.transform.rotation, room.transform);
+        boss.name = bossPrefab.name;
+        Boss = boss;
+
+        // Same hand-off as normal rooms: inactive until the player enters, doors lock, doors reopen when it dies.
+        // This also removes anything hand-placed in the boss room's encounter.
+        GetOrCreateEncounter(room).SetEnemies(new[] { boss });
+
+        if (logSummary)
+            Debug.Log($"[Enemies] Boss '{boss.name}' placed in {room.name}.", this);
+    }
+
+    // Room centre if it's clear, otherwise a random clear spot inside the room, otherwise the centre anyway (with a warning).
+    Vector2 FindBossPosition(GeneratedRoom room)
+    {
+        Footprint fp = BuildFootprint(bossPrefab);
+        Vector2 centre = (Vector2)room.transform.position + generator.roomSize * 0.5f;
+        if (!OverlapsObstacle(centre + fp.center, fp)) return centre;
+
+        Rect area = GetSpawnArea(room, null);
+        for (int attempt = 0; attempt < attemptsPerEnemy; attempt++)
+        {
+            var candidate = new Vector2(
+                Mathf.Lerp(area.xMin, area.xMax, (float)rng.NextDouble()),
+                Mathf.Lerp(area.yMin, area.yMax, (float)rng.NextDouble()));
+            if (!OverlapsObstacle(candidate + fp.center, fp)) return candidate;
+        }
+
+        Debug.LogWarning("[Enemies] No clear spot found for the boss. Spawning at the room centre. " +
+                         $"Add a child named '{BossSpawnPointName}' to the boss room prefab to place it by hand.", this);
+        return centre;
+    }
+
     // ---------------------------------------------------------------- encounters
+
+    RoomEncounter GetOrCreateEncounter(GeneratedRoom room)
+    {
+        RoomEncounter encounter = room.GetComponentInChildren<RoomEncounter>(true);
+        return encounter != null ? encounter : CreateEncounter(room);
+    }
 
     RoomEncounter CreateEncounter(GeneratedRoom room)
     {

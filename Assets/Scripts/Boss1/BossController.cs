@@ -127,7 +127,6 @@ public class BossController : MonoBehaviour
     }
 
     // ---------------------------------------------------------------- main loop
-
     private IEnumerator BossLoop()
     {
         // Wait until the player exists in the scene.

@@ -1013,7 +1013,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
   generator: {fileID: 212868996}
-  stageXpBudget: 70
+  stageXpBudget: 20
   depthBias: 0.42
   guaranteeOneEnemyPerRoom: 1
   pool:
@@ -1030,6 +1030,7 @@ MonoBehaviour:
     minRoomDepth: 0
     maxPerRoom: 0
   defaultMaxEnemiesPerRoom: 6
+  bossPrefab: {fileID: 0}
   obstacleMask:
     serializedVersion: 2
     m_Bits: 256
