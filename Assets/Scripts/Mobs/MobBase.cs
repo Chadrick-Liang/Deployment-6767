@@ -11,6 +11,7 @@ public abstract class MobBase : MonoBehaviour, IDamageable
 
     [Header("Experience")]
     [SerializeField, Min(0)] protected int xpReward = 1;
+    public int XpReward => xpReward;
 
     [Header("Damage Flash")]
     [SerializeField] protected Color flashColor = Color.red;

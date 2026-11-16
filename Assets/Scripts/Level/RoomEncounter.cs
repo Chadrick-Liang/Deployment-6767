@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -72,6 +73,30 @@ public sealed class RoomEncounter : MonoBehaviour
         // Also handles a player that begins the scene already inside this room.
         if (EncounterRoom.IsPlayer(other))
             StartEncounter();
+    }
+
+    /// <summary>
+    /// Replace this encounter's enemies at runtime (used by <see cref="EnemySpawner"/>).
+    /// Any enemies previously registered (e.g. hand-placed in the room prefab) are destroyed,
+    /// and the new ones are kept inactive until the player enters. Ignored once the fight has started.
+    /// </summary>
+    public void SetEnemies(IEnumerable<MobBase> newEnemies)
+    {
+        if (Started)
+            return;
+
+        foreach (MobBase old in enemies)
+            if (old != null)
+                Destroy(old.gameObject);
+
+        enemies = new List<MobBase>(newEnemies).ToArray();
+
+        if (!disableEnemiesUntilEntered)
+            return;
+
+        foreach (MobBase enemy in enemies)
+            if (enemy != null)
+                enemy.gameObject.SetActive(false);
     }
 
     public void StartEncounter()
