@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7e7f57ca44d4b66b196de1dff8a8fc8, type: 3}
+  m_Name: MinimapTileSet
+  m_EditorClassIdentifier: Assembly-CSharp::MinimapTileSet
+  byWallMask:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 21300000, guid: 0f149423c31fdae45b257f9d899dc356, type: 3}
+  - {fileID: 0}
+  - {fileID: 21300000, guid: 202cb1cb7156ed44e9e2264709b52625, type: 3}
+  - {fileID: 21300000, guid: 3f0de7cdb675b3142aa3f398b9abfa53, type: 3}
+  - {fileID: 21300000, guid: bc41743c87b3ec943bfd01bd91a1a1f2, type: 3}
+  - {fileID: 0}
+  - {fileID: 21300000, guid: 80b5c4ef22fc9094290efe75e1c29d64, type: 3}
+  - {fileID: 21300000, guid: f6100fb0a6888424b85234792e074d01, type: 3}
+  - {fileID: 21300000, guid: 4601959fb94a5bf47b9f2fec1b3b26c1, type: 3}
+  - {fileID: 21300000, guid: c8a743c09007c0e41a86d8da5b90f1e9, type: 3}
+  - {fileID: 21300000, guid: 0acbf59e2b0c09541bed96cfa07af923, type: 3}
+  - {fileID: 21300000, guid: f1709ab19c710fd47a651d181b4f86a7, type: 3}
+  - {fileID: 21300000, guid: a36b5d7118e24e74989ac3ac98495c7e, type: 3}
+  floor: {fileID: 21300000, guid: e1ec6a1384da4f84d8744d0d1a543c3c, type: 3}
+  doorInHorizontalWall: {fileID: 21300000, guid: 8b89c0523a52cc74a8657af696d19ea1, type: 3}
+  doorInVerticalWall: {fileID: 21300000, guid: c0db2b68f4c07194d9c4ed5ed96612b0, type: 3}
+  startIcon: {fileID: 21300000, guid: 9cbfcb27bfd5d844eadddc990f472706, type: 3}
+  bossIcon: {fileID: 21300000, guid: 14ec3d71266c7f84a8d8ad3082e8b0df, type: 3}
+  currentMarker: {fileID: 21300000, guid: c685d4a5b44ec644ab15c4aab9922885, type: 3}
+  clearedMarker: {fileID: 0}
+  visited: {r: 1, g: 1, b: 1, a: 1}
+  seen: {r: 0.55, g: 0.58, b: 0.7, a: 1}
+  inCombat: {r: 1, g: 0.55, b: 0.5, a: 1}
