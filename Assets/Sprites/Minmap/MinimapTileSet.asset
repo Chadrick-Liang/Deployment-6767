@@ -38,4 +38,3 @@ MonoBehaviour:
   clearedMarker: {fileID: 0}
   visited: {r: 1, g: 1, b: 1, a: 1}
   seen: {r: 0.55, g: 0.58, b: 0.7, a: 1}
-  inCombat: {r: 1, g: 0.55, b: 0.5, a: 1}

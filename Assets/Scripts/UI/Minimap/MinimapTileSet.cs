@@ -33,7 +33,7 @@ public class MinimapTileSet : ScriptableObject
     [Header("Room markers (replace the floor tile in the room's centre)")]
     public Sprite startIcon;
     public Sprite bossIcon;
-    [Tooltip("Shown in the player's room (unless it has a start/boss icon).")]
+    [Tooltip("Player marker: shown in the player's room, drawn above that room's icon.")]
     public Sprite currentMarker;
     [Tooltip("Optional. Shown in visited rooms whose fight is over (or that had none).")]
     public Sprite clearedMarker;
@@ -42,8 +42,6 @@ public class MinimapTileSet : ScriptableObject
     public Color visited = Color.white;
     [Tooltip("A room next to one you've visited: you know it's there, but haven't been in.")]
     public Color seen = new Color(0.55f, 0.58f, 0.7f, 1f);
-    [Tooltip("A room whose doors are locked for a fight.")]
-    public Color inCombat = new Color(1f, 0.55f, 0.5f, 1f);
 
     public Sprite GetWall(int mask) =>
         byWallMask != null && mask >= 0 && mask < byWallMask.Length ? byWallMask[mask] : null;

@@ -1644,12 +1644,12 @@ MonoBehaviour:
   roomTilesWide: 3
   roomTilesHigh: 3
   iconTiles: 2
+  playerMarkerTiles: 2
   followCurrentRoom: 1
   followTime: 0.2
   revealNeighbours: 1
-  revealAllOnStart: 1
+  revealAllOnStart: 0
   showIconsOnSeenRooms: 1
-  combatStarted: {fileID: 11400000, guid: ae55606bf4dc2864285253d02def1cf2, type: 2}
   roomCleared: {fileID: 11400000, guid: a726554acdf451448a151c04d9f9ab53, type: 2}
 --- !u!114 &614599306
 MonoBehaviour:

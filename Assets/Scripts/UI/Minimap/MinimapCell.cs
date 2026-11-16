@@ -24,6 +24,8 @@ public sealed class MinimapCell : MonoBehaviour
         return cell;
     }
 
+    public void MoveTo(Vector2 anchoredPos) => ((RectTransform)transform).anchoredPosition = anchoredPos;
+
     public void Apply(Sprite sprite, Color color)
     {
         bool visible = sprite != null;

@@ -46,6 +46,10 @@ public sealed class MinimapView : MonoBehaviour
              "Keep it below the room size so it doesn't cover the walls (e.g. 1-2 for 3x3 rooms).")]
     [SerializeField, Min(1)] int iconTiles = 1;
 
+    [Tooltip("Player marker (the tile set's Current Marker) size, in tiles. It's drawn above everything, " +
+             "so in the start/boss room it covers that room's icon.")]
+    [SerializeField, Min(1)] int playerMarkerTiles = 1;
+
     [Header("Scrolling (only when the map doesn't fit)")]
     [Tooltip("Keep the player's room in the middle of the window. Off = the start room stays in the middle.")]
     [SerializeField] bool followCurrentRoom = true;
@@ -61,8 +65,8 @@ public sealed class MinimapView : MonoBehaviour
     [Tooltip("Show the boss/start icons on rooms you've only seen, not visited.")]
     [SerializeField] bool showIconsOnSeenRooms = true;
 
-    [Header("Event channels (optional, use the same assets as LevelGeneration)")]
-    [SerializeField] RoomEvent combatStarted;
+    [Header("Event channel (optional, use the same asset as LevelGeneration)")]
+    [Tooltip("Marks rooms as cleared, for the tile set's Cleared Marker (if it has one).")]
     [SerializeField] RoomEvent roomCleared;
 
     const int Up = 1, Right = 2, Down = 4, Left = 8;
@@ -83,6 +87,7 @@ public sealed class MinimapView : MonoBehaviour
     readonly Dictionary<Vector2Int, MinimapCell> tiles = new Dictionary<Vector2Int, MinimapCell>();
     readonly Dictionary<Vector2Int, MinimapCell> icons = new Dictionary<Vector2Int, MinimapCell>();
     readonly List<DoorOverlay> doors = new List<DoorOverlay>();
+    MinimapCell playerMarker;
     readonly List<Vector2Int> changed = new List<Vector2Int>();
 
     DungeonManager manager;
@@ -114,7 +119,6 @@ public sealed class MinimapView : MonoBehaviour
 
     void OnEnable()
     {
-        if (combatStarted != null) combatStarted.Register(HandleCombatStarted);
         if (roomCleared != null) roomCleared.Register(HandleRoomCleared);
         Subscribe();
     }
@@ -138,7 +142,6 @@ public sealed class MinimapView : MonoBehaviour
 
     void OnDisable()
     {
-        if (combatStarted != null) combatStarted.Unregister(HandleCombatStarted);
         if (roomCleared != null) roomCleared.Unregister(HandleRoomCleared);
         if (manager != null)
         {
@@ -204,6 +207,9 @@ public sealed class MinimapView : MonoBehaviour
                 ToMapPosition(RoomCentre(node.gridPos)), tileSize * iconTiles);
         }
 
+        // Created last, so it's drawn above every icon. Moved to the player's room on each refresh.
+        playerMarker = MinimapCell.Create(overlayLayer, "Player Marker", Vector2.zero, tileSize * playerMarkerTiles);
+
         changed.Clear();
         if (revealAllOnStart) state.RevealAll(changed);
         RefreshAll();
@@ -237,9 +243,11 @@ public sealed class MinimapView : MonoBehaviour
         foreach (MinimapCell c in tiles.Values) if (c != null) Destroy(c.gameObject);
         foreach (MinimapCell c in icons.Values) if (c != null) Destroy(c.gameObject);
         foreach (DoorOverlay d in doors) if (d.cell != null) Destroy(d.cell.gameObject);
+        if (playerMarker != null) Destroy(playerMarker.gameObject);
         tiles.Clear();
         icons.Clear();
         doors.Clear();
+        playerMarker = null;
         state = null;
     }
 
@@ -289,7 +297,6 @@ public sealed class MinimapView : MonoBehaviour
         Visit(current, snap: false);
     }
 
-    void HandleCombatStarted(RoomController room) => SetStatus(room, MinimapRoomStatus.InCombat);
     void HandleRoomCleared(RoomController room) => SetStatus(room, MinimapRoomStatus.Cleared);
 
     void Visit(GeneratedRoom room, bool snap)
@@ -367,6 +374,13 @@ public sealed class MinimapView : MonoBehaviour
             Vector2Int? room = Known(pair.Key);
             pair.Value.Apply(room.HasValue ? IconFor(pair.Key) : null, ColourFor(room));
         }
+
+        if (playerMarker != null)
+        {
+            bool show = state.Current.HasValue && tileSet.currentMarker != null;
+            if (show) playerMarker.MoveTo(ToMapPosition(RoomCentre(state.Current.Value)));
+            playerMarker.Apply(show ? tileSet.currentMarker : null, Color.white);
+        }
     }
 
     void DrawTile(Vector2Int p, MinimapCell cell)
@@ -400,21 +414,16 @@ public sealed class MinimapView : MonoBehaviour
 
         Sprite typeIcon = tileSet.GetTypeIcon(node.type);
         if (typeIcon != null && (visited || showIconsOnSeenRooms)) return typeIcon;
-        if (visited && state.Current == room) return tileSet.currentMarker;
         if (visited && state.GetStatus(room) == MinimapRoomStatus.Cleared) return tileSet.clearedMarker;
         return null;
     }
 
     Color ColourFor(params Vector2Int?[] rooms)
     {
-        bool anyVisited = false;
         foreach (Vector2Int? r in rooms)
-        {
-            if (!r.HasValue) continue;
-            if (state.GetStatus(r.Value) == MinimapRoomStatus.InCombat) return tileSet.inCombat;
-            if (state.GetVisibility(r.Value) == MinimapVisibility.Visited) anyVisited = true;
-        }
-        return anyVisited ? tileSet.visited : tileSet.seen;
+            if (r.HasValue && state.GetVisibility(r.Value) == MinimapVisibility.Visited)
+                return tileSet.visited;
+        return tileSet.seen;
     }
 
     /// <summary>The room, if it exists and the player knows about it.</summary>
