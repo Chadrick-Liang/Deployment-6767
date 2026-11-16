@@ -1,0 +1,199 @@
+fileFormatVersion: 2
+guid: 58941d3805b63f141b775f9ada2e4175
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6545952652054045543
+    second: exploder_robot_pixel_0
+  - first:
+      213: -2826914338036813712
+    second: exploder_robot_pixel_1
+  - first:
+      213: 3904270798398457430
+    second: exploder_robot_pixel_2
+  - first:
+      213: 9158200880005476992
+    second: exploder_robot_pixel_3
+  - first:
+      213: -1608074441009365679
+    second: exploder_robot_pixel_4
+  - first:
+      213: -5064759990065170049
+    second: exploder_robot_pixel_5
+  - first:
+      213: 8993668256870265466
+    second: exploder_robot_pixel_6
+  - first:
+      213: -395902230565313378
+    second: exploder_robot_pixel_7
+  - first:
+      213: 2118079460231597459
+    second: exploder_robot_pixel_8
+  - first:
+      213: -5017478902110722682
+    second: exploder_robot_pixel_9
+  - first:
+      213: 7768002333945038519
+    second: exploder_robot_pixel_10
+  - first:
+      213: -6542393151982179844
+    second: exploder_robot_pixel_11
+  - first:
+      213: -3844855928900788163
+    second: exploder_robot_pixel_12
+  - first:
+      213: -8157758937070425372
+    second: exploder_robot_pixel_13
+  - first:
+      213: -633083251026314395
+    second: exploder_robot_pixel_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 1000
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: exploder_robot_pixel_0
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 75
+        width: 1068
+        height: 1083
+      alignment: 9
+      pivot: {x: 0.48945463, y: 0.008258604}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99cdac1beba1825a0800000000000000
+      internalID: -6545952652054045543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 00faf26e7e966e84f81131566ce09e69
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      exploder_robot_pixel_0: -6545952652054045543
+      exploder_robot_pixel_1: -2826914338036813712
+      exploder_robot_pixel_10: 7768002333945038519
+      exploder_robot_pixel_11: -6542393151982179844
+      exploder_robot_pixel_12: -3844855928900788163
+      exploder_robot_pixel_13: -8157758937070425372
+      exploder_robot_pixel_14: -633083251026314395
+      exploder_robot_pixel_2: 3904270798398457430
+      exploder_robot_pixel_3: 9158200880005476992
+      exploder_robot_pixel_4: -1608074441009365679
+      exploder_robot_pixel_5: -5064759990065170049
+      exploder_robot_pixel_6: 8993668256870265466
+      exploder_robot_pixel_7: -395902230565313378
+      exploder_robot_pixel_8: 2118079460231597459
+      exploder_robot_pixel_9: -5017478902110722682
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

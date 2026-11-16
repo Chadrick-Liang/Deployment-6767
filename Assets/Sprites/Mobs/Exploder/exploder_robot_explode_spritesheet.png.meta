@@ -1,0 +1,513 @@
+fileFormatVersion: 2
+guid: aaad980e6256b4e45b5a5b1d0b5f9520
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4924148929149181452
+    second: exploder_robot_explode_spritesheet_v2_0
+  - first:
+      213: -5359603846906754144
+    second: exploder_robot_explode_spritesheet_v2_1
+  - first:
+      213: -2740411305227524273
+    second: exploder_robot_explode_spritesheet_v2_2
+  - first:
+      213: 3232011593462751310
+    second: exploder_robot_explode_spritesheet_v2_3
+  - first:
+      213: -5155455580899497806
+    second: exploder_robot_explode_spritesheet_v2_4
+  - first:
+      213: -8853781412962379510
+    second: exploder_robot_explode_spritesheet_v2_5
+  - first:
+      213: 960693975570952319
+    second: exploder_robot_explode_spritesheet_v2_6
+  - first:
+      213: 387563805791394971
+    second: exploder_robot_explode_spritesheet_v2_7
+  - first:
+      213: -1051736401434993185
+    second: exploder_robot_explode_spritesheet_v2_8
+  - first:
+      213: -5217433756444371605
+    second: exploder_robot_explode_spritesheet_v2_9
+  - first:
+      213: -3654577887769962447
+    second: exploder_robot_explode_spritesheet_v2_10
+  - first:
+      213: -510121508932211095
+    second: exploder_robot_explode_spritesheet_v2_11
+  - first:
+      213: -5704967938937925207
+    second: exploder_robot_explode_spritesheet_v2_12
+  - first:
+      213: -4109560912409206300
+    second: exploder_robot_explode_spritesheet_v2_13
+  - first:
+      213: 8792282347574490265
+    second: exploder_robot_explode_spritesheet_v2_14
+  - first:
+      213: 8473097578341784695
+    second: exploder_robot_explode_spritesheet_v2_15
+  - first:
+      213: 3816257063178629319
+    second: exploder_robot_explode_spritesheet_v2_16
+  - first:
+      213: -7203320221961566516
+    second: exploder_robot_explode_spritesheet_v2_17
+  - first:
+      213: 4348789983110865569
+    second: exploder_robot_explode_spritesheet_v2_18
+  - first:
+      213: -7051867890608127802
+    second: exploder_robot_explode_spritesheet_v2_19
+  - first:
+      213: 4890627497566265106
+    second: exploder_robot_explode_spritesheet_v2_20
+  - first:
+      213: 6023699677237191581
+    second: exploder_robot_explode_spritesheet_v2_21
+  - first:
+      213: 6083074530287860753
+    second: exploder_robot_explode_spritesheet_v2_22
+  - first:
+      213: -102679551110556049
+    second: exploder_robot_explode_spritesheet_v2_23
+  - first:
+      213: 7826197682698517673
+    second: exploder_robot_explode_spritesheet_v2_24
+  - first:
+      213: 7922944541852511315
+    second: exploder_robot_explode_spritesheet_v2_25
+  - first:
+      213: 1578017920711082777
+    second: exploder_robot_explode_spritesheet_v2_26
+  - first:
+      213: 9026074038453519551
+    second: exploder_robot_explode_spritesheet_v2_27
+  - first:
+      213: 4290619758671434799
+    second: exploder_robot_explode_spritesheet_v2_28
+  - first:
+      213: 5112808950433771817
+    second: exploder_robot_explode_spritesheet_v2_29
+  - first:
+      213: 3919870227121513380
+    second: exploder_robot_explode_spritesheet_v2_30
+  - first:
+      213: 2055779964470800695
+    second: exploder_robot_explode_spritesheet_v2_31
+  - first:
+      213: 4604718862366588525
+    second: exploder_robot_explode_spritesheet_v2_32
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 270
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: exploder_robot_explode_spritesheet_v2_0
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 758
+        width: 289
+        height: 299
+      alignment: 9
+      pivot: {x: 0.4954953, y: 0.012334613}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0e9e0f9c57165440800000000000000
+      internalID: 4924148929149181452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: exploder_robot_explode_spritesheet_v2_1
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 759
+        width: 287
+        height: 273
+      alignment: 9
+      pivot: {x: 0.49773213, y: 0.011194251}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ab4e4892bcde95b0800000000000000
+      internalID: -5359603846906754144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: exploder_robot_explode_spritesheet_v2_2
+      rect:
+        serializedVersion: 2
+        x: 753
+        y: 758
+        width: 311
+        height: 302
+      alignment: 9
+      pivot: {x: 0.5041865, y: 0.015023541}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f47e27def6a18f9d0800000000000000
+      internalID: -2740411305227524273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: exploder_robot_explode_spritesheet_v2_5
+      rect:
+        serializedVersion: 2
+        x: 1103
+        y: 758
+        width: 321
+        height: 325
+      alignment: 9
+      pivot: {x: 0.49999923, y: 0.021487191}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a09db69d6bc012580800000000000000
+      internalID: -8853781412962379510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: exploder_robot_explode_spritesheet_v2_11
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 396
+        width: 341
+        height: 326
+      alignment: 9
+      pivot: {x: 0.50000006, y: 0.008795147}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96e2fcbb03fabe8f0800000000000000
+      internalID: -510121508932211095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: exploder_robot_explode_spritesheet_v2_12
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 396
+        width: 325
+        height: 325
+      alignment: 9
+      pivot: {x: 0.50600886, y: 0.00928664}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a1dc90c2e1e3d0b0800000000000000
+      internalID: -5704967938937925207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: exploder_robot_explode_spritesheet_v2_14
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 394
+        width: 342
+        height: 323
+      alignment: 9
+      pivot: {x: 0.509517, y: 0.008263461}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9947d1c2636740a70800000000000000
+      internalID: 8792282347574490265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: exploder_robot_explode_spritesheet_v2_15
+      rect:
+        serializedVersion: 2
+        x: 1095
+        y: 396
+        width: 340
+        height: 335
+      alignment: 9
+      pivot: {x: 0.5030679, y: 0.0111303525}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77cd848ea5d769570800000000000000
+      internalID: 8473097578341784695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: exploder_robot_explode_spritesheet_v2_16
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 32
+        width: 328
+        height: 310
+      alignment: 9
+      pivot: {x: 0.49098802, y: 0.016087772}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c0765e549116f430800000000000000
+      internalID: 3816257063178629319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: exploder_robot_explode_spritesheet_v2_17
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 26
+        width: 323
+        height: 321
+      alignment: 9
+      pivot: {x: 0.4908485, y: 0.028066427}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc6c7964c6aa80c90800000000000000
+      internalID: -7203320221961566516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: exploder_robot_explode_spritesheet_v2_18
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 41
+        width: 309
+        height: 296
+      alignment: 9
+      pivot: {x: 0.50956595, y: 0.02066236}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a2a912e2710a5c30800000000000000
+      internalID: 4348789983110865569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: exploder_robot_explode_spritesheet_v2_21
+      rect:
+        serializedVersion: 2
+        x: 1110
+        y: 55
+        width: 287
+        height: 271
+      alignment: 9
+      pivot: {x: 0.49999958, y: 0.014618947}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d93ab5701fa789350800000000000000
+      internalID: 6023699677237191581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: bb9d8fd1587d8954c9fe046b6c1fd9ea
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      exploder_robot_explode_spritesheet_v2_0: 4924148929149181452
+      exploder_robot_explode_spritesheet_v2_1: -5359603846906754144
+      exploder_robot_explode_spritesheet_v2_10: -3654577887769962447
+      exploder_robot_explode_spritesheet_v2_11: -510121508932211095
+      exploder_robot_explode_spritesheet_v2_12: -5704967938937925207
+      exploder_robot_explode_spritesheet_v2_13: -4109560912409206300
+      exploder_robot_explode_spritesheet_v2_14: 8792282347574490265
+      exploder_robot_explode_spritesheet_v2_15: 8473097578341784695
+      exploder_robot_explode_spritesheet_v2_16: 3816257063178629319
+      exploder_robot_explode_spritesheet_v2_17: -7203320221961566516
+      exploder_robot_explode_spritesheet_v2_18: 4348789983110865569
+      exploder_robot_explode_spritesheet_v2_19: -7051867890608127802
+      exploder_robot_explode_spritesheet_v2_2: -2740411305227524273
+      exploder_robot_explode_spritesheet_v2_20: 4890627497566265106
+      exploder_robot_explode_spritesheet_v2_21: 6023699677237191581
+      exploder_robot_explode_spritesheet_v2_22: 6083074530287860753
+      exploder_robot_explode_spritesheet_v2_23: -102679551110556049
+      exploder_robot_explode_spritesheet_v2_24: 7826197682698517673
+      exploder_robot_explode_spritesheet_v2_25: 7922944541852511315
+      exploder_robot_explode_spritesheet_v2_26: 1578017920711082777
+      exploder_robot_explode_spritesheet_v2_27: 9026074038453519551
+      exploder_robot_explode_spritesheet_v2_28: 4290619758671434799
+      exploder_robot_explode_spritesheet_v2_29: 5112808950433771817
+      exploder_robot_explode_spritesheet_v2_3: 3232011593462751310
+      exploder_robot_explode_spritesheet_v2_30: 3919870227121513380
+      exploder_robot_explode_spritesheet_v2_31: 2055779964470800695
+      exploder_robot_explode_spritesheet_v2_32: 4604718862366588525
+      exploder_robot_explode_spritesheet_v2_4: -5155455580899497806
+      exploder_robot_explode_spritesheet_v2_5: -8853781412962379510
+      exploder_robot_explode_spritesheet_v2_6: 960693975570952319
+      exploder_robot_explode_spritesheet_v2_7: 387563805791394971
+      exploder_robot_explode_spritesheet_v2_8: -1051736401434993185
+      exploder_robot_explode_spritesheet_v2_9: -5217433756444371605
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

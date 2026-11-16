@@ -85,8 +85,10 @@ public class BossController : MobBase
 
     // ---------------------------------------------------------------- setup
 
-    private void Reset()
+    protected override void Reset()
     {
+        base.Reset();   // rigidbody + collider setup (Awake switches the body to Kinematic at runtime)
+
         // Boss-flavoured defaults when the component is first added.
         maxHealth = 100;
         xpReward = 10;

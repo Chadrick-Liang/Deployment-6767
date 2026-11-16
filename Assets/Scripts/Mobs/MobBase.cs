@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.Events;
 
 [RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(BoxCollider2D))]
 public abstract class MobBase : MonoBehaviour, IDamageable
 {
     [Header("Stats")]
@@ -36,6 +37,8 @@ public abstract class MobBase : MonoBehaviour, IDamageable
     protected int currentHealth;
     protected Transform player;
     protected Rigidbody2D rb;
+    protected BoxCollider2D body;          // the mob's solid hitbox (bullets hit this)
+    protected Collider2D playerBody;       // the player's solid (non-trigger) collider, if any
     protected bool isDead;
 
     private SpriteRenderer[] renderers;
@@ -43,11 +46,39 @@ public abstract class MobBase : MonoBehaviour, IDamageable
     private Color[] restColors;       // colours to return to after a flash (original or tinted)
     private Coroutine flashRoutine;
 
+    /// Editor only: runs when the script is first added (or Reset from the component menu).
+    /// Sets up the Rigidbody2D and fits the BoxCollider2D to the sprite, matching the other mobs.
+    protected virtual void Reset()
+    {
+        Rigidbody2D body2D = GetComponent<Rigidbody2D>();
+        body2D.bodyType = RigidbodyType2D.Dynamic;
+        body2D.gravityScale = 0f;
+        body2D.mass = 10f;
+        body2D.freezeRotation = true;
+        body2D.interpolation = RigidbodyInterpolation2D.Interpolate;
+        body2D.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+
+        BoxCollider2D box = GetComponent<BoxCollider2D>();
+        box.isTrigger = false;
+        SpriteRenderer sr = GetComponentInChildren<SpriteRenderer>();
+        if (sr != null && sr.sprite != null)
+        {
+            Bounds b = sr.sprite.bounds;
+            box.offset = transform.InverseTransformPoint(sr.transform.TransformPoint(b.center));
+            box.size = b.size;
+        }
+
+        int enemyLayer = LayerMask.NameToLayer("Enemy");
+        if (enemyLayer >= 0) gameObject.layer = enemyLayer;
+    }
+
     protected virtual void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        body = GetComponent<BoxCollider2D>();
 
-        // Set here (not Start) so health bars reading Current in their Start always see the right value.
+        rb.gravityScale = 0f;
+        rb.freezeRotation = true;
         currentHealth = maxHealth;
 
         renderers = GetFlashRenderers();
@@ -65,6 +96,54 @@ public abstract class MobBase : MonoBehaviour, IDamageable
         GameObject p = GameObject.FindGameObjectWithTag("Player");
         if (p != null) player = p.transform;
         else Debug.LogWarning($"{name}: no object tagged 'Player' found.");
+
+        if (player != null)
+            foreach (Collider2D c in player.GetComponentsInChildren<Collider2D>())
+                if (!c.isTrigger) { playerBody = c; break; }
+    }
+
+    // middle of this mob's visible body. Sprite pivots are at the feet
+    protected Vector2 BodyCenter()
+    {
+        SpriteRenderer s = GetComponentInChildren<SpriteRenderer>();
+        if (s != null && s.sprite != null) return s.bounds.center;
+        return ColliderCenter(body != null ? body : GetComponent<Collider2D>(), transform);
+    }
+
+    protected Vector2 PlayerCenter()
+    {
+        return ColliderCenter(playerBody, player);
+    }
+
+    // fallback if the collider is missing
+    protected static Vector2 ColliderCenter(Collider2D col, Transform fallback)
+    {
+        if (col != null) return col.bounds.center;
+        return fallback != null ? (Vector2)fallback.position : Vector2.zero;
+    }
+
+    protected MeleeHitbox CreateContactHitbox(float sizeScale = 1f)
+    {
+        GameObject go = new GameObject("ContactHitbox");
+        go.transform.SetParent(transform, false);
+
+        int hitboxLayer = LayerMask.NameToLayer("EnemyHitbox");
+        if (hitboxLayer >= 0) go.layer = hitboxLayer;
+        else Debug.LogWarning($"{name}: no 'EnemyHitbox' layer, contact hitbox may not touch the player.");
+
+        BoxCollider2D box = go.AddComponent<BoxCollider2D>();
+        box.isTrigger = true;
+        if (body != null)
+        {
+            box.offset = body.offset;
+            box.size = body.size * sizeScale;
+        }
+
+        MeleeHitbox hitbox = go.AddComponent<MeleeHitbox>();
+        hitbox.Init(damage, transform, LayerMask.GetMask("Player"));
+
+        go.SetActive(false);
+        return hitbox;
     }
 
     protected virtual void FixedUpdate()

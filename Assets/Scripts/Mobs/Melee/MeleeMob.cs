@@ -1,6 +1,5 @@
 using UnityEngine;
 
-[RequireComponent(typeof(BoxCollider2D))]
 public class MeleeMob : MobBase
 {
     [Header("Melee")]
@@ -16,7 +15,6 @@ public class MeleeMob : MobBase
     private float nextAttackTime;
     private Animator anim;
     private SpriteRenderer sr;
-    private BoxCollider2D body;
 
     private bool attacking;
     private float attackEndTime;
@@ -27,7 +25,6 @@ public class MeleeMob : MobBase
         base.Awake();
         anim = GetComponent<Animator>();
         sr = GetComponent<SpriteRenderer>();
-        body = GetComponent<BoxCollider2D>();
 
         if (hitboxPivot != null)
         {

@@ -1,0 +1,119 @@
+using UnityEngine;
+public class ExploderMob : MobBase
+{
+    [Header("Explosion")]
+    [SerializeField] private float triggerRange = 0.8f;
+    [SerializeField, Min(0.01f)] private float explosionSize = 1f;
+    private float fuseTime = 1.2f; // fallback incase onFuseEnd has issue
+    [SerializeField] private bool explodeWhenKilled = false;
+    [SerializeField] private Explosion explosionPrefab;
+
+    private Animator anim;
+    private SpriteRenderer sr;
+
+    private bool fuseLit;
+    private bool exploded;
+    private float explodeAt;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        anim = GetComponent<Animator>();
+        sr = GetComponent<SpriteRenderer>();
+    }
+
+    private void Update()
+    {
+        if (fuseLit && !exploded && Time.time >= explodeAt)
+            Explode();
+    }
+
+    protected override void HandleAI()
+    {
+        if (fuseLit) return;   // standing still while the fuse burns
+
+        Vector2 toPlayer = PlayerCenter() - BodyCenter();
+        Face(toPlayer.x);
+
+        if (toPlayer.magnitude <= triggerRange)
+        {
+            LightFuse();
+            return;
+        }
+
+        SetMoving(true);
+        rb.MovePosition(rb.position + toPlayer.normalized * moveSpeed * Time.fixedDeltaTime);
+    }
+
+    private void LightFuse()
+    {
+        if (fuseLit) return;
+
+        fuseLit = true;
+        explodeAt = Time.time + fuseTime;
+        rb.linearVelocity = Vector2.zero;
+
+        SetMoving(false);
+        if (anim != null) anim.SetTrigger("Explode");
+    }
+
+    public void OnFuseEnd()
+    {
+        if (fuseLit && !exploded) Explode();
+    }
+
+    private void Explode()
+    {
+        if (exploded) return;
+        exploded = true;
+
+        // The explosion prefab handles the blast
+        if (explosionPrefab != null)
+            Explosion.Spawn(explosionPrefab, BodyCenter(), damage, explosionSize);
+        else
+            Debug.LogWarning($"{name}: no Explosion prefab assigned, so the blast deals no damage.");
+
+        // Blowing up counts as dying
+        if (!isDead) Die();
+
+        Destroy(gameObject);
+    }
+
+    protected override void OnDeath()
+    {
+        if (exploded) return;
+
+        if (explodeWhenKilled)
+        {
+            LightFuse();
+            return;
+        }
+
+        Destroy(gameObject);
+    }
+
+    private void SetMoving(bool moving)
+    {
+        if (anim != null) anim.SetBool("IsMoving", moving);
+    }
+
+    private void Face(float xDir)
+    {
+        if (sr != null && Mathf.Abs(xDir) > 0.01f) sr.flipX = xDir < 0f;
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Vector3 center = BodyCenter();
+
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(center, triggerRange);
+
+        // Blast radius of the assigned explosion prefab at this mob's explosionSize.
+        if (explosionPrefab != null)
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(center, explosionPrefab.WorldRadiusAtSize(explosionSize));
+        }
+    }
+}

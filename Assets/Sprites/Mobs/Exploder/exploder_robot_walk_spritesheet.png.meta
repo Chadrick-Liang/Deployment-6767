@@ -1,0 +1,507 @@
+fileFormatVersion: 2
+guid: d64db168d460d54488c87a976c35c8ff
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8796085391752120216
+    second: exploder_robot_walk_spritesheet_0
+  - first:
+      213: -8122226476286112951
+    second: exploder_robot_walk_spritesheet_1
+  - first:
+      213: 8992227143860246034
+    second: exploder_robot_walk_spritesheet_2
+  - first:
+      213: 8404936784708141081
+    second: exploder_robot_walk_spritesheet_3
+  - first:
+      213: 2612217524121220948
+    second: exploder_robot_walk_spritesheet_4
+  - first:
+      213: -8511500412688827077
+    second: exploder_robot_walk_spritesheet_5
+  - first:
+      213: 3792343839826534373
+    second: exploder_robot_walk_spritesheet_6
+  - first:
+      213: 65608576531840003
+    second: exploder_robot_walk_spritesheet_7
+  - first:
+      213: -64785389071563054
+    second: exploder_robot_walk_spritesheet_8
+  - first:
+      213: -835978350317522954
+    second: exploder_robot_walk_spritesheet_9
+  - first:
+      213: 1193203085342106553
+    second: exploder_robot_walk_spritesheet_10
+  - first:
+      213: 8188800032901867210
+    second: exploder_robot_walk_spritesheet_11
+  - first:
+      213: 7313439594036318320
+    second: exploder_robot_walk_spritesheet_12
+  - first:
+      213: 6193580650823957526
+    second: exploder_robot_walk_spritesheet_13
+  - first:
+      213: -1724666330273496564
+    second: exploder_robot_walk_spritesheet_14
+  - first:
+      213: 4542175644297466961
+    second: exploder_robot_walk_spritesheet_15
+  - first:
+      213: -943241701784179203
+    second: exploder_robot_walk_spritesheet_16
+  - first:
+      213: 8108920894751306104
+    second: exploder_robot_walk_spritesheet_17
+  - first:
+      213: -5614595827695701708
+    second: exploder_robot_walk_spritesheet_18
+  - first:
+      213: 2133437859338960525
+    second: exploder_robot_walk_spritesheet_19
+  - first:
+      213: 4462738092711412123
+    second: exploder_robot_walk_spritesheet_20
+  - first:
+      213: 456845184208035683
+    second: exploder_robot_walk_spritesheet_21
+  - first:
+      213: 957747880023778104
+    second: exploder_robot_walk_spritesheet_22
+  - first:
+      213: -715443466367117533
+    second: exploder_robot_walk_spritesheet_23
+  - first:
+      213: 151791602448049251
+    second: exploder_robot_walk_spritesheet_24
+  - first:
+      213: -2000537273791931555
+    second: exploder_robot_walk_spritesheet_25
+  - first:
+      213: -9158016100659671454
+    second: exploder_robot_walk_spritesheet_26
+  - first:
+      213: 8411972727496121585
+    second: exploder_robot_walk_spritesheet_27
+  - first:
+      213: -8098124610301481869
+    second: exploder_robot_walk_spritesheet_28
+  - first:
+      213: -2327665079503631570
+    second: exploder_robot_walk_spritesheet_29
+  - first:
+      213: 5300983555928308661
+    second: exploder_robot_walk_spritesheet_30
+  - first:
+      213: 9149919915333751742
+    second: exploder_robot_walk_spritesheet_31
+  - first:
+      213: 7846866942852251078
+    second: exploder_robot_walk_spritesheet_32
+  - first:
+      213: 7470767825178512503
+    second: exploder_robot_walk_spritesheet_33
+  - first:
+      213: -5774039489881083213
+    second: exploder_robot_walk_spritesheet_34
+  - first:
+      213: 8095261150206853909
+    second: exploder_robot_walk_spritesheet_35
+  - first:
+      213: -7487071708723486664
+    second: exploder_robot_walk_spritesheet_36
+  - first:
+      213: -4322400310625221212
+    second: exploder_robot_walk_spritesheet_37
+  - first:
+      213: 5887589006005909438
+    second: exploder_robot_walk_spritesheet_38
+  - first:
+      213: -1155114422056823087
+    second: exploder_robot_walk_spritesheet_39
+  - first:
+      213: -5424104717132236925
+    second: exploder_robot_walk_spritesheet_40
+  - first:
+      213: -895228263518251286
+    second: exploder_robot_walk_spritesheet_41
+  - first:
+      213: -7568628019643306902
+    second: exploder_robot_walk_spritesheet_42
+  - first:
+      213: 456557398567460691
+    second: exploder_robot_walk_spritesheet_43
+  - first:
+      213: -2408634498337811664
+    second: exploder_robot_walk_spritesheet_44
+  - first:
+      213: 6204616400773785357
+    second: exploder_robot_walk_spritesheet_45
+  - first:
+      213: 3884526654181391934
+    second: exploder_robot_walk_spritesheet_46
+  - first:
+      213: 8628811925472242549
+    second: exploder_robot_walk_spritesheet_47
+  - first:
+      213: 4229891140120300463
+    second: exploder_robot_walk_spritesheet_48
+  - first:
+      213: -2202340695831047998
+    second: exploder_robot_walk_spritesheet_49
+  - first:
+      213: -1748894068879792839
+    second: exploder_robot_walk_spritesheet_50
+  - first:
+      213: 116735993108575444
+    second: exploder_robot_walk_spritesheet_51
+  - first:
+      213: 3542991054096559100
+    second: exploder_robot_walk_spritesheet_52
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 350
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: exploder_robot_walk_spritesheet_0
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 480
+        width: 413
+        height: 382
+      alignment: 9
+      pivot: {x: 0.50809836, y: 0.021364063}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 868bc9a90f60ee580800000000000000
+      internalID: -8796085391752120216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: exploder_robot_walk_spritesheet_1
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 480
+        width: 395
+        height: 369
+      alignment: 9
+      pivot: {x: 0.48306546, y: 0.013565601}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94b81bf9d0e084f80800000000000000
+      internalID: -8122226476286112951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: exploder_robot_walk_spritesheet_2
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 480
+        width: 384
+        height: 376
+      alignment: 9
+      pivot: {x: 0.46806398, y: 0.007796024}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2165a69c1fecacc70800000000000000
+      internalID: 8992227143860246034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: exploder_robot_walk_spritesheet_3
+      rect:
+        serializedVersion: 2
+        x: 1369
+        y: 480
+        width: 378
+        height: 383
+      alignment: 9
+      pivot: {x: 0.4646077, y: 0.016792}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9108424797554a470800000000000000
+      internalID: 8404936784708141081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: exploder_robot_walk_spritesheet_4
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 36
+        width: 389
+        height: 379
+      alignment: 9
+      pivot: {x: 0.46274212, y: 0.011691947}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 457bb418ff5704420800000000000000
+      internalID: 2612217524121220948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: exploder_robot_walk_spritesheet_5
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 36
+        width: 383
+        height: 368
+      alignment: 9
+      pivot: {x: 0.46215853, y: 0.01224354}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3d7714787311e980800000000000000
+      internalID: -8511500412688827077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: exploder_robot_walk_spritesheet_6
+      rect:
+        serializedVersion: 2
+        x: 927
+        y: 39
+        width: 375
+        height: 375
+      alignment: 9
+      pivot: {x: 0.49405435, y: 0.009456339}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ef500f21ac11a430800000000000000
+      internalID: 3792343839826534373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: exploder_robot_walk_spritesheet_7
+      rect:
+        serializedVersion: 2
+        x: 1373
+        y: 42
+        width: 357
+        height: 378
+      alignment: 9
+      pivot: {x: 0.48126307, y: 0.013349664}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30c366a17a619e000800000000000000
+      internalID: 65608576531840003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 52c17f474eefade4597a5d2b61b6c9dd
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      exploder_robot_walk_spritesheet_0: -8796085391752120216
+      exploder_robot_walk_spritesheet_1: -8122226476286112951
+      exploder_robot_walk_spritesheet_10: 1193203085342106553
+      exploder_robot_walk_spritesheet_11: 8188800032901867210
+      exploder_robot_walk_spritesheet_12: 7313439594036318320
+      exploder_robot_walk_spritesheet_13: 6193580650823957526
+      exploder_robot_walk_spritesheet_14: -1724666330273496564
+      exploder_robot_walk_spritesheet_15: 4542175644297466961
+      exploder_robot_walk_spritesheet_16: -943241701784179203
+      exploder_robot_walk_spritesheet_17: 8108920894751306104
+      exploder_robot_walk_spritesheet_18: -5614595827695701708
+      exploder_robot_walk_spritesheet_19: 2133437859338960525
+      exploder_robot_walk_spritesheet_2: 8992227143860246034
+      exploder_robot_walk_spritesheet_20: 4462738092711412123
+      exploder_robot_walk_spritesheet_21: 456845184208035683
+      exploder_robot_walk_spritesheet_22: 957747880023778104
+      exploder_robot_walk_spritesheet_23: -715443466367117533
+      exploder_robot_walk_spritesheet_24: 151791602448049251
+      exploder_robot_walk_spritesheet_25: -2000537273791931555
+      exploder_robot_walk_spritesheet_26: -9158016100659671454
+      exploder_robot_walk_spritesheet_27: 8411972727496121585
+      exploder_robot_walk_spritesheet_28: -8098124610301481869
+      exploder_robot_walk_spritesheet_29: -2327665079503631570
+      exploder_robot_walk_spritesheet_3: 8404936784708141081
+      exploder_robot_walk_spritesheet_30: 5300983555928308661
+      exploder_robot_walk_spritesheet_31: 9149919915333751742
+      exploder_robot_walk_spritesheet_32: 7846866942852251078
+      exploder_robot_walk_spritesheet_33: 7470767825178512503
+      exploder_robot_walk_spritesheet_34: -5774039489881083213
+      exploder_robot_walk_spritesheet_35: 8095261150206853909
+      exploder_robot_walk_spritesheet_36: -7487071708723486664
+      exploder_robot_walk_spritesheet_37: -4322400310625221212
+      exploder_robot_walk_spritesheet_38: 5887589006005909438
+      exploder_robot_walk_spritesheet_39: -1155114422056823087
+      exploder_robot_walk_spritesheet_4: 2612217524121220948
+      exploder_robot_walk_spritesheet_40: -5424104717132236925
+      exploder_robot_walk_spritesheet_41: -895228263518251286
+      exploder_robot_walk_spritesheet_42: -7568628019643306902
+      exploder_robot_walk_spritesheet_43: 456557398567460691
+      exploder_robot_walk_spritesheet_44: -2408634498337811664
+      exploder_robot_walk_spritesheet_45: 6204616400773785357
+      exploder_robot_walk_spritesheet_46: 3884526654181391934
+      exploder_robot_walk_spritesheet_47: 8628811925472242549
+      exploder_robot_walk_spritesheet_48: 4229891140120300463
+      exploder_robot_walk_spritesheet_49: -2202340695831047998
+      exploder_robot_walk_spritesheet_5: -8511500412688827077
+      exploder_robot_walk_spritesheet_50: -1748894068879792839
+      exploder_robot_walk_spritesheet_51: 116735993108575444
+      exploder_robot_walk_spritesheet_52: 3542991054096559100
+      exploder_robot_walk_spritesheet_6: 3792343839826534373
+      exploder_robot_walk_spritesheet_7: 65608576531840003
+      exploder_robot_walk_spritesheet_8: -64785389071563054
+      exploder_robot_walk_spritesheet_9: -835978350317522954
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
