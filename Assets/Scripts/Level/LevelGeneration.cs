@@ -32,6 +32,12 @@ public class LevelGeneration : MonoBehaviour
     public List<GameObject> roomPrefabs = new List<GameObject>();
     public Door doorPrefab;
 
+    [Header("Room event channels (optional, given to every spawned room)")]
+    [Tooltip("Raised when combat starts in any room.")]
+    public RoomEvent combatStarted;
+    [Tooltip("Raised when any room's encounter is beaten.")]
+    public RoomEvent roomCleared;
+
     [Header("Room geometry (matches the Basic Room 9x16 prefabs)")]
     public Vector2 roomSize = new Vector2(16f, 9f);
     [Tooltip("Gap between rooms in world units. Keep 0 so door gaps line up and the player can walk through.")]
@@ -107,6 +113,16 @@ public class LevelGeneration : MonoBehaviour
         return transform.position + new Vector3((gridPos.x - origin.x) * stride.x, (gridPos.y - origin.y) * stride.y, 0f);
     }
 
+    /// <summary>Inverse of <see cref="GridToWorld"/>: which grid cell a world position falls in.</summary>
+    public Vector2Int WorldToGrid(Vector3 worldPos)
+    {
+        Vector2Int origin = Layout != null && Layout.start != null ? Layout.start.gridPos : Vector2Int.zero;
+        Vector2 stride = roomSize + roomSpacing;
+        Vector3 local = worldPos - transform.position;
+        return new Vector2Int(Mathf.FloorToInt(local.x / stride.x) + origin.x,
+                              Mathf.FloorToInt(local.y / stride.y) + origin.y);
+    }
+
     public GeneratedRoom GetRoom(Vector2Int gridPos) => spawned.Find(r => r.node.gridPos == gridPos);
 
     void Spawn()
@@ -132,7 +148,6 @@ public class LevelGeneration : MonoBehaviour
             gen.node = node;
             gen.doors = new Door[4];
 
-            Tilemap walls = FindWalls(room);
             for (int i = 0; i < 4; i++)
             {
                 var dir = (DoorDirection)i;
@@ -142,7 +157,6 @@ public class LevelGeneration : MonoBehaviour
                     door.name = "Door " + dir;
                     door.transform.localPosition = DoorLocalPos[i];
                     door.direction = dir;
-                    door.walls = walls;
                     door.SetState(DoorState.Open);
                     MarkDirty(door);
                     gen.doors[i] = door;
@@ -152,6 +166,14 @@ public class LevelGeneration : MonoBehaviour
                     SealGap(room, dir);
                 }
             }
+
+            // The room's controller owns its doors. Use one already on the prefab if there is one.
+            if (!room.TryGetComponent(out RoomController controller))
+                controller = room.AddComponent<RoomController>();
+            controller.Setup(node.type, gen.doors, combatStarted, roomCleared);
+            gen.controller = controller;
+            MarkDirty(controller);
+
             spawned.Add(gen);
         }
     }
@@ -181,15 +203,6 @@ public class LevelGeneration : MonoBehaviour
                 if (tile != null) { tm.SetTransformMatrix(cell, m); tm.SetColor(cell, c); }
             }
         }
-    }
-
-    static Tilemap FindWalls(GameObject room)
-    {
-        Transform w = room.transform.Find("Walls");
-        if (w != null && w.TryGetComponent(out Tilemap tm)) return tm;
-        foreach (var t in room.GetComponentsInChildren<Tilemap>())
-            if (t.GetComponent<TilemapCollider2D>() != null) return t;
-        return null;
     }
 
     void MovePlayerToStart()

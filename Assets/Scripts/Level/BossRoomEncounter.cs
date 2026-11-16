@@ -1,8 +1,10 @@
+using System;
 using UnityEngine;
 
 /// <summary>
-/// Starts a boss fight when the player has fully entered the arena, locks the
-/// arena doors for the fight, and reopens them when the boss dies.
+/// Starts a boss fight when the player enters the arena, then tells its <see cref="RoomController"/>
+/// to lock the doors for the fight and to reopen them when the boss dies.
+/// The encounter never touches doors directly.
 /// </summary>
 [DisallowMultipleComponent]
 [RequireComponent(typeof(BoxCollider2D))]
@@ -10,13 +12,20 @@ public sealed class BossRoomEncounter : MonoBehaviour
 {
     [Header("Encounter")]
     [SerializeField] private GameObject bossRoot;
-    [SerializeField] private Door[] arenaDoors;
+
+    [Tooltip("The room this encounter belongs to. If empty, found in the parents.")]
+    [SerializeField] private RoomController room;
+
+    [Tooltip("Hand-built scenes only: used when no RoomController is found, to make one on this object.")]
+    [SerializeField] private Door[] arenaDoors = Array.Empty<Door>();
 
     [Header("Completion")]
     [SerializeField] private bool reopenDoorsOnBossDeath = true;
 
     private BossHealth bossHealth;
     private bool started;
+
+    public RoomController Room => room;
 
     private void Awake()
     {
@@ -30,23 +39,21 @@ public sealed class BossRoomEncounter : MonoBehaviour
             return;
         }
 
+        room = EncounterRoom.Resolve(this, room, arenaDoors);
+
         bossHealth = bossRoot.GetComponentInChildren<BossHealth>(true);
         bossRoot.SetActive(false);
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (started || !enabled)
-            return;
-
-        bool isPlayer = other.CompareTag("Player") ||
-                        (other.attachedRigidbody != null &&
-                         other.attachedRigidbody.CompareTag("Player"));
-        if (!isPlayer)
+        if (started || !enabled || !EncounterRoom.IsPlayer(other))
             return;
 
         started = true;
-        SetDoors(DoorState.Locked);
+
+        if (room != null)
+            room.BeginCombat(lockDoors: true);
 
         if (bossHealth != null)
             bossHealth.OnDied.AddListener(HandleBossDied);
@@ -59,18 +66,8 @@ public sealed class BossRoomEncounter : MonoBehaviour
         if (bossHealth != null)
             bossHealth.OnDied.RemoveListener(HandleBossDied);
 
-        if (reopenDoorsOnBossDeath)
-            SetDoors(DoorState.Open);
-    }
-
-    private void SetDoors(DoorState state)
-    {
-        if (arenaDoors == null)
-            return;
-
-        foreach (Door door in arenaDoors)
-            if (door != null)
-                door.SetState(state);
+        if (room != null)
+            room.CompleteCombat(reopenDoorsOnBossDeath);
     }
 
     private void OnDestroy()
