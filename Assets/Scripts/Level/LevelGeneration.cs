@@ -1,0 +1,229 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Tilemaps;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
+
+/// <summary>
+/// Builds a dungeon in the scene from a <see cref="DungeonLayout"/>.
+/// Layout (pure data) comes from <see cref="DungeonLayoutGenerator"/>; this class only spawns it:
+///   - one random room prefab per grid cell, placed edge-to-edge (16x9 stride) so door gaps line up
+///   - an Open Door on every connected side
+///   - every unconnected side's gap bricked up with solid wall tiles
+///   - a <see cref="GeneratedRoom"/> on each room holding its node data + door references
+///
+/// Right-click the component header for Generate / New Seed / Clear in edit mode.
+/// </summary>
+public class LevelGeneration : MonoBehaviour
+{
+    [Header("Layout")]
+    public DungeonSettings settings = new DungeonSettings();
+    public int seed = 12345;
+
+    [Header("Play mode")]
+    public bool generateOnPlay = true;
+    public bool randomSeedOnPlay = true;
+    [Tooltip("Teleport the Player to the centre of the start room after generating.")]
+    public bool movePlayerToStart = true;
+
+    [Header("Prefabs")]
+    public List<GameObject> roomPrefabs = new List<GameObject>();
+    public Door doorPrefab;
+
+    [Header("Room geometry (matches the Basic Room 9x16 prefabs)")]
+    public Vector2 roomSize = new Vector2(16f, 9f);
+    [Tooltip("Gap between rooms in world units. Keep 0 so door gaps line up and the player can walk through.")]
+    public Vector2 roomSpacing = Vector2.zero;
+
+    [Header("Debug")]
+    public bool drawGizmos = true;
+
+    /// <summary>Raised after a dungeon has been spawned. Hook room metadata / encounters here.</summary>
+    public static event Action<LevelGeneration> Generated;
+
+    public DungeonLayout Layout { get; private set; }
+    public IReadOnlyList<GeneratedRoom> SpawnedRooms => spawned;
+
+    const string RootName = "Generated Dungeon";
+    readonly List<GeneratedRoom> spawned = new List<GeneratedRoom>();
+
+    // Door socket positions / wall-gap cells inside a 16x9 room (taken from the existing scene doors).
+    // Indexed by DoorDirection: Up, Right, Down, Left.
+    static readonly Vector3[] DoorLocalPos =
+    {
+        new Vector3(8.5f, 8.42f),
+        new Vector3(15.42f, 4.5f),
+        new Vector3(8.5f, 0.58f),
+        new Vector3(0.58f, 4.5f),
+    };
+    static readonly Vector3Int[] GapCell =
+    {
+        new Vector3Int(8, 8, 0), new Vector3Int(15, 4, 0), new Vector3Int(8, 0, 0), new Vector3Int(0, 4, 0)
+    };
+
+    void Awake()
+    {
+        // Awake (not Start) so rooms exist before RoomCamera.Start scans for them.
+        if (!generateOnPlay) return;
+        if (randomSeedOnPlay) seed = Environment.TickCount;
+        Generate();
+        if (movePlayerToStart) MovePlayerToStart();
+    }
+
+    [ContextMenu("Generate")]
+    public void Generate()
+    {
+        Clear();
+        Layout = DungeonLayoutGenerator.Generate(settings, seed);
+        Spawn();
+        Debug.Log($"[Dungeon] seed {seed}: {Layout.rooms.Count} rooms in {Layout.attempts} attempt(s), " +
+                  $"boss at depth {(Layout.boss != null ? Layout.boss.depth : -1)}.", this);
+        Generated?.Invoke(this);
+    }
+
+    [ContextMenu("Generate (new seed)")]
+    public void GenerateNewSeed()
+    {
+        seed = new System.Random().Next();
+        Generate();
+    }
+
+    [ContextMenu("Clear")]
+    public void Clear()
+    {
+        spawned.Clear();
+        Transform root = transform.Find(RootName);
+        if (root == null) return;
+        if (Application.isPlaying) Destroy(root.gameObject);
+        else DestroyImmediate(root.gameObject);
+    }
+
+    public Vector3 GridToWorld(Vector2Int gridPos)
+    {
+        Vector2Int origin = Layout != null && Layout.start != null ? Layout.start.gridPos : Vector2Int.zero;
+        Vector2 stride = roomSize + roomSpacing;
+        return transform.position + new Vector3((gridPos.x - origin.x) * stride.x, (gridPos.y - origin.y) * stride.y, 0f);
+    }
+
+    public GeneratedRoom GetRoom(Vector2Int gridPos) => spawned.Find(r => r.node.gridPos == gridPos);
+
+    void Spawn()
+    {
+        if (roomPrefabs.Count == 0 || doorPrefab == null)
+        {
+            Debug.LogError("[Dungeon] Assign room prefabs and the Door prefab.", this);
+            return;
+        }
+
+        var root = new GameObject(RootName).transform;
+        root.SetParent(transform, false);
+        var pick = new System.Random(seed ^ 0x5f3759df); // separate stream so prefab picks don't change the layout
+
+        foreach (RoomNode node in Layout.Rooms)
+        {
+            GameObject prefab = roomPrefabs[pick.Next(roomPrefabs.Count)];
+            GameObject room = InstantiateAsset(prefab, root);
+            room.name = $"Room {node.gridPos} {node.type} d{node.depth}";
+            room.transform.position = GridToWorld(node.gridPos);
+
+            var gen = room.AddComponent<GeneratedRoom>();
+            gen.node = node;
+            gen.doors = new Door[4];
+
+            Tilemap walls = FindWalls(room);
+            for (int i = 0; i < 4; i++)
+            {
+                var dir = (DoorDirection)i;
+                if (node.HasDoor(dir))
+                {
+                    Door door = InstantiateAsset(doorPrefab.gameObject, room.transform).GetComponent<Door>();
+                    door.name = "Door " + dir;
+                    door.transform.localPosition = DoorLocalPos[i];
+                    door.direction = dir;
+                    door.walls = walls;
+                    door.SetState(DoorState.Open);
+                    MarkDirty(door);
+                    gen.doors[i] = door;
+                }
+                else if (walls != null)
+                {
+                    SealGap(walls, dir);
+                }
+            }
+            spawned.Add(gen);
+        }
+    }
+
+    /// <summary>
+    /// The prefab's door gap is 3 visual wall tiles with no collider. Replace them with the solid
+    /// wall tile two cells further along the same wall, so an unused side is a normal wall.
+    /// </summary>
+    static void SealGap(Tilemap walls, DoorDirection dir)
+    {
+        Vector3Int gap = GapCell[(int)dir];
+        bool horizontal = dir == DoorDirection.Up || dir == DoorDirection.Down;
+        Vector3Int step = horizontal ? Vector3Int.right : Vector3Int.up;
+        TileBase solid = walls.GetTile(gap + step * 2) ?? walls.GetTile(gap - step * 2);
+        if (solid == null) return;
+        for (int k = -1; k <= 1; k++) walls.SetTile(gap + step * k, solid);
+    }
+
+    static Tilemap FindWalls(GameObject room)
+    {
+        Transform w = room.transform.Find("Walls");
+        if (w != null && w.TryGetComponent(out Tilemap tm)) return tm;
+        foreach (var t in room.GetComponentsInChildren<Tilemap>())
+            if (t.GetComponent<TilemapCollider2D>() != null) return t;
+        return null;
+    }
+
+    void MovePlayerToStart()
+    {
+        GameObject body = GameObject.FindWithTag("Player");
+        if (body == null || Layout?.start == null) return;
+        Vector3 target = GridToWorld(Layout.start.gridPos) + new Vector3(roomSize.x * 0.5f, roomSize.y * 0.5f, 0f);
+        Transform mover = body.transform.root;              // move the whole Player, not just the tagged child
+        Vector3 offset = body.transform.position - mover.position;
+        target.z = body.transform.position.z;
+        mover.position = target - offset;
+        Physics2D.SyncTransforms();
+    }
+
+    static GameObject InstantiateAsset(GameObject prefab, Transform parent)
+    {
+#if UNITY_EDITOR
+        if (!Application.isPlaying)
+            return (GameObject)PrefabUtility.InstantiatePrefab(prefab, parent);
+#endif
+        return Instantiate(prefab, parent);
+    }
+
+    static void MarkDirty(UnityEngine.Object o)
+    {
+#if UNITY_EDITOR
+        if (!Application.isPlaying) EditorUtility.SetDirty(o);
+#endif
+    }
+
+    void OnDrawGizmos()
+    {
+        if (!drawGizmos || Layout == null) return;
+        int maxDepth = 1;
+        foreach (RoomNode n in Layout.Rooms) maxDepth = Mathf.Max(maxDepth, n.depth);
+
+        foreach (RoomNode n in Layout.Rooms)
+        {
+            Vector3 c = GridToWorld(n.gridPos) + (Vector3)(roomSize * 0.5f);
+            Gizmos.color = n.type == RoomType.Start ? Color.green
+                         : n.type == RoomType.Boss ? Color.red
+                         : Color.Lerp(Color.cyan, Color.magenta, n.depth / (float)maxDepth);
+            Gizmos.DrawWireCube(c, new Vector3(roomSize.x - 1f, roomSize.y - 1f, 0f));
+            if (n.isDeadEnd) Gizmos.DrawWireSphere(c, 1f);
+
+            Gizmos.color = Color.white;
+            foreach (RoomNode o in n.connections) Gizmos.DrawLine(c, GridToWorld(o.gridPos) + (Vector3)(roomSize * 0.5f));
+        }
+    }
+}
