@@ -9,11 +9,24 @@ public class WeaponAim : MonoBehaviour
     [SerializeField] private SpriteRenderer bodyRenderer;
     [SerializeField, Range(0f, 1f)] private float sortingDirectionThreshold = 0.05f;
 
+    [Tooltip("Off (default): the gun is always drawn over the player sprite. " +
+             "On: the gun goes behind the body while aiming upward, as if the hands pass behind the head.")]
+    [SerializeField] private bool drawBehindWhenAimingUp = false;
+
+    [Header("Hand")]
+    [Tooltip("Mirror the gun to the other side when the player faces left, so it stays in the same hand " +
+             "as the animation (the Body sprite flips with flipX, which swaps which side that hand is on). " +
+             "Place this Weapon object on the gun hand as seen facing RIGHT; that position is mirrored for left.")]
+    [SerializeField] private bool followGunHand = true;
+
+    private Vector2 gunHandOffset; // this object's starting local position = the gun hand while facing right
+
     private Camera mainCamera;
 
     void Awake()
     {
         mainCamera = Camera.main;
+        gunHandOffset = new Vector2(Mathf.Abs(transform.localPosition.x), transform.localPosition.y);
 
         if (weaponRenderer == null)
         {
@@ -54,6 +67,9 @@ public class WeaponAim : MonoBehaviour
                 )
             );
 
+        if (followGunHand)
+            PlaceAtGunHand(mouseWorldPosition);
+
         Vector2 direction =
             mouseWorldPosition - transform.position;
 
@@ -66,6 +82,19 @@ public class WeaponAim : MonoBehaviour
         transform.rotation = Quaternion.Euler(0f, 0f, angle);
 
         ApplyWeaponPresentation(direction);
+    }
+
+    // Same facing rule as PlayerFacing (cursor left of the body = face left), computed here rather than
+    // read from flipX so the gun and the sprite always flip on the same frame, whichever Update runs first.
+    private void PlaceAtGunHand(Vector3 mouseWorldPosition)
+    {
+        Transform facingFrom = bodyRenderer != null ? bodyRenderer.transform : transform.parent;
+        if (facingFrom == null)
+            return;
+
+        bool facingLeft = mouseWorldPosition.x < facingFrom.position.x;
+        float x = facingLeft ? -gunHandOffset.x : gunHandOffset.x;
+        transform.localPosition = new Vector3(x, gunHandOffset.y, transform.localPosition.z);
     }
 
     private void ApplyWeaponPresentation(Vector2 direction)
@@ -82,7 +111,7 @@ public class WeaponAim : MonoBehaviour
 
         float verticalDirection = direction.normalized.y;
 
-        if (verticalDirection > sortingDirectionThreshold)
+        if (drawBehindWhenAimingUp && verticalDirection > sortingDirectionThreshold)
         {
             // The character's hands pass behind their head while aiming upward.
             weaponRenderer.sortingOrder = bodyRenderer.sortingOrder - 1;
