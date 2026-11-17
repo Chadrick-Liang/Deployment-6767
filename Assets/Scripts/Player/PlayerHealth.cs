@@ -52,9 +52,15 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     private Coroutine hitRoutine;
     private PlayerAnimationController playerAnimation;
 
+    private WeaponShoot weaponShoot;
+    private PlayerSkillManager skillManager;
+
     void Awake()
     {
         baseMaxHealth = maxHealth;
+
+        weaponShoot = GetComponentInChildren<WeaponShoot>(true);
+        skillManager = GetComponent<PlayerSkillManager>();
 
         Current = maxHealth;
         playerAnimation = GetComponent<PlayerAnimationController>();
@@ -194,6 +200,27 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         $"Health: {Current}/{maxHealth}"
     );
 }
+
+    
+    public bool TryDeflectProjectile(Bullet bullet)
+    {
+    if (bullet == null)
+        return false;
+
+    // Check whether Deflect has been unlocked.
+    if (skillManager == null ||
+        !skillManager.IsDeflectUnlocked)
+        return false;
+
+    // Check whether the Wrench is currently swinging.
+    if (weaponShoot == null ||
+        !weaponShoot.CanDeflect)
+        return false;
+
+    // Redirect the projectile.
+    return bullet.Deflect(gameObject);
+    }
+
 
 
     private void SetSpriteColor(Color c)

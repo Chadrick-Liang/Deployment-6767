@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df4fe766ac1c5224795184d3fca5b1a0, type: 3}
+  m_Name: Wrench
+  m_EditorClassIdentifier: Assembly-CSharp::MeleeWeaponData
+  weaponName: Wrench
+  weaponSprite: {fileID: 0}
+  attackSound: {fileID: 8300000, guid: 0c7c8732466ef11489d283a89be6f5fa, type: 3}
+  attackVolume: 1
+  damage: 2
+  attackRate: 2
+  normalAttackRange: 2
+  finisherAttackRange: 3
+  hitRadius: 0.5
+  enemyLayers:
+    serializedVersion: 2
+    m_Bits: 512

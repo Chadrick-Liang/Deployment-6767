@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: NailGun
   m_EditorClassIdentifier: Assembly-CSharp::RangedWeaponData
   weaponName: Nail Gun
-  weaponSprite: {fileID: -2711138677610919738, guid: 2d2a0224571ebe641ac6811cbb7c61e4, type: 3}
+  weaponSprite: {fileID: 0}
   attackSound: {fileID: 8300000, guid: 0c7c8732466ef11489d283a89be6f5fa, type: 3}
   attackVolume: 1
   damage: 2

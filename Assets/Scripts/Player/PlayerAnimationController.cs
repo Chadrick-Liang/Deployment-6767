@@ -14,6 +14,12 @@ public sealed class PlayerAnimationController : MonoBehaviour
     private static readonly int HitParameter = Animator.StringToHash("Hit");
     private static readonly int DieParameter = Animator.StringToHash("Die");
 
+    private static readonly int MeleeParameter =
+    Animator.StringToHash("Melee");
+
+    private static readonly int FullSpinParameter =
+    Animator.StringToHash("FullSpin");
+
     [Header("References")]
     [SerializeField] private Animator animator;
     [SerializeField] private Rigidbody2D body;
@@ -61,6 +67,16 @@ public sealed class PlayerAnimationController : MonoBehaviour
     {
         if (!isDead)
             SetTriggerIfAvailable(HitParameter);
+    }
+
+    public void PlayMelee()
+    {
+        SetTriggerIfAvailable(MeleeParameter);
+    }
+
+    public void PlayFullSpin()
+    {
+    SetTriggerIfAvailable(FullSpinParameter);
     }
 
     public void PlayDeath()

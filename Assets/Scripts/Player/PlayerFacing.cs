@@ -8,6 +8,9 @@ public class PlayerFacing : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     private Camera mainCamera;
 
+    public bool IsFacingLeft =>
+    spriteRenderer != null && spriteRenderer.flipX;
+
     void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
