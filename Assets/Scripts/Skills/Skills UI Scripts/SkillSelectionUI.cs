@@ -14,6 +14,7 @@ public class SkillSelectionUI : MonoBehaviour
     [Header("UI References")]
     [SerializeField] private GameObject skillSelectionPanel;
     [SerializeField] private SkillChoiceButton[] skillButtons;
+    [SerializeField] private Animator levelUpAnimator;
 
     [Header("Available Skills")]
     [SerializeField] private List<SkillData> availableSkills = new();
@@ -157,11 +158,24 @@ public class SkillSelectionUI : MonoBehaviour
 
         // Completely pause the game
         Time.timeScale = 0f;
-
+        
         transitioning = false;
-        selectionOpen = true;
         slowdownRoutine = null;
-
+        
+        if (levelUpAnimator != null)
+        {
+            levelUpAnimator.gameObject.SetActive(true);
+            
+            levelUpAnimator.updateMode = AnimatorUpdateMode.UnscaledTime;
+            levelUpAnimator.Play("LevelUp_Animation", 0, 0f);
+            
+            yield return new WaitForSecondsRealtime(0.65f);
+            
+            levelUpAnimator.gameObject.SetActive(false);
+        }
+        
+        selectionOpen = true;
+        
         ShowNextSelection();
     }
 

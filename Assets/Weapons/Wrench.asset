@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeaponData
   weaponName: Wrench
   weaponSprite: {fileID: 0}
-  attackSound: {fileID: 8300000, guid: 0c7c8732466ef11489d283a89be6f5fa, type: 3}
+  attackSound: {fileID: 8300000, guid: dd062062ef92c419c9100fb90ec00068, type: 3}
   attackVolume: 1
   damage: 2
   attackRate: 2
