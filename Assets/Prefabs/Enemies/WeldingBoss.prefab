@@ -320,7 +320,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossController
   maxHealth: 100
   moveSpeed: 1.5
-  damage: 5
+  damage: 3
   xpReward: 10
   flashColor: {r: 1, g: 0, b: 0, a: 1}
   flashDuration: 0.16
