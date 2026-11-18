@@ -18,7 +18,7 @@ MonoBehaviour:
   attackVolume: 1
   damage: 2
   attackRate: 2
-  normalAttackRange: 2
+  normalAttackRange: 1
   finisherAttackRange: 3
   hitRadius: 0.5
   enemyLayers:

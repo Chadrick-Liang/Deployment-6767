@@ -18,6 +18,8 @@ public class MeleeAnimationRelay : MonoBehaviour
     // Called by an Animation Event at the moment the wrench hits.
     public void MeleeHit()
     {
+        Debug.Log("[Melee Relay] MeleeHit event fired!");
+
         if (weaponShoot != null)
             weaponShoot.ApplyMeleeDamage();
     }
@@ -25,6 +27,7 @@ public class MeleeAnimationRelay : MonoBehaviour
     // Called by an Animation Event at the end of the swing.
     public void MeleeFinished()
     {
+        Debug.Log("[Melee Relay] MeleeFinished event fired!");
         if (weaponShoot != null)
             weaponShoot.FinishMeleeAttack();
     }

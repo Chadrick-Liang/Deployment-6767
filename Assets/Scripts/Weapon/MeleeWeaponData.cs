@@ -74,4 +74,43 @@ public class MeleeWeaponData : WeaponData
             }
         }
     }
+
+    // for full spin attack
+    public void AttackInCircle(
+    GameObject owner,
+    Transform attackOrigin,
+    float radius,
+    int damageAmount
+)
+{
+    if (owner == null || attackOrigin == null)
+        return;
+
+    Collider2D[] hits = Physics2D.OverlapCircleAll(
+        attackOrigin.position,
+        radius,
+        enemyLayers
+    );
+
+    HashSet<IDamageable> damaged = new HashSet<IDamageable>();
+
+    foreach (Collider2D hit in hits)
+    {
+        if (hit.transform.root == owner.transform.root)
+            continue;
+
+        MonoBehaviour[] components =
+            hit.GetComponentsInParent<MonoBehaviour>();
+
+        foreach (MonoBehaviour component in components)
+        {
+            if (component is IDamageable target &&
+                damaged.Add(target))
+            {
+                target.TakeDamage(damageAmount);
+                break;
+            }
+        }
+    }
+}
 }

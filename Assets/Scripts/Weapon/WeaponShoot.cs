@@ -242,21 +242,12 @@ public class WeaponShoot : MonoBehaviour
     }
 
     // Called by MeleeAnimationRelay at the impact frame.
-    public void ApplyMeleeDamage()
-    {
+    // Called by MeleeAnimationRelay at the impact frame.
+public void ApplyMeleeDamage()
+{
     if (!isMeleeAttacking ||
         !(currentWeapon is MeleeWeaponData meleeWeapon))
         return;
-
-    if (playerFacing == null)
-    {
-        Debug.LogWarning("[WeaponShoot] PlayerFacing reference not found.");
-        return;
-    }
-
-    Vector2 direction = playerFacing.IsFacingLeft
-        ? Vector2.left
-        : Vector2.right;
 
     Transform playerRoot = transform.root;
 
@@ -268,36 +259,45 @@ public class WeaponShoot : MonoBehaviour
 
     if (isFullSpin)
     {
-        // Calculate the increased damage.
         int fullSpinDamage = Mathf.RoundToInt(
             meleeWeapon.damage *
             skillManager.FullSpinDamageMultiplier
         );
 
         Debug.Log(
-            $"[Full Spin] Damage: {fullSpinDamage}, " +
-            $"Range: {meleeWeapon.finisherAttackRange}"
+            $"[Full Spin] 360 attack! Damage: {fullSpinDamage}, " +
+            $"Radius: {meleeWeapon.finisherAttackRange}"
         );
 
-        // Apply extended range and increased damage.
-        meleeWeapon.AttackWithRange(
+        meleeWeapon.AttackInCircle(
             playerRoot.gameObject,
             playerRoot,
-            direction,
             meleeWeapon.finisherAttackRange,
             fullSpinDamage
         );
+
+        return;
     }
-    else
+
+    // Normal first and second Wrench swings.
+    if (playerFacing == null)
     {
-        // Normal Wrench attack.
-        currentWeapon.Attack(
-            playerRoot.gameObject,
-            playerRoot,
-            direction
+        Debug.LogWarning(
+            "[WeaponShoot] PlayerFacing reference not found."
         );
+        return;
     }
-    }
+
+    Vector2 direction = playerFacing.IsFacingLeft
+        ? Vector2.left
+        : Vector2.right;
+
+    currentWeapon.Attack(
+        playerRoot.gameObject,
+        playerRoot,
+        direction
+    );
+}
 
 
     // Called by MeleeAnimationRelay at the end of the swing.
