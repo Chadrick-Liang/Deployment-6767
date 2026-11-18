@@ -1,0 +1,533 @@
+fileFormatVersion: 2
+guid: 327f0f121f88b40e8a3acd6f92ed19b5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8737940251351103753
+    second: Player_Wrench_360_Skill_0
+  - first:
+      213: -7768016794054511903
+    second: Player_Wrench_360_Skill_1
+  - first:
+      213: 5244094794369269767
+    second: Player_Wrench_360_Skill_2
+  - first:
+      213: -1681206943805905110
+    second: Player_Wrench_360_Skill_3
+  - first:
+      213: -4447737469536418303
+    second: Player_Wrench_360_Skill_4
+  - first:
+      213: 4333780952632277132
+    second: Player_Wrench_360_Skill_5
+  - first:
+      213: 544491513464317143
+    second: Player_Wrench_360_Skill_6
+  - first:
+      213: 8617388995563418682
+    second: Player_Wrench_360_Skill_7
+  - first:
+      213: 1259005193881985514
+    second: Player_Wrench_360_Skill_8
+  - first:
+      213: -572967677863162677
+    second: Player_Wrench_360_Skill_9
+  - first:
+      213: -2147945784259212072
+    second: Player_Wrench_360_Skill_10
+  - first:
+      213: 7562630249440447464
+    second: Player_Wrench_360_Skill_11
+  - first:
+      213: 4243336585560725002
+    second: Player_Wrench_360_Skill_12
+  - first:
+      213: 130311820226915054
+    second: Player_Wrench_360_Skill_13
+  - first:
+      213: 4292551628592594968
+    second: Player_Wrench_360_Skill_14
+  - first:
+      213: 8654905968749614754
+    second: Player_Wrench_360_Skill_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 48
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Player_Wrench_360_Skill_0
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 19
+        width: 56
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 909be5eec56634970800000000000000
+      internalID: 8737940251351103753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Wrench_360_Skill_1
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 26
+        width: 68
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e2bc1de1e5723490800000000000000
+      internalID: -7768016794054511903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Wrench_360_Skill_2
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 24
+        width: 78
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7000bda5e64c6c840800000000000000
+      internalID: 5244094794369269767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Wrench_360_Skill_3
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 22
+        width: 70
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a27678821372ba8e0800000000000000
+      internalID: -1681206943805905110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Wrench_360_Skill_4
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 27
+        width: 73
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 106461a26567642c0800000000000000
+      internalID: -4447737469536418303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Wrench_360_Skill_5
+      rect:
+        serializedVersion: 2
+        x: 712
+        y: 26
+        width: 72
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c883008a0dea42c30800000000000000
+      internalID: 4333780952632277132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Wrench_360_Skill_6
+      rect:
+        serializedVersion: 2
+        x: 831
+        y: 25
+        width: 87
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d4614b852c6e8700800000000000000
+      internalID: 544491513464317143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Wrench_360_Skill_7
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 23
+        width: 77
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a34fae372ad179770800000000000000
+      internalID: 8617388995563418682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Wrench_360_Skill_8
+      rect:
+        serializedVersion: 2
+        x: 1095
+        y: 22
+        width: 90
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae125b7ad82e87110800000000000000
+      internalID: 1259005193881985514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Wrench_360_Skill_9
+      rect:
+        serializedVersion: 2
+        x: 1225
+        y: 21
+        width: 93
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcc8f25cee86c08f0800000000000000
+      internalID: -572967677863162677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Wrench_360_Skill_10
+      rect:
+        serializedVersion: 2
+        x: 1359
+        y: 20
+        width: 93
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dc8e6480b6f032e0800000000000000
+      internalID: -2147945784259212072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Wrench_360_Skill_11
+      rect:
+        serializedVersion: 2
+        x: 1494
+        y: 18
+        width: 94
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8eb8581b42cd3f860800000000000000
+      internalID: 7562630249440447464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Wrench_360_Skill_12
+      rect:
+        serializedVersion: 2
+        x: 1623
+        y: 17
+        width: 104
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0614c4742c53ea30800000000000000
+      internalID: 4243336585560725002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Wrench_360_Skill_13
+      rect:
+        serializedVersion: 2
+        x: 1753
+        y: 16
+        width: 112
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eeae8aaf8e5fec100800000000000000
+      internalID: 130311820226915054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Wrench_360_Skill_14
+      rect:
+        serializedVersion: 2
+        x: 1882
+        y: 15
+        width: 122
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 810494a96f4329b30800000000000000
+      internalID: 4292551628592594968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Player_Wrench_360_Skill_15
+      rect:
+        serializedVersion: 2
+        x: 2014
+        y: 14
+        width: 126
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a69ab77f176c1870800000000000000
+      internalID: 8654905968749614754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Player_Wrench_360_Skill_0: 8737940251351103753
+      Player_Wrench_360_Skill_1: -7768016794054511903
+      Player_Wrench_360_Skill_10: -2147945784259212072
+      Player_Wrench_360_Skill_11: 7562630249440447464
+      Player_Wrench_360_Skill_12: 4243336585560725002
+      Player_Wrench_360_Skill_13: 130311820226915054
+      Player_Wrench_360_Skill_14: 4292551628592594968
+      Player_Wrench_360_Skill_15: 8654905968749614754
+      Player_Wrench_360_Skill_2: 5244094794369269767
+      Player_Wrench_360_Skill_3: -1681206943805905110
+      Player_Wrench_360_Skill_4: -4447737469536418303
+      Player_Wrench_360_Skill_5: 4333780952632277132
+      Player_Wrench_360_Skill_6: 544491513464317143
+      Player_Wrench_360_Skill_7: 8617388995563418682
+      Player_Wrench_360_Skill_8: 1259005193881985514
+      Player_Wrench_360_Skill_9: -572967677863162677
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

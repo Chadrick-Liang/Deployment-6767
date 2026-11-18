@@ -11,10 +11,11 @@ public enum BossPhase { One, Two }
 ///
 /// The attacks themselves live in separate scripts (DashAttack, AreaAttack, LeapAttack, HomingAttack...)
 /// that inherit from BossAttack and sit on this same GameObject. Add/remove/disable them freely.
+///
+/// Health, damage flash, tint, XP and the OnHealthChanged / OnDied events come from MobBase.
+/// The base "Move Speed" is the walking speed between attacks.
 /// </summary>
-[RequireComponent(typeof(Rigidbody2D))]
-[RequireComponent(typeof(BossHealth))]
-public class BossController : MonoBehaviour
+public class BossController : MobBase
 {
     [Header("References")]
     [SerializeField] private SpriteRenderer spriteRenderer;
@@ -33,7 +34,6 @@ public class BossController : MonoBehaviour
     [SerializeField] private float startDelay = 1.5f;
     [Tooltip("How long the boss walks around between attacks.")]
     [SerializeField] private float idleTime = 1.2f;
-    [SerializeField] private float idleMoveSpeed = 1.5f;
     [Tooltip("The boss stops walking toward the player once it is this close.")]
     [SerializeField] private float idleMinDistance = 3f;
 
@@ -55,12 +55,11 @@ public class BossController : MonoBehaviour
 
     // ---------------------------------------------------------------- public API used by attacks
 
-    public Rigidbody2D Body => body;
-    public BossHealth Health => health;
+    public Rigidbody2D Body => rb;
     public Transform Player => player;
     public LayerMask DamageLayers => damageLayers;
     public BossPhase Phase => phase;
-    public Vector2 Position => body.position;
+    public Vector2 Position => rb.position;
 
     /// <summary>Player position; remembers the last known position if the player object disappears.</summary>
     public Vector2 PlayerPosition
@@ -74,9 +73,6 @@ public class BossController : MonoBehaviour
 
     // ---------------------------------------------------------------- private state
 
-    private Rigidbody2D body;
-    private BossHealth health;
-    private Transform player;
     private Vector2 lastPlayerPos;
     private BossPhase phase = BossPhase.One;
     private bool pendingPhaseTwo;
@@ -89,16 +85,25 @@ public class BossController : MonoBehaviour
 
     // ---------------------------------------------------------------- setup
 
-    void Awake()
+    private void Reset()
     {
-        body = GetComponent<Rigidbody2D>();
-        health = GetComponent<BossHealth>();
+        // Boss-flavoured defaults when the component is first added.
+        maxHealth = 100;
+        xpReward = 10;
+        flashCount = 1;
+        flashDuration = 0.16f;
+    }
+
+    protected override void Awake()
+    {
+        // Resolved before base.Awake() so the damage flash uses this renderer.
+        if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+
+        base.Awake();
 
         // Kinematic: we move the boss ourselves (velocity / position), physics never pushes it around.
-        body.bodyType = RigidbodyType2D.Kinematic;
-        body.gravityScale = 0f;
-
-        if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        rb.bodyType = RigidbodyType2D.Kinematic;
+        rb.gravityScale = 0f;
 
         // Remember which animator parameters exist so we never fire a trigger that isn't there.
         if (animator != null && animator.runtimeAnimatorController != null)
@@ -112,19 +117,20 @@ public class BossController : MonoBehaviour
         deathFeedback.Initialize();
     }
 
-    void Start()
+    protected override void Start()
     {
-        health.OnHealthChanged.AddListener(HandleHealthChanged);
-        health.OnDied.AddListener(HandleDied);
+        base.Start();
         StartCoroutine(BossLoop());
     }
 
-    void OnDestroy()
+    // Only flash the main sprite (not attack effects parented under the boss).
+    protected override SpriteRenderer[] GetFlashRenderers()
     {
-        if (health == null) return;
-        health.OnHealthChanged.RemoveListener(HandleHealthChanged);
-        health.OnDied.RemoveListener(HandleDied);
+        return spriteRenderer != null ? new[] { spriteRenderer } : new SpriteRenderer[0];
     }
+
+    // The boss is driven by the BossLoop coroutine instead of MobBase's per-FixedUpdate AI.
+    protected override void HandleAI() { }
 
     // ---------------------------------------------------------------- main loop
     private IEnumerator BossLoop()
@@ -141,7 +147,7 @@ public class BossController : MonoBehaviour
 
         BossAttack last = null;
 
-        while (!health.IsDead)
+        while (!isDead)
         {
             // Phase change happens between attacks, never in the middle of one.
             if (phase == BossPhase.One && pendingPhaseTwo)
@@ -192,11 +198,11 @@ public class BossController : MonoBehaviour
         float t = 0f;
         while (t < duration)
         {
-            Vector2 toPlayer = PlayerPosition - body.position;
+            Vector2 toPlayer = PlayerPosition - rb.position;
             FaceX(toPlayer.x);
 
             SetVelocity(toPlayer.magnitude > idleMinDistance
-                ? toPlayer.normalized * idleMoveSpeed
+                ? toPlayer.normalized * moveSpeed
                 : Vector2.zero);
 
             t += Time.deltaTime;
@@ -208,34 +214,37 @@ public class BossController : MonoBehaviour
     // ---------------------------------------------------------------- phases
 
     // Flags phase 2 as soon as health drops under the threshold.
-    private void HandleHealthChanged(int current, int max)
+    public override void TakeDamage(int amount)
     {
-        if (phase == BossPhase.One && (float)current / max <= phaseTwoHealthPercent)
+        base.TakeDamage(amount);
+
+        if (!isDead && phase == BossPhase.One && (float)currentHealth / maxHealth <= phaseTwoHealthPercent)
             pendingPhaseTwo = true;
     }
 
     private IEnumerator PhaseTransition()
     {
         Stop();
-        health.Invulnerable = true;
-        phaseTransitionFeedback.Play(this, body.position, transform);
+        Invulnerable = true;
+        phaseTransitionFeedback.Play(this, rb.position, transform);
 
         // No effect assigned? Show a simple expanding flash so there's still visible feedback.
         if (phaseTransitionFeedback.effect == null)
-            Telegraph.Burst(body.position, fallbackShockwaveRadius, fallbackShockwaveColor, phaseTransitionTime);
+            Telegraph.Burst(rb.position, fallbackShockwaveRadius, fallbackShockwaveColor, phaseTransitionTime);
 
         yield return new WaitForSeconds(phaseTransitionTime);
 
         phaseTransitionFeedback.Stop();
         phase = BossPhase.Two;
         pendingPhaseTwo = false;
-        health.Invulnerable = false;
+        Invulnerable = false;
         onPhaseTwoStart.Invoke();
     }
 
     // ---------------------------------------------------------------- death
 
-    private void HandleDied()
+    // Called by MobBase.Die() after XP is awarded and OnDied fires.
+    protected override void OnDeath()
     {
         StopAllCoroutines();   // stops the boss loop and any running attack coroutine
         Stop();
@@ -245,7 +254,7 @@ public class BossController : MonoBehaviour
         currentAttack = null;
 
         SetBodyColliders(false);
-        deathFeedback.Play(this, body.position, transform);
+        deathFeedback.Play(this, rb.position, transform);
 
         Destroy(gameObject, deathDestroyDelay);
     }
@@ -255,7 +264,7 @@ public class BossController : MonoBehaviour
     /// <summary>Sets the boss' velocity (units per second).</summary>
     public void SetVelocity(Vector2 velocity)
     {
-        body.linearVelocity = velocity;
+        rb.linearVelocity = velocity;
         if (animator != null && animParams.Contains("Speed"))
             animator.SetFloat("Speed", velocity.magnitude);
     }
@@ -269,7 +278,7 @@ public class BossController : MonoBehaviour
     /// <summary>Instantly moves the boss.</summary>
     public void Teleport(Vector2 position)
     {
-        body.position = position;
+        rb.position = position;
     }
 
     /// <summary>Enables/disables the boss' colliders (e.g. while airborne during the leap).</summary>
@@ -281,17 +290,21 @@ public class BossController : MonoBehaviour
 
     // ---------------------------------------------------------------- visual helpers (used by attacks)
 
+    /// <summary>True when the boss is looking right (last direction passed to FaceX).</summary>
+    public bool FacingRight { get; private set; } = true;
+
     /// <summary>Flips the sprite to look toward a horizontal direction (dx &lt; 0 = left).</summary>
     public void FaceX(float dx)
     {
-        if (spriteRenderer == null || Mathf.Abs(dx) < 0.05f) return;
-        bool right = dx > 0f;
-        spriteRenderer.flipX = spriteFacesRight ? !right : right;
+        if (Mathf.Abs(dx) < 0.05f) return;
+        FacingRight = dx > 0f;
+        if (spriteRenderer != null)
+            spriteRenderer.flipX = spriteFacesRight ? !FacingRight : FacingRight;
     }
 
     public void FacePlayer()
     {
-        FaceX(PlayerPosition.x - body.position.x);
+        FaceX(PlayerPosition.x - rb.position.x);
     }
 
     /// <summary>Fires an Animator trigger if an Animator exists and has that trigger. Empty names are ignored.</summary>
@@ -300,7 +313,4 @@ public class BossController : MonoBehaviour
         if (animator == null || string.IsNullOrEmpty(trigger)) return;
         if (animParams.Contains(trigger)) animator.SetTrigger(trigger);
     }
-
-    public void SetTint(Color tint) { health.SetTint(tint); }
-    public void ClearTint() { health.ClearTint(); }
 }

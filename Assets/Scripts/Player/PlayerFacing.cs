@@ -9,6 +9,9 @@ public class PlayerFacing : MonoBehaviour
     private Camera mainCamera;
     public AudioSource footstepAudio;
 
+    public bool IsFacingLeft =>
+    spriteRenderer != null && spriteRenderer.flipX;
+
     void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();

@@ -67,7 +67,7 @@ public class LeapAttack : BossAttack
 
         // ---- 2. Jump up and out of view. While airborne the boss can't be hit. ----
         jumpFeedback.Play(Boss, Boss.Position, Boss.transform);
-        Boss.Health.Invulnerable = true;
+        Boss.Invulnerable = true;
         Boss.SetBodyColliders(false);
 
         Vector2 skyPos = Boss.Position + Vector2.up * leapHeight;
@@ -98,7 +98,7 @@ public class LeapAttack : BossAttack
         // ---- 5. Landing: become hittable again, effect, damage ----
         CloseTelegraph();
         Boss.SetBodyColliders(true);
-        Boss.Health.Invulnerable = false;
+        Boss.Invulnerable = false;
 
         landFeedback.Play(Boss, landPos, null, true);
         if (landFeedback.effect == null)
@@ -129,7 +129,7 @@ public class LeapAttack : BossAttack
     {
         base.Cancel();
         // Undo the "airborne" state in case we were interrupted mid-jump.
-        Boss.Health.Invulnerable = false;
+        Boss.Invulnerable = false;
         Boss.SetBodyColliders(true);
         ForceStopFeedbacks(windupFeedback, jumpFeedback, landFeedback);
     }

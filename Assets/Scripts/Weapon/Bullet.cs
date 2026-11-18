@@ -115,6 +115,46 @@ public class Bullet : MonoBehaviour
             Quaternion.Euler(0f, 0f, angle);
     }
 
+    // for defleting bullets using the deflect skill
+    public bool Deflect(GameObject newOwner)
+    {
+    if (newOwner == null || owner == null)
+        return false;
+
+    // Remember the original enemy shooter.
+    Transform originalShooter = owner.transform;
+
+    // Find the direction from the bullet to its original shooter.
+    Vector2 direction =
+        ((Vector2)originalShooter.position - rb.position).normalized;
+
+    if (direction.sqrMagnitude < 0.0001f)
+        return false;
+
+    // Transfer ownership to the Player.
+    owner = newOwner;
+
+    // Redirect the projectile.
+    currentDirection = direction;
+    rb.linearVelocity = currentDirection * bulletSpeed;
+
+    // Reset ricochet tracking for now.
+    bouncesRemaining = 0;
+
+    // Rotate the projectile to face its new direction.
+    float angle = Mathf.Atan2(
+        direction.y,
+        direction.x
+    ) * Mathf.Rad2Deg;
+
+    transform.rotation = Quaternion.Euler(0f, 0f, angle);
+
+    Debug.Log($"[Deflect] Projectile redirected towards {originalShooter.name}");
+
+    return true;
+    }
+
+
     void OnTriggerEnter2D(Collider2D other)
     {
         // Ignore the shooter
@@ -130,14 +170,32 @@ public class Bullet : MonoBehaviour
         if (isWall)
             return;
 
-        // Check for damageable targets
-        MonoBehaviour[] components =
-            other.GetComponentsInParent<MonoBehaviour>();
+        
+// Check whether this is the Player.
+PlayerHealth playerHealth =
+    other.GetComponentInParent<PlayerHealth>();
+
+// Attempt projectile deflection before applying damage.
+if (playerHealth != null)
+{
+    if (playerHealth.TryDeflectProjectile(this))
+    {
+        Debug.Log("[Deflect] Player successfully deflected projectile!");
+        return;
+    }
+}
+
+// Check for damageable targets.
+MonoBehaviour[] components =
+    other.GetComponentsInParent<MonoBehaviour>();
+
 
         foreach (MonoBehaviour component in components)
         {
             if (component is IDamageable damageable)
             {
+                Debug.Log($"Bullet hit damageable: {component.name}");
+                
                 damageable.TakeDamage(damage);
                 Destroy(gameObject);
                 return;

@@ -9,6 +9,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float moveSpeed = 5f;
 
     [Header("Dash Settings")]
+    [SerializeField, Min(1)] private int baseDashCount = 1;
     [SerializeField] private float dashSpeed = 15f;
     [SerializeField] private float dashDuration = 0.15f;
     [SerializeField] private float chainWindow = 0.6f;
@@ -17,6 +18,7 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody2D rb;
     private PlayerSkillManager skillManager;
     private PlayerHealth playerHealth;
+    private WeaponShoot weaponShoot;
 
     private Vector2 movementInput;
     private Vector2 lastMoveDirection = Vector2.right;
@@ -30,6 +32,9 @@ public class PlayerMovement : MonoBehaviour
     private float chainEndTime;
     private float nextDashReadyTime;
 
+    // Base dash + additional dashes from skills
+    private int MaxDashes =>
+        baseDashCount + (skillManager != null ? skillManager.DashCount : 0);
 
     /// <summary>The normalized movement input read during the current frame.</summary>
     public Vector2 MovementInput => movementInput;
@@ -39,6 +44,8 @@ public class PlayerMovement : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         skillManager = GetComponent<PlayerSkillManager>();
         playerHealth = GetComponent<PlayerHealth>();
+
+        weaponShoot = GetComponentInChildren<WeaponShoot>();
 
         rb.freezeRotation = true;
         rb.gravityScale = 0f;
@@ -68,13 +75,7 @@ public class PlayerMovement : MonoBehaviour
             TryDash();
         }
 
-        // Handle disabling the skill during testing
-        if (skillManager != null &&
-            skillManager.DashCount == 0 &&
-            (isDashing || chainActive))
-        {
-            CancelDash();
-        }
+
     }
 
     private void ReadMovement()
@@ -104,18 +105,14 @@ public class PlayerMovement : MonoBehaviour
 
     private void TryDash()
     {
-        if (skillManager == null ||
-            skillManager.DashCount <= 0 ||
-            isDashing ||
-            Time.time < nextDashReadyTime)
+        if (isDashing || Time.time < nextDashReadyTime)
         {
             return;
         }
-
         if (playerHealth != null && playerHealth.IsDead)
             return;
 
-        int maxDashes = skillManager.DashCount;
+        int maxDashes = MaxDashes;
 
         if (!chainActive)
         {
@@ -151,8 +148,7 @@ public class PlayerMovement : MonoBehaviour
         if (playerHealth != null)
             playerHealth.SetInvulnerable(false);
 
-        if (skillManager == null ||
-            dashesUsed >= skillManager.DashCount)
+        if (dashesUsed >= MaxDashes)
         {
             EndChain();
         }
@@ -182,14 +178,24 @@ public class PlayerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
+        // Dash movement takes priority
         if (isDashing)
         {
             rb.linearVelocity = dashDirection * dashSpeed;
+            return;
         }
-        else
+
+        // Stop movement while firing a ranged weapon
+        if (weaponShoot != null &&
+            weaponShoot.IsRangedWeapon &&
+            weaponShoot.IsAttacking)
         {
-            rb.linearVelocity = movementInput * moveSpeed;
+            rb.linearVelocity = Vector2.zero;
+            return;
         }
+
+        // Normal WASD movement (including melee attacks)
+        rb.linearVelocity = movementInput * moveSpeed;
     }
 
     void OnDisable()
@@ -201,5 +207,5 @@ public class PlayerMovement : MonoBehaviour
     }
 
 
-    
+
 }

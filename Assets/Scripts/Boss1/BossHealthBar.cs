@@ -9,7 +9,7 @@ using UnityEngine.UI;
 /// </summary>
 public class BossHealthBar : MonoBehaviour
 {
-    [SerializeField] private BossHealth boss;
+    [SerializeField] private MobBase boss;
     [SerializeField] private Slider healthSlider;
     [SerializeField] private Slider delayedSlider;   // optional
     [SerializeField] private float delayedWait = 0.4f;

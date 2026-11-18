@@ -13,6 +13,8 @@ public class PlayerSkillManager : MonoBehaviour
     public int RicochetCount { get; private set; }
     public int DashCount { get; private set; }
     public float HealthBonus { get; private set; }
+    public float FullSpinDamageMultiplier { get; private set; }
+    public bool IsDeflectUnlocked { get; private set; }
 
     private void Awake()
 {
@@ -41,6 +43,15 @@ public class PlayerSkillManager : MonoBehaviour
         playerHealth.SetMaxHealthBonus(HealthBonus);
     }
 }
+    public void SetFullSpinDamageMultiplier(float multiplier)
+    {
+        FullSpinDamageMultiplier = Mathf.Max(0f, multiplier);
+    }
+
+    public void SetDeflectUnlocked(bool unlocked)
+    {
+        IsDeflectUnlocked = unlocked;
+    }
 
     public int GetSkillLevel(SkillData skill)
     {
