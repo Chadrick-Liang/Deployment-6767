@@ -1,0 +1,796 @@
+fileFormatVersion: 2
+guid: 4cb6f12ec81602047936595971985b66
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4575459602471405536
+    second: FX_HeatExplosion_0
+  - first:
+      213: 1902115947095274051
+    second: FX_HeatExplosion_1
+  - first:
+      213: -6069305003894978229
+    second: FX_HeatExplosion_2
+  - first:
+      213: -2674451072494660633
+    second: FX_HeatExplosion_3
+  - first:
+      213: 4556339006390065043
+    second: FX_HeatExplosion_4
+  - first:
+      213: -3915133815495887319
+    second: FX_HeatExplosion_5
+  - first:
+      213: -1355839529638899228
+    second: FX_HeatExplosion_6
+  - first:
+      213: -5224593003514155560
+    second: FX_HeatExplosion_7
+  - first:
+      213: -1615396209512450078
+    second: FX_HeatExplosion_8
+  - first:
+      213: 711729200977735994
+    second: FX_HeatExplosion_9
+  - first:
+      213: 8006579708617571864
+    second: FX_HeatExplosion_10
+  - first:
+      213: -1971117323594430175
+    second: FX_HeatExplosion_11
+  - first:
+      213: -3885011886314890223
+    second: FX_HeatExplosion_12
+  - first:
+      213: -3291778023162949632
+    second: FX_HeatExplosion_13
+  - first:
+      213: 7354853041053893238
+    second: FX_HeatExplosion_14
+  - first:
+      213: 1527203741492257314
+    second: FX_HeatExplosion_15
+  - first:
+      213: 2144829907662050898
+    second: FX_HeatExplosion_16
+  - first:
+      213: 2361922431321458479
+    second: FX_HeatExplosion_17
+  - first:
+      213: 8801744121359501973
+    second: FX_HeatExplosion_18
+  - first:
+      213: 6828562519086524967
+    second: FX_HeatExplosion_19
+  - first:
+      213: 7552763570081765606
+    second: FX_HeatExplosion_20
+  - first:
+      213: 110410255729762813
+    second: FX_HeatExplosion_21
+  - first:
+      213: 1713140661272865673
+    second: FX_HeatExplosion_22
+  - first:
+      213: -9017340008651901810
+    second: FX_HeatExplosion_23
+  - first:
+      213: -7633052506028014904
+    second: FX_HeatExplosion_24
+  - first:
+      213: 387009099677015059
+    second: FX_HeatExplosion_25
+  - first:
+      213: -4589808196162008773
+    second: FX_HeatExplosion_26
+  - first:
+      213: 1294911023669567047
+    second: FX_HeatExplosion_27
+  - first:
+      213: 9156147629523823635
+    second: FX_HeatExplosion_28
+  - first:
+      213: 3396772810849883966
+    second: FX_HeatExplosion_29
+  - first:
+      213: -1689000063883683517
+    second: FX_HeatExplosion_30
+  - first:
+      213: 1413874759305897808
+    second: FX_HeatExplosion_31
+  - first:
+      213: 4936759962651048503
+    second: FX_HeatExplosion_32
+  - first:
+      213: 5413518265621681126
+    second: FX_HeatExplosion_33
+  - first:
+      213: -7403755224261316973
+    second: FX_HeatExplosion_34
+  - first:
+      213: -2177844343256275534
+    second: FX_HeatExplosion_35
+  - first:
+      213: 6929151959147073908
+    second: FX_HeatExplosion_36
+  - first:
+      213: 4675412608613915198
+    second: FX_HeatExplosion_37
+  - first:
+      213: -4399171486266133917
+    second: FX_HeatExplosion_38
+  - first:
+      213: -6943686296616248694
+    second: FX_HeatExplosion_39
+  - first:
+      213: 3683426559573259520
+    second: FX_HeatExplosion_40
+  - first:
+      213: 359620108918550521
+    second: FX_HeatExplosion_41
+  - first:
+      213: -5661355211888181002
+    second: FX_HeatExplosion_42
+  - first:
+      213: 5277193243228681738
+    second: FX_HeatExplosion_43
+  - first:
+      213: 3427140144829753898
+    second: FX_HeatExplosion_44
+  - first:
+      213: -1319636035926057590
+    second: FX_HeatExplosion_45
+  - first:
+      213: 7992491089394938195
+    second: FX_HeatExplosion_46
+  - first:
+      213: 2834954986238696557
+    second: FX_HeatExplosion_47
+  - first:
+      213: -3506364092625470753
+    second: FX_HeatExplosion_48
+  - first:
+      213: -2248983285828974030
+    second: FX_HeatExplosion_49
+  - first:
+      213: 5186637954313657006
+    second: FX_HeatExplosion_50
+  - first:
+      213: -5741075245598463174
+    second: FX_HeatExplosion_51
+  - first:
+      213: 438536822442830796
+    second: FX_HeatExplosion_52
+  - first:
+      213: 8500774261018620391
+    second: FX_HeatExplosion_53
+  - first:
+      213: -2969239725111466832
+    second: FX_HeatExplosion_54
+  - first:
+      213: 2990695139471496224
+    second: FX_HeatExplosion_55
+  - first:
+      213: 4544035373499786531
+    second: FX_HeatExplosion_56
+  - first:
+      213: 5314121055416876955
+    second: FX_HeatExplosion_57
+  - first:
+      213: 7205992397271442389
+    second: FX_HeatExplosion_58
+  - first:
+      213: -8834128871142986965
+    second: FX_HeatExplosion_59
+  - first:
+      213: -7065938215652929001
+    second: FX_HeatExplosion_60
+  - first:
+      213: 4401070977121280498
+    second: FX_HeatExplosion_61
+  - first:
+      213: 3727884206788565916
+    second: FX_HeatExplosion_62
+  - first:
+      213: 230917310707355921
+    second: FX_HeatExplosion_63
+  - first:
+      213: -647743717043847203
+    second: FX_HeatExplosion_64
+  - first:
+      213: 4395104316571605431
+    second: FX_HeatExplosion_65
+  - first:
+      213: 4534549664834664678
+    second: FX_HeatExplosion_66
+  - first:
+      213: 2714799250406797574
+    second: FX_HeatExplosion_67
+  - first:
+      213: -7578136617631743291
+    second: FX_HeatExplosion_68
+  - first:
+      213: 1459111086676380919
+    second: FX_HeatExplosion_69
+  - first:
+      213: -5301218109859411116
+    second: FX_HeatExplosion_70
+  - first:
+      213: 6843433141705033595
+    second: FX_HeatExplosion_71
+  - first:
+      213: 2163817089401962558
+    second: FX_HeatExplosion_72
+  - first:
+      213: -2409199400714615764
+    second: FX_HeatExplosion_73
+  - first:
+      213: 9163900643521536343
+    second: FX_HeatExplosion_74
+  - first:
+      213: -4032502119898429715
+    second: FX_HeatExplosion_75
+  - first:
+      213: -6156702501937996208
+    second: FX_HeatExplosion_76
+  - first:
+      213: -1555528032787485056
+    second: FX_HeatExplosion_77
+  - first:
+      213: -2776792005371857063
+    second: FX_HeatExplosion_78
+  - first:
+      213: -3580401561642835872
+    second: FX_HeatExplosion_79
+  - first:
+      213: 7780316659396652897
+    second: FX_HeatExplosion_80
+  - first:
+      213: 3213929716961497543
+    second: FX_HeatExplosion_81
+  - first:
+      213: -5025428274236290330
+    second: FX_HeatExplosion_82
+  - first:
+      213: 878708599409955989
+    second: FX_HeatExplosion_83
+  - first:
+      213: -5413178460037129894
+    second: FX_HeatExplosion_84
+  - first:
+      213: 8420904398110099060
+    second: FX_HeatExplosion_85
+  - first:
+      213: -2190654562886188807
+    second: FX_HeatExplosion_86
+  - first:
+      213: 2465361665269424823
+    second: FX_HeatExplosion_87
+  - first:
+      213: -1005795687320162462
+    second: FX_HeatExplosion_88
+  - first:
+      213: -5770238553967187687
+    second: FX_HeatExplosion_89
+  - first:
+      213: 7111398016526883205
+    second: FX_HeatExplosion_90
+  - first:
+      213: -1009637505516204381
+    second: FX_HeatExplosion_91
+  - first:
+      213: 2292826053129509588
+    second: FX_HeatExplosion_92
+  - first:
+      213: 146113908911347264
+    second: FX_HeatExplosion_93
+  - first:
+      213: 7706678183240999143
+    second: FX_HeatExplosion_94
+  - first:
+      213: 3103937296078256787
+    second: FX_HeatExplosion_95
+  - first:
+      213: 4926660585196759432
+    second: FX_HeatExplosion_96
+  - first:
+      213: -2290055472300406202
+    second: FX_HeatExplosion_97
+  - first:
+      213: 3777107150524983015
+    second: FX_HeatExplosion_98
+  - first:
+      213: -6102573331607650555
+    second: FX_HeatExplosion_99
+  - first:
+      213: -6218186299029955740
+    second: FX_HeatExplosion_100
+  - first:
+      213: 8566862263742990944
+    second: FX_HeatExplosion_101
+  - first:
+      213: 2496187807431969407
+    second: FX_HeatExplosion_102
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 40
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FX_HeatExplosion_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 806
+        width: 256
+        height: 218
+      alignment: 9
+      pivot: {x: 0.5179845, y: 0.012319862}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 028ba8ebbb3b080c0800000000000000
+      internalID: -4575459602471405536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_HeatExplosion_1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 805
+        width: 256
+        height: 219
+      alignment: 9
+      pivot: {x: 0.5119897, y: 0.014015512}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3423834406ca56a10800000000000000
+      internalID: 1902115947095274051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_HeatExplosion_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 801
+        width: 256
+        height: 223
+      alignment: 9
+      pivot: {x: 0.4901924, y: 0.05692637}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b49c659614f75cba0800000000000000
+      internalID: -6069305003894978229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_HeatExplosion_3
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 801
+        width: 256
+        height: 223
+      alignment: 9
+      pivot: {x: 0.4967904, y: 0.06515599}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e31bce5be072ead0800000000000000
+      internalID: -2674451072494660633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_HeatExplosion_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 541
+        width: 256
+        height: 227
+      alignment: 9
+      pivot: {x: 0.50659794, y: 0.083310835}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 397d2209f2e5b3f30800000000000000
+      internalID: 4556339006390065043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_HeatExplosion_5
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 541
+        width: 256
+        height: 227
+      alignment: 9
+      pivot: {x: 0.50659776, y: 0.080334365}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9267f3fb986aaa9c0800000000000000
+      internalID: -3915133815495887319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_HeatExplosion_6
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 542
+        width: 256
+        height: 226
+      alignment: 9
+      pivot: {x: 0.5039587, y: 0.078477435}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e1d07f91271f2de0800000000000000
+      internalID: -1355839529638899228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_HeatExplosion_7
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 541
+        width: 256
+        height: 227
+      alignment: 9
+      pivot: {x: 0.4762473, y: 0.09968089}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dd2c8928548e77b0800000000000000
+      internalID: -5224593003514155560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_HeatExplosion_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 281
+        width: 256
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5013196, y: 0.09783843}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e77f78c4b5f499e0800000000000000
+      internalID: -1615396209512450078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_HeatExplosion_9
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 279
+        width: 256
+        height: 233
+      alignment: 9
+      pivot: {x: 0.49868023, y: 0.10708985}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a31fc88ffe190e900800000000000000
+      internalID: 711729200977735994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_HeatExplosion_10
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 281
+        width: 256
+        height: 231
+      alignment: 9
+      pivot: {x: 0.5039587, y: 0.10661283}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81e300603d51d1f60800000000000000
+      internalID: 8006579708617571864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_HeatExplosion_11
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 292
+        width: 256
+        height: 220
+      alignment: 9
+      pivot: {x: 0.4973607, y: 0.056232937}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1290984dc3f25a4e0800000000000000
+      internalID: -1971117323594430175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_HeatExplosion_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 46
+        width: 256
+        height: 210
+      alignment: 9
+      pivot: {x: 0.51924306, y: 0.04960271}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11cd708e54aa51ac0800000000000000
+      internalID: -3885011886314890223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_HeatExplosion_13
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 48
+        width: 256
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5019243, y: 0.06421887}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0005fe914514152d0800000000000000
+      internalID: -3291778023162949632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_HeatExplosion_14
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 44
+        width: 256
+        height: 212
+      alignment: 9
+      pivot: {x: 0.50384855, y: 0.067793705}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67208378fdfa11660800000000000000
+      internalID: 7354853041053893238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_HeatExplosion_15
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 45
+        width: 256
+        height: 211
+      alignment: 9
+      pivot: {x: 0.5019243, y: 0.070414826}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2222b4f16b7b13510800000000000000
+      internalID: 1527203741492257314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b4032e41205352f49b6286e1abeed1ed
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":256.0,"y":256.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      FX_HeatExplosion_0: -4575459602471405536
+      FX_HeatExplosion_1: 1902115947095274051
+      FX_HeatExplosion_10: 8006579708617571864
+      FX_HeatExplosion_11: -1971117323594430175
+      FX_HeatExplosion_12: -3885011886314890223
+      FX_HeatExplosion_13: -3291778023162949632
+      FX_HeatExplosion_14: 7354853041053893238
+      FX_HeatExplosion_15: 1527203741492257314
+      FX_HeatExplosion_2: -6069305003894978229
+      FX_HeatExplosion_3: -2674451072494660633
+      FX_HeatExplosion_4: 4556339006390065043
+      FX_HeatExplosion_5: -3915133815495887319
+      FX_HeatExplosion_6: -1355839529638899228
+      FX_HeatExplosion_7: -5224593003514155560
+      FX_HeatExplosion_8: -1615396209512450078
+      FX_HeatExplosion_9: 711729200977735994
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

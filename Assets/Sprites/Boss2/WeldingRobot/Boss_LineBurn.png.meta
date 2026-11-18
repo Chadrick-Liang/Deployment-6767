@@ -1,0 +1,598 @@
+fileFormatVersion: 2
+guid: 93f1795e9b601194e94c6c5b8a3553c2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5304161928579727064
+    second: Boss_LineBurn_0
+  - first:
+      213: -7820677901040294116
+    second: Boss_LineBurn_1
+  - first:
+      213: 8804080903580737746
+    second: Boss_LineBurn_2
+  - first:
+      213: 2700895848897062531
+    second: Boss_LineBurn_3
+  - first:
+      213: 1296121628413937952
+    second: Boss_LineBurn_4
+  - first:
+      213: -3699769731178518149
+    second: Boss_LineBurn_5
+  - first:
+      213: -5330055020742909286
+    second: Boss_LineBurn_6
+  - first:
+      213: 2113357439741311031
+    second: Boss_LineBurn_7
+  - first:
+      213: -1237117328431418553
+    second: Boss_LineBurn_8
+  - first:
+      213: 6302124981671195804
+    second: Boss_LineBurn_9
+  - first:
+      213: -6121768662611182669
+    second: Boss_LineBurn_10
+  - first:
+      213: 5524998164536823510
+    second: Boss_LineBurn_11
+  - first:
+      213: 3828856121246723834
+    second: Boss_LineBurn_12
+  - first:
+      213: 788565704553612778
+    second: Boss_LineBurn_13
+  - first:
+      213: -6254668936065676420
+    second: Boss_LineBurn_14
+  - first:
+      213: 4408380048262592472
+    second: Boss_LineBurn_15
+  - first:
+      213: 2586276279775485452
+    second: Boss_LineBurn_16
+  - first:
+      213: 1752346900436364159
+    second: Boss_LineBurn_17
+  - first:
+      213: -3871091329436470074
+    second: Boss_LineBurn_18
+  - first:
+      213: -6429824765794045918
+    second: Boss_LineBurn_19
+  - first:
+      213: -5437610406353269677
+    second: Boss_LineBurn_20
+  - first:
+      213: -8365214956118454559
+    second: Boss_LineBurn_21
+  - first:
+      213: -6382425819326227759
+    second: Boss_LineBurn_22
+  - first:
+      213: -985742692986572515
+    second: Boss_LineBurn_23
+  - first:
+      213: 2322207104146817492
+    second: Boss_LineBurn_24
+  - first:
+      213: 8888988043540570740
+    second: Boss_LineBurn_25
+  - first:
+      213: -8969565217127497178
+    second: Boss_LineBurn_26
+  - first:
+      213: -5809402351647143431
+    second: Boss_LineBurn_27
+  - first:
+      213: -5400388433639416371
+    second: Boss_LineBurn_28
+  - first:
+      213: 3962143456326491941
+    second: Boss_LineBurn_29
+  - first:
+      213: 9165629845775725275
+    second: Boss_LineBurn_30
+  - first:
+      213: 3655818678577507710
+    second: Boss_LineBurn_31
+  - first:
+      213: -4119472081894363065
+    second: Boss_LineBurn_32
+  - first:
+      213: -3030442702118537594
+    second: Boss_LineBurn_33
+  - first:
+      213: -4172016647527937762
+    second: Boss_LineBurn_34
+  - first:
+      213: 738894144115920068
+    second: Boss_LineBurn_35
+  - first:
+      213: 7052552923319458390
+    second: Boss_LineBurn_36
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 70
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Boss_LineBurn_0
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 798
+        width: 182
+        height: 149
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8de3520eb2b2c9940800000000000000
+      internalID: 5304161928579727064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_LineBurn_1
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 798
+        width: 178
+        height: 144
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c17eebd72ee577390800000000000000
+      internalID: -7820677901040294116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_LineBurn_2
+      rect:
+        serializedVersion: 2
+        x: 558
+        y: 797
+        width: 173
+        height: 134
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d0eabf8fe06e2a70800000000000000
+      internalID: 8804080903580737746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_LineBurn_3
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 797
+        width: 170
+        height: 135
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38626d0f6728b7520800000000000000
+      internalID: 2700895848897062531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_LineBurn_4
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 542
+        width: 169
+        height: 135
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 029405ff0cfbcf110800000000000000
+      internalID: 1296121628413937952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_LineBurn_5
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 542
+        width: 169
+        height: 135
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b79ac5e1807c7acc0800000000000000
+      internalID: -3699769731178518149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_LineBurn_6
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 542
+        width: 169
+        height: 135
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a92e45fc237d706b0800000000000000
+      internalID: -5330055020742909286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_LineBurn_7
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 542
+        width: 169
+        height: 135
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 738b537f467245d10800000000000000
+      internalID: 2113357439741311031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_LineBurn_8
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 286
+        width: 169
+        height: 134
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7437d552850e4dee0800000000000000
+      internalID: -1237117328431418553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_LineBurn_9
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 286
+        width: 169
+        height: 134
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9470aed745a57750800000000000000
+      internalID: 6302124981671195804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_LineBurn_10
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 286
+        width: 169
+        height: 134
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bb31fbf5db1b0ba0800000000000000
+      internalID: -6121768662611182669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_LineBurn_11
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 286
+        width: 170
+        height: 134
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6de07e5de8cbcac40800000000000000
+      internalID: 5524998164536823510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_LineBurn_12
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 30
+        width: 169
+        height: 135
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afeadfa2b54d22530800000000000000
+      internalID: 3828856121246723834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_LineBurn_13
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 31
+        width: 171
+        height: 136
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae549fd845c81fa00800000000000000
+      internalID: 788565704553612778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_LineBurn_14
+      rect:
+        serializedVersion: 2
+        x: 559
+        y: 30
+        width: 176
+        height: 144
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7b8226cdb3f239a0800000000000000
+      internalID: -6254668936065676420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_LineBurn_15
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 30
+        width: 181
+        height: 150
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d77c9b1c46bd2d30800000000000000
+      internalID: 4408380048262592472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 661179a1e662adb45b60799ca8971ada
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Boss_LineBurn_0: 5304161928579727064
+      Boss_LineBurn_1: -7820677901040294116
+      Boss_LineBurn_10: -6121768662611182669
+      Boss_LineBurn_11: 5524998164536823510
+      Boss_LineBurn_12: 3828856121246723834
+      Boss_LineBurn_13: 788565704553612778
+      Boss_LineBurn_14: -6254668936065676420
+      Boss_LineBurn_15: 4408380048262592472
+      Boss_LineBurn_2: 8804080903580737746
+      Boss_LineBurn_3: 2700895848897062531
+      Boss_LineBurn_4: 1296121628413937952
+      Boss_LineBurn_5: -3699769731178518149
+      Boss_LineBurn_6: -5330055020742909286
+      Boss_LineBurn_7: 2113357439741311031
+      Boss_LineBurn_8: -1237117328431418553
+      Boss_LineBurn_9: 6302124981671195804
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

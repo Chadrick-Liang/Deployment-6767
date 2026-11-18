@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4888994381464757371}
   - component: {fileID: 98449620159806395}
   - component: {fileID: 7432398067657849738}
-  m_Layer: 5
+  m_Layer: 9
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -84,7 +84,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5349904014948715014}
-  m_Layer: 5
+  m_Layer: 9
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -122,7 +122,7 @@ GameObject:
   - component: {fileID: 1302117383145015082}
   - component: {fileID: 6071812580751624793}
   - component: {fileID: 5765830351706997786}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Sword
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -223,7 +223,7 @@ GameObject:
   - component: {fileID: 6947940794318239844}
   - component: {fileID: 2068984558242487518}
   - component: {fileID: 7456084956629097168}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Boss1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -687,7 +687,7 @@ GameObject:
   - component: {fileID: 3805631620647395305}
   - component: {fileID: 9182335538318415461}
   - component: {fileID: 1657981736456933700}
-  m_Layer: 5
+  m_Layer: 9
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -806,7 +806,7 @@ GameObject:
   - component: {fileID: 1142712992345056741}
   - component: {fileID: 4713551212910290757}
   - component: {fileID: 2230352031224192813}
-  m_Layer: 5
+  m_Layer: 9
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -881,7 +881,7 @@ GameObject:
   - component: {fileID: 2834531210528989505}
   - component: {fileID: 5751999189234293493}
   - component: {fileID: 1395785518058513419}
-  m_Layer: 5
+  m_Layer: 9
   m_Name: Slider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -987,7 +987,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8124366495920641851}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: SwordPivot
   m_TagString: Untagged
   m_Icon: {fileID: 0}

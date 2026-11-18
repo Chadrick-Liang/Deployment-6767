@@ -1,0 +1,305 @@
+fileFormatVersion: 2
+guid: 1817477f852201e40b698c21a4bdc278
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 596635034420952307
+    second: shell_turret_close_spritesheet_0
+  - first:
+      213: -1669028012714617238
+    second: shell_turret_close_spritesheet_1
+  - first:
+      213: 6558964468065512191
+    second: shell_turret_close_spritesheet_2
+  - first:
+      213: 807875201624504751
+    second: shell_turret_close_spritesheet_3
+  - first:
+      213: 2975249464475725814
+    second: shell_turret_close_spritesheet_4
+  - first:
+      213: 108592671009292233
+    second: shell_turret_close_spritesheet_5
+  - first:
+      213: -8673900011528198318
+    second: shell_turret_close_spritesheet_6
+  - first:
+      213: -109467309988782727
+    second: shell_turret_close_spritesheet_7
+  - first:
+      213: -8744168255049109684
+    second: shell_turret_close_spritesheet_8
+  - first:
+      213: 5613115511269061108
+    second: shell_turret_close_spritesheet_9
+  - first:
+      213: -1536180710431697414
+    second: shell_turret_close_spritesheet_10
+  - first:
+      213: -8388000348799904203
+    second: shell_turret_close_spritesheet_11
+  - first:
+      213: 421892649290085721
+    second: shell_turret_close_spritesheet_12
+  - first:
+      213: 8694775483522410261
+    second: shell_turret_close_spritesheet_13
+  - first:
+      213: 6662286084019358275
+    second: shell_turret_close_spritesheet_14
+  - first:
+      213: 7936521964343898728
+    second: shell_turret_close_spritesheet_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 400
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: shell_turret_close_spritesheet_0
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 545
+        width: 389
+        height: 458
+      alignment: 9
+      pivot: {x: 0.4922894, y: -0.00000013326454}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fcb637176ca74800800000000000000
+      internalID: 596635034420952307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shell_turret_close_spritesheet_1
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 546
+        width: 382
+        height: 427
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6618f58ddb66d8e0800000000000000
+      internalID: -1669028012714617238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shell_turret_close_spritesheet_2
+      rect:
+        serializedVersion: 2
+        x: 1094
+        y: 546
+        width: 380
+        height: 381
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffa247dce6f160b50800000000000000
+      internalID: 6558964468065512191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shell_turret_close_spritesheet_3
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 34
+        width: 392
+        height: 363
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0041312436}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa9fcaf2736263b00800000000000000
+      internalID: 807875201624504751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shell_turret_close_spritesheet_4
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 33
+        width: 394
+        height: 359
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ff2f38df953a4920800000000000000
+      internalID: 2975249464475725814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: shell_turret_close_spritesheet_5
+      rect:
+        serializedVersion: 2
+        x: 1081
+        y: 34
+        width: 400
+        height: 375
+      alignment: 9
+      pivot: {x: 0.5074985, y: -0.00000017293294}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cf38bc757cc18100800000000000000
+      internalID: 108592671009292233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d0f52bde38fb41a4099b4a4ba35cbeae
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":512.0,"y":512.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      shell_turret_close_spritesheet_0: 596635034420952307
+      shell_turret_close_spritesheet_1: -1669028012714617238
+      shell_turret_close_spritesheet_2: 6558964468065512191
+      shell_turret_close_spritesheet_3: 807875201624504751
+      shell_turret_close_spritesheet_4: 2975249464475725814
+      shell_turret_close_spritesheet_5: 108592671009292233
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

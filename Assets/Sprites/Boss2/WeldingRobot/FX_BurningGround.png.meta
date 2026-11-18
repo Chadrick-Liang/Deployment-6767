@@ -1,0 +1,567 @@
+fileFormatVersion: 2
+guid: bec88590acf13414699615ee2b563066
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5164606817285261673
+    second: FX_BurningGround_0
+  - first:
+      213: 1690794556324637424
+    second: FX_BurningGround_1
+  - first:
+      213: -2159717752230651188
+    second: FX_BurningGround_2
+  - first:
+      213: -8893330424430853081
+    second: FX_BurningGround_3
+  - first:
+      213: -3378465738327955685
+    second: FX_BurningGround_4
+  - first:
+      213: 7732297823195976327
+    second: FX_BurningGround_5
+  - first:
+      213: 5544049923994368700
+    second: FX_BurningGround_6
+  - first:
+      213: 422074436074981204
+    second: FX_BurningGround_7
+  - first:
+      213: 5600326779435073902
+    second: FX_BurningGround_8
+  - first:
+      213: 8354216418293471139
+    second: FX_BurningGround_9
+  - first:
+      213: 8555811822177560825
+    second: FX_BurningGround_10
+  - first:
+      213: -7905384840958147783
+    second: FX_BurningGround_11
+  - first:
+      213: -2254658589099349460
+    second: FX_BurningGround_12
+  - first:
+      213: 8962854212039049341
+    second: FX_BurningGround_13
+  - first:
+      213: 46462186908450764
+    second: FX_BurningGround_14
+  - first:
+      213: 5285362600377811702
+    second: FX_BurningGround_15
+  - first:
+      213: 5625055813201068152
+    second: FX_BurningGround_16
+  - first:
+      213: 428479013896665590
+    second: FX_BurningGround_17
+  - first:
+      213: 5081285364141063527
+    second: FX_BurningGround_18
+  - first:
+      213: 6648960415382706631
+    second: FX_BurningGround_19
+  - first:
+      213: -5441201595258433447
+    second: FX_BurningGround_20
+  - first:
+      213: 6358328771644098650
+    second: FX_BurningGround_21
+  - first:
+      213: -5986515171107451508
+    second: FX_BurningGround_22
+  - first:
+      213: -5170559879867186132
+    second: FX_BurningGround_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 70
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FX_BurningGround_0
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 798
+        width: 128
+        height: 106
+      alignment: 9
+      pivot: {x: 0.51871777, y: 0.12657367}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96949dc798e5ca740800000000000000
+      internalID: 5164606817285261673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_BurningGround_2
+      rect:
+        serializedVersion: 2
+        x: 833
+        y: 799
+        width: 127
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5150925, y: 0.0941233}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccadf23a5242702e0800000000000000
+      internalID: -2159717752230651188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_BurningGround_4
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 799
+        width: 127
+        height: 96
+      alignment: 9
+      pivot: {x: 0.51131916, y: 0.129776}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1762259f474d11d0800000000000000
+      internalID: -3378465738327955685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_BurningGround_8
+      rect:
+        serializedVersion: 2
+        x: 833
+        y: 540
+        width: 126
+        height: 115
+      alignment: 9
+      pivot: {x: 0.5038031, y: 0.1250016}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e61c55ab88b58bd40800000000000000
+      internalID: 5600326779435073902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_BurningGround_9
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 543
+        width: 126
+        height: 112
+      alignment: 9
+      pivot: {x: 0.50760615, y: 0.11551448}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a75e15e19320f370800000000000000
+      internalID: 8354216418293471139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_BurningGround_10
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 541
+        width: 127
+        height: 120
+      alignment: 9
+      pivot: {x: 0.51886517, y: 0.119792685}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f82bf985895cb670800000000000000
+      internalID: 8555811822177560825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_BurningGround_12
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 285
+        width: 127
+        height: 111
+      alignment: 9
+      pivot: {x: 0.48490798, y: 0.12950587}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2a23fa75f7d5b0e0800000000000000
+      internalID: -2254658589099349460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_BurningGround_18
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 285
+        width: 123
+        height: 97
+      alignment: 9
+      pivot: {x: 0.5038958, y: 0.15807728}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76df40ced1a548640800000000000000
+      internalID: 5081285364141063527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_BurningGround_19
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 29
+        width: 125
+        height: 103
+      alignment: 9
+      pivot: {x: 0.50000006, y: 0.11630397}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c91584254ad54c50800000000000000
+      internalID: 6648960415382706631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_BurningGround_22
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 29
+        width: 126
+        height: 91
+      alignment: 9
+      pivot: {x: 0.5076057, y: 0.13690639}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8d47a77b20abeca0800000000000000
+      internalID: -5986515171107451508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_BurningGround_3
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 799
+        width: 127
+        height: 88
+      alignment: 9
+      pivot: {x: 0.49245405, y: 0.10345736}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7017d1ca10b2d094294ddba428250c94
+      internalID: -8893330424430853081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_BurningGround_5
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 542
+        width: 127
+        height: 110
+      alignment: 9
+      pivot: {x: 0.47736198, y: 0.13068348}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a066555e3d79c4348909aaea4708eccb
+      internalID: 7732297823195976327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_BurningGround_13
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 285
+        width: 127
+        height: 108
+      alignment: 9
+      pivot: {x: 0.4886811, y: 0.13310327}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 346fb8d6a0914c04885fe2df13f8fb0c
+      internalID: 8962854212039049341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_BurningGround_15
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 285
+        width: 123
+        height: 102
+      alignment: 9
+      pivot: {x: 0.49220884, y: 0.13623495}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1346f57797ed9aa45bea2fb0934b5a31
+      internalID: 5285362600377811702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_BurningGround_20
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 29
+        width: 125
+        height: 110
+      alignment: 9
+      pivot: {x: 0.50766677, y: 0.11325891}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e10354328892bce44ac89b623eba9b22
+      internalID: -5441201595258433447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_BurningGround_23
+      rect:
+        serializedVersion: 2
+        x: 835
+        y: 31
+        width: 125
+        height: 88
+      alignment: 9
+      pivot: {x: 0.507667, y: 0.13612829}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5430dff7dd4655439b114f611b7cd7b
+      internalID: 1006148909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 976a2acb1df27d14f883b1c9bb3157f2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      FX_BurningGround_0: 5164606817285261673
+      FX_BurningGround_1: 1690794556324637424
+      FX_BurningGround_10: 8555811822177560825
+      FX_BurningGround_11: -7905384840958147783
+      FX_BurningGround_12: -2254658589099349460
+      FX_BurningGround_13: 8962854212039049341
+      FX_BurningGround_14: 46462186908450764
+      FX_BurningGround_15: 5285362600377811702
+      FX_BurningGround_16: 5625055813201068152
+      FX_BurningGround_17: 428479013896665590
+      FX_BurningGround_18: 5081285364141063527
+      FX_BurningGround_19: 6648960415382706631
+      FX_BurningGround_2: -2159717752230651188
+      FX_BurningGround_20: -5441201595258433447
+      FX_BurningGround_21: 6358328771644098650
+      FX_BurningGround_22: -5986515171107451508
+      FX_BurningGround_23: 1006148909
+      FX_BurningGround_3: -8893330424430853081
+      FX_BurningGround_4: -3378465738327955685
+      FX_BurningGround_5: 7732297823195976327
+      FX_BurningGround_6: 5544049923994368700
+      FX_BurningGround_7: 422074436074981204
+      FX_BurningGround_8: 5600326779435073902
+      FX_BurningGround_9: 8354216418293471139
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

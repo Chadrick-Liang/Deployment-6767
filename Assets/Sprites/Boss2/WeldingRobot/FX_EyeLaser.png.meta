@@ -1,0 +1,851 @@
+fileFormatVersion: 2
+guid: 1bafe738bd4330f4d8d9e88c9eb1f4de
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -9076897686299351024
+    second: FX_EyeLaser_0
+  - first:
+      213: -7152988397319854145
+    second: FX_EyeLaser_1
+  - first:
+      213: 708767607822903613
+    second: FX_EyeLaser_2
+  - first:
+      213: -4066888822111675139
+    second: FX_EyeLaser_3
+  - first:
+      213: 4319077514730121968
+    second: FX_EyeLaser_4
+  - first:
+      213: 6617954936803117238
+    second: FX_EyeLaser_5
+  - first:
+      213: -7707941094137800910
+    second: FX_EyeLaser_6
+  - first:
+      213: 7289171211058004818
+    second: FX_EyeLaser_7
+  - first:
+      213: -3930587664466119042
+    second: FX_EyeLaser_8
+  - first:
+      213: -6820962474927056768
+    second: FX_EyeLaser_9
+  - first:
+      213: 3662952346872431906
+    second: FX_EyeLaser_10
+  - first:
+      213: -5083578126936230421
+    second: FX_EyeLaser_11
+  - first:
+      213: 8064649667198526182
+    second: FX_EyeLaser_12
+  - first:
+      213: -3398762870848519896
+    second: FX_EyeLaser_13
+  - first:
+      213: 8201642865764146726
+    second: FX_EyeLaser_14
+  - first:
+      213: -6019311936796943011
+    second: FX_EyeLaser_15
+  - first:
+      213: -8940979292184389105
+    second: FX_EyeLaser_16
+  - first:
+      213: 4267327463655342279
+    second: FX_EyeLaser_17
+  - first:
+      213: 311325492072251575
+    second: FX_EyeLaser_18
+  - first:
+      213: -766281500244710088
+    second: FX_EyeLaser_19
+  - first:
+      213: -6737035521774517363
+    second: FX_EyeLaser_20
+  - first:
+      213: -4894647135119206940
+    second: FX_EyeLaser_21
+  - first:
+      213: 3827440470163020921
+    second: FX_EyeLaser_22
+  - first:
+      213: -2667279248707814947
+    second: FX_EyeLaser_23
+  - first:
+      213: -6790609361921822468
+    second: FX_EyeLaser_24
+  - first:
+      213: 8616902333560362486
+    second: FX_EyeLaser_25
+  - first:
+      213: 751318721584507032
+    second: FX_EyeLaser_26
+  - first:
+      213: -8241229126940277294
+    second: FX_EyeLaser_27
+  - first:
+      213: -6348734515473314463
+    second: FX_EyeLaser_28
+  - first:
+      213: 3914254402745337796
+    second: FX_EyeLaser_29
+  - first:
+      213: 8840451137502249807
+    second: FX_EyeLaser_30
+  - first:
+      213: -3044064949834418634
+    second: FX_EyeLaser_31
+  - first:
+      213: 3132121334792548200
+    second: FX_EyeLaser_32
+  - first:
+      213: -2137581279152189194
+    second: FX_EyeLaser_33
+  - first:
+      213: -226036005522157925
+    second: FX_EyeLaser_34
+  - first:
+      213: -3107382814525413209
+    second: FX_EyeLaser_35
+  - first:
+      213: 8198970361370131592
+    second: FX_EyeLaser_36
+  - first:
+      213: 1557852701267259213
+    second: FX_EyeLaser_37
+  - first:
+      213: -4231202887925006406
+    second: FX_EyeLaser_38
+  - first:
+      213: -1335534705829876337
+    second: FX_EyeLaser_39
+  - first:
+      213: 7505431212432132459
+    second: FX_EyeLaser_40
+  - first:
+      213: 5100549076970287992
+    second: FX_EyeLaser_41
+  - first:
+      213: 3804541376645494222
+    second: FX_EyeLaser_42
+  - first:
+      213: -2439015980548151632
+    second: FX_EyeLaser_43
+  - first:
+      213: 6964414994330049418
+    second: FX_EyeLaser_44
+  - first:
+      213: 5461694328258016344
+    second: FX_EyeLaser_45
+  - first:
+      213: -1536953145833871619
+    second: FX_EyeLaser_46
+  - first:
+      213: 4341804148953876217
+    second: FX_EyeLaser_47
+  - first:
+      213: -388090132483092638
+    second: FX_EyeLaser_48
+  - first:
+      213: 2018406671642061153
+    second: FX_EyeLaser_49
+  - first:
+      213: 1848062130746164758
+    second: FX_EyeLaser_50
+  - first:
+      213: -6425596425113517955
+    second: FX_EyeLaser_51
+  - first:
+      213: 8831662219653456579
+    second: FX_EyeLaser_52
+  - first:
+      213: -3400371619668049079
+    second: FX_EyeLaser_53
+  - first:
+      213: 8914226981565856234
+    second: FX_EyeLaser_54
+  - first:
+      213: 1297065597476306444
+    second: FX_EyeLaser_55
+  - first:
+      213: 1126331566844242973
+    second: FX_EyeLaser_56
+  - first:
+      213: -1202213790356007543
+    second: FX_EyeLaser_57
+  - first:
+      213: 7183757505041557343
+    second: FX_EyeLaser_58
+  - first:
+      213: -7243238781043026058
+    second: FX_EyeLaser_59
+  - first:
+      213: 2603929350411044032
+    second: FX_EyeLaser_60
+  - first:
+      213: -5245736181623151459
+    second: FX_EyeLaser_61
+  - first:
+      213: -5312027523313230131
+    second: FX_EyeLaser_62
+  - first:
+      213: 1265157011530790966
+    second: FX_EyeLaser_63
+  - first:
+      213: -8126236564923170465
+    second: FX_EyeLaser_64
+  - first:
+      213: -1994076729758924790
+    second: FX_EyeLaser_65
+  - first:
+      213: -4163202902544241718
+    second: FX_EyeLaser_66
+  - first:
+      213: 3835546112072157774
+    second: FX_EyeLaser_67
+  - first:
+      213: -60331812188262685
+    second: FX_EyeLaser_68
+  - first:
+      213: 3165546580185049941
+    second: FX_EyeLaser_69
+  - first:
+      213: 2052640913992996823
+    second: FX_EyeLaser_70
+  - first:
+      213: -760138115686970074
+    second: FX_EyeLaser_71
+  - first:
+      213: -1751916269359969193
+    second: FX_EyeLaser_72
+  - first:
+      213: 1008204957183801918
+    second: FX_EyeLaser_73
+  - first:
+      213: 6423439831948712811
+    second: FX_EyeLaser_74
+  - first:
+      213: -2255742393691082134
+    second: FX_EyeLaser_75
+  - first:
+      213: -3507065937264316713
+    second: FX_EyeLaser_76
+  - first:
+      213: 483968998738778702
+    second: FX_EyeLaser_77
+  - first:
+      213: 7931109769254286365
+    second: FX_EyeLaser_78
+  - first:
+      213: 64115806053185980
+    second: FX_EyeLaser_79
+  - first:
+      213: -2392868560658395327
+    second: FX_EyeLaser_80
+  - first:
+      213: -3742981103399459929
+    second: FX_EyeLaser_81
+  - first:
+      213: 6678033568636824677
+    second: FX_EyeLaser_82
+  - first:
+      213: 5606278521338075488
+    second: FX_EyeLaser_83
+  - first:
+      213: 8005319298662066015
+    second: FX_EyeLaser_84
+  - first:
+      213: 8626624430193013840
+    second: FX_EyeLaser_85
+  - first:
+      213: -680272740469227697
+    second: FX_EyeLaser_86
+  - first:
+      213: 5597123404304676326
+    second: FX_EyeLaser_87
+  - first:
+      213: 2525528382856947458
+    second: FX_EyeLaser_88
+  - first:
+      213: 703900244653079398
+    second: FX_EyeLaser_89
+  - first:
+      213: 2071083051319920000
+    second: FX_EyeLaser_90
+  - first:
+      213: 1998533715963339618
+    second: FX_EyeLaser_91
+  - first:
+      213: 257149034896166777
+    second: FX_EyeLaser_92
+  - first:
+      213: -3296761573261345372
+    second: FX_EyeLaser_93
+  - first:
+      213: 6674947991721489295
+    second: FX_EyeLaser_94
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 70
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FX_EyeLaser_0
+      rect:
+        serializedVersion: 2
+        x: 813
+        y: 101
+        width: 176
+        height: 51
+      alignment: 9
+      pivot: {x: 0.01660087, y: 0.41102898}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 018ef8155a1680280800000000000000
+      internalID: -9076897686299351024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_EyeLaser_4
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 857
+        width: 142
+        height: 77
+      alignment: 9
+      pivot: {x: 0.03145386, y: 0.44107017}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0faaddebd1270fb30800000000000000
+      internalID: 4319077514730121968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_EyeLaser_6
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 858
+        width: 142
+        height: 79
+      alignment: 9
+      pivot: {x: 0.03994751, y: 0.49999845}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 237d74ec964e70590800000000000000
+      internalID: -7707941094137800910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_EyeLaser_7
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 857
+        width: 147
+        height: 80
+      alignment: 9
+      pivot: {x: 0.040118244, y: 0.47163925}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 253cd16c896582560800000000000000
+      internalID: 7289171211058004818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_EyeLaser_8
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 858
+        width: 154
+        height: 77
+      alignment: 9
+      pivot: {x: 0.040117584, y: 0.5147309}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e76f6f4285fb379c0800000000000000
+      internalID: -3930587664466119042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_EyeLaser_27
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 594
+        width: 156
+        height: 89
+      alignment: 9
+      pivot: {x: 0.026838006, y: 0.47450718}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d54f10e5c541ad80800000000000000
+      internalID: -8241229126940277294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_EyeLaser_29
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 597
+        width: 155
+        height: 85
+      alignment: 9
+      pivot: {x: 0.027854301, y: 0.48665342}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c7052404a9325630800000000000000
+      internalID: 3914254402745337796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_EyeLaser_31
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 597
+        width: 152
+        height: 86
+      alignment: 9
+      pivot: {x: 0.021722907, y: 0.49999928}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 636f6e76e0f41c5d0800000000000000
+      internalID: -3044064949834418634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_EyeLaser_33
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 595
+        width: 154
+        height: 91
+      alignment: 9
+      pivot: {x: 0.021722248, y: 0.47506747}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f0db99e629c552e0800000000000000
+      internalID: -2137581279152189194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_EyeLaser_48
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 341
+        width: 152
+        height: 91
+      alignment: 9
+      pivot: {x: 0.018195553, y: 0.4252051}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26fc288a41a3d9af0800000000000000
+      internalID: -388090132483092638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_EyeLaser_50
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 340
+        width: 151
+        height: 92
+      alignment: 9
+      pivot: {x: 0.011253032, y: 0.43834853}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6160af967b2a5a910800000000000000
+      internalID: 1848062130746164758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_EyeLaser_52
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 340
+        width: 156
+        height: 91
+      alignment: 9
+      pivot: {x: 0.032903824, y: 0.4376707}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c2aea22ffd509a70800000000000000
+      internalID: 8831662219653456579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_EyeLaser_53
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 338
+        width: 154
+        height: 89
+      alignment: 9
+      pivot: {x: -0.00092938397, y: 0.48855728}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 943cd5127047fc0d0800000000000000
+      internalID: -3400371619668049079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_EyeLaser_62
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 86
+        width: 148
+        height: 82
+      alignment: 9
+      pivot: {x: 0.019123638, y: 0.4861654}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dce11d3ac13e746b0800000000000000
+      internalID: -5312027523313230131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_EyeLaser_66
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 86
+        width: 142
+        height: 80
+      alignment: 9
+      pivot: {x: 0.0033274058, y: 0.51417905}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acba9f984055936c0800000000000000
+      internalID: -4163202902544241718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_EyeLaser_72
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 99
+        width: 133
+        height: 59
+      alignment: 9
+      pivot: {x: 0.013838588, y: 0.4615458}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75c42906f61ffa7e0800000000000000
+      internalID: -1751916269359969193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c4719d32550dee046a23cc6101f3eab7
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      FX_EyeLaser_0: -9076897686299351024
+      FX_EyeLaser_1: -7152988397319854145
+      FX_EyeLaser_10: 3662952346872431906
+      FX_EyeLaser_11: -5083578126936230421
+      FX_EyeLaser_12: 8064649667198526182
+      FX_EyeLaser_13: -3398762870848519896
+      FX_EyeLaser_14: 8201642865764146726
+      FX_EyeLaser_15: -6019311936796943011
+      FX_EyeLaser_16: -8940979292184389105
+      FX_EyeLaser_17: 4267327463655342279
+      FX_EyeLaser_18: 311325492072251575
+      FX_EyeLaser_19: -766281500244710088
+      FX_EyeLaser_2: 708767607822903613
+      FX_EyeLaser_20: -6737035521774517363
+      FX_EyeLaser_21: -4894647135119206940
+      FX_EyeLaser_22: 3827440470163020921
+      FX_EyeLaser_23: -2667279248707814947
+      FX_EyeLaser_24: -6790609361921822468
+      FX_EyeLaser_25: 8616902333560362486
+      FX_EyeLaser_26: 751318721584507032
+      FX_EyeLaser_27: -8241229126940277294
+      FX_EyeLaser_28: -6348734515473314463
+      FX_EyeLaser_29: 3914254402745337796
+      FX_EyeLaser_3: -4066888822111675139
+      FX_EyeLaser_30: 8840451137502249807
+      FX_EyeLaser_31: -3044064949834418634
+      FX_EyeLaser_32: 3132121334792548200
+      FX_EyeLaser_33: -2137581279152189194
+      FX_EyeLaser_34: -226036005522157925
+      FX_EyeLaser_35: -3107382814525413209
+      FX_EyeLaser_36: 8198970361370131592
+      FX_EyeLaser_37: 1557852701267259213
+      FX_EyeLaser_38: -4231202887925006406
+      FX_EyeLaser_39: -1335534705829876337
+      FX_EyeLaser_4: 4319077514730121968
+      FX_EyeLaser_40: 7505431212432132459
+      FX_EyeLaser_41: 5100549076970287992
+      FX_EyeLaser_42: 3804541376645494222
+      FX_EyeLaser_43: -2439015980548151632
+      FX_EyeLaser_44: 6964414994330049418
+      FX_EyeLaser_45: 5461694328258016344
+      FX_EyeLaser_46: -1536953145833871619
+      FX_EyeLaser_47: 4341804148953876217
+      FX_EyeLaser_48: -388090132483092638
+      FX_EyeLaser_49: 2018406671642061153
+      FX_EyeLaser_5: 6617954936803117238
+      FX_EyeLaser_50: 1848062130746164758
+      FX_EyeLaser_51: -6425596425113517955
+      FX_EyeLaser_52: 8831662219653456579
+      FX_EyeLaser_53: -3400371619668049079
+      FX_EyeLaser_54: 8914226981565856234
+      FX_EyeLaser_55: 1297065597476306444
+      FX_EyeLaser_56: 1126331566844242973
+      FX_EyeLaser_57: -1202213790356007543
+      FX_EyeLaser_58: 7183757505041557343
+      FX_EyeLaser_59: -7243238781043026058
+      FX_EyeLaser_6: -7707941094137800910
+      FX_EyeLaser_60: 2603929350411044032
+      FX_EyeLaser_61: -5245736181623151459
+      FX_EyeLaser_62: -5312027523313230131
+      FX_EyeLaser_63: 1265157011530790966
+      FX_EyeLaser_64: -8126236564923170465
+      FX_EyeLaser_65: -1994076729758924790
+      FX_EyeLaser_66: -4163202902544241718
+      FX_EyeLaser_67: 3835546112072157774
+      FX_EyeLaser_68: -60331812188262685
+      FX_EyeLaser_69: 3165546580185049941
+      FX_EyeLaser_7: 7289171211058004818
+      FX_EyeLaser_70: 2052640913992996823
+      FX_EyeLaser_71: -760138115686970074
+      FX_EyeLaser_72: -1751916269359969193
+      FX_EyeLaser_73: 1008204957183801918
+      FX_EyeLaser_74: 6423439831948712811
+      FX_EyeLaser_75: -2255742393691082134
+      FX_EyeLaser_76: -3507065937264316713
+      FX_EyeLaser_77: 483968998738778702
+      FX_EyeLaser_78: 7931109769254286365
+      FX_EyeLaser_79: 64115806053185980
+      FX_EyeLaser_8: -3930587664466119042
+      FX_EyeLaser_80: -2392868560658395327
+      FX_EyeLaser_81: -3742981103399459929
+      FX_EyeLaser_82: 6678033568636824677
+      FX_EyeLaser_83: 5606278521338075488
+      FX_EyeLaser_84: 8005319298662066015
+      FX_EyeLaser_85: 8626624430193013840
+      FX_EyeLaser_86: -680272740469227697
+      FX_EyeLaser_87: 5597123404304676326
+      FX_EyeLaser_88: 2525528382856947458
+      FX_EyeLaser_89: 703900244653079398
+      FX_EyeLaser_9: -6820962474927056768
+      FX_EyeLaser_90: 2071083051319920000
+      FX_EyeLaser_91: 1998533715963339618
+      FX_EyeLaser_92: 257149034896166777
+      FX_EyeLaser_93: -3296761573261345372
+      FX_EyeLaser_94: 6674947991721489295
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

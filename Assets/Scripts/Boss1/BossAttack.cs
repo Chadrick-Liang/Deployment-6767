@@ -124,7 +124,7 @@ public class AttackFeedback
 public abstract class BossAttack : MonoBehaviour
 {
     [Header("Selection")]
-    [Tooltip("The attack can only be chosen once the boss has reached this phase.")]
+    [Tooltip("The attack can only be chosen once the boss has reached this phase. One = usable in all phases (the default).")]
     [SerializeField] protected BossPhase availableFromPhase = BossPhase.One;
     [Tooltip("Higher = chosen more often. 0 = never chosen. You can also just untick the component to disable an attack.")]
     [SerializeField, Min(0f)] private float weight = 1f;
@@ -148,6 +148,12 @@ public abstract class BossAttack : MonoBehaviour
     {
         return enabled && weight > 0f && phase >= availableFromPhase;
     }
+
+    /// <summary>
+    /// Extra per-frame condition (e.g. "player is below me and in range"). Default: always usable.
+    /// If no attack can be used, the boss keeps walking toward the player until one can.
+    /// </summary>
+    public virtual bool CanUseNow() => true;
 
     protected virtual void Awake()
     {

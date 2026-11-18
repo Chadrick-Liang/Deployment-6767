@@ -19,8 +19,6 @@ public class RammerMob : MobBase
 
     private Animator anim;
     private SpriteRenderer sr;
-    private Collider2D body;
-    private Collider2D playerBody;
 
     private State state = State.Roam;
     private float stateTimer;
@@ -31,25 +29,25 @@ public class RammerMob : MobBase
 
     private Vector2 chargeDir;
     private float chargeTimer;
-    private bool hitThisCharge;
     private Vector2 lastPos;
+
+    // Only active while charging; hits the player once per charge (MeleeHitbox resets on enable).
+    private MeleeHitbox ramHitbox;
 
     protected override void Awake()
     {
         base.Awake();
         anim = GetComponent<Animator>();
         sr = GetComponent<SpriteRenderer>();
-        body = GetComponent<Collider2D>();
+
+        ramHitbox = CreateContactHitbox();
+        ramHitbox.Hit += _ => EndCharge();   // stop on impact
     }
 
     protected override void Start()
     {
         base.Start();
 
-        // Use the player's solid (non-trigger) collider to find the middle of their body.
-        if (player != null)
-            foreach (Collider2D c in player.GetComponentsInChildren<Collider2D>())
-                if (!c.isTrigger) { playerBody = c; break; }
         spawnPoint = rb.position;
         lastPos = rb.position;
         stateTimer = Random.Range(roamPause.x, roamPause.y);
@@ -133,9 +131,9 @@ public class RammerMob : MobBase
         state = State.Charge;
         chargeDir = facingLeft ? Vector2.left : Vector2.right;   // straight along the Y line
         chargeTimer = 0f;
-        hitThisCharge = false;
         lastPos = rb.position;
 
+        ramHitbox.gameObject.SetActive(true);
         if (anim != null) anim.SetBool("IsCharging", true);
     }
 
@@ -158,6 +156,9 @@ public class RammerMob : MobBase
 
     private void EndCharge()
     {
+        if (state != State.Charge) return;
+
+        ramHitbox.gameObject.SetActive(false);
         state = State.Recover;
         stateTimer = recoverTime;
         if (anim != null) anim.SetBool("IsCharging", false);
@@ -177,13 +178,8 @@ public class RammerMob : MobBase
     private bool PlayerInLine()
     {
         // Compare body centers, not pivots (the rammer's pivot is at its feet).
-        Vector2 toPlayer = Center(playerBody, player) - Center(body, transform);
+        Vector2 toPlayer = PlayerCenter() - ColliderCenter(body, transform);
         return Mathf.Abs(toPlayer.y) <= yTolerance && Mathf.Abs(toPlayer.x) <= detectRange;
-    }
-
-    private static Vector2 Center(Collider2D col, Transform fallback)
-    {
-        return col != null ? (Vector2)col.bounds.center : (Vector2)fallback.position;
     }
 
     private void Face(float xDir)
@@ -195,24 +191,6 @@ public class RammerMob : MobBase
     private void SetMoving(bool moving)
     {
         if (anim != null) anim.SetBool("IsMoving", moving);
-    }
-
-    private void OnCollisionEnter2D(Collision2D col) => TryRam(col.collider);
-    private void OnCollisionStay2D(Collision2D col) => TryRam(col.collider);
-    private void OnTriggerEnter2D(Collider2D other) => TryRam(other);
-
-    private void TryRam(Collider2D other)
-    {
-        if (state != State.Charge || hitThisCharge) return;
-        if (other.transform.root == transform.root) return;
-        if (!other.transform.root.CompareTag("Player") && !other.CompareTag("Player")) return;   // only rams the player
-
-        IDamageable target = other.GetComponentInParent<IDamageable>();
-        if (target == null) return;
-
-        hitThisCharge = true;   // one hit per charge
-        target.TakeDamage(damage);
-        EndCharge();            // stop on impact
     }
 
     // ---------------- Gizmos ----------------
@@ -227,7 +205,7 @@ public class RammerMob : MobBase
         // Detection strip: the player must be inside this box to trigger a charge.
         Gizmos.color = Color.yellow;
         Collider2D c = body != null ? body : GetComponent<Collider2D>();
-        Gizmos.DrawWireCube(Center(c, transform), new Vector3(detectRange * 2f, yTolerance * 2f, 0f));
+        Gizmos.DrawWireCube(ColliderCenter(c, transform), new Vector3(detectRange * 2f, yTolerance * 2f, 0f));
 
         // How far a full charge travels to each side (speed x duration).
         float reach = chargeSpeed * chargeDuration;
