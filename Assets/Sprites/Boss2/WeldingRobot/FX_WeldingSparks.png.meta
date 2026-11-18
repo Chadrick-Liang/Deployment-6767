@@ -1,0 +1,5213 @@
+fileFormatVersion: 2
+guid: 9c96c2e9d552e95449719caa06ebc089
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 130578663485735376
+    second: FX_WeldingSparks_0
+  - first:
+      213: 4522204216263365380
+    second: FX_WeldingSparks_1
+  - first:
+      213: -61684897927560306
+    second: FX_WeldingSparks_2
+  - first:
+      213: 4558678121883471509
+    second: FX_WeldingSparks_3
+  - first:
+      213: -1980460177364802869
+    second: FX_WeldingSparks_4
+  - first:
+      213: 3945558262443115869
+    second: FX_WeldingSparks_5
+  - first:
+      213: 813202089289018971
+    second: FX_WeldingSparks_6
+  - first:
+      213: 2569548677896868382
+    second: FX_WeldingSparks_7
+  - first:
+      213: -398469425029482495
+    second: FX_WeldingSparks_8
+  - first:
+      213: 4336695721979871441
+    second: FX_WeldingSparks_9
+  - first:
+      213: 3612256376934069553
+    second: FX_WeldingSparks_10
+  - first:
+      213: -6367592391920681
+    second: FX_WeldingSparks_11
+  - first:
+      213: -8347339797819725619
+    second: FX_WeldingSparks_12
+  - first:
+      213: -6518092463306432319
+    second: FX_WeldingSparks_13
+  - first:
+      213: 6741853417791495439
+    second: FX_WeldingSparks_14
+  - first:
+      213: -7802018633074750231
+    second: FX_WeldingSparks_15
+  - first:
+      213: 5501544954839007768
+    second: FX_WeldingSparks_16
+  - first:
+      213: -9217609538583561658
+    second: FX_WeldingSparks_17
+  - first:
+      213: -8311591415431916798
+    second: FX_WeldingSparks_18
+  - first:
+      213: 4880367294544775197
+    second: FX_WeldingSparks_19
+  - first:
+      213: 2830865883991423860
+    second: FX_WeldingSparks_20
+  - first:
+      213: -5201134277212795180
+    second: FX_WeldingSparks_21
+  - first:
+      213: -6854329438936236022
+    second: FX_WeldingSparks_22
+  - first:
+      213: -2172515113123184509
+    second: FX_WeldingSparks_23
+  - first:
+      213: -8730100087079465392
+    second: FX_WeldingSparks_24
+  - first:
+      213: 3053018085403001338
+    second: FX_WeldingSparks_25
+  - first:
+      213: -7406491463564861825
+    second: FX_WeldingSparks_26
+  - first:
+      213: 3895555777486856193
+    second: FX_WeldingSparks_27
+  - first:
+      213: 3137205202016936735
+    second: FX_WeldingSparks_28
+  - first:
+      213: 2406856417573812106
+    second: FX_WeldingSparks_29
+  - first:
+      213: -5037160017417766598
+    second: FX_WeldingSparks_30
+  - first:
+      213: -3827540750032641838
+    second: FX_WeldingSparks_31
+  - first:
+      213: -3340379483832039046
+    second: FX_WeldingSparks_32
+  - first:
+      213: -4911495982569209613
+    second: FX_WeldingSparks_33
+  - first:
+      213: -2203290605871842207
+    second: FX_WeldingSparks_34
+  - first:
+      213: 5336791288640450671
+    second: FX_WeldingSparks_35
+  - first:
+      213: 9123149428574282848
+    second: FX_WeldingSparks_36
+  - first:
+      213: -976890268049594941
+    second: FX_WeldingSparks_37
+  - first:
+      213: 8322179280800590597
+    second: FX_WeldingSparks_38
+  - first:
+      213: -8154207603846854081
+    second: FX_WeldingSparks_39
+  - first:
+      213: -7954352718583277403
+    second: FX_WeldingSparks_40
+  - first:
+      213: 5282050212815633438
+    second: FX_WeldingSparks_41
+  - first:
+      213: -993979689653717482
+    second: FX_WeldingSparks_42
+  - first:
+      213: 5481747223739559293
+    second: FX_WeldingSparks_43
+  - first:
+      213: 2346213591634390565
+    second: FX_WeldingSparks_44
+  - first:
+      213: 6964541029780402889
+    second: FX_WeldingSparks_45
+  - first:
+      213: -6568956914669052728
+    second: FX_WeldingSparks_46
+  - first:
+      213: -7522904633386737784
+    second: FX_WeldingSparks_47
+  - first:
+      213: 45233603476396344
+    second: FX_WeldingSparks_48
+  - first:
+      213: 6938243126727923068
+    second: FX_WeldingSparks_49
+  - first:
+      213: -4990662185785286864
+    second: FX_WeldingSparks_50
+  - first:
+      213: -2075713330593859004
+    second: FX_WeldingSparks_51
+  - first:
+      213: -789235394002669284
+    second: FX_WeldingSparks_52
+  - first:
+      213: 2739412454824439756
+    second: FX_WeldingSparks_53
+  - first:
+      213: -4331638327780902965
+    second: FX_WeldingSparks_54
+  - first:
+      213: -3135344984431052105
+    second: FX_WeldingSparks_55
+  - first:
+      213: 8220979744712255130
+    second: FX_WeldingSparks_56
+  - first:
+      213: 2876841844348051082
+    second: FX_WeldingSparks_57
+  - first:
+      213: -2167570681535941825
+    second: FX_WeldingSparks_58
+  - first:
+      213: 2832138795412323861
+    second: FX_WeldingSparks_59
+  - first:
+      213: 5196385667362430358
+    second: FX_WeldingSparks_60
+  - first:
+      213: 4155416602520586453
+    second: FX_WeldingSparks_61
+  - first:
+      213: 8398752955182467386
+    second: FX_WeldingSparks_62
+  - first:
+      213: -3964361549343346126
+    second: FX_WeldingSparks_63
+  - first:
+      213: -1027355247973156888
+    second: FX_WeldingSparks_64
+  - first:
+      213: -7814065877226383666
+    second: FX_WeldingSparks_65
+  - first:
+      213: -4508840910854351688
+    second: FX_WeldingSparks_66
+  - first:
+      213: 1247533880341906174
+    second: FX_WeldingSparks_67
+  - first:
+      213: 5104739015204866770
+    second: FX_WeldingSparks_68
+  - first:
+      213: -2305838130576239621
+    second: FX_WeldingSparks_69
+  - first:
+      213: 8344688942172884485
+    second: FX_WeldingSparks_70
+  - first:
+      213: -6166109765469077851
+    second: FX_WeldingSparks_71
+  - first:
+      213: -8579913275092651203
+    second: FX_WeldingSparks_72
+  - first:
+      213: -3924250408639716450
+    second: FX_WeldingSparks_73
+  - first:
+      213: -414978694061254928
+    second: FX_WeldingSparks_74
+  - first:
+      213: -3354295953102391018
+    second: FX_WeldingSparks_75
+  - first:
+      213: 712616456763854141
+    second: FX_WeldingSparks_76
+  - first:
+      213: 6564938486265121712
+    second: FX_WeldingSparks_77
+  - first:
+      213: -6978825230552755148
+    second: FX_WeldingSparks_78
+  - first:
+      213: 8824998534189553383
+    second: FX_WeldingSparks_79
+  - first:
+      213: 8255547704048255001
+    second: FX_WeldingSparks_80
+  - first:
+      213: -369348800153621567
+    second: FX_WeldingSparks_81
+  - first:
+      213: 3232913904745478585
+    second: FX_WeldingSparks_82
+  - first:
+      213: -8919210226270584258
+    second: FX_WeldingSparks_83
+  - first:
+      213: 2829053343843140477
+    second: FX_WeldingSparks_84
+  - first:
+      213: 4148001430154284802
+    second: FX_WeldingSparks_85
+  - first:
+      213: -5932108421509127377
+    second: FX_WeldingSparks_86
+  - first:
+      213: 7111912773292393488
+    second: FX_WeldingSparks_87
+  - first:
+      213: -8541488934643708926
+    second: FX_WeldingSparks_88
+  - first:
+      213: -3958371920482327992
+    second: FX_WeldingSparks_89
+  - first:
+      213: -1716350874646504840
+    second: FX_WeldingSparks_90
+  - first:
+      213: -2214492146449953388
+    second: FX_WeldingSparks_91
+  - first:
+      213: 6016593984855809642
+    second: FX_WeldingSparks_92
+  - first:
+      213: -2595878294795492465
+    second: FX_WeldingSparks_93
+  - first:
+      213: 3296746194908512368
+    second: FX_WeldingSparks_94
+  - first:
+      213: -2265434830647806214
+    second: FX_WeldingSparks_95
+  - first:
+      213: 1179007008088143061
+    second: FX_WeldingSparks_96
+  - first:
+      213: -9041601846564123812
+    second: FX_WeldingSparks_97
+  - first:
+      213: 1028062932443497925
+    second: FX_WeldingSparks_98
+  - first:
+      213: -5357951777698420085
+    second: FX_WeldingSparks_99
+  - first:
+      213: -5120664997026422097
+    second: FX_WeldingSparks_100
+  - first:
+      213: -3967819020733475593
+    second: FX_WeldingSparks_101
+  - first:
+      213: 4831722199909290089
+    second: FX_WeldingSparks_102
+  - first:
+      213: -7660738023110608356
+    second: FX_WeldingSparks_103
+  - first:
+      213: 7351478005155085289
+    second: FX_WeldingSparks_104
+  - first:
+      213: 1142470791104091597
+    second: FX_WeldingSparks_105
+  - first:
+      213: -808823720975551015
+    second: FX_WeldingSparks_106
+  - first:
+      213: -6791169081086913839
+    second: FX_WeldingSparks_107
+  - first:
+      213: -349820474290513288
+    second: FX_WeldingSparks_108
+  - first:
+      213: -1981349759351873686
+    second: FX_WeldingSparks_109
+  - first:
+      213: -532592002408769958
+    second: FX_WeldingSparks_110
+  - first:
+      213: 4194418004639994898
+    second: FX_WeldingSparks_111
+  - first:
+      213: 383326448108125244
+    second: FX_WeldingSparks_112
+  - first:
+      213: 3049157385892393056
+    second: FX_WeldingSparks_113
+  - first:
+      213: -7916746812014305224
+    second: FX_WeldingSparks_114
+  - first:
+      213: -4345929204269786659
+    second: FX_WeldingSparks_115
+  - first:
+      213: -7670961306785962412
+    second: FX_WeldingSparks_116
+  - first:
+      213: -1176816858983896202
+    second: FX_WeldingSparks_117
+  - first:
+      213: 7540141364991580708
+    second: FX_WeldingSparks_118
+  - first:
+      213: -1891967834036918164
+    second: FX_WeldingSparks_119
+  - first:
+      213: 9132041338040603301
+    second: FX_WeldingSparks_120
+  - first:
+      213: -3239964379479919252
+    second: FX_WeldingSparks_121
+  - first:
+      213: 7182176808726857121
+    second: FX_WeldingSparks_122
+  - first:
+      213: 7806124909793784725
+    second: FX_WeldingSparks_123
+  - first:
+      213: -2258983170973941682
+    second: FX_WeldingSparks_124
+  - first:
+      213: 3971506364545510671
+    second: FX_WeldingSparks_125
+  - first:
+      213: 5069100552486459683
+    second: FX_WeldingSparks_126
+  - first:
+      213: 4792793292605287454
+    second: FX_WeldingSparks_127
+  - first:
+      213: 8656255402799180037
+    second: FX_WeldingSparks_128
+  - first:
+      213: 970825924994354648
+    second: FX_WeldingSparks_129
+  - first:
+      213: 3491988663013091860
+    second: FX_WeldingSparks_130
+  - first:
+      213: 6046411370040432369
+    second: FX_WeldingSparks_131
+  - first:
+      213: -4146172655997227345
+    second: FX_WeldingSparks_132
+  - first:
+      213: 2352442467250226679
+    second: FX_WeldingSparks_133
+  - first:
+      213: 1780189561521320824
+    second: FX_WeldingSparks_134
+  - first:
+      213: 3580255268976252789
+    second: FX_WeldingSparks_135
+  - first:
+      213: -6392394572923262644
+    second: FX_WeldingSparks_136
+  - first:
+      213: -4933253217198579524
+    second: FX_WeldingSparks_137
+  - first:
+      213: 5150577116851483819
+    second: FX_WeldingSparks_138
+  - first:
+      213: -1007984172922283882
+    second: FX_WeldingSparks_139
+  - first:
+      213: -8123526212336278573
+    second: FX_WeldingSparks_140
+  - first:
+      213: -4537548618263798025
+    second: FX_WeldingSparks_141
+  - first:
+      213: -1288454319898470257
+    second: FX_WeldingSparks_142
+  - first:
+      213: 6152680558115673276
+    second: FX_WeldingSparks_143
+  - first:
+      213: 7456729831866582288
+    second: FX_WeldingSparks_144
+  - first:
+      213: 8487987895886266525
+    second: FX_WeldingSparks_145
+  - first:
+      213: -5031199502987789224
+    second: FX_WeldingSparks_146
+  - first:
+      213: -3307006753248466264
+    second: FX_WeldingSparks_147
+  - first:
+      213: -5072230649169776309
+    second: FX_WeldingSparks_148
+  - first:
+      213: -8222578765105821197
+    second: FX_WeldingSparks_149
+  - first:
+      213: -338921655037273354
+    second: FX_WeldingSparks_150
+  - first:
+      213: 4920279303540536660
+    second: FX_WeldingSparks_151
+  - first:
+      213: -2204006841741676967
+    second: FX_WeldingSparks_152
+  - first:
+      213: -6525679530538203694
+    second: FX_WeldingSparks_153
+  - first:
+      213: 3731139988624167547
+    second: FX_WeldingSparks_154
+  - first:
+      213: 1007684440415051849
+    second: FX_WeldingSparks_155
+  - first:
+      213: -9105968817857108228
+    second: FX_WeldingSparks_156
+  - first:
+      213: -6968076653405598798
+    second: FX_WeldingSparks_157
+  - first:
+      213: 8775961385647815854
+    second: FX_WeldingSparks_158
+  - first:
+      213: -8420013273397987759
+    second: FX_WeldingSparks_159
+  - first:
+      213: -4735530356183429224
+    second: FX_WeldingSparks_160
+  - first:
+      213: 2209166057674014666
+    second: FX_WeldingSparks_161
+  - first:
+      213: -2376821204791862028
+    second: FX_WeldingSparks_162
+  - first:
+      213: -3891771951196863200
+    second: FX_WeldingSparks_163
+  - first:
+      213: -1850135572087168131
+    second: FX_WeldingSparks_164
+  - first:
+      213: 4543888373717144838
+    second: FX_WeldingSparks_165
+  - first:
+      213: -4619198793105147256
+    second: FX_WeldingSparks_166
+  - first:
+      213: 2996258469071485154
+    second: FX_WeldingSparks_167
+  - first:
+      213: 7024969990032671586
+    second: FX_WeldingSparks_168
+  - first:
+      213: -8522704431776600956
+    second: FX_WeldingSparks_169
+  - first:
+      213: 6411628052316967324
+    second: FX_WeldingSparks_170
+  - first:
+      213: 194763401502224211
+    second: FX_WeldingSparks_171
+  - first:
+      213: -4412133705363943758
+    second: FX_WeldingSparks_172
+  - first:
+      213: -7950153898316695310
+    second: FX_WeldingSparks_173
+  - first:
+      213: 8821283387443083184
+    second: FX_WeldingSparks_174
+  - first:
+      213: -4938258349689469323
+    second: FX_WeldingSparks_175
+  - first:
+      213: -4171811960946657295
+    second: FX_WeldingSparks_176
+  - first:
+      213: 2316737254910802102
+    second: FX_WeldingSparks_177
+  - first:
+      213: 6704071938417113373
+    second: FX_WeldingSparks_178
+  - first:
+      213: 3555526380722160114
+    second: FX_WeldingSparks_179
+  - first:
+      213: -5634996187912583712
+    second: FX_WeldingSparks_180
+  - first:
+      213: -5337077232966157135
+    second: FX_WeldingSparks_181
+  - first:
+      213: -2346770279928113732
+    second: FX_WeldingSparks_182
+  - first:
+      213: -7351545403938126144
+    second: FX_WeldingSparks_183
+  - first:
+      213: 2125985167463598393
+    second: FX_WeldingSparks_184
+  - first:
+      213: -2825014739886846706
+    second: FX_WeldingSparks_185
+  - first:
+      213: -1244558786393953148
+    second: FX_WeldingSparks_186
+  - first:
+      213: -4093587647995582274
+    second: FX_WeldingSparks_187
+  - first:
+      213: -4362968104772952746
+    second: FX_WeldingSparks_188
+  - first:
+      213: -5533169516076822286
+    second: FX_WeldingSparks_189
+  - first:
+      213: -1800469985429296451
+    second: FX_WeldingSparks_190
+  - first:
+      213: -5453126587126009542
+    second: FX_WeldingSparks_191
+  - first:
+      213: -4732999163884796721
+    second: FX_WeldingSparks_192
+  - first:
+      213: -2112654307004311233
+    second: FX_WeldingSparks_193
+  - first:
+      213: -8592335152704084007
+    second: FX_WeldingSparks_194
+  - first:
+      213: 2261575927810284440
+    second: FX_WeldingSparks_195
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 70
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FX_WeldingSparks_0
+      rect:
+        serializedVersion: 2
+        x: 642
+        y: 927
+        width: 10
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d100544a98efc100800000000000000
+      internalID: 130578663485735376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_1
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 932
+        width: 24
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 403d62866c812ce30800000000000000
+      internalID: 4522204216263365380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_2
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 941
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e83850389e9d42ff0800000000000000
+      internalID: -61684897927560306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_3
+      rect:
+        serializedVersion: 2
+        x: 905
+        y: 924
+        width: 18
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59e8534599da34f30800000000000000
+      internalID: 4558678121883471509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_4
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 919
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc22d5c26fdf384e0800000000000000
+      internalID: -1980460177364802869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_5
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 923
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d558781d55071c630800000000000000
+      internalID: 3945558262443115869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_6
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 864
+        width: 66
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5e6daeddf2194b00800000000000000
+      internalID: 813202089289018971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_7
+      rect:
+        serializedVersion: 2
+        x: 823
+        y: 911
+        width: 34
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e121e1398eed8a320800000000000000
+      internalID: 2569548677896868382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_8
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 858
+        width: 72
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 108734b4b2a587af0800000000000000
+      internalID: -398469425029482495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_9
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 916
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d0019748c90f2c30800000000000000
+      internalID: 4336695721979871441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_10
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 907
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1357bc84900512230800000000000000
+      internalID: 3612256376934069553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_11
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 877
+        width: 32
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d3b76d55b069eff0800000000000000
+      internalID: -6367592391920681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_12
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 907
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc869731eaa482c80800000000000000
+      internalID: -8347339797819725619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_13
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 909
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c0287f50751b85a0800000000000000
+      internalID: -6518092463306432319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_14
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 907
+        width: 30
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0d173fa6ffdf8d50800000000000000
+      internalID: 6741853417791495439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_15
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 886
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ecc99cd369a9b390800000000000000
+      internalID: -7802018633074750231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_16
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 900
+        width: 16
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 812850decf9695c40800000000000000
+      internalID: 5501544954839007768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_17
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 892
+        width: 15
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64a797e26f8741080800000000000000
+      internalID: -9217609538583561658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_18
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 892
+        width: 14
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2039ef4f4ab47ac80800000000000000
+      internalID: -8311591415431916798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_19
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 890
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1886c4723c8ab340800000000000000
+      internalID: 4880367294544775197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_20
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 865
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47bb41ed581494720800000000000000
+      internalID: 2830865883991423860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_21
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 867
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4de8f918eebd1d7b0800000000000000
+      internalID: -5201134277212795180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_22
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 864
+        width: 31
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0004bae0b780e0a0800000000000000
+      internalID: -6854329438936236022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_23
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 858
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 380002dd30da9d1e0800000000000000
+      internalID: -2172515113123184509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_24
+      rect:
+        serializedVersion: 2
+        x: 821
+        y: 854
+        width: 35
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05e8500993478d680800000000000000
+      internalID: -8730100087079465392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_25
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 868
+        width: 23
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af10a49e5cf7e5a20800000000000000
+      internalID: 3053018085403001338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_26
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 844
+        width: 16
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7ed042514bd63990800000000000000
+      internalID: -7406491463564861825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_27
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 832
+        width: 17
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10023df075bcf0630800000000000000
+      internalID: 3895555777486856193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_28
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 848
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f132ab57287998b20800000000000000
+      internalID: 3137205202016936735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_29
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 844
+        width: 22
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a873bd2e82fd66120800000000000000
+      internalID: 2406856417573812106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_30
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 695
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a397305f6a9681ab0800000000000000
+      internalID: -5037160017417766598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_31
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 676
+        width: 23
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d0e8fe87f7d1eac0800000000000000
+      internalID: -3827540750032641838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_32
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 686
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a79403bbe8694a1d0800000000000000
+      internalID: -3340379483832039046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_33
+      rect:
+        serializedVersion: 2
+        x: 377
+        y: 697
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f044331d6cd6dbb0800000000000000
+      internalID: -4911495982569209613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_34
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 671
+        width: 36
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16cbd041ed65c61e0800000000000000
+      internalID: -2203290605871842207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_35
+      rect:
+        serializedVersion: 2
+        x: 629
+        y: 694
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6030d7c667101a40800000000000000
+      internalID: 5336791288640450671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_36
+      rect:
+        serializedVersion: 2
+        x: 881
+        y: 686
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0646afa9110fb9e70800000000000000
+      internalID: 9123149428574282848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_37
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 671
+        width: 34
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c52e5c1a736172f0800000000000000
+      internalID: -976890268049594941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_38
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 685
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50b2c3d86f15e7370800000000000000
+      internalID: 8322179280800590597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_39
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 683
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3a4beb136f66de80800000000000000
+      internalID: -8154207603846854081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_40
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 678
+        width: 30
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a85eaea8567c9190800000000000000
+      internalID: -7954352718583277403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_41
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 667
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1cf6acdeac9d4940800000000000000
+      internalID: 5282050212815633438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_42
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 671
+        width: 41
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 616bc341dbca432f0800000000000000
+      internalID: -993979689653717482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_43
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 665
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7dea737e04131c40800000000000000
+      internalID: 5481747223739559293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_44
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 658
+        width: 36
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52eaf80b4dc6f8020800000000000000
+      internalID: 2346213591634390565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_45
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 671
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c2b1b7ba2507a060800000000000000
+      internalID: 6964541029780402889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_46
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 668
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cc1e4c6d7066d4a0800000000000000
+      internalID: -6568956914669052728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_47
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 673
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88fd7df0816499790800000000000000
+      internalID: -7522904633386737784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_48
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 667
+        width: 23
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8391f1309b3b0a000800000000000000
+      internalID: 45233603476396344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_49
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 653
+        width: 41
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c75d9e50d57994060800000000000000
+      internalID: 6938243126727923068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_50
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 653
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03f1b460f2b9dbab0800000000000000
+      internalID: -4990662185785286864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_51
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 610
+        width: 61
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44af86239b59133e0800000000000000
+      internalID: -2075713330593859004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_52
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 656
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c113e4837921c05f0800000000000000
+      internalID: -789235394002669284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_53
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 645
+        width: 37
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccf67171d19540620800000000000000
+      internalID: 2739412454824439756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_54
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 636
+        width: 40
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc7f62114ede2e3c0800000000000000
+      internalID: -4331638327780902965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_55
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 619
+        width: 39
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ba3fa239540d74d0800000000000000
+      internalID: -3135344984431052105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_56
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 657
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a96614d6589c61270800000000000000
+      internalID: 8220979744712255130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_57
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 630
+        width: 37
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8e585f4a689ce720800000000000000
+      internalID: 2876841844348051082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_58
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 628
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f33bf7d03fd3be1e0800000000000000
+      internalID: -2167570681535941825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_59
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 655
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51e7727aa37cd4720800000000000000
+      internalID: 2832138795412323861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_60
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 641
+        width: 33
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69d911b9b354d1840800000000000000
+      internalID: 5196385667362430358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_61
+      rect:
+        serializedVersion: 2
+        x: 887
+        y: 652
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d8000732610ba930800000000000000
+      internalID: 4155416602520586453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_62
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 635
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a39c9e1705d5e8470800000000000000
+      internalID: 8398752955182467386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_63
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 642
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2323c2acc22cbf8c0800000000000000
+      internalID: -3964361549343346126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_64
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 617
+        width: 32
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e73d6a58d91eb1f0800000000000000
+      internalID: -1027355247973156888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_65
+      rect:
+        serializedVersion: 2
+        x: 694
+        y: 610
+        width: 33
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec69b604c7cde8390800000000000000
+      internalID: -7814065877226383666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_66
+      rect:
+        serializedVersion: 2
+        x: 863
+        y: 641
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b417c794116d61c0800000000000000
+      internalID: -4508840910854351688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_67
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 631
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef24b075471205110800000000000000
+      internalID: 1247533880341906174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_68
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 639
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2da0d58961da7d640800000000000000
+      internalID: 5104739015204866770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_69
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 629
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf3d375ef640000e0800000000000000
+      internalID: -2305838130576239621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_70
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 610
+        width: 24
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50e485f716a4ec370800000000000000
+      internalID: 8344688942172884485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_71
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 613
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aef52776d39d6aa0800000000000000
+      internalID: -6166109765469077851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_72
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 631
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d33b17aa5560ee880800000000000000
+      internalID: -8579913275092651203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_73
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 604
+        width: 23
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e93295f7b034a89c0800000000000000
+      internalID: -3924250408639716450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_74
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 625
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f69f1f8313bd3af0800000000000000
+      internalID: -414978694061254928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_75
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 617
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6193dcb3a952371d0800000000000000
+      internalID: -3354295953102391018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_76
+      rect:
+        serializedVersion: 2
+        x: 573
+        y: 626
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3dc18e44e8b3e900800000000000000
+      internalID: 712616456763854141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_77
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 623
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bb8f1e45c85b1b50800000000000000
+      internalID: 6564938486265121712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_78
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 604
+        width: 21
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4349e5f9d6b362f90800000000000000
+      internalID: -6978825230552755148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_79
+      rect:
+        serializedVersion: 2
+        x: 787
+        y: 595
+        width: 32
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e616b5f861b87a70800000000000000
+      internalID: 8824998534189553383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_80
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 623
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9108616a5e8919270800000000000000
+      internalID: 8255547704048255001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_81
+      rect:
+        serializedVersion: 2
+        x: 904
+        y: 627
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cb60a0293fcfdaf0800000000000000
+      internalID: -369348800153621567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_82
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 590
+        width: 35
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b976c1511e9ddc20800000000000000
+      internalID: 3232913904745478585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_83
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 580
+        width: 34
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e324c122e89983480800000000000000
+      internalID: -8919210226270584258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_84
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 614
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d73c66af601d24720800000000000000
+      internalID: 2829053343843140477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_85
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 612
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20f882cd259a09930800000000000000
+      internalID: 4148001430154284802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_86
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 613
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2368def1daecada0800000000000000
+      internalID: -5932108421509127377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_87
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 614
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01408ad9cf692b260800000000000000
+      internalID: 7111912773292393488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_88
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 606
+        width: 10
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20cc1a59119867980800000000000000
+      internalID: -8541488934643708926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_89
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 620
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84225cee5b90119c0800000000000000
+      internalID: -3958371920482327992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_90
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 600
+        width: 11
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87a93ce19fb4e28e0800000000000000
+      internalID: -1716350874646504840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_91
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 587
+        width: 29
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49d45fc202b8441e0800000000000000
+      internalID: -2214492146449953388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_92
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 602
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6e15191a5c3f7350800000000000000
+      internalID: 6016593984855809642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_93
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 579
+        width: 24
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f836196c17699fbd0800000000000000
+      internalID: -2595878294795492465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_94
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 596
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0708426823560cd20800000000000000
+      internalID: 3296746194908512368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_95
+      rect:
+        serializedVersion: 2
+        x: 435
+        y: 575
+        width: 20
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af6b079360f8f80e0800000000000000
+      internalID: -2265434830647806214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_96
+      rect:
+        serializedVersion: 2
+        x: 556
+        y: 575
+        width: 30
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d43ac090acac5010800000000000000
+      internalID: 1179007008088143061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_97
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 590
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5b87076607c58280800000000000000
+      internalID: -9041601846564123812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_98
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 602
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c58a074ac9644e00800000000000000
+      internalID: 1028062932443497925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_99
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 607
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8aec9eee3bb4a5b0800000000000000
+      internalID: -5357951777698420085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_100
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 585
+        width: 16
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa2a67ec05ebfe8b0800000000000000
+      internalID: -5120664997026422097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_101
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 601
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f494208f997fe8c0800000000000000
+      internalID: -3967819020733475593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_102
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 571
+        width: 15
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96056f2cdb9bd0340800000000000000
+      internalID: 4831722199909290089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_103
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 566
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1af9273b579fa590800000000000000
+      internalID: -7660738023110608356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_104
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 564
+        width: 13
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ebbd5fbb42b50660800000000000000
+      internalID: 7351478005155085289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_105
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 571
+        width: 12
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc5d406a12fdadf00800000000000000
+      internalID: 1142470791104091597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_106
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 570
+        width: 20
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d5b7517c1b76c4f0800000000000000
+      internalID: -808823720975551015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_107
+      rect:
+        serializedVersion: 2
+        x: 903
+        y: 578
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d2d230b3bbe0c1a0800000000000000
+      internalID: -6791169081086913839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_108
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 561
+        width: 16
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87a51cec120352bf0800000000000000
+      internalID: -349820474290513288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_109
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 451
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6f960a34e4d084e0800000000000000
+      internalID: -1981349759351873686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_110
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 451
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a561636456adb98f0800000000000000
+      internalID: -532592002408769958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_111
+      rect:
+        serializedVersion: 2
+        x: 634
+        y: 454
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 214d116c3f0953a30800000000000000
+      internalID: 4194418004639994898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_112
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 453
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3c3f74af59d15500800000000000000
+      internalID: 383326448108125244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_113
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 439
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 060ff52cc78c05a20800000000000000
+      internalID: 3049157385892393056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_114
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 446
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8306e2d18b0122290800000000000000
+      internalID: -7916746812014305224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_115
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 443
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd9d0881a6820b3c0800000000000000
+      internalID: -4345929204269786659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_116
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 416
+        width: 30
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 456a14f75554b8590800000000000000
+      internalID: -7670961306785962412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_117
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 439
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67be2924d4b1bafe0800000000000000
+      internalID: -1176816858983896202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_118
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 439
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42a5d804f96f3a860800000000000000
+      internalID: 7540141364991580708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_119
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 439
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c68a3cd67416eb5e0800000000000000
+      internalID: -1891967834036918164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_120
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 401
+        width: 32
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a2d71c96378bbe70800000000000000
+      internalID: 9132041338040603301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_121
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 429
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c653e2c10955903d0800000000000000
+      internalID: -3239964379479919252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_122
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 394
+        width: 27
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a5863631c73ca360800000000000000
+      internalID: 7182176808726857121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_123
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 421
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59336903f3de45c60800000000000000
+      internalID: 7806124909793784725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_124
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 401
+        width: 20
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e40438c46ca76a0e0800000000000000
+      internalID: -2258983170973941682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_125
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 421
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0d20f12fff9d1730800000000000000
+      internalID: 3971506364545510671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_126
+      rect:
+        serializedVersion: 2
+        x: 902
+        y: 416
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32911b16810195640800000000000000
+      internalID: 5069100552486459683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_127
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 414
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1cec973b1c638240800000000000000
+      internalID: 4792793292605287454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_128
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 407
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 509a6e01d62312870800000000000000
+      internalID: 8656255402799180037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_129
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 384
+        width: 28
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dd470ef801197d00800000000000000
+      internalID: 970825924994354648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_130
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 401
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41a269a0039067030800000000000000
+      internalID: 3491988663013091860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_131
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 401
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f694251b1b29e350800000000000000
+      internalID: 6046411370040432369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_132
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 398
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faee8ddcfe5d576c0800000000000000
+      internalID: -4146172655997227345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_133
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 391
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f54efec5fd85a020800000000000000
+      internalID: 2352442467250226679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_134
+      rect:
+        serializedVersion: 2
+        x: 558
+        y: 384
+        width: 18
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 873365f69f084b810800000000000000
+      internalID: 1780189561521320824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_135
+      rect:
+        serializedVersion: 2
+        x: 807
+        y: 379
+        width: 24
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 577dc88b23f9fa130800000000000000
+      internalID: 3580255268976252789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_136
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 399
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4926c81107a947a0800000000000000
+      internalID: -6392394572923262644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_137
+      rect:
+        serializedVersion: 2
+        x: 927
+        y: 401
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb063d12650998bb0800000000000000
+      internalID: -4933253217198579524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_138
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 385
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba4303e49968a7740800000000000000
+      internalID: 5150577116851483819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_139
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 347
+        width: 33
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69850c93cbbe202f0800000000000000
+      internalID: -1007984172922283882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_140
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 381
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d32f1e33ff634f80800000000000000
+      internalID: -8123526212336278573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_141
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 355
+        width: 13
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fe525992936701c0800000000000000
+      internalID: -4537548618263798025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_142
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 373
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8852216f9d7e1ee0800000000000000
+      internalID: -1288454319898470257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_143
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 385
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb4dfea8e56b26550800000000000000
+      internalID: 6152680558115673276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_144
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 382
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 015477e4640ab7760800000000000000
+      internalID: 7456729831866582288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_145
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 390
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d90cd1025046bc570800000000000000
+      internalID: 8487987895886266525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_146
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 376
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85c7a4e55b69d2ab0800000000000000
+      internalID: -5031199502987789224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_147
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 343
+        width: 27
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8aaaec211e62b12d0800000000000000
+      internalID: -3307006753248466264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_148
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 374
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b41f2613911db99b0800000000000000
+      internalID: -5072230649169776309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_149
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 374
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f98230ad2883ed80800000000000000
+      internalID: -8222578765105821197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_150
+      rect:
+        serializedVersion: 2
+        x: 865
+        y: 368
+        width: 8
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fad0d8ec88eb4bf0800000000000000
+      internalID: -338921655037273354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_151
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 343
+        width: 12
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4557d3335f7584440800000000000000
+      internalID: 4920279303540536660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_152
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 343
+        width: 16
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95ee47b647bc961e0800000000000000
+      internalID: -2204006841741676967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_153
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 360
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d58b30aa012075a0800000000000000
+      internalID: -6525679530538203694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_154
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 362
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b72d23d1d0ca7c330800000000000000
+      internalID: 3731139988624167547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_155
+      rect:
+        serializedVersion: 2
+        x: 437
+        y: 365
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 940a0acd8a30cfd00800000000000000
+      internalID: 1007684440415051849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_156
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 368
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf6e7db0b9911a180800000000000000
+      internalID: -9105968817857108228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_157
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 340
+        width: 15
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bb0112c33b6c4f90800000000000000
+      internalID: -6968076653405598798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_158
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 362
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eac351a126a7ac970800000000000000
+      internalID: 8775961385647815854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_159
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 362
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 156f90bf98a162b80800000000000000
+      internalID: -8420013273397987759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_160
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 360
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89f8b902b34084eb0800000000000000
+      internalID: -4735530356183429224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_161
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 343
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acf728523d888ae10800000000000000
+      internalID: 2209166057674014666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_162
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 354
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fcd3c905b5d30fd0800000000000000
+      internalID: -2376821204791862028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_163
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 355
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0250516a706adf9c0800000000000000
+      internalID: -3891771951196863200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_164
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 329
+        width: 16
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d732e67ef7ff256e0800000000000000
+      internalID: -1850135572087168131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_165
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 346
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 605107eb6622f0f30800000000000000
+      internalID: 4543888373717144838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_166
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 338
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88afd06db2f45efb0800000000000000
+      internalID: -4619198793105147256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_167
+      rect:
+        serializedVersion: 2
+        x: 539
+        y: 337
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e8f248e339d49920800000000000000
+      internalID: 2996258469071485154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_168
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 352
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2634dad6cf4bd7160800000000000000
+      internalID: 7024969990032671586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_169
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 343
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48cee4a797549b980800000000000000
+      internalID: -8522704431776600956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_170
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 336
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c91584a4ebdaaf850800000000000000
+      internalID: 6411628052316967324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_171
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 344
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35f69c12840f3b200800000000000000
+      internalID: 194763401502224211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_172
+      rect:
+        serializedVersion: 2
+        x: 943
+        y: 325
+        width: 18
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2be014e75c3f4c2c0800000000000000
+      internalID: -4412133705363943758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_173
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 326
+        width: 13
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f87525b6216ba190800000000000000
+      internalID: -7950153898316695310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_174
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 327
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b77993f08e7b6a70800000000000000
+      internalID: 8821283387443083184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_175
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 326
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57607a9e138c77bb0800000000000000
+      internalID: -4938258349689469323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_176
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 326
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f77c0eef1fba16c0800000000000000
+      internalID: -4171811960946657295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_177
+      rect:
+        serializedVersion: 2
+        x: 691
+        y: 341
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b83fdc3244b62020800000000000000
+      internalID: 2316737254910802102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_178
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 325
+        width: 7
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d19340688e5a90d50800000000000000
+      internalID: 6704071938417113373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_179
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 106
+        width: 90
+        height: 233
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f18970c764c75130800000000000000
+      internalID: 3555526380722160114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_180
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 332
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e54ac492d87cc1b0800000000000000
+      internalID: -5634996187912583712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_181
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 329
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bc3a3e9884eee5b0800000000000000
+      internalID: -5337077232966157135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_182
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 206
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb5d0773dd89e6fd0800000000000000
+      internalID: -2346770279928113732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_183
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 202
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c6cc10c7601af990800000000000000
+      internalID: -7351545403938126144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_184
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 206
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 939ca60fe34018d10800000000000000
+      internalID: 2125985167463598393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_185
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 191
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0d4dc7cf088bc8d0800000000000000
+      internalID: -2825014739886846706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_186
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 148
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48ca5e2b0607abee0800000000000000
+      internalID: -1244558786393953148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_187
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 148
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb8eb4019b7a037c0800000000000000
+      internalID: -4093587647995582274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_188
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 143
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65d16acef9f9373c0800000000000000
+      internalID: -4362968104772952746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_189
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 112
+        width: 16
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f0983024ab3633b0800000000000000
+      internalID: -5533169516076822286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_190
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 136
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbaebb966127307e0800000000000000
+      internalID: -1800469985429296451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_191
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 125
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a31bd1bc24a9254b0800000000000000
+      internalID: -5453126587126009542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_192
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 114
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc40d624652015eb0800000000000000
+      internalID: -4732999163884796721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_193
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 82
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f391fc1e9185ea2e0800000000000000
+      internalID: -2112654307004311233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_194
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 109
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d7a8f7e3b4e1c880800000000000000
+      internalID: -8592335152704084007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_WeldingSparks_195
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 82
+        width: 77
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89bd4b1f25bb26f10800000000000000
+      internalID: 2261575927810284440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FX_WeldingSparks_0: 130578663485735376
+      FX_WeldingSparks_1: 4522204216263365380
+      FX_WeldingSparks_10: 3612256376934069553
+      FX_WeldingSparks_100: -5120664997026422097
+      FX_WeldingSparks_101: -3967819020733475593
+      FX_WeldingSparks_102: 4831722199909290089
+      FX_WeldingSparks_103: -7660738023110608356
+      FX_WeldingSparks_104: 7351478005155085289
+      FX_WeldingSparks_105: 1142470791104091597
+      FX_WeldingSparks_106: -808823720975551015
+      FX_WeldingSparks_107: -6791169081086913839
+      FX_WeldingSparks_108: -349820474290513288
+      FX_WeldingSparks_109: -1981349759351873686
+      FX_WeldingSparks_11: -6367592391920681
+      FX_WeldingSparks_110: -532592002408769958
+      FX_WeldingSparks_111: 4194418004639994898
+      FX_WeldingSparks_112: 383326448108125244
+      FX_WeldingSparks_113: 3049157385892393056
+      FX_WeldingSparks_114: -7916746812014305224
+      FX_WeldingSparks_115: -4345929204269786659
+      FX_WeldingSparks_116: -7670961306785962412
+      FX_WeldingSparks_117: -1176816858983896202
+      FX_WeldingSparks_118: 7540141364991580708
+      FX_WeldingSparks_119: -1891967834036918164
+      FX_WeldingSparks_12: -8347339797819725619
+      FX_WeldingSparks_120: 9132041338040603301
+      FX_WeldingSparks_121: -3239964379479919252
+      FX_WeldingSparks_122: 7182176808726857121
+      FX_WeldingSparks_123: 7806124909793784725
+      FX_WeldingSparks_124: -2258983170973941682
+      FX_WeldingSparks_125: 3971506364545510671
+      FX_WeldingSparks_126: 5069100552486459683
+      FX_WeldingSparks_127: 4792793292605287454
+      FX_WeldingSparks_128: 8656255402799180037
+      FX_WeldingSparks_129: 970825924994354648
+      FX_WeldingSparks_13: -6518092463306432319
+      FX_WeldingSparks_130: 3491988663013091860
+      FX_WeldingSparks_131: 6046411370040432369
+      FX_WeldingSparks_132: -4146172655997227345
+      FX_WeldingSparks_133: 2352442467250226679
+      FX_WeldingSparks_134: 1780189561521320824
+      FX_WeldingSparks_135: 3580255268976252789
+      FX_WeldingSparks_136: -6392394572923262644
+      FX_WeldingSparks_137: -4933253217198579524
+      FX_WeldingSparks_138: 5150577116851483819
+      FX_WeldingSparks_139: -1007984172922283882
+      FX_WeldingSparks_14: 6741853417791495439
+      FX_WeldingSparks_140: -8123526212336278573
+      FX_WeldingSparks_141: -4537548618263798025
+      FX_WeldingSparks_142: -1288454319898470257
+      FX_WeldingSparks_143: 6152680558115673276
+      FX_WeldingSparks_144: 7456729831866582288
+      FX_WeldingSparks_145: 8487987895886266525
+      FX_WeldingSparks_146: -5031199502987789224
+      FX_WeldingSparks_147: -3307006753248466264
+      FX_WeldingSparks_148: -5072230649169776309
+      FX_WeldingSparks_149: -8222578765105821197
+      FX_WeldingSparks_15: -7802018633074750231
+      FX_WeldingSparks_150: -338921655037273354
+      FX_WeldingSparks_151: 4920279303540536660
+      FX_WeldingSparks_152: -2204006841741676967
+      FX_WeldingSparks_153: -6525679530538203694
+      FX_WeldingSparks_154: 3731139988624167547
+      FX_WeldingSparks_155: 1007684440415051849
+      FX_WeldingSparks_156: -9105968817857108228
+      FX_WeldingSparks_157: -6968076653405598798
+      FX_WeldingSparks_158: 8775961385647815854
+      FX_WeldingSparks_159: -8420013273397987759
+      FX_WeldingSparks_16: 5501544954839007768
+      FX_WeldingSparks_160: -4735530356183429224
+      FX_WeldingSparks_161: 2209166057674014666
+      FX_WeldingSparks_162: -2376821204791862028
+      FX_WeldingSparks_163: -3891771951196863200
+      FX_WeldingSparks_164: -1850135572087168131
+      FX_WeldingSparks_165: 4543888373717144838
+      FX_WeldingSparks_166: -4619198793105147256
+      FX_WeldingSparks_167: 2996258469071485154
+      FX_WeldingSparks_168: 7024969990032671586
+      FX_WeldingSparks_169: -8522704431776600956
+      FX_WeldingSparks_17: -9217609538583561658
+      FX_WeldingSparks_170: 6411628052316967324
+      FX_WeldingSparks_171: 194763401502224211
+      FX_WeldingSparks_172: -4412133705363943758
+      FX_WeldingSparks_173: -7950153898316695310
+      FX_WeldingSparks_174: 8821283387443083184
+      FX_WeldingSparks_175: -4938258349689469323
+      FX_WeldingSparks_176: -4171811960946657295
+      FX_WeldingSparks_177: 2316737254910802102
+      FX_WeldingSparks_178: 6704071938417113373
+      FX_WeldingSparks_179: 3555526380722160114
+      FX_WeldingSparks_18: -8311591415431916798
+      FX_WeldingSparks_180: -5634996187912583712
+      FX_WeldingSparks_181: -5337077232966157135
+      FX_WeldingSparks_182: -2346770279928113732
+      FX_WeldingSparks_183: -7351545403938126144
+      FX_WeldingSparks_184: 2125985167463598393
+      FX_WeldingSparks_185: -2825014739886846706
+      FX_WeldingSparks_186: -1244558786393953148
+      FX_WeldingSparks_187: -4093587647995582274
+      FX_WeldingSparks_188: -4362968104772952746
+      FX_WeldingSparks_189: -5533169516076822286
+      FX_WeldingSparks_19: 4880367294544775197
+      FX_WeldingSparks_190: -1800469985429296451
+      FX_WeldingSparks_191: -5453126587126009542
+      FX_WeldingSparks_192: -4732999163884796721
+      FX_WeldingSparks_193: -2112654307004311233
+      FX_WeldingSparks_194: -8592335152704084007
+      FX_WeldingSparks_195: 2261575927810284440
+      FX_WeldingSparks_2: -61684897927560306
+      FX_WeldingSparks_20: 2830865883991423860
+      FX_WeldingSparks_21: -5201134277212795180
+      FX_WeldingSparks_22: -6854329438936236022
+      FX_WeldingSparks_23: -2172515113123184509
+      FX_WeldingSparks_24: -8730100087079465392
+      FX_WeldingSparks_25: 3053018085403001338
+      FX_WeldingSparks_26: -7406491463564861825
+      FX_WeldingSparks_27: 3895555777486856193
+      FX_WeldingSparks_28: 3137205202016936735
+      FX_WeldingSparks_29: 2406856417573812106
+      FX_WeldingSparks_3: 4558678121883471509
+      FX_WeldingSparks_30: -5037160017417766598
+      FX_WeldingSparks_31: -3827540750032641838
+      FX_WeldingSparks_32: -3340379483832039046
+      FX_WeldingSparks_33: -4911495982569209613
+      FX_WeldingSparks_34: -2203290605871842207
+      FX_WeldingSparks_35: 5336791288640450671
+      FX_WeldingSparks_36: 9123149428574282848
+      FX_WeldingSparks_37: -976890268049594941
+      FX_WeldingSparks_38: 8322179280800590597
+      FX_WeldingSparks_39: -8154207603846854081
+      FX_WeldingSparks_4: -1980460177364802869
+      FX_WeldingSparks_40: -7954352718583277403
+      FX_WeldingSparks_41: 5282050212815633438
+      FX_WeldingSparks_42: -993979689653717482
+      FX_WeldingSparks_43: 5481747223739559293
+      FX_WeldingSparks_44: 2346213591634390565
+      FX_WeldingSparks_45: 6964541029780402889
+      FX_WeldingSparks_46: -6568956914669052728
+      FX_WeldingSparks_47: -7522904633386737784
+      FX_WeldingSparks_48: 45233603476396344
+      FX_WeldingSparks_49: 6938243126727923068
+      FX_WeldingSparks_5: 3945558262443115869
+      FX_WeldingSparks_50: -4990662185785286864
+      FX_WeldingSparks_51: -2075713330593859004
+      FX_WeldingSparks_52: -789235394002669284
+      FX_WeldingSparks_53: 2739412454824439756
+      FX_WeldingSparks_54: -4331638327780902965
+      FX_WeldingSparks_55: -3135344984431052105
+      FX_WeldingSparks_56: 8220979744712255130
+      FX_WeldingSparks_57: 2876841844348051082
+      FX_WeldingSparks_58: -2167570681535941825
+      FX_WeldingSparks_59: 2832138795412323861
+      FX_WeldingSparks_6: 813202089289018971
+      FX_WeldingSparks_60: 5196385667362430358
+      FX_WeldingSparks_61: 4155416602520586453
+      FX_WeldingSparks_62: 8398752955182467386
+      FX_WeldingSparks_63: -3964361549343346126
+      FX_WeldingSparks_64: -1027355247973156888
+      FX_WeldingSparks_65: -7814065877226383666
+      FX_WeldingSparks_66: -4508840910854351688
+      FX_WeldingSparks_67: 1247533880341906174
+      FX_WeldingSparks_68: 5104739015204866770
+      FX_WeldingSparks_69: -2305838130576239621
+      FX_WeldingSparks_7: 2569548677896868382
+      FX_WeldingSparks_70: 8344688942172884485
+      FX_WeldingSparks_71: -6166109765469077851
+      FX_WeldingSparks_72: -8579913275092651203
+      FX_WeldingSparks_73: -3924250408639716450
+      FX_WeldingSparks_74: -414978694061254928
+      FX_WeldingSparks_75: -3354295953102391018
+      FX_WeldingSparks_76: 712616456763854141
+      FX_WeldingSparks_77: 6564938486265121712
+      FX_WeldingSparks_78: -6978825230552755148
+      FX_WeldingSparks_79: 8824998534189553383
+      FX_WeldingSparks_8: -398469425029482495
+      FX_WeldingSparks_80: 8255547704048255001
+      FX_WeldingSparks_81: -369348800153621567
+      FX_WeldingSparks_82: 3232913904745478585
+      FX_WeldingSparks_83: -8919210226270584258
+      FX_WeldingSparks_84: 2829053343843140477
+      FX_WeldingSparks_85: 4148001430154284802
+      FX_WeldingSparks_86: -5932108421509127377
+      FX_WeldingSparks_87: 7111912773292393488
+      FX_WeldingSparks_88: -8541488934643708926
+      FX_WeldingSparks_89: -3958371920482327992
+      FX_WeldingSparks_9: 4336695721979871441
+      FX_WeldingSparks_90: -1716350874646504840
+      FX_WeldingSparks_91: -2214492146449953388
+      FX_WeldingSparks_92: 6016593984855809642
+      FX_WeldingSparks_93: -2595878294795492465
+      FX_WeldingSparks_94: 3296746194908512368
+      FX_WeldingSparks_95: -2265434830647806214
+      FX_WeldingSparks_96: 1179007008088143061
+      FX_WeldingSparks_97: -9041601846564123812
+      FX_WeldingSparks_98: 1028062932443497925
+      FX_WeldingSparks_99: -5357951777698420085
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

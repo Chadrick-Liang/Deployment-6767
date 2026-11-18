@@ -1,0 +1,718 @@
+fileFormatVersion: 2
+guid: ac7e6162990a31243821dd2d58b58b77
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8599803747334818913
+    second: FX_ArcEruption_0
+  - first:
+      213: -1183269397425181403
+    second: FX_ArcEruption_1
+  - first:
+      213: -4692037675400341205
+    second: FX_ArcEruption_2
+  - first:
+      213: -5574046042751853244
+    second: FX_ArcEruption_3
+  - first:
+      213: 7096234652512206155
+    second: FX_ArcEruption_4
+  - first:
+      213: -621276172322121387
+    second: FX_ArcEruption_5
+  - first:
+      213: -2485380521731602160
+    second: FX_ArcEruption_6
+  - first:
+      213: -906996818074482333
+    second: FX_ArcEruption_7
+  - first:
+      213: -259664695538097091
+    second: FX_ArcEruption_8
+  - first:
+      213: 8072580474152561074
+    second: FX_ArcEruption_9
+  - first:
+      213: 488496941897224465
+    second: FX_ArcEruption_10
+  - first:
+      213: 5290004264982727402
+    second: FX_ArcEruption_11
+  - first:
+      213: 6201707075826355832
+    second: FX_ArcEruption_12
+  - first:
+      213: 4704701048119917332
+    second: FX_ArcEruption_13
+  - first:
+      213: 6684073461297195889
+    second: FX_ArcEruption_14
+  - first:
+      213: 4685446591659988179
+    second: FX_ArcEruption_15
+  - first:
+      213: -1533584633203446777
+    second: FX_ArcEruption_16
+  - first:
+      213: -2144938702295484884
+    second: FX_ArcEruption_17
+  - first:
+      213: 2766971467767217936
+    second: FX_ArcEruption_18
+  - first:
+      213: -1295009800675240413
+    second: FX_ArcEruption_19
+  - first:
+      213: 5024138686401238320
+    second: FX_ArcEruption_20
+  - first:
+      213: -2269479167347011639
+    second: FX_ArcEruption_21
+  - first:
+      213: 4840787745781716285
+    second: FX_ArcEruption_22
+  - first:
+      213: 8419371670635290299
+    second: FX_ArcEruption_23
+  - first:
+      213: -6017263024033678200
+    second: FX_ArcEruption_24
+  - first:
+      213: 6988701888716301806
+    second: FX_ArcEruption_25
+  - first:
+      213: 5885079407697533761
+    second: FX_ArcEruption_26
+  - first:
+      213: 388833292558912966
+    second: FX_ArcEruption_27
+  - first:
+      213: 2979322796567180569
+    second: FX_ArcEruption_28
+  - first:
+      213: 7219447506941544415
+    second: FX_ArcEruption_29
+  - first:
+      213: 8872615302039725863
+    second: FX_ArcEruption_30
+  - first:
+      213: -2008113340049904284
+    second: FX_ArcEruption_31
+  - first:
+      213: -7986253114585510749
+    second: FX_ArcEruption_32
+  - first:
+      213: 2656870397211190731
+    second: FX_ArcEruption_33
+  - first:
+      213: -4843621975640836363
+    second: FX_ArcEruption_34
+  - first:
+      213: 1705049451596124393
+    second: FX_ArcEruption_35
+  - first:
+      213: -8274339581269735980
+    second: FX_ArcEruption_36
+  - first:
+      213: 8058006798057878566
+    second: FX_ArcEruption_37
+  - first:
+      213: 1034908764473892442
+    second: FX_ArcEruption_38
+  - first:
+      213: 443056468904722644
+    second: FX_ArcEruption_39
+  - first:
+      213: 1243003710861877325
+    second: FX_ArcEruption_40
+  - first:
+      213: -3029578903719721537
+    second: FX_ArcEruption_41
+  - first:
+      213: 7786283902146591619
+    second: FX_ArcEruption_42
+  - first:
+      213: -2734806811201998960
+    second: FX_ArcEruption_43
+  - first:
+      213: 2222204496424357586
+    second: FX_ArcEruption_44
+  - first:
+      213: 3834073528361880494
+    second: FX_ArcEruption_45
+  - first:
+      213: -7481714266765540374
+    second: FX_ArcEruption_46
+  - first:
+      213: 8730613606221743674
+    second: FX_ArcEruption_47
+  - first:
+      213: -4210952096631039752
+    second: FX_ArcEruption_48
+  - first:
+      213: 5115176040785446631
+    second: FX_ArcEruption_49
+  - first:
+      213: 2168126712517045437
+    second: FX_ArcEruption_50
+  - first:
+      213: -4865659198661535005
+    second: FX_ArcEruption_51
+  - first:
+      213: 2312332059477500714
+    second: FX_ArcEruption_52
+  - first:
+      213: 834914536407446184
+    second: FX_ArcEruption_53
+  - first:
+      213: 6992081520105985716
+    second: FX_ArcEruption_54
+  - first:
+      213: -7559723758201483624
+    second: FX_ArcEruption_55
+  - first:
+      213: 689144495805236765
+    second: FX_ArcEruption_56
+  - first:
+      213: 6336260824067020352
+    second: FX_ArcEruption_57
+  - first:
+      213: 6567234773011998832
+    second: FX_ArcEruption_58
+  - first:
+      213: 8199038457308607385
+    second: FX_ArcEruption_59
+  - first:
+      213: -2569367003725372765
+    second: FX_ArcEruption_60
+  - first:
+      213: -3417172933358126286
+    second: FX_ArcEruption_61
+  - first:
+      213: -4493466647799078022
+    second: FX_ArcEruption_62
+  - first:
+      213: 3210828759269863907
+    second: FX_ArcEruption_63
+  - first:
+      213: -4010112732083132567
+    second: FX_ArcEruption_64
+  - first:
+      213: 8536435719659664137
+    second: FX_ArcEruption_65
+  - first:
+      213: -1059219386858642484
+    second: FX_ArcEruption_66
+  - first:
+      213: -6058567552979239006
+    second: FX_ArcEruption_67
+  - first:
+      213: 5260411794219242189
+    second: FX_ArcEruption_68
+  - first:
+      213: -786595053502485322
+    second: FX_ArcEruption_69
+  - first:
+      213: -2287278843329647382
+    second: FX_ArcEruption_70
+  - first:
+      213: 5050881995786949087
+    second: FX_ArcEruption_71
+  - first:
+      213: 4990428206584050578
+    second: FX_ArcEruption_72
+  - first:
+      213: 232314467063164752
+    second: FX_ArcEruption_73
+  - first:
+      213: 673971049352776874
+    second: FX_ArcEruption_74
+  - first:
+      213: 200785015208345559
+    second: FX_ArcEruption_75
+  - first:
+      213: -6484907417859239671
+    second: FX_ArcEruption_76
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 40
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FX_ArcEruption_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.50000006, y: 0.44768953}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f93f8063e0c57a880800000000000000
+      internalID: -8599803747334818913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_ArcEruption_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5000005, y: 0.4542284}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b29530df79882eeb0800000000000000
+      internalID: -4692037675400341205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_ArcEruption_3
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.50000024, y: 0.45749784}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44d9a1c18a205a2b0800000000000000
+      internalID: -5574046042751853244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_ArcEruption_5
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5000001, y: 0.48365307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5595359ec98c067f0800000000000000
+      internalID: -621276172322121387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_ArcEruption_6
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5000005, y: 0.48365307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01943866597228dd0800000000000000
+      internalID: -2485380521731602160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_ArcEruption_11
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.50674677, y: 0.4729129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeac892f9ded96940800000000000000
+      internalID: 5290004264982727402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_ArcEruption_13
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5109763, y: 0.47774604}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41b789b3da47a4140800000000000000
+      internalID: 4704701048119917332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_ArcEruption_14
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5090618, y: 0.45770523}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17b2c39366992cc50800000000000000
+      internalID: 6684073461297195889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_ArcEruption_1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.51634717, y: 0.4444201}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee75883327e908d468c338f476c37445
+      internalID: -1183269397425181403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_ArcEruption_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.49673066, y: 0.48038363}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc7eee145e48680478bdef8dce3e25a9
+      internalID: 7096234652512206155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_ArcEruption_7
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.4967308, y: 0.48365307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd36dcaffaa3fd84a84663a215aea7f9
+      internalID: -906996818074482333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_ArcEruption_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.49904662, y: 0.5034617}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5f005f13cae11243a5a73bc1983ce41
+      internalID: -259664695538097091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_ArcEruption_9
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.49999964, y: 0.49295366}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9b40b00e07a45c4c84727ab969e0d01
+      internalID: 8072580474152561074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_ArcEruption_10
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5023155, y: 0.48600543}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc11a320c15323547a4b1b951bba3246
+      internalID: 488496941897224465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_ArcEruption_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.49516585, y: 0.49103948}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9799f23364eca3643a08645a2facadf7
+      internalID: 6201707075826355832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_ArcEruption_15
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5044296, y: 0.47542983}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af387c768559cb049899a7656823c57a
+      internalID: 4685446591659988179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 1124635a00277d242a8c2eee02fd638e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":256.0,"y":256.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      FX_ArcEruption_0: -8599803747334818913
+      FX_ArcEruption_1: -1183269397425181403
+      FX_ArcEruption_10: 488496941897224465
+      FX_ArcEruption_11: 5290004264982727402
+      FX_ArcEruption_12: 6201707075826355832
+      FX_ArcEruption_13: 4704701048119917332
+      FX_ArcEruption_14: 6684073461297195889
+      FX_ArcEruption_15: 4685446591659988179
+      FX_ArcEruption_2: -4692037675400341205
+      FX_ArcEruption_3: -5574046042751853244
+      FX_ArcEruption_4: 7096234652512206155
+      FX_ArcEruption_5: -621276172322121387
+      FX_ArcEruption_6: -2485380521731602160
+      FX_ArcEruption_7: -906996818074482333
+      FX_ArcEruption_8: -259664695538097091
+      FX_ArcEruption_9: 8072580474152561074
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

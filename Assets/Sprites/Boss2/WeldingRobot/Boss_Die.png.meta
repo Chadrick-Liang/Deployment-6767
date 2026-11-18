@@ -1,0 +1,581 @@
+fileFormatVersion: 2
+guid: f6949f6dc5139fb479ee9d5fd6972885
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6194204912685102621
+    second: Boss_Die_0
+  - first:
+      213: 825185841776706506
+    second: Boss_Die_1
+  - first:
+      213: 5977557193862558847
+    second: Boss_Die_2
+  - first:
+      213: -1950791433477579734
+    second: Boss_Die_3
+  - first:
+      213: 6485840780863046144
+    second: Boss_Die_4
+  - first:
+      213: -1067916644038388161
+    second: Boss_Die_5
+  - first:
+      213: 5486610705090352681
+    second: Boss_Die_6
+  - first:
+      213: 8966042642270929951
+    second: Boss_Die_7
+  - first:
+      213: 6676391102817497248
+    second: Boss_Die_8
+  - first:
+      213: -2331368580177342604
+    second: Boss_Die_9
+  - first:
+      213: -4652463020949456957
+    second: Boss_Die_10
+  - first:
+      213: -7961465938443557581
+    second: Boss_Die_11
+  - first:
+      213: -2493204348920786667
+    second: Boss_Die_12
+  - first:
+      213: -3084580671264713957
+    second: Boss_Die_13
+  - first:
+      213: -9181794638363460268
+    second: Boss_Die_14
+  - first:
+      213: -1020623902232021130
+    second: Boss_Die_15
+  - first:
+      213: 5235726669053927801
+    second: Boss_Die_16
+  - first:
+      213: -8790736403208975784
+    second: Boss_Die_17
+  - first:
+      213: 116283052720885020
+    second: Boss_Die_18
+  - first:
+      213: 3258166132253371807
+    second: Boss_Die_19
+  - first:
+      213: -4651610034508467214
+    second: Boss_Die_20
+  - first:
+      213: 883501002722662931
+    second: Boss_Die_21
+  - first:
+      213: 593534614996270414
+    second: Boss_Die_22
+  - first:
+      213: 2263770956221101903
+    second: Boss_Die_23
+  - first:
+      213: 652014314126756448
+    second: Boss_Die_24
+  - first:
+      213: 5663449953212397589
+    second: Boss_Die_25
+  - first:
+      213: -5679585126732612960
+    second: Boss_Die_26
+  - first:
+      213: -3551324158755500538
+    second: Boss_Die_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 70
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Boss_Die_0
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 797
+        width: 199
+        height: 165
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e9cc614373c90aa0800000000000000
+      internalID: -6194204912685102621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_1
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 797
+        width: 204
+        height: 166
+      alignment: 9
+      pivot: {x: 0.49800918, y: 0.0024472892}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac348cca626a37b00800000000000000
+      internalID: 825185841776706506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_2
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 797
+        width: 199
+        height: 165
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7432cce89c84f250800000000000000
+      internalID: 5977557193862558847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_4
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 797
+        width: 201
+        height: 166
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0028515a3d5520a50800000000000000
+      internalID: 6485840780863046144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_12
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 542
+        width: 198
+        height: 189
+      alignment: 9
+      pivot: {x: 0.48564085, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5111e1eaadb566dd0800000000000000
+      internalID: -2493204348920786667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_13
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 539
+        width: 206
+        height: 181
+      alignment: 9
+      pivot: {x: 0.4763403, y: 0.008975877}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b131b38e83e5135d0800000000000000
+      internalID: -3084580671264713957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_14
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 542
+        width: 196
+        height: 176
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45d72c37c66b39080800000000000000
+      internalID: -9181794638363460268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_17
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 541
+        width: 209
+        height: 168
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85a42ac01d7010680800000000000000
+      internalID: -8790736403208975784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_18
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 284
+        width: 209
+        height: 165
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1d83d202de1d9100800000000000000
+      internalID: 116283052720885020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_19
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 283
+        width: 204
+        height: 164
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9dab24b5d4573d20800000000000000
+      internalID: 3258166132253371807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_21
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 285
+        width: 208
+        height: 155
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31a5cf12b73d24c00800000000000000
+      internalID: 883501002722662931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_22
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 285
+        width: 204
+        height: 149
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4d30c07698ac3800800000000000000
+      internalID: 593534614996270414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_23
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 29
+        width: 207
+        height: 149
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f47b762d0b78a6f10800000000000000
+      internalID: 2263770956221101903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_24
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 28
+        width: 206
+        height: 128
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06acefd609b6c0900800000000000000
+      internalID: 652014314126756448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_25
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 28
+        width: 206
+        height: 103
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5187d68e9bd989e40800000000000000
+      internalID: 5663449953212397589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_Die_27
+      rect:
+        serializedVersion: 2
+        x: 795
+        y: 28
+        width: 206
+        height: 127
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60e8d1b4e7927bec0800000000000000
+      internalID: -3551324158755500538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5c57577de1a9cf4409edf51a4288b9df
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Boss_Die_0: -6194204912685102621
+      Boss_Die_1: 825185841776706506
+      Boss_Die_10: -4652463020949456957
+      Boss_Die_11: -7961465938443557581
+      Boss_Die_12: -2493204348920786667
+      Boss_Die_13: -3084580671264713957
+      Boss_Die_14: -9181794638363460268
+      Boss_Die_15: -1020623902232021130
+      Boss_Die_16: 5235726669053927801
+      Boss_Die_17: -8790736403208975784
+      Boss_Die_18: 116283052720885020
+      Boss_Die_19: 3258166132253371807
+      Boss_Die_2: 5977557193862558847
+      Boss_Die_20: -4651610034508467214
+      Boss_Die_21: 883501002722662931
+      Boss_Die_22: 593534614996270414
+      Boss_Die_23: 2263770956221101903
+      Boss_Die_24: 652014314126756448
+      Boss_Die_25: 5663449953212397589
+      Boss_Die_26: -5679585126732612960
+      Boss_Die_27: -3551324158755500538
+      Boss_Die_3: -1950791433477579734
+      Boss_Die_4: 6485840780863046144
+      Boss_Die_5: -1067916644038388161
+      Boss_Die_6: 5486610705090352681
+      Boss_Die_7: 8966042642270929951
+      Boss_Die_8: 6676391102817497248
+      Boss_Die_9: -2331368580177342604
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

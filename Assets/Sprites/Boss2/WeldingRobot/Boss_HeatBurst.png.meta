@@ -1,0 +1,561 @@
+fileFormatVersion: 2
+guid: 73ca4d8958bc18a49ac91191478f448e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4906717817431009033
+    second: Boss_HeatBurst_0
+  - first:
+      213: -3179078082546360004
+    second: Boss_HeatBurst_1
+  - first:
+      213: -8532196967008028
+    second: Boss_HeatBurst_2
+  - first:
+      213: -7197128582745613393
+    second: Boss_HeatBurst_3
+  - first:
+      213: 7774158722616718731
+    second: Boss_HeatBurst_4
+  - first:
+      213: 8768407978554300849
+    second: Boss_HeatBurst_5
+  - first:
+      213: -7911499184841481829
+    second: Boss_HeatBurst_6
+  - first:
+      213: 4373555486369694868
+    second: Boss_HeatBurst_7
+  - first:
+      213: 3444855201048488717
+    second: Boss_HeatBurst_8
+  - first:
+      213: 4479535210641223228
+    second: Boss_HeatBurst_9
+  - first:
+      213: -7385211952822114363
+    second: Boss_HeatBurst_10
+  - first:
+      213: -2498530872691382794
+    second: Boss_HeatBurst_11
+  - first:
+      213: -6155759169172676019
+    second: Boss_HeatBurst_12
+  - first:
+      213: 9015406042607497529
+    second: Boss_HeatBurst_13
+  - first:
+      213: -1370499431052988949
+    second: Boss_HeatBurst_14
+  - first:
+      213: 6791733427017229440
+    second: Boss_HeatBurst_15
+  - first:
+      213: 4013422187732046072
+    second: Boss_HeatBurst_16
+  - first:
+      213: 62555950809077602
+    second: Boss_HeatBurst_17
+  - first:
+      213: 1934495614742711079
+    second: Boss_HeatBurst_18
+  - first:
+      213: -7720499200213299764
+    second: Boss_HeatBurst_19
+  - first:
+      213: -8788801282576296791
+    second: Boss_HeatBurst_20
+  - first:
+      213: 5548073206689869080
+    second: Boss_HeatBurst_21
+  - first:
+      213: -3891576207484109807
+    second: Boss_HeatBurst_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 70
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Boss_HeatBurst_0
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 797
+        width: 198
+        height: 168
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f8d1f65426d7ebb0800000000000000
+      internalID: -4906717817431009033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_HeatBurst_1
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 797
+        width: 199
+        height: 157
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c312890d355a1e3d0800000000000000
+      internalID: -3179078082546360004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_HeatBurst_2
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 797
+        width: 202
+        height: 152
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e8b0a61300b1eff0800000000000000
+      internalID: -8532196967008028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_HeatBurst_3
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 797
+        width: 197
+        height: 149
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fab13ae9fa9ae1c90800000000000000
+      internalID: -7197128582745613393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_HeatBurst_4
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 541
+        width: 208
+        height: 148
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b85f2114b2c53eb60800000000000000
+      internalID: 7774158722616718731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_HeatBurst_5
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 541
+        width: 214
+        height: 148
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b91e677994afa970800000000000000
+      internalID: 8768407978554300849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_HeatBurst_6
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 541
+        width: 214
+        height: 148
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b912bb68865b43290800000000000000
+      internalID: -7911499184841481829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_HeatBurst_7
+      rect:
+        serializedVersion: 2
+        x: 785
+        y: 541
+        width: 217
+        height: 153
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 494c682fa8df1bc30800000000000000
+      internalID: 4373555486369694868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_HeatBurst_12
+      rect:
+        serializedVersion: 2
+        x: 533
+        y: 285
+        width: 214
+        height: 188
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d42eb9676a9529aa0800000000000000
+      internalID: -6155759169172676019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_HeatBurst_13
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 285
+        width: 209
+        height: 187
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 931b783b7082d1d70800000000000000
+      internalID: 9015406042607497529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_HeatBurst_14
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 285
+        width: 220
+        height: 168
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bed263757020bfce0800000000000000
+      internalID: -1370499431052988949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_HeatBurst_15
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 285
+        width: 218
+        height: 184
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08422865195114e50800000000000000
+      internalID: 6791733427017229440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_HeatBurst_19
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 29
+        width: 197
+        height: 168
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccd4992e1e64bd490800000000000000
+      internalID: -7720499200213299764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_HeatBurst_20
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 29
+        width: 205
+        height: 184
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a4da8e6cc7e70680800000000000000
+      internalID: -8788801282576296791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_HeatBurst_21
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 29
+        width: 203
+        height: 159
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81dac90cf27befc40800000000000000
+      internalID: 5548073206689869080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Boss_HeatBurst_22
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 29
+        width: 197
+        height: 161
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11c3c88ce085ef9c0800000000000000
+      internalID: -3891576207484109807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 481e386a27feca44eb873585338b0d93
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Boss_HeatBurst_0: -4906717817431009033
+      Boss_HeatBurst_1: -3179078082546360004
+      Boss_HeatBurst_10: -7385211952822114363
+      Boss_HeatBurst_11: -2498530872691382794
+      Boss_HeatBurst_12: -6155759169172676019
+      Boss_HeatBurst_13: 9015406042607497529
+      Boss_HeatBurst_14: -1370499431052988949
+      Boss_HeatBurst_15: 6791733427017229440
+      Boss_HeatBurst_16: 4013422187732046072
+      Boss_HeatBurst_17: 62555950809077602
+      Boss_HeatBurst_18: 1934495614742711079
+      Boss_HeatBurst_19: -7720499200213299764
+      Boss_HeatBurst_2: -8532196967008028
+      Boss_HeatBurst_20: -8788801282576296791
+      Boss_HeatBurst_21: 5548073206689869080
+      Boss_HeatBurst_22: -3891576207484109807
+      Boss_HeatBurst_3: -7197128582745613393
+      Boss_HeatBurst_4: 7774158722616718731
+      Boss_HeatBurst_5: 8768407978554300849
+      Boss_HeatBurst_6: -7911499184841481829
+      Boss_HeatBurst_7: 4373555486369694868
+      Boss_HeatBurst_8: 3444855201048488717
+      Boss_HeatBurst_9: 4479535210641223228
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

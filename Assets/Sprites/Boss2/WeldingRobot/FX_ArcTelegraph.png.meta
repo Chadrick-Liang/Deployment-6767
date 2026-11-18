@@ -1,0 +1,616 @@
+fileFormatVersion: 2
+guid: c00e15a71b556e649965da1a2fa6d967
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6243339632976860
+    second: FX_ArcTelegraph_0
+  - first:
+      213: -5179225447293188258
+    second: FX_ArcTelegraph_1
+  - first:
+      213: 5228605686738122641
+    second: FX_ArcTelegraph_2
+  - first:
+      213: -2214498868204928347
+    second: FX_ArcTelegraph_3
+  - first:
+      213: -8679388629790881218
+    second: FX_ArcTelegraph_4
+  - first:
+      213: 4884946314048607167
+    second: FX_ArcTelegraph_5
+  - first:
+      213: 48458393296993979
+    second: FX_ArcTelegraph_6
+  - first:
+      213: 8056447237967423083
+    second: FX_ArcTelegraph_7
+  - first:
+      213: -6269637522602026474
+    second: FX_ArcTelegraph_8
+  - first:
+      213: 1157292549977422120
+    second: FX_ArcTelegraph_9
+  - first:
+      213: 517099663380388850
+    second: FX_ArcTelegraph_10
+  - first:
+      213: 3719401037621807075
+    second: FX_ArcTelegraph_11
+  - first:
+      213: 4603948841659952894
+    second: FX_ArcTelegraph_12
+  - first:
+      213: -1998887877105234487
+    second: FX_ArcTelegraph_13
+  - first:
+      213: 7898870839083610300
+    second: FX_ArcTelegraph_14
+  - first:
+      213: 6731789466422536166
+    second: FX_ArcTelegraph_15
+  - first:
+      213: -909778062052939964
+    second: FX_ArcTelegraph_16
+  - first:
+      213: 2754351412726788908
+    second: FX_ArcTelegraph_17
+  - first:
+      213: 6995313806568192929
+    second: FX_ArcTelegraph_18
+  - first:
+      213: -8712656734357183600
+    second: FX_ArcTelegraph_19
+  - first:
+      213: -5591723169476452152
+    second: FX_ArcTelegraph_20
+  - first:
+      213: -7626674211624007572
+    second: FX_ArcTelegraph_21
+  - first:
+      213: 6577903758694395755
+    second: FX_ArcTelegraph_22
+  - first:
+      213: 1158415209709731788
+    second: FX_ArcTelegraph_23
+  - first:
+      213: 643393224770337506
+    second: FX_ArcTelegraph_24
+  - first:
+      213: 3127427679080565345
+    second: FX_ArcTelegraph_25
+  - first:
+      213: 6126818500665287811
+    second: FX_ArcTelegraph_26
+  - first:
+      213: -6217390536815360871
+    second: FX_ArcTelegraph_27
+  - first:
+      213: 377468902529428227
+    second: FX_ArcTelegraph_28
+  - first:
+      213: -6899021151554481450
+    second: FX_ArcTelegraph_29
+  - first:
+      213: -8244130109508390423
+    second: FX_ArcTelegraph_30
+  - first:
+      213: -6072598859721922655
+    second: FX_ArcTelegraph_31
+  - first:
+      213: -3869952423656949467
+    second: FX_ArcTelegraph_32
+  - first:
+      213: 1385364689893593711
+    second: FX_ArcTelegraph_33
+  - first:
+      213: 8575462994395064151
+    second: FX_ArcTelegraph_34
+  - first:
+      213: -8355498797653187360
+    second: FX_ArcTelegraph_35
+  - first:
+      213: -7901318725932078700
+    second: FX_ArcTelegraph_36
+  - first:
+      213: 2443774376276390091
+    second: FX_ArcTelegraph_37
+  - first:
+      213: 3675708271169420482
+    second: FX_ArcTelegraph_38
+  - first:
+      213: 1475304087668713714
+    second: FX_ArcTelegraph_39
+  - first:
+      213: -4432024608719189619
+    second: FX_ArcTelegraph_40
+  - first:
+      213: -8551439195527887590
+    second: FX_ArcTelegraph_41
+  - first:
+      213: 2110361398684417262
+    second: FX_ArcTelegraph_42
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 40
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FX_ArcTelegraph_2
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.4942398, y: 0.38480186}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 197fc947b2dbf8840800000000000000
+      internalID: 5228605686738122641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_ArcTelegraph_3
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.4856, y: 0.38192177}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a2042523058441e0800000000000000
+      internalID: -2214498868204928347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_ArcTelegraph_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.49712, y: 0.46832037}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3a00cdc60e9c8780800000000000000
+      internalID: -8679388629790881218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_ArcTelegraph_5
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.4971199, y: 0.46544027}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb398b38ac0dac340800000000000000
+      internalID: 4884946314048607167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_ArcTelegraph_10
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.49999976, y: 0.5489588}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fb1345776b1d2700800000000000000
+      internalID: 517099663380388850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_ArcTelegraph_11
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.49999952, y: 0.5489588}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e7caa89987fd9330800000000000000
+      internalID: 3719401037621807075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_ArcTelegraph_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.4913601, y: 0.38480186}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0f4d32d4ce0f594389cdfc4d7e6a3cc
+      internalID: 6243339632976860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_ArcTelegraph_1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.49423993, y: 0.38480186}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbfcc64994fbb024ab76b25d28d4f01e
+      internalID: -5179225447293188258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_ArcTelegraph_6
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.5028796, y: 0.46544027}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bab55e42059c67841b6fcb25ac6645ac
+      internalID: 48458393296993979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_ArcTelegraph_7
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.49711967, y: 0.46544027}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc6a94a0ab5a949469e553af6f9ef578
+      internalID: 8056447237967423083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_ArcTelegraph_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.50863975, y: 0.5489588}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fdcefd2619f17a9459a37c0175a1bf4c
+      internalID: -6269637522602026474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_ArcTelegraph_9
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.50287974, y: 0.5460788}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2e9022751d6c5241a88c0caa5198e90
+      internalID: 1157292549977422120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_ArcTelegraph_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.49999994, y: 0.6275275}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dcb808819541da4449e124a3abc3db75
+      internalID: 4603948841659952894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_ArcTelegraph_13
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.49163723, y: 0.6317087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48f43f57285643f438bd1f961ad68fcf
+      internalID: -1998887877105234487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_ArcTelegraph_14
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.49581838, y: 0.6337993}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfac5e0c4ce97d44391dea06fd4c17c0
+      internalID: 7898870839083610300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FX_ArcTelegraph_15
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 256
+        height: 256
+      alignment: 9
+      pivot: {x: 0.50209, y: 0.62543684}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: deb8b83a9bb546f49b8f36753d68bc48
+      internalID: 6731789466422536166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 609ee073ad0754647b93b43e06f12b5c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":256.0,"y":256.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      FX_ArcTelegraph_0: 6243339632976860
+      FX_ArcTelegraph_1: -5179225447293188258
+      FX_ArcTelegraph_10: 517099663380388850
+      FX_ArcTelegraph_11: 3719401037621807075
+      FX_ArcTelegraph_12: 4603948841659952894
+      FX_ArcTelegraph_13: -1998887877105234487
+      FX_ArcTelegraph_14: 7898870839083610300
+      FX_ArcTelegraph_15: 6731789466422536166
+      FX_ArcTelegraph_2: 5228605686738122641
+      FX_ArcTelegraph_3: -2214498868204928347
+      FX_ArcTelegraph_4: -8679388629790881218
+      FX_ArcTelegraph_5: 4884946314048607167
+      FX_ArcTelegraph_6: 48458393296993979
+      FX_ArcTelegraph_7: 8056447237967423083
+      FX_ArcTelegraph_8: -6269637522602026474
+      FX_ArcTelegraph_9: 1157292549977422120
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

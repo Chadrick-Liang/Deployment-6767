@@ -6,6 +6,16 @@ using UnityEngine.Events;
 public enum BossPhase { One, Two }
 
 /// <summary>
+/// Put a component implementing this on a boss to add a step to its phase-2 transition.
+/// Run() is played after the phase-change animation, while the boss is still standing still and invulnerable;
+/// phase 2 (and attacking) only starts once it finishes.
+/// </summary>
+public interface IPhaseTwoAction
+{
+    IEnumerator Run();
+}
+
+/// <summary>
 /// The boss' brain. It owns movement, references, phases and death, and runs this loop:
 ///     idle (walk toward the player)  ->  pick an attack  ->  run it  ->  repeat
 ///
@@ -19,10 +29,13 @@ public class BossController : MobBase
 {
     [Header("References")]
     [SerializeField] private SpriteRenderer spriteRenderer;
-    [Tooltip("Optional. Triggers named in the attack scripts are fired on this Animator (missing triggers are ignored).")]
+    [Tooltip("Triggers named in the attack scripts are fired on this Animator (missing triggers are ignored). Found automatically if left empty.")]
     [SerializeField] private Animator animator;
     [Tooltip("Tick if your sprite artwork faces right by default.")]
     [SerializeField] private bool spriteFacesRight = true;
+    [Tooltip("Middle of the boss' body relative to its pivot. Leave at 0 if the pivot is already centred; " +
+             "if the pivot is at the feet, set Y to about half the boss' height. Attacks aim and measure from here.")]
+    [SerializeField] private Vector2 bodyCenterOffset = Vector2.zero;
 
     [Header("Targeting")]
     [SerializeField] private string playerTag = "Player";
@@ -44,6 +57,8 @@ public class BossController : MobBase
     [SerializeField] private float phaseTransitionTime = 1.5f;
     [Tooltip("Animation / effect / tint / events for the phase change. If no effect is assigned, a simple shockwave flash is shown.")]
     [SerializeField] private AttackFeedback phaseTransitionFeedback = new AttackFeedback { animatorTrigger = "PhaseChange" };
+    [Tooltip("Untick to hide the orange flash shown at the phase change when no effect is assigned.")]
+    [SerializeField] private bool useFallbackShockwave = true;
     [SerializeField] private float fallbackShockwaveRadius = 3.5f;
     [SerializeField] private Color fallbackShockwaveColor = new Color(1f, 0.8f, 0.3f, 0.8f);
     public UnityEvent onPhaseTwoStart = new UnityEvent();
@@ -59,7 +74,11 @@ public class BossController : MobBase
     public Transform Player => player;
     public LayerMask DamageLayers => damageLayers;
     public BossPhase Phase => phase;
+    /// <summary>The boss' pivot (for Boss 2 that's its feet).</summary>
     public Vector2 Position => rb.position;
+    /// <summary>Middle of the boss' body (pivot + Body Center Offset).</summary>
+    public Vector2 Center => rb.position + bodyCenterOffset;
+    public Vector2 BodyCenterOffset => bodyCenterOffset;
 
     /// <summary>Player position; remembers the last known position if the player object disappears.</summary>
     public Vector2 PlayerPosition
@@ -72,6 +91,8 @@ public class BossController : MobBase
     }
 
     // ---------------------------------------------------------------- private state
+
+    private const string IsMovingParam = "IsMoving";
 
     private Vector2 lastPlayerPos;
     private BossPhase phase = BossPhase.One;
@@ -100,6 +121,7 @@ public class BossController : MobBase
     {
         // Resolved before base.Awake() so the damage flash uses this renderer.
         if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+        if (animator == null) animator = GetComponentInChildren<Animator>();
 
         base.Awake();
 
@@ -161,6 +183,15 @@ public class BossController : MobBase
 
             // ...then run a randomly chosen attack and wait for it to finish.
             BossAttack attack = PickAttack(last);
+
+            // Nothing usable yet (player outside every attack's range): keep walking all the way toward them until one is.
+            while (attack == null && !isDead && !pendingPhaseTwo)
+            {
+                WalkTowardPlayer(ChaseStopDistance);
+                yield return null;
+                attack = PickAttack(last);
+            }
+            Stop();
             if (attack == null) continue;
 
             last = attack;
@@ -175,7 +206,7 @@ public class BossController : MobBase
     {
         candidates.Clear();
         foreach (BossAttack a in attacks)
-            if (a != null && a.IsAvailable(phase))
+            if (a != null && a.IsAvailable(phase) && a.CanUseNow())
                 candidates.Add(a);
 
         if (candidates.Count > 1 && last != null)
@@ -201,17 +232,27 @@ public class BossController : MobBase
         float t = 0f;
         while (t < duration)
         {
-            Vector2 toPlayer = PlayerPosition - rb.position;
-            FaceX(toPlayer.x);
-
-            SetVelocity(toPlayer.magnitude > idleMinDistance
-                ? toPlayer.normalized * moveSpeed
-                : Vector2.zero);
-
+            WalkTowardPlayer();
             t += Time.deltaTime;
             yield return null;
         }
         Stop();
+    }
+
+    // While no attack can reach the player, the boss ignores Idle Min Distance and closes in this far.
+    private const float ChaseStopDistance = 0.1f;
+
+    /// <summary>One frame of walking toward the player (stops at idleMinDistance, or at minDistance if given).</summary>
+    private void WalkTowardPlayer(float minDistance = -1f)
+    {
+        if (minDistance < 0f) minDistance = idleMinDistance;
+
+        Vector2 toPlayer = PlayerPosition - Center;
+        FaceX(toPlayer.x);
+
+        SetVelocity(toPlayer.magnitude > minDistance
+            ? toPlayer.normalized * moveSpeed
+            : Vector2.zero);
     }
 
     // ---------------------------------------------------------------- phases
@@ -229,15 +270,22 @@ public class BossController : MobBase
     {
         Stop();
         Invulnerable = true;
-        phaseTransitionFeedback.Play(this, rb.position, transform);
+        phaseTransitionFeedback.Play(this, Center, transform);
 
         // No effect assigned? Show a simple expanding flash so there's still visible feedback.
-        if (phaseTransitionFeedback.effect == null)
-            Telegraph.Burst(rb.position, fallbackShockwaveRadius, fallbackShockwaveColor, phaseTransitionTime);
+        if (useFallbackShockwave && phaseTransitionFeedback.effect == null)
+            Telegraph.Burst(Center, fallbackShockwaveRadius, fallbackShockwaveColor, phaseTransitionTime);
 
         yield return new WaitForSeconds(phaseTransitionTime);
-
         phaseTransitionFeedback.Stop();
+
+        // Extra phase-change actions on this boss (e.g. the welder spewing fire). The boss waits for each one.
+        foreach (IPhaseTwoAction action in GetComponents<IPhaseTwoAction>())
+        {
+            Stop();
+            yield return action.Run();
+        }
+
         phase = BossPhase.Two;
         pendingPhaseTwo = false;
         Invulnerable = false;
@@ -257,7 +305,7 @@ public class BossController : MobBase
         currentAttack = null;
 
         SetBodyColliders(false);
-        deathFeedback.Play(this, rb.position, transform);
+        deathFeedback.Play(this, Center, transform);
 
         Destroy(gameObject, deathDestroyDelay);
     }
@@ -268,7 +316,12 @@ public class BossController : MobBase
     public void SetVelocity(Vector2 velocity)
     {
         rb.linearVelocity = velocity;
-        if (animator != null && animParams.Contains("Speed"))
+        if (animator == null) return;
+
+        // "IsMoving" (bool) drives walk/idle. "Speed" (float) is still set for controllers that use it (Boss 1).
+        if (animParams.Contains(IsMovingParam))
+            animator.SetBool(IsMovingParam, velocity.sqrMagnitude > 0.0001f);
+        if (animParams.Contains("Speed"))
             animator.SetFloat("Speed", velocity.magnitude);
     }
 
@@ -296,6 +349,9 @@ public class BossController : MobBase
     /// <summary>True when the boss is looking right (last direction passed to FaceX).</summary>
     public bool FacingRight { get; private set; } = true;
 
+    /// <summary>True when the boss sprite is currently mirrored (flipX). Use it to mirror attack prefabs to match.</summary>
+    public bool SpriteFlipped => spriteRenderer != null && spriteRenderer.flipX;
+
     /// <summary>Flips the sprite to look toward a horizontal direction (dx &lt; 0 = left).</summary>
     public void FaceX(float dx)
     {
@@ -307,7 +363,7 @@ public class BossController : MobBase
 
     public void FacePlayer()
     {
-        FaceX(PlayerPosition.x - rb.position.x);
+        FaceX(PlayerPosition.x - Center.x);
     }
 
     /// <summary>Fires an Animator trigger if an Animator exists and has that trigger. Empty names are ignored.</summary>
