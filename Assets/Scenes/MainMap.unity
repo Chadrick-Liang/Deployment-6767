@@ -1029,8 +1029,16 @@ MonoBehaviour:
     weight: 1
     minRoomDepth: 0
     maxPerRoom: 0
+  - prefab: {fileID: 4144508780370812372, guid: b0e3c73e719306c45a13a1c06ef47ffa, type: 3}
+    weight: 1
+    minRoomDepth: 0
+    maxPerRoom: 0
+  - prefab: {fileID: 1227198850704076279, guid: 08ff53e0700f12f408ceb89461371929, type: 3}
+    weight: 1
+    minRoomDepth: 0
+    maxPerRoom: 0
   defaultMaxEnemiesPerRoom: 6
-  bossPrefab: {fileID: 0}
+  bossPrefab: {fileID: 4126660396833824991, guid: 8d25014f0d7cfab49b8c92e0c38f7d1a, type: 3}
   obstacleMask:
     serializedVersion: 2
     m_Bits: 256
@@ -5383,6 +5391,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveSpeed: 5
+  baseDashCount: 1
   dashSpeed: 15
   dashDuration: 0.15
   chainWindow: 0.6
@@ -5763,11 +5772,14 @@ MonoBehaviour:
   - {fileID: 1586438254}
   - {fileID: 1071014742}
   - {fileID: 660668744}
+  levelUpAnimator: {fileID: 0}
   availableSkills:
   - {fileID: 11400000, guid: 8d8a33da226f140e78c5f228430ab4fa, type: 2}
   - {fileID: 11400000, guid: 224e14ce0951b4b4cb7ba605ca075c52, type: 2}
   - {fileID: 11400000, guid: b38aac96fdbaf408a9ff5912ecd7ca69, type: 2}
   - {fileID: 11400000, guid: a9978b5b6a0ec47b49f1c9c5d51802e0, type: 2}
+  slowDownDuration: 0.6
+  selectionInputDelay: 0.2
 --- !u!1 &1977306252
 GameObject:
   m_ObjectHideFlags: 0
@@ -5959,6 +5971,9 @@ MonoBehaviour:
   firePoint: {fileID: 1911379241}
   weaponSprite: {fileID: 1688546415}
   gunAudioSource: {fileID: 1989776350}
+  comboInputWindow: 2
+  nailGunWeapon: {fileID: 0}
+  wrenchWeapon: {fileID: 0}
 --- !u!114 &1989776353
 MonoBehaviour:
   m_ObjectHideFlags: 0
