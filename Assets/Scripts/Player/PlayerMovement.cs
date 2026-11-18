@@ -15,6 +15,11 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float chainWindow = 0.6f;
     [SerializeField] private float dashCooldown = 1.5f;
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource playerSfxAudioSource;
+    [SerializeField] private AudioClip dashAudioClip;
+    [SerializeField, Range(0f, 1f)] private float dashAudioVolume = 1f;
+
     private Rigidbody2D rb;
     private PlayerSkillManager skillManager;
     private PlayerHealth playerHealth;
@@ -131,6 +136,8 @@ public class PlayerMovement : MonoBehaviour
         isDashing = true;
         dashesUsed++;
 
+        PlayDashSound();
+
         dashEndTime = Time.time + dashDuration;
 
         if (playerHealth != null)
@@ -139,6 +146,12 @@ public class PlayerMovement : MonoBehaviour
         Debug.Log(
             $"Dash {dashesUsed}/{maxDashes}"
         );
+    }
+
+    private void PlayDashSound()
+    {
+        if (playerSfxAudioSource != null && dashAudioClip != null)
+            playerSfxAudioSource.PlayOneShot(dashAudioClip, dashAudioVolume);
     }
 
     private void EndDash()
