@@ -1,6 +1,7 @@
 
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 
 public class WeaponShoot : MonoBehaviour
 {
@@ -62,75 +63,81 @@ public class WeaponShoot : MonoBehaviour
         SetWeapon(selectedWeapon);
         skillManager = GetComponentInParent<PlayerSkillManager>();
     }
-    
+
     private void Update()
     {
-    if (currentWeapon == null || Mouse.current == null)
-        return;
+        if (currentWeapon == null || Mouse.current == null)
+            return;
 
-    // Melee weapons use individual clicks.
-    if (currentWeapon is MeleeWeaponData)
-    {
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        if (EventSystem.current != null &&
+    EventSystem.current.IsPointerOverGameObject())
         {
-            HandleMeleeInput();
+            return;
         }
 
-        return;
+        // Melee weapons use individual clicks.
+        if (currentWeapon is MeleeWeaponData)
+        {
+            if (Mouse.current.leftButton.wasPressedThisFrame)
+            {
+                HandleMeleeInput();
+            }
+
+            return;
+        }
+
+        // Ranged weapons retain hold-to-fire behaviour.
+        if (Mouse.current.leftButton.isPressed &&
+            Time.time >= nextAttackTime)
+        {
+            Attack();
+        }
     }
 
-    // Ranged weapons retain hold-to-fire behaviour.
-    if (Mouse.current.leftButton.isPressed &&
-        Time.time >= nextAttackTime)
-    {
-        Attack();
-    }
-    }
-    
     private void HandleMeleeInput()
-{
-    // Ignore clicks while the current swing animation is playing.
-    if (isMeleeAttacking)
     {
-        Debug.Log("[Wrench Combo] Click ignored: swing still playing.");
-        return;
+        // Ignore clicks while the current swing animation is playing.
+        if (isMeleeAttacking)
+        {
+            Debug.Log("[Wrench Combo] Click ignored: swing still playing.");
+            return;
+        }
+
+        // Check whether the previous combo window expired.
+        if (currentComboSwing > 0 &&
+            Time.time > comboWindowEnd)
+        {
+            Debug.Log("[Wrench Combo] Combo expired. Starting again.");
+
+            currentComboSwing = 0;
+        }
+
+        // Start a new combo if this is the first swing.
+        if (currentComboSwing == 0)
+        {
+            currentComboSwing = 1;
+
+            Debug.Log("[Wrench Combo] Swing 1 registered!");
+
+            StartMeleeAttack();
+            return;
+        }
+
+        // Register the next swing if within the combo window.
+        if (currentComboSwing < 3 &&
+            Time.time <= comboWindowEnd)
+        {
+            currentComboSwing++;
+
+            Debug.Log(
+                "[Wrench Combo] Swing " +
+                currentComboSwing +
+                " registered!"
+            );
+
+            StartMeleeAttack();
+        }
     }
-
-    // Check whether the previous combo window expired.
-    if (currentComboSwing > 0 &&
-        Time.time > comboWindowEnd)
-    {
-        Debug.Log("[Wrench Combo] Combo expired. Starting again.");
-
-        currentComboSwing = 0;
-    }
-
-    // Start a new combo if this is the first swing.
-    if (currentComboSwing == 0)
-    {
-        currentComboSwing = 1;
-
-        Debug.Log("[Wrench Combo] Swing 1 registered!");
-
-        StartMeleeAttack();
-        return;
-    }
-
-    // Register the next swing if within the combo window.
-    if (currentComboSwing < 3 &&
-        Time.time <= comboWindowEnd)
-    {
-        currentComboSwing++;
-
-        Debug.Log(
-            "[Wrench Combo] Swing " +
-            currentComboSwing +
-            " registered!"
-        );
-
-        StartMeleeAttack();
-    }
-}
 
 
 
@@ -158,14 +165,14 @@ public class WeaponShoot : MonoBehaviour
 
     public void SwitchWeapon()
     {
-    if (currentWeapon == nailGunWeapon)
-    {
-        SetWeapon(wrenchWeapon);
-    }
-    else
-    {
-        SetWeapon(nailGunWeapon);
-    }
+        if (currentWeapon == nailGunWeapon)
+        {
+            SetWeapon(wrenchWeapon);
+        }
+        else
+        {
+            SetWeapon(nailGunWeapon);
+        }
     }
 
     private void Attack()
@@ -217,115 +224,115 @@ public class WeaponShoot : MonoBehaviour
 
     private void StartMeleeAttack()
     {
-    isMeleeAttacking = true;
+        isMeleeAttacking = true;
 
-    nextAttackTime = Time.time +
-        1f / Mathf.Max(0.1f, currentWeapon.attackRate);
+        nextAttackTime = Time.time +
+            1f / Mathf.Max(0.1f, currentWeapon.attackRate);
 
-    // Third swing + Full Spin skill unlocked.
-    if (currentComboSwing == 3 &&
-        skillManager != null &&
-        skillManager.FullSpinDamageMultiplier > 0f)
-    {
-        Debug.Log("[Wrench Combo] FULL SPIN ACTIVATED!");
+        // Third swing + Full Spin skill unlocked.
+        if (currentComboSwing == 3 &&
+            skillManager != null &&
+            skillManager.FullSpinDamageMultiplier > 0f)
+        {
+            Debug.Log("[Wrench Combo] FULL SPIN ACTIVATED!");
 
-        if (playerAnimation != null)
-            playerAnimation.PlayFullSpin();
-    }
-    else
-    {
-        if (playerAnimation != null)
-            playerAnimation.PlayMelee();
-    }
+            if (playerAnimation != null)
+                playerAnimation.PlayFullSpin();
+        }
+        else
+        {
+            if (playerAnimation != null)
+                playerAnimation.PlayMelee();
+        }
 
-    PlayAttackSound();
+        PlayAttackSound();
     }
 
     // Called by MeleeAnimationRelay at the impact frame.
     // Called by MeleeAnimationRelay at the impact frame.
-public void ApplyMeleeDamage()
-{
-    if (!isMeleeAttacking ||
-        !(currentWeapon is MeleeWeaponData meleeWeapon))
-        return;
-
-    Transform playerRoot = transform.root;
-
-    // Is this the third swing with Full Spin unlocked?
-    bool isFullSpin =
-        currentComboSwing == 3 &&
-        skillManager != null &&
-        skillManager.FullSpinDamageMultiplier > 0f;
-
-    if (isFullSpin)
+    public void ApplyMeleeDamage()
     {
-        int fullSpinDamage = Mathf.RoundToInt(
-            meleeWeapon.damage *
-            skillManager.FullSpinDamageMultiplier
-        );
+        if (!isMeleeAttacking ||
+            !(currentWeapon is MeleeWeaponData meleeWeapon))
+            return;
 
-        Debug.Log(
-            $"[Full Spin] 360 attack! Damage: {fullSpinDamage}, " +
-            $"Radius: {meleeWeapon.finisherAttackRange}"
-        );
+        Transform playerRoot = transform.root;
 
-        meleeWeapon.AttackInCircle(
+        // Is this the third swing with Full Spin unlocked?
+        bool isFullSpin =
+            currentComboSwing == 3 &&
+            skillManager != null &&
+            skillManager.FullSpinDamageMultiplier > 0f;
+
+        if (isFullSpin)
+        {
+            int fullSpinDamage = Mathf.RoundToInt(
+                meleeWeapon.damage *
+                skillManager.FullSpinDamageMultiplier
+            );
+
+            Debug.Log(
+                $"[Full Spin] 360 attack! Damage: {fullSpinDamage}, " +
+                $"Radius: {meleeWeapon.finisherAttackRange}"
+            );
+
+            meleeWeapon.AttackInCircle(
+                playerRoot.gameObject,
+                playerRoot,
+                meleeWeapon.finisherAttackRange,
+                fullSpinDamage
+            );
+
+            return;
+        }
+
+        // Normal first and second Wrench swings.
+        if (playerFacing == null)
+        {
+            Debug.LogWarning(
+                "[WeaponShoot] PlayerFacing reference not found."
+            );
+            return;
+        }
+
+        Vector2 direction = playerFacing.IsFacingLeft
+            ? Vector2.left
+            : Vector2.right;
+
+        currentWeapon.Attack(
             playerRoot.gameObject,
             playerRoot,
-            meleeWeapon.finisherAttackRange,
-            fullSpinDamage
+            direction
         );
-
-        return;
     }
-
-    // Normal first and second Wrench swings.
-    if (playerFacing == null)
-    {
-        Debug.LogWarning(
-            "[WeaponShoot] PlayerFacing reference not found."
-        );
-        return;
-    }
-
-    Vector2 direction = playerFacing.IsFacingLeft
-        ? Vector2.left
-        : Vector2.right;
-
-    currentWeapon.Attack(
-        playerRoot.gameObject,
-        playerRoot,
-        direction
-    );
-}
 
 
     // Called by MeleeAnimationRelay at the end of the swing.
     public void FinishMeleeAttack()
     {
-    isMeleeAttacking = false;
+        isMeleeAttacking = false;
 
-    // Final swing completed. Reset everything.
-    if (currentComboSwing >= 3)
-    {
-        Debug.Log("[Wrench Combo] FINISHER completed! Combo reset.");
+        // Final swing completed. Reset everything.
+        if (currentComboSwing >= 3)
+        {
+            Debug.Log("[Wrench Combo] FINISHER completed! Combo reset.");
 
-        currentComboSwing = 0;
-        comboWindowEnd = 0f;
+            currentComboSwing = 0;
+            comboWindowEnd = 0f;
 
-        return;
-    }
+            return;
+        }
 
-    // Open the next combo input window.
-    comboWindowEnd = Time.time + comboInputWindow;
+        // Open the next combo input window.
+        comboWindowEnd = Time.time + comboInputWindow;
 
-    Debug.Log(
-        "[Wrench Combo] Swing " +
-        currentComboSwing +
-        " finished. Next swing available for " +
-        comboInputWindow +
-        " seconds."
-    );
+        Debug.Log(
+            "[Wrench Combo] Swing " +
+            currentComboSwing +
+            " finished. Next swing available for " +
+            comboInputWindow +
+            " seconds."
+        );
     }
 
 
