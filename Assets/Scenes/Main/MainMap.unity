@@ -6256,6 +6256,8 @@ MonoBehaviour:
   enterMargin: 0.6
   transitionTime: 0.3
   pauseDuringTransition: 1
+  pushPlayer: 1
+  pushInside: 1.5
 --- !u!1 &1374713418
 GameObject:
   m_ObjectHideFlags: 0
