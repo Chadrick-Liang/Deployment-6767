@@ -331,6 +331,7 @@ MonoBehaviour:
   OnDied:
     m_PersistentCalls:
       m_Calls: []
+  ToggleAI: 0
   spriteRenderer: {fileID: 0}
   animator: {fileID: 0}
   spriteFacesRight: 1
@@ -725,7 +726,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da9ee8cdb803d304ea28ac9e1903020c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossHealthBar
-  boss: {fileID: 0}
+  boss: {fileID: 4126660396833824991}
   healthSlider: {fileID: 8747004652727933632}
   delayedSlider: {fileID: 0}
   delayedWait: 0.4

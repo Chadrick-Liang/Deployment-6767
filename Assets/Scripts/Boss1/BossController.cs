@@ -36,6 +36,8 @@ public class BossController : MobBase
     [Tooltip("Middle of the boss' body relative to its pivot. Leave at 0 if the pivot is already centred; " +
              "if the pivot is at the feet, set Y to about half the boss' height. Attacks aim and measure from here.")]
     [SerializeField] private Vector2 bodyCenterOffset = Vector2.zero;
+    GameObject canvas;
+    
 
     [Header("Targeting")]
     [SerializeField] private string playerTag = "Player";
@@ -144,13 +146,16 @@ public class BossController : MobBase
 
     protected override void Start()
     {
+        canvas = gameObject.transform.GetChild(0).gameObject;
         base.Start();
+        canvas.SetActive(false);
     }
 
     protected override void FixedUpdate()
     {
         if (isDead || player == null) return;
         if (ToggleAI && !bossLoopStarted){
+            canvas.SetActive(true);
             StartCoroutine(BossLoop());
         }
     }
