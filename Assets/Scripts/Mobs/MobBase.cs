@@ -28,6 +28,9 @@ public abstract class MobBase : MonoBehaviour, IDamageable
     [Tooltip("Invoked once when the mob dies.")]
     public UnityEvent OnDied = new UnityEvent();
 
+    [Header("Toggle AI")]
+    public bool ToggleAI;
+
     public int Current => currentHealth;
     public int Max => maxHealth;
     public bool IsDead => isDead;
@@ -150,8 +153,9 @@ public abstract class MobBase : MonoBehaviour, IDamageable
     protected virtual void FixedUpdate()
     {
         if (isDead || player == null) return;
-
-        HandleAI();
+        if (ToggleAI){
+            HandleAI();
+        }
     }
 
     protected abstract void HandleAI();

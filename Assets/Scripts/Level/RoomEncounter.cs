@@ -96,7 +96,7 @@ public sealed class RoomEncounter : MonoBehaviour
 
         foreach (MobBase enemy in enemies)
             if (enemy != null)
-                enemy.gameObject.SetActive(false);
+                enemy.gameObject.SetActive(true);
     }
 
     public void StartEncounter()
@@ -111,7 +111,7 @@ public sealed class RoomEncounter : MonoBehaviour
 
         foreach (MobBase enemy in enemies)
             if (enemy != null)
-                enemy.gameObject.SetActive(true);
+                enemy.gameObject.GetComponent<MobBase>().ToggleAI = true;
 
         if (LivingEnemyCount == 0)
             CompleteEncounter();
