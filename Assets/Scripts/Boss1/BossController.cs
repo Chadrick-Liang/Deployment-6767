@@ -103,6 +103,7 @@ public class BossController : MobBase
     private Collider2D[] bodyColliders;
     private readonly List<BossAttack> candidates = new List<BossAttack>();
     private readonly HashSet<string> animParams = new HashSet<string>();
+    private bool bossLoopStarted;
 
     // ---------------------------------------------------------------- setup
 
@@ -144,8 +145,17 @@ public class BossController : MobBase
     protected override void Start()
     {
         base.Start();
-        StartCoroutine(BossLoop());
     }
+
+    protected override void FixedUpdate()
+    {
+        if (isDead || player == null) return;
+        if (ToggleAI && !bossLoopStarted){
+            StartCoroutine(BossLoop());
+        }
+    }
+
+
 
     // Only flash the main sprite (not attack effects parented under the boss).
     protected override SpriteRenderer[] GetFlashRenderers()
@@ -159,6 +169,7 @@ public class BossController : MobBase
     // ---------------------------------------------------------------- main loop
     private IEnumerator BossLoop()
     {
+        bossLoopStarted = true;
         // Wait until the player exists in the scene.
         while (player == null)
         {

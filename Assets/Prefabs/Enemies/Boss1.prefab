@@ -404,9 +404,11 @@ MonoBehaviour:
   OnDied:
     m_PersistentCalls:
       m_Calls: []
+  ToggleAI: 0
   spriteRenderer: {fileID: 97548521325728232}
   animator: {fileID: 7456084956629097168}
   spriteFacesRight: 1
+  bodyCenterOffset: {x: 0, y: 0}
   playerTag: Player
   damageLayers:
     serializedVersion: 2
@@ -425,6 +427,7 @@ MonoBehaviour:
     onPlay:
       m_PersistentCalls:
         m_Calls: []
+  useFallbackShockwave: 1
   fallbackShockwaveRadius: 3.5
   fallbackShockwaveColor: {r: 1, g: 0.8, b: 0.3, a: 0.8}
   onPhaseTwoStart:
