@@ -66,6 +66,13 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         Current = maxHealth;
         playerAnimation = GetComponent<PlayerAnimationController>();
 
+        // Fallback: the body sprite is the one with the Animator. A plain GetComponentInChildren
+        // would grab the first renderer in the hierarchy (the weapon sprite under ArmPivot).
+        if (spriteRenderer == null)
+        {
+            Animator bodyAnimator = GetComponentInChildren<Animator>(true);
+            if (bodyAnimator != null) spriteRenderer = bodyAnimator.GetComponent<SpriteRenderer>();
+        }
         if (spriteRenderer == null)
             spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 

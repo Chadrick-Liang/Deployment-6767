@@ -26,6 +26,21 @@ public class GameOverUI : MonoBehaviour
     [SerializeField] private bool pauseOnDeath = true;
 
     private bool shown;
+    private PlayerHealth playerHealth;
+
+    // Subscribe in code so it still works when the player is a prefab instance
+    // (a prefab asset can't keep an Inspector reference to this scene object).
+    void Start()
+    {
+        playerHealth = FindFirstObjectByType<PlayerHealth>();
+        if (playerHealth != null) playerHealth.OnDied.AddListener(ShowGameOver);
+        else Debug.LogWarning("GameOverUI: no PlayerHealth found in the scene.");
+    }
+
+    void OnDestroy()
+    {
+        if (playerHealth != null) playerHealth.OnDied.RemoveListener(ShowGameOver);
+    }
 
     /// <summary>
     /// Shows the Game Over screen. Hook PlayerHealth.OnDied to this method in the Inspector.
