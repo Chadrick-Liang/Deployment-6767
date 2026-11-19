@@ -4,8 +4,11 @@ using UnityEngine;
 
 // Phase 2 start: the boss spews fireballs that land as fire patches lasting until it dies.
 [RequireComponent(typeof(BossController))]
-public class WelderPhaseTwoFires : MonoBehaviour, IPhaseTwoAction
+public class WelderPhaseTwoFires : MonoBehaviour, IPhaseAction
 {
+    [Tooltip("Spews fire when the boss enters this phase.")]
+    [SerializeField, Min(2)] private int triggerPhase = 2;
+
     [Header("Boss Animation")]
     [SerializeField] private string spewTrigger = "Spew";
     [Tooltip("When the first fireball leaves.")]
@@ -72,9 +75,9 @@ public class WelderPhaseTwoFires : MonoBehaviour, IPhaseTwoAction
     void OnDisable() { boss.OnDied.RemoveListener(ClearAll); }
 
     /// <summary>Run by BossController during the phase change.</summary>
-    public IEnumerator Run()
+    public IEnumerator Run(int newPhase)
     {
-        if (firePrefab == null) yield break;
+        if (newPhase != triggerPhase || firePrefab == null) yield break;
 
         boss.Stop();
         boss.PlayAnim(spewTrigger);

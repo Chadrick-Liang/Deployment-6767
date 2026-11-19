@@ -47,7 +47,7 @@ public class LeapAttack : BossAttack
     protected override void Reset()
     {
         base.Reset();
-        availableFromPhase = BossPhase.Two;
+        availableFromPhase = 2;
     }
 
     protected override void Awake()

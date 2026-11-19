@@ -31,6 +31,9 @@ public abstract class MobBase : MonoBehaviour, IDamageable
     [Header("Toggle AI")]
     public bool ToggleAI;
 
+    [Tooltip("Tag of the object this mob targets. It must be the player's root, the object with its collider.")]
+    [SerializeField] protected string playerTag = "Player";
+
     public int Current => currentHealth;
     public int Max => maxHealth;
     public bool IsDead => isDead;
@@ -97,9 +100,9 @@ public abstract class MobBase : MonoBehaviour, IDamageable
 
     protected virtual void Start()
     {
-        GameObject p = GameObject.FindGameObjectWithTag("Player");
+        GameObject p = GameObject.FindGameObjectWithTag(playerTag);
         if (p != null) player = p.transform;
-        else Debug.LogWarning($"{name}: no object tagged 'Player' found.");
+        else Debug.LogWarning($"{name}: no object tagged '{playerTag}' found.");
 
         if (player != null)
             foreach (Collider2D c in player.GetComponentsInChildren<Collider2D>())
@@ -265,7 +268,7 @@ public abstract class MobBase : MonoBehaviour, IDamageable
 
         if (player == null)
         {
-            GameObject p = GameObject.FindGameObjectWithTag("Player");
+            GameObject p = GameObject.FindGameObjectWithTag(playerTag);
             if (p != null) player = p.transform;
         }
         if (player == null) return;

@@ -343,21 +343,25 @@ MonoBehaviour:
   startDelay: 1.5
   idleTime: 1.2
   idleMinDistance: 3
-  phaseTwoHealthPercent: 0.5
-  phaseTransitionTime: 1.5
-  phaseTransitionFeedback:
-    animatorTrigger: PhaseChange
-    tintBoss: 0
-    tint: {r: 1, g: 1, b: 1, a: 1}
-    effect: {fileID: 0}
-    effectDuration: 0
-    onPlay:
+  phaseChanges:
+  - healthPercent: 0.5
+    transitionTime: 1.5
+    feedback:
+      animatorTrigger: PhaseChange
+      tintBoss: 0
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      effect: {fileID: 0}
+      effectDuration: 0
+      onPlay:
+        m_PersistentCalls:
+          m_Calls: []
+    useFallbackShockwave: 0
+    fallbackShockwaveRadius: 3.5
+    fallbackShockwaveColor: {r: 1, g: 0.8, b: 0.3, a: 0.8}
+    onPhaseStart:
       m_PersistentCalls:
         m_Calls: []
-  useFallbackShockwave: 0
-  fallbackShockwaveRadius: 3.5
-  fallbackShockwaveColor: {r: 1, g: 0.8, b: 0.3, a: 0.8}
-  onPhaseTwoStart:
+  onPhaseStart:
     m_PersistentCalls:
       m_Calls: []
   deathDestroyDelay: 2
@@ -382,7 +386,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8592d15211436c4cbc7b6182bfa9bb2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcAttack
-  availableFromPhase: 0
+  availableFromPhase: 1
   weight: 1
   onHitTarget:
     m_PersistentCalls:
@@ -410,7 +414,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9be59bb065137b4a95fa98197278a87, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HeatBurstAttack
-  availableFromPhase: 0
+  availableFromPhase: 1
   weight: 1
   onHitTarget:
     m_PersistentCalls:
@@ -434,7 +438,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22b64f39304fa1b4db1873023df8e3c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LineBurnAttack
-  availableFromPhase: 0
+  availableFromPhase: 1
   weight: 1
   onHitTarget:
     m_PersistentCalls:

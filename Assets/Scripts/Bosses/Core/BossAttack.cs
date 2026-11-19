@@ -124,10 +124,20 @@ public class AttackFeedback
 public abstract class BossAttack : MonoBehaviour
 {
     [Header("Selection")]
-    [Tooltip("The attack can only be chosen once the boss has reached this phase. One = usable in all phases (the default).")]
-    [SerializeField] protected BossPhase availableFromPhase = BossPhase.One;
+    [Tooltip("First phase this attack can be chosen in (1 = from the start).")]
+    [SerializeField, Min(1)] protected int availableFromPhase = 1;
+    [Tooltip("Last phase this attack can be chosen in. 0 = no limit.")]
+    [SerializeField, Min(0)] protected int availableUntilPhase = 0;
     [Tooltip("Higher = chosen more often. 0 = never chosen. You can also just untick the component to disable an attack.")]
     [SerializeField, Min(0f)] private float weight = 1f;
+
+    [Header("Range & Cooldown")]
+    [Tooltip("Only chosen when the player is at least this far from the boss' centre.")]
+    [SerializeField, Min(0f)] protected float minRange = 0f;
+    [Tooltip("Only chosen when the player is within this distance of the boss' centre. 0 = no limit.")]
+    [SerializeField, Min(0f)] protected float maxRange = 0f;
+    [Tooltip("Seconds after this attack finishes before it can be chosen again.")]
+    [SerializeField, Min(0f)] protected float cooldown = 0f;
 
     [Header("Events")]
     [Tooltip("Invoked each time this attack damages a target (hit sound, screen shake...). Not used by attacks that only spawn projectiles.")]
@@ -143,17 +153,44 @@ public abstract class BossAttack : MonoBehaviour
 
     public float Weight => weight;
 
-    /// <summary>True if the controller is allowed to pick this attack right now.</summary>
-    public bool IsAvailable(BossPhase phase)
+    private float readyTime;
+
+    /// <summary>True while the attack is waiting out its cooldown.</summary>
+    public bool OnCooldown => Time.time < readyTime;
+
+    /// <summary>True if the attack is enabled, weighted and allowed in this phase (ignores range and cooldown).</summary>
+    public bool IsAvailableInPhase(int phase)
     {
-        return enabled && weight > 0f && phase >= availableFromPhase;
+        return enabled && weight > 0f && phase >= availableFromPhase
+               && (availableUntilPhase <= 0 || phase <= availableUntilPhase);
+    }
+
+    /// <summary>True if the controller is allowed to pick this attack right now.</summary>
+    public bool IsAvailable(int phase)
+    {
+        return IsAvailableInPhase(phase) && !OnCooldown && PlayerInAttackRange() && CanUseNow();
+    }
+
+    /// <summary>True when the player is between Min Range and Max Range.</summary>
+    protected bool PlayerInAttackRange()
+    {
+        if (minRange <= 0f && maxRange <= 0f) return true;
+        float dist = Vector2.Distance(Boss.Center, PlayerPos);
+        return dist >= minRange && (maxRange <= 0f || dist <= maxRange);
     }
 
     /// <summary>
-    /// Extra per-frame condition (e.g. "player is below me and in range"). Default: always usable.
+    /// Extra per-frame condition for special cases (e.g. "player is in my hit box"). Default: always usable.
     /// If no attack can be used, the boss keeps walking toward the player until one can.
     /// </summary>
     public virtual bool CanUseNow() => true;
+
+    /// <summary>Runs the attack, then starts its cooldown. Called by BossController.</summary>
+    public IEnumerator Run()
+    {
+        yield return Execute();
+        readyTime = Time.time + cooldown;
+    }
 
     protected virtual void Awake()
     {

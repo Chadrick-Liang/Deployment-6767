@@ -3,16 +3,32 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
-public enum BossPhase { One, Two }
-
 /// <summary>
-/// Put a component implementing this on a boss to add a step to its phase-2 transition.
-/// Run() is played after the phase-change animation, while the boss is still standing still and invulnerable;
-/// phase 2 (and attacking) only starts once it finishes.
+/// Put a component implementing this on a boss to add a step to its phase transitions.
+/// Run(newPhase) is played after the phase-change animation, while the boss is still standing still and invulnerable;
+/// the new phase (and attacking) only starts once it finishes. Check newPhase to only act on the phase you care about.
 /// </summary>
-public interface IPhaseTwoAction
+public interface IPhaseAction
 {
-    IEnumerator Run();
+    IEnumerator Run(int newPhase);
+}
+
+/// <summary>One phase change: when it happens and how it looks.</summary>
+[System.Serializable]
+public class BossPhaseChange
+{
+    [Tooltip("The next phase starts when health drops to this fraction. Keep the list in descending order.")]
+    [Range(0.05f, 0.95f)] public float healthPercent = 0.5f;
+    [Tooltip("The boss is invulnerable and idle for this long while changing phase.")]
+    public float transitionTime = 1.5f;
+    [Tooltip("Animation / effect / tint / events for the phase change. If no effect is assigned, a simple shockwave flash is shown.")]
+    public AttackFeedback feedback = new AttackFeedback { animatorTrigger = "PhaseChange" };
+    [Tooltip("Untick to hide the orange flash shown at the phase change when no effect is assigned.")]
+    public bool useFallbackShockwave = true;
+    public float fallbackShockwaveRadius = 3.5f;
+    public Color fallbackShockwaveColor = new Color(1f, 0.8f, 0.3f, 0.8f);
+    [Tooltip("Invoked when the new phase starts.")]
+    public UnityEvent onPhaseStart = new UnityEvent();
 }
 
 /// <summary>
@@ -36,11 +52,10 @@ public class BossController : MobBase
     [Tooltip("Middle of the boss' body relative to its pivot. Leave at 0 if the pivot is already centred; " +
              "if the pivot is at the feet, set Y to about half the boss' height. Attacks aim and measure from here.")]
     [SerializeField] private Vector2 bodyCenterOffset = Vector2.zero;
-    GameObject canvas;
-    
+    [Tooltip("Hidden until the fight starts (the boss health bar canvas). Found automatically if left empty.")]
+    [SerializeField] private GameObject healthBarRoot;
 
     [Header("Targeting")]
-    [SerializeField] private string playerTag = "Player";
     [Tooltip("Boss attacks can only hurt objects on these layers. Set this to your Player layer.")]
     [SerializeField] private LayerMask damageLayers = ~0;
 
@@ -53,17 +68,10 @@ public class BossController : MobBase
     [SerializeField] private float idleMinDistance = 3f;
 
     [Header("Phases")]
-    [Tooltip("Phase 2 starts when health drops to this fraction.")]
-    [SerializeField, Range(0.05f, 0.95f)] private float phaseTwoHealthPercent = 0.5f;
-    [Tooltip("The boss is invulnerable and idle for this long while changing phase.")]
-    [SerializeField] private float phaseTransitionTime = 1.5f;
-    [Tooltip("Animation / effect / tint / events for the phase change. If no effect is assigned, a simple shockwave flash is shown.")]
-    [SerializeField] private AttackFeedback phaseTransitionFeedback = new AttackFeedback { animatorTrigger = "PhaseChange" };
-    [Tooltip("Untick to hide the orange flash shown at the phase change when no effect is assigned.")]
-    [SerializeField] private bool useFallbackShockwave = true;
-    [SerializeField] private float fallbackShockwaveRadius = 3.5f;
-    [SerializeField] private Color fallbackShockwaveColor = new Color(1f, 0.8f, 0.3f, 0.8f);
-    public UnityEvent onPhaseTwoStart = new UnityEvent();
+    [Tooltip("The boss starts in phase 1; each entry adds one more phase (entry 1 = phase 2, entry 2 = phase 3...).")]
+    [SerializeField] private List<BossPhaseChange> phaseChanges = new List<BossPhaseChange> { new BossPhaseChange() };
+    [Tooltip("Invoked with the new phase number whenever a phase starts (after phase 1).")]
+    public UnityEvent<int> onPhaseStart = new UnityEvent<int>();
 
     [Header("Death")]
     [SerializeField] private float deathDestroyDelay = 2f;
@@ -75,7 +83,9 @@ public class BossController : MobBase
     public Rigidbody2D Body => rb;
     public Transform Player => player;
     public LayerMask DamageLayers => damageLayers;
-    public BossPhase Phase => phase;
+    /// <summary>Current phase, starting at 1.</summary>
+    public int Phase => phase;
+    public int PhaseCount => phaseChanges.Count + 1;
     /// <summary>The boss' pivot (for Boss 2 that's its feet).</summary>
     public Vector2 Position => rb.position;
     /// <summary>Middle of the boss' body (pivot + Body Center Offset).</summary>
@@ -97,8 +107,7 @@ public class BossController : MobBase
     private const string IsMovingParam = "IsMoving";
 
     private Vector2 lastPlayerPos;
-    private BossPhase phase = BossPhase.One;
-    private bool pendingPhaseTwo;
+    private int phase = 1;
 
     private BossAttack[] attacks;
     private BossAttack currentAttack;
@@ -140,27 +149,21 @@ public class BossController : MobBase
         attacks = GetComponents<BossAttack>();
         bodyColliders = GetComponentsInChildren<Collider2D>();
 
-        phaseTransitionFeedback.Initialize();
+        foreach (BossPhaseChange change in phaseChanges) change.feedback.Initialize();
         deathFeedback.Initialize();
+
+        if (healthBarRoot == null)
+        {
+            Canvas c = GetComponentInChildren<Canvas>(true);
+            if (c != null) healthBarRoot = c.gameObject;
+        }
     }
 
     protected override void Start()
     {
-        canvas = gameObject.transform.GetChild(0).gameObject;
         base.Start();
-        canvas.SetActive(false);
+        if (healthBarRoot != null) healthBarRoot.SetActive(false);
     }
-
-    protected override void FixedUpdate()
-    {
-        if (isDead || player == null) return;
-        if (ToggleAI && !bossLoopStarted){
-            canvas.SetActive(true);
-            StartCoroutine(BossLoop());
-        }
-    }
-
-
 
     // Only flash the main sprite (not attack effects parented under the boss).
     protected override SpriteRenderer[] GetFlashRenderers()
@@ -168,29 +171,25 @@ public class BossController : MobBase
         return spriteRenderer != null ? new[] { spriteRenderer } : new SpriteRenderer[0];
     }
 
-    // The boss is driven by the BossLoop coroutine instead of MobBase's per-FixedUpdate AI.
-    protected override void HandleAI() { }
+    protected override void HandleAI()
+    {
+        if (bossLoopStarted) return;
+        bossLoopStarted = true;
+        if (healthBarRoot != null) healthBarRoot.SetActive(true);
+        StartCoroutine(BossLoop());
+    }
 
     // ---------------------------------------------------------------- main loop
     private IEnumerator BossLoop()
     {
-        bossLoopStarted = true;
-        // Wait until the player exists in the scene.
-        while (player == null)
-        {
-            GameObject p = GameObject.FindGameObjectWithTag(playerTag);
-            if (p != null) player = p.transform;
-            yield return null;
-        }
-
         yield return new WaitForSeconds(startDelay);
 
         BossAttack last = null;
 
         while (!isDead)
         {
-            // Phase change happens between attacks, never in the middle of one.
-            if (phase == BossPhase.One && pendingPhaseTwo)
+            // Phase changes happen between attacks, never in the middle of one (one phase at a time if a hit skipped several).
+            while (PhaseChangeDue)
                 yield return PhaseTransition();
 
             // Walk around for a moment...
@@ -199,10 +198,11 @@ public class BossController : MobBase
             // ...then run a randomly chosen attack and wait for it to finish.
             BossAttack attack = PickAttack(last);
 
-            // Nothing usable yet (player outside every attack's range): keep walking all the way toward them until one is.
-            while (attack == null && !isDead && !pendingPhaseTwo)
+            // Nothing usable yet: if an attack is just waiting on its cooldown keep idling,
+            // otherwise (player out of every attack's range) walk all the way toward them until one is usable.
+            while (attack == null && !isDead && !PhaseChangeDue)
             {
-                WalkTowardPlayer(ChaseStopDistance);
+                WalkTowardPlayer(AnyAttackOffCooldown() ? ChaseStopDistance : -1f);
                 yield return null;
                 attack = PickAttack(last);
             }
@@ -211,9 +211,17 @@ public class BossController : MobBase
 
             last = attack;
             currentAttack = attack;
-            yield return attack.Execute();
+            yield return attack.Run();
             currentAttack = null;
         }
+    }
+
+    private bool AnyAttackOffCooldown()
+    {
+        foreach (BossAttack a in attacks)
+            if (a != null && a.IsAvailableInPhase(phase) && !a.OnCooldown)
+                return true;
+        return false;
     }
 
     /// <summary>Weighted random pick among attacks available in the current phase (never the same one twice in a row).</summary>
@@ -221,7 +229,7 @@ public class BossController : MobBase
     {
         candidates.Clear();
         foreach (BossAttack a in attacks)
-            if (a != null && a.IsAvailable(phase) && a.CanUseNow())
+            if (a != null && a.IsAvailable(phase))
                 candidates.Add(a);
 
         if (candidates.Count > 1 && last != null)
@@ -272,39 +280,37 @@ public class BossController : MobBase
 
     // ---------------------------------------------------------------- phases
 
-    // Flags phase 2 as soon as health drops under the threshold.
-    public override void TakeDamage(int amount)
-    {
-        base.TakeDamage(amount);
-
-        if (!isDead && phase == BossPhase.One && (float)currentHealth / maxHealth <= phaseTwoHealthPercent)
-            pendingPhaseTwo = true;
-    }
+    /// <summary>True when health has dropped to the next phase's threshold.</summary>
+    private bool PhaseChangeDue =>
+        !isDead && phase < PhaseCount && (float)currentHealth / maxHealth <= phaseChanges[phase - 1].healthPercent;
 
     private IEnumerator PhaseTransition()
     {
+        BossPhaseChange change = phaseChanges[phase - 1];
+        int newPhase = phase + 1;
+
         Stop();
         Invulnerable = true;
-        phaseTransitionFeedback.Play(this, Center, transform);
+        change.feedback.Play(this, Center, transform);
 
         // No effect assigned? Show a simple expanding flash so there's still visible feedback.
-        if (useFallbackShockwave && phaseTransitionFeedback.effect == null)
-            Telegraph.Burst(Center, fallbackShockwaveRadius, fallbackShockwaveColor, phaseTransitionTime);
+        if (change.useFallbackShockwave && change.feedback.effect == null)
+            Telegraph.Burst(Center, change.fallbackShockwaveRadius, change.fallbackShockwaveColor, change.transitionTime);
 
-        yield return new WaitForSeconds(phaseTransitionTime);
-        phaseTransitionFeedback.Stop();
+        yield return new WaitForSeconds(change.transitionTime);
+        change.feedback.Stop();
 
         // Extra phase-change actions on this boss (e.g. the welder spewing fire). The boss waits for each one.
-        foreach (IPhaseTwoAction action in GetComponents<IPhaseTwoAction>())
+        foreach (IPhaseAction action in GetComponents<IPhaseAction>())
         {
             Stop();
-            yield return action.Run();
+            yield return action.Run(newPhase);
         }
 
-        phase = BossPhase.Two;
-        pendingPhaseTwo = false;
+        phase = newPhase;
         Invulnerable = false;
-        onPhaseTwoStart.Invoke();
+        change.onPhaseStart.Invoke();
+        onPhaseStart.Invoke(newPhase);
     }
 
     // ---------------------------------------------------------------- death
