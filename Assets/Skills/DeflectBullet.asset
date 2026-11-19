@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: DeflectBullet
   m_EditorClassIdentifier: Assembly-CSharp::DeflectSkill
   skillName: Deflect Bullet
-  description: 
-  skillIcon: {fileID: 0}
+  description: Deflect enemy projectiles with melee attacks.
+  skillIcon: {fileID: -5903414960798996574, guid: a2d4fe78452f744fa8254012ec3cef82, type: 3}
   maxLevel: 1
