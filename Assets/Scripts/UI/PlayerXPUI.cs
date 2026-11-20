@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -9,36 +8,47 @@ public class PlayerXPUI : MonoBehaviour
     [SerializeField] private PlayerExperience experience;
 
     [Header("UI References")]
-    [SerializeField] private Slider xpSlider;
+    [Tooltip("Blue bar (Bar A), Image Type = Filled / Horizontal / Left")]
+    [SerializeField] private Image xpFill;
     [SerializeField] private TMP_Text levelText;
+    [Tooltip("{0} = level number. Type \\n in the Inspector for a line break.")]
+    [SerializeField] private string levelFormat = "Level\n{0}";
     [SerializeField] private TMP_Text xpText;
+
+    [Header("Animation")]
+    [SerializeField] private float fillSpeed = 2f; // fill amount per second
+
+    private float targetFill;
 
     private void Start()
     {
         // Automatically find the PlayerExperience if not assigned
         if (experience == null)
-        {
             experience = FindFirstObjectByType<PlayerExperience>();
-        }
 
         if (experience == null)
         {
-            Debug.LogError(
-                "[PlayerXPUI] PlayerExperience not found!"
-            );
+            Debug.LogError("[PlayerXPUI] PlayerExperience not found!");
             return;
         }
 
         experience.OnXPChanged.AddListener(UpdateXP);
         experience.OnLevelUp.AddListener(UpdateLevel);
 
-        // Display the current values immediately
-        UpdateXP(
-            experience.CurrentXP,
-            experience.XPToNextLevel
-        );
-
+        UpdateXP(experience.CurrentXP, experience.XPToNextLevel);
+        if (xpFill != null) xpFill.fillAmount = targetFill; // no animation on first show
         UpdateLevel(experience.Level);
+    }
+
+    private void Update()
+    {
+        if (xpFill == null) return;
+
+        // XP went down (level-up reset) -> snap, otherwise glide up
+        if (targetFill < xpFill.fillAmount)
+            xpFill.fillAmount = targetFill;
+        else if (xpFill.fillAmount < targetFill)
+            xpFill.fillAmount = Mathf.MoveTowards(xpFill.fillAmount, targetFill, fillSpeed * Time.unscaledDeltaTime);
     }
 
     private void OnDestroy()
@@ -52,24 +62,15 @@ public class PlayerXPUI : MonoBehaviour
 
     private void UpdateXP(int current, int required)
     {
-        if (xpSlider != null)
-        {
-            xpSlider.minValue = 0;
-            xpSlider.maxValue = Mathf.Max(1, required);
-            xpSlider.value = current;
-        }
+        targetFill = Mathf.Clamp01((float)current / Mathf.Max(1, required));
 
         if (xpText != null)
-        {
             xpText.text = $"{current} / {required} XP";
-        }
     }
 
     private void UpdateLevel(int level)
     {
         if (levelText != null)
-        {
-            levelText.text = $"LEVEL {level}";
-        }
+            levelText.text = string.Format(levelFormat.Replace("\\n", "\n"), level);
     }
 }
