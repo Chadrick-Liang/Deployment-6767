@@ -13,12 +13,18 @@ public class WeaponShoot : MonoBehaviour
     [SerializeField] private Transform firePoint;
     [SerializeField] private SpriteRenderer weaponSprite;
 
+    [Header("Attack Presentation")]
+    [SerializeField] private WeaponAim weaponAim;
+    [SerializeField] private WeaponSwing weaponSwing;
+
     [Header("Audio")]
     [SerializeField] private AudioSource gunAudioSource;
 
     private WeaponData currentWeapon;
     private float nextAttackTime;
     private bool isMeleeAttacking;
+    private Vector2 currentMeleeDirection = Vector2.right;
+    private Vector3 rangedSpriteLocalPosition;
 
     // Melee combo tracking
     private int currentComboSwing;
@@ -27,7 +33,6 @@ public class WeaponShoot : MonoBehaviour
 
     private PlayerSkillManager skillManager;
     private PlayerAnimationController playerAnimation;
-    private PlayerFacing playerFacing;
 
     public bool IsRangedWeapon => currentWeapon is RangedWeaponData;
     public bool IsMeleeAttacking => isMeleeAttacking;
@@ -49,8 +54,20 @@ public class WeaponShoot : MonoBehaviour
     {
         playerAnimation = GetComponentInParent<PlayerAnimationController>();
 
-        // PlayerFacing is on Body, which is a sibling of Weapon.
-        playerFacing = transform.root.GetComponentInChildren<PlayerFacing>(true);
+        if (weaponAim == null)
+            weaponAim = GetComponent<WeaponAim>();
+
+        if (weaponSwing == null)
+            weaponSwing = GetComponent<WeaponSwing>();
+
+        // Keeps older prefab and scene instances functional until they are
+        // resaved with the component explicitly attached.
+        if (weaponSwing == null)
+            weaponSwing = gameObject.AddComponent<WeaponSwing>();
+
+        if (weaponSprite != null)
+            rangedSpriteLocalPosition = weaponSprite.transform.localPosition;
+
     }
 
     private void Start()
@@ -152,13 +169,20 @@ public class WeaponShoot : MonoBehaviour
         currentWeapon = newWeapon;
         nextAttackTime = 0f;
         isMeleeAttacking = false;
+        weaponSwing?.CancelSwing();
 
         currentComboSwing = 0;
         comboWindowEnd = 0f;
 
-        // Keep the existing weapon sprite assignment for now.
         if (weaponSprite != null)
+        {
+            weaponSprite.enabled = true;
             weaponSprite.sprite = currentWeapon.weaponSprite;
+            weaponSprite.transform.localPosition =
+                currentWeapon is MeleeWeaponData
+                    ? Vector3.zero
+                    : rangedSpriteLocalPosition;
+        }
 
         Debug.Log("[WeaponShoot] Weapon selected: " + currentWeapon.weaponName);
     }
@@ -224,8 +248,6 @@ public class WeaponShoot : MonoBehaviour
 
     private void StartMeleeAttack()
     {
-        isMeleeAttacking = true;
-
         nextAttackTime = Time.time +
             1f / Mathf.Max(0.1f, currentWeapon.attackRate);
 
@@ -236,13 +258,48 @@ public class WeaponShoot : MonoBehaviour
         {
             Debug.Log("[Wrench Combo] FULL SPIN ACTIVATED!");
 
+            isMeleeAttacking = true;
+
+            // The full-spin body clip already contains the wrench artwork.
+            // Hide the standalone weapon so it is not drawn twice.
+            if (weaponSprite != null)
+                weaponSprite.enabled = false;
+
             if (playerAnimation != null)
                 playerAnimation.PlayFullSpin();
         }
         else
         {
-            if (playerAnimation != null)
-                playerAnimation.PlayMelee();
+            if (!(currentWeapon is MeleeWeaponData meleeWeapon) ||
+                weaponSwing == null)
+            {
+                return;
+            }
+
+            Vector2 direction = weaponPivot != null
+                ? (Vector2)weaponPivot.right
+                : Vector2.right;
+
+            if (weaponAim != null &&
+                weaponAim.TryGetPointerDirection(out Vector2 pointerDirection))
+            {
+                direction = pointerDirection;
+            }
+
+            currentMeleeDirection = direction.normalized;
+            Transform playerRoot = transform.root;
+
+            if (!weaponSwing.TrySwing(
+                    meleeWeapon,
+                    playerRoot.gameObject,
+                    playerRoot,
+                    currentMeleeDirection,
+                    FinishMeleeAttack))
+            {
+                return;
+            }
+
+            isMeleeAttacking = true;
         }
 
         PlayAttackSound();
@@ -286,23 +343,10 @@ public class WeaponShoot : MonoBehaviour
             return;
         }
 
-        // Normal first and second Wrench swings.
-        if (playerFacing == null)
-        {
-            Debug.LogWarning(
-                "[WeaponShoot] PlayerFacing reference not found."
-            );
-            return;
-        }
-
-        Vector2 direction = playerFacing.IsFacingLeft
-            ? Vector2.left
-            : Vector2.right;
-
         currentWeapon.Attack(
             playerRoot.gameObject,
             playerRoot,
-            direction
+            currentMeleeDirection
         );
     }
 
@@ -311,6 +355,9 @@ public class WeaponShoot : MonoBehaviour
     public void FinishMeleeAttack()
     {
         isMeleeAttacking = false;
+
+        if (weaponSprite != null)
+            weaponSprite.enabled = true;
 
         // Final swing completed. Reset everything.
         if (currentComboSwing >= 3)

@@ -20,12 +20,14 @@ public class WeaponAim : MonoBehaviour
     [SerializeField] private bool followGunHand = true;
 
     private Vector2 gunHandOffset; // this object's starting local position = the gun hand while facing right
+    private WeaponSwing weaponSwing;
 
     private Camera mainCamera;
 
     void Awake()
     {
         mainCamera = Camera.main;
+        weaponSwing = GetComponent<WeaponSwing>();
         gunHandOffset = new Vector2(Mathf.Abs(transform.localPosition.x), transform.localPosition.y);
 
         if (weaponRenderer == null)
@@ -52,20 +54,16 @@ public class WeaponAim : MonoBehaviour
 
     void Update()
     {
-        if (Mouse.current == null || mainCamera == null)
+        if (weaponSwing == null)
+            weaponSwing = GetComponent<WeaponSwing>();
+
+        // A melee swing owns the pivot until recovery finishes. This keeps
+        // later mouse movement from steering an attack that already began.
+        if (weaponSwing != null && weaponSwing.IsSwinging)
             return;
 
-        Vector2 mousePosition = Mouse.current.position.ReadValue();
-
-        Vector3 mouseWorldPosition =
-            mainCamera.ScreenToWorldPoint(
-                new Vector3(
-                    mousePosition.x,
-                    mousePosition.y,
-                    transform.position.z -
-                    mainCamera.transform.position.z
-                )
-            );
+        if (!TryGetPointerWorldPosition(out Vector3 mouseWorldPosition))
+            return;
 
         if (followGunHand)
             PlaceAtGunHand(mouseWorldPosition);
@@ -84,6 +82,37 @@ public class WeaponAim : MonoBehaviour
         ApplyWeaponPresentation(direction);
     }
 
+    public bool TryGetPointerDirection(out Vector2 direction)
+    {
+        direction = Vector2.zero;
+
+        if (!TryGetPointerWorldPosition(out Vector3 mouseWorldPosition))
+            return false;
+
+        direction = mouseWorldPosition - transform.position;
+        if (direction.sqrMagnitude < 0.0001f)
+            return false;
+
+        direction.Normalize();
+        return true;
+    }
+
+    private bool TryGetPointerWorldPosition(out Vector3 mouseWorldPosition)
+    {
+        mouseWorldPosition = Vector3.zero;
+
+        if (Mouse.current == null || mainCamera == null)
+            return false;
+
+        Vector2 mousePosition = Mouse.current.position.ReadValue();
+        mouseWorldPosition = mainCamera.ScreenToWorldPoint(
+            new Vector3(
+                mousePosition.x,
+                mousePosition.y,
+                transform.position.z - mainCamera.transform.position.z));
+        return true;
+    }
+
     // Same facing rule as PlayerFacing (cursor left of the body = face left), computed here rather than
     // read from flipX so the gun and the sprite always flip on the same frame, whichever Update runs first.
     private void PlaceAtGunHand(Vector3 mouseWorldPosition)
@@ -97,7 +126,7 @@ public class WeaponAim : MonoBehaviour
         transform.localPosition = new Vector3(x, gunHandOffset.y, transform.localPosition.z);
     }
 
-    private void ApplyWeaponPresentation(Vector2 direction)
+    public void ApplyWeaponPresentation(Vector2 direction)
     {
         if (weaponRenderer == null)
             return;

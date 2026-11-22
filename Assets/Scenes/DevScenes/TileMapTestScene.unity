@@ -6942,6 +6942,8 @@ MonoBehaviour:
   firePoint: {fileID: 1911379241}
   weaponSprite: {fileID: 1688546415}
   gunAudioSource: {fileID: 1989776350}
+  nailGunWeapon: {fileID: 11400000, guid: 14f7220f959654649a5112a29e57e9b8, type: 2}
+  wrenchWeapon: {fileID: 11400000, guid: fcd5cc024bb934050af71a04f29468c3, type: 2}
 --- !u!114 &1989776353
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -767,6 +767,7 @@ GameObject:
   - component: {fileID: 2085896212480838152}
   - component: {fileID: 4087690161746160687}
   - component: {fileID: 7096424012016916167}
+  - component: {fileID: 6426502921648705061}
   m_Layer: 6
   m_Name: Weapon
   m_TagString: Untagged
@@ -824,6 +825,8 @@ MonoBehaviour:
   weaponPivot: {fileID: 4798792864123343529}
   firePoint: {fileID: 1671777160953786245}
   weaponSprite: {fileID: 4968830905601858870}
+  weaponAim: {fileID: 2085896212480838152}
+  weaponSwing: {fileID: 6426502921648705061}
   gunAudioSource: {fileID: 7096424012016916167}
   comboInputWindow: 2
   nailGunWeapon: {fileID: 11400000, guid: 14f7220f959654649a5112a29e57e9b8, type: 2}
@@ -925,6 +928,29 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &6426502921648705061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6535525213116559188}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e2d31e776c0dc54b93407c7af2894eb, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSwing
+  duration: 0.25
+  impactTime: 0.5
+  windupEnd: 0.32
+  strikeEnd: 0.6
+  windupAngle: 75
+  strikeAngle: -45
+  windupHandOffset: {x: -0.08, y: 0.18}
+  strikeHandOffset: {x: 0.12, y: -0.1}
+  weaponAim: {fileID: 2085896212480838152}
+  slashAnimator: {fileID: 0}
+  slashRenderer: {fileID: 0}
 --- !u!1 &7983367258113327455
 GameObject:
   m_ObjectHideFlags: 0

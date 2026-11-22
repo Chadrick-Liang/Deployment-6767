@@ -15,6 +15,22 @@ public class MeleeWeaponData : WeaponData
 
     [SerializeField] private LayerMask enemyLayers;
 
+    [Header("Slash Effect")]
+    [SerializeField] private RuntimeAnimatorController slashAnimatorController;
+    [SerializeField, Range(0f, 1f)] private float slashStartTime = 0.2f;
+    [SerializeField, Range(0f, 1f)] private float slashEndTime = 0.92f;
+    [SerializeField] private Vector2 slashOffset = Vector2.zero;
+    [SerializeField] private float slashAngleOffset = 15f;
+    [SerializeField, Min(0.01f)] private float slashScale = 1.1f;
+
+    public RuntimeAnimatorController SlashAnimatorController =>
+        slashAnimatorController;
+    public float SlashStartTime => slashStartTime;
+    public float SlashEndTime => slashEndTime;
+    public Vector2 SlashOffset => slashOffset;
+    public float SlashAngleOffset => slashAngleOffset;
+    public float SlashScale => slashScale;
+
     public override void Attack(
     GameObject owner,
     Transform attackOrigin,
