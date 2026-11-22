@@ -632,6 +632,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossRoomEncounter
   bossRoot: {fileID: 2144245812}
+  room: {fileID: 0}
   arenaDoors:
   - {fileID: 749929622}
   - {fileID: 1141501867}
@@ -1084,6 +1085,7 @@ MonoBehaviour:
   - {fileID: 1504044017}
   - {fileID: 379128056}
   - {fileID: 403985767}
+  room: {fileID: 0}
   arenaDoors:
   - {fileID: 2087322369}
   - {fileID: 1353447806}
@@ -2411,8 +2413,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthUI
   playerHealth: {fileID: 1900900027}
-  healthSlider: {fileID: 701077738}
+  healthFill: {fileID: 0}
+  damageTrail: {fileID: 0}
   healthText: {fileID: 731985690}
+  trailDelay: 0.35
+  trailSpeed: 1
+  healSpeed: 1.5
+  hitFlashColor: {r: 1, g: 1, b: 1, a: 1}
+  hitFlashTime: 0.08
 --- !u!114 &701077738
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4854,6 +4862,8 @@ MonoBehaviour:
   enterMargin: 0.6
   transitionTime: 0.3
   pauseDuringTransition: 1
+  pushPlayer: 1
+  pushInside: 1.5
 --- !u!1 &1430762018
 GameObject:
   m_ObjectHideFlags: 0
@@ -4978,6 +4988,7 @@ MonoBehaviour:
   - {fileID: 482327360}
   - {fileID: 320490834}
   - {fileID: 1064174513}
+  room: {fileID: 0}
   arenaDoors:
   - {fileID: 1746714620}
   - {fileID: 1547667279}
@@ -5482,7 +5493,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameOverUI
   panelRoot: {fileID: 999698173}
-  showDelay: 0.6
+  showDelay: 1.9
   pauseOnDeath: 1
 --- !u!114 &1672899708
 MonoBehaviour:
@@ -6307,6 +6318,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bfc0be4df341a774781101b4754dd5dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFacing
+  footstepAudio: {fileID: 0}
 --- !u!114 &1833356344
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6464,6 +6476,9 @@ MonoBehaviour:
   hitFlashColor: {r: 1, g: 0, b: 0, a: 1}
   flashDuration: 0.1
   disableOnDeath: []
+  deathAudioClip: {fileID: 8300000, guid: 6dd3319cf6a287a46b557675c7918a17, type: 3}
+  deathAudioVolume: 1
+  floorGlowRenderer: {fileID: 226581914}
   destroyOnDeath: 0
   destroyDelay: 1
   OnHealthChanged:
@@ -6490,6 +6505,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  hurtAudioSource: {fileID: 0}
 --- !u!114 &1900900028
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6503,10 +6519,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveSpeed: 5
+  baseDashCount: 1
   dashSpeed: 15
   dashDuration: 0.15
   chainWindow: 0.6
   dashCooldown: 1.5
+  playerSfxAudioSource: {fileID: 0}
+  dashAudioClip: {fileID: 0}
+  dashAudioVolume: 1
 --- !u!61 &1900900029
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6787,11 +6807,14 @@ MonoBehaviour:
   - {fileID: 1586438254}
   - {fileID: 1071014742}
   - {fileID: 660668744}
+  levelUpAnimator: {fileID: 0}
   availableSkills:
   - {fileID: 11400000, guid: 8d8a33da226f140e78c5f228430ab4fa, type: 2}
   - {fileID: 11400000, guid: 224e14ce0951b4b4cb7ba605ca075c52, type: 2}
   - {fileID: 11400000, guid: b38aac96fdbaf408a9ff5912ecd7ca69, type: 2}
   - {fileID: 11400000, guid: a9978b5b6a0ec47b49f1c9c5d51802e0, type: 2}
+  slowDownDuration: 0.6
+  selectionInputDelay: 0.2
 --- !u!1 &1989776348
 GameObject:
   m_ObjectHideFlags: 0
@@ -6941,7 +6964,10 @@ MonoBehaviour:
   weaponPivot: {fileID: 1989776349}
   firePoint: {fileID: 1911379241}
   weaponSprite: {fileID: 1688546415}
+  weaponAim: {fileID: 0}
+  weaponSwing: {fileID: 0}
   gunAudioSource: {fileID: 1989776350}
+  comboInputWindow: 2
   nailGunWeapon: {fileID: 11400000, guid: 14f7220f959654649a5112a29e57e9b8, type: 2}
   wrenchWeapon: {fileID: 11400000, guid: fcd5cc024bb934050af71a04f29468c3, type: 2}
 --- !u!114 &1989776353
@@ -6959,6 +6985,8 @@ MonoBehaviour:
   weaponRenderer: {fileID: 0}
   bodyRenderer: {fileID: 0}
   sortingDirectionThreshold: 0.05
+  drawBehindWhenAimingUp: 0
+  followGunHand: 1
 --- !u!4 &1998471006 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5397037397986837262, guid: 7fb714ca7883a60428d9c8f4804c825c, type: 3}
