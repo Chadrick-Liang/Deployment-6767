@@ -37,6 +37,10 @@ public class PlayerMovement : MonoBehaviour
     private float chainEndTime;
     private float nextDashReadyTime;
 
+    private Vector2 knockbackVelocity;
+    private float knockbackDuration;
+    private float knockbackEndTime;
+
     // Base dash + additional dashes from skills
     private int MaxDashes =>
         baseDashCount + (skillManager != null ? skillManager.DashCount : 0);
@@ -189,12 +193,35 @@ public class PlayerMovement : MonoBehaviour
             playerHealth.SetInvulnerable(false);
     }
 
+    /// <summary>
+    /// Pushes the player along <paramref name="direction"/> at <paramref name="speed"/>,
+    /// easing out to zero over <paramref name="duration"/> seconds. Overrides input while active.
+    /// Ignored while dashing.
+    /// </summary>
+    public void ApplyKnockback(Vector2 direction, float speed, float duration)
+    {
+        if (isDashing || duration <= 0f || direction == Vector2.zero)
+            return;
+
+        knockbackVelocity = direction.normalized * speed;
+        knockbackDuration = duration;
+        knockbackEndTime = Time.time + duration;
+    }
+
     void FixedUpdate()
     {
         // Dash movement takes priority
         if (isDashing)
         {
             rb.linearVelocity = dashDirection * dashSpeed;
+            return;
+        }
+
+        // Knockback: linearly decays to zero over its duration
+        if (Time.time < knockbackEndTime)
+        {
+            float t = (knockbackEndTime - Time.time) / knockbackDuration;
+            rb.linearVelocity = knockbackVelocity * t;
             return;
         }
 
@@ -214,6 +241,7 @@ public class PlayerMovement : MonoBehaviour
     void OnDisable()
     {
         CancelDash();
+        knockbackEndTime = 0f;
 
         if (rb != null)
             rb.linearVelocity = Vector2.zero;

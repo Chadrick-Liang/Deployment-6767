@@ -17,6 +17,10 @@ public class RammerMob : MobBase
     [SerializeField] private float chargeDuration = 1.09f;
     [SerializeField] private float recoverTime = 1f;
 
+    [Header("Knockback")]
+    [SerializeField] private float knockbackSpeed = 7f;
+    [SerializeField] private float knockbackDuration = 0.15f;
+
     private Animator anim;
     private SpriteRenderer sr;
 
@@ -41,7 +45,19 @@ public class RammerMob : MobBase
         sr = GetComponent<SpriteRenderer>();
 
         ramHitbox = CreateContactHitbox();
-        ramHitbox.Hit += _ => EndCharge();   // stop on impact
+        ramHitbox.Hit += OnRamHit;
+    }
+
+    private void OnRamHit(IDamageable target)
+    {
+        // Shove the player along the charge direction, then stop on impact.
+        if (target is Component c)
+        {
+            PlayerMovement pm = c.GetComponentInParent<PlayerMovement>();
+            if (pm != null) pm.ApplyKnockback(chargeDir, knockbackSpeed, knockbackDuration);
+        }
+
+        EndCharge();
     }
 
     protected override void Start()
