@@ -52,7 +52,7 @@ public abstract class MobBase : MonoBehaviour, IDamageable
     protected Transform player;
     protected Rigidbody2D rb;
     protected BoxCollider2D body;          // the mob's solid hitbox (bullets hit this)
-    protected Collider2D playerBody;       // the player's solid (non-trigger) collider, if any
+    protected Collider2D playerBody;       // the player's hurtbox (or its solid collider if it has none)
     protected bool isDead;
 
     private SpriteRenderer[] renderers;
@@ -112,8 +112,14 @@ public abstract class MobBase : MonoBehaviour, IDamageable
         if (player == null) Debug.LogWarning($"{name}: no object tagged '{playerTag}' found.");
 
         if (player != null)
-            foreach (Collider2D c in player.GetComponentsInChildren<Collider2D>())
-                if (!c.isTrigger) { playerBody = c; break; }
+        {
+            // Aim at the body (the hurtbox), not the feet collider.
+            PlayerMovement pm = player.GetComponent<PlayerMovement>();
+            if (pm != null && pm.Hurtbox != null) playerBody = pm.Hurtbox;
+            else
+                foreach (Collider2D c in player.GetComponentsInChildren<Collider2D>())
+                    if (!c.isTrigger) { playerBody = c; break; }
+        }
     }
 
     /// <summary>
