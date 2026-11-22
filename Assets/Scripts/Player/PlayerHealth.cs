@@ -28,6 +28,11 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     [Header("Death")]
     [Tooltip("Scripts to switch off when the player dies (movement, weapon...).")]
     [SerializeField] private Behaviour[] disableOnDeath;
+    [Tooltip("Sound played once when the death sequence begins.")]
+    [SerializeField] private AudioClip deathAudioClip;
+    [SerializeField, Range(0f, 1f)] private float deathAudioVolume = 1f;
+    [Tooltip("The player's floor glow, hidden when the death sequence begins.")]
+    [SerializeField] private SpriteRenderer floorGlowRenderer;
     [SerializeField] private bool destroyOnDeath = false;
     [SerializeField] private float destroyDelay = 1f;
 
@@ -55,6 +60,9 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
     private WeaponShoot weaponShoot;
     private PlayerSkillManager skillManager;
+    private PlayerMovement playerMovement;
+    private PlayerFacing playerFacing;
+    private Rigidbody2D body;
 
     void Awake()
     {
@@ -62,6 +70,9 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
         weaponShoot = GetComponentInChildren<WeaponShoot>(true);
         skillManager = GetComponent<PlayerSkillManager>();
+        playerMovement = GetComponent<PlayerMovement>();
+        playerFacing = GetComponentInChildren<PlayerFacing>(true);
+        body = GetComponent<Rigidbody2D>();
 
         Current = maxHealth;
         playerAnimation = GetComponent<PlayerAnimationController>();
@@ -161,6 +172,32 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         hitRoutine = null;
         SetSpriteColor(originalColor);
 
+        // End gameplay immediately, but leave normal time running long enough
+        // for the body Animator to finish the death sequence.
+        if (playerMovement != null)
+            playerMovement.enabled = false;
+
+        // PlayerFacing runs in Update even while timeScale is zero, so stop the
+        // corpse from continuing to flip toward the mouse after Game Over.
+        if (playerFacing != null)
+            playerFacing.enabled = false;
+
+        if (weaponShoot != null)
+            weaponShoot.gameObject.SetActive(false);
+
+        if (floorGlowRenderer != null)
+            floorGlowRenderer.enabled = false;
+
+        if (hurtAudioSource != null && deathAudioClip != null)
+            hurtAudioSource.PlayOneShot(deathAudioClip, deathAudioVolume);
+
+        if (body != null)
+        {
+            body.linearVelocity = Vector2.zero;
+            body.angularVelocity = 0f;
+            body.simulated = false;
+        }
+
         if (playerAnimation != null)
             playerAnimation.PlayDeath();
 
@@ -238,6 +275,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     }
 
     void PlayHurtAudio(){
-        hurtAudioSource.Play();
+        if (hurtAudioSource != null)
+            hurtAudioSource.Play();
     }
 }

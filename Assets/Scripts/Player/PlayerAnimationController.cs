@@ -86,6 +86,10 @@ public sealed class PlayerAnimationController : MonoBehaviour
 
         isDead = true;
         SetFloatIfAvailable(SpeedParameter, 0f);
+        ResetTriggerIfAvailable(ShootParameter);
+        ResetTriggerIfAvailable(HitParameter);
+        ResetTriggerIfAvailable(MeleeParameter);
+        ResetTriggerIfAvailable(FullSpinParameter);
         SetTriggerIfAvailable(DieParameter);
     }
 
@@ -113,5 +117,11 @@ public sealed class PlayerAnimationController : MonoBehaviour
 
         animator.ResetTrigger(parameter);
         animator.SetTrigger(parameter);
+    }
+
+    private void ResetTriggerIfAvailable(int parameter)
+    {
+        if (animator != null && availableParameters.Contains(parameter))
+            animator.ResetTrigger(parameter);
     }
 }

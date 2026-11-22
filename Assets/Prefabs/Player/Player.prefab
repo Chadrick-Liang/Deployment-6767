@@ -157,6 +157,9 @@ MonoBehaviour:
   hitFlashColor: {r: 1, g: 0, b: 0, a: 1}
   flashDuration: 0.1
   disableOnDeath: []
+  deathAudioClip: {fileID: 8300000, guid: 6dd3319cf6a287a46b557675c7918a17, type: 3}
+  deathAudioVolume: 1
+  floorGlowRenderer: {fileID: 4640221494883032887}
   destroyOnDeath: 0
   destroyDelay: 1
   OnHealthChanged:
@@ -938,7 +941,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6e2d31e776c0dc54b93407c7af2894eb, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSwing
   duration: 0.25
   impactTime: 0.5

@@ -446,7 +446,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameOverUI
   panelRoot: {fileID: 1100014268}
-  showDelay: 0.6
+  showDelay: 1.9
   pauseOnDeath: 1
 --- !u!114 &117840556
 MonoBehaviour:
@@ -6027,6 +6027,9 @@ MonoBehaviour:
   hitFlashColor: {r: 1, g: 0, b: 0, a: 1}
   flashDuration: 0.1
   disableOnDeath: []
+  deathAudioClip: {fileID: 8300000, guid: 6dd3319cf6a287a46b557675c7918a17, type: 3}
+  deathAudioVolume: 1
+  floorGlowRenderer: {fileID: 226581914}
   destroyOnDeath: 0
   destroyDelay: 1
   OnHealthChanged:
@@ -7137,6 +7140,8 @@ MonoBehaviour:
   weaponPivot: {fileID: 1989776349}
   firePoint: {fileID: 1911379241}
   weaponSprite: {fileID: 1688546415}
+  weaponAim: {fileID: 0}
+  weaponSwing: {fileID: 0}
   gunAudioSource: {fileID: 1989776350}
   comboInputWindow: 2
   nailGunWeapon: {fileID: 11400000, guid: 14f7220f959654649a5112a29e57e9b8, type: 2}
