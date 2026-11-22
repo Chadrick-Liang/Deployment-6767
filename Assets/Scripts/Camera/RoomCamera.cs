@@ -35,6 +35,13 @@ public class RoomCamera : MonoBehaviour
     [Tooltip("Freeze time while sliding (classic dungeon-crawler feel).")]
     public bool pauseDuringTransition = false;
 
+    [Header("Room entry push")]
+    public bool pushPlayer = true;
+    [Tooltip("How far inside the new room's edge the player is placed.")]
+    public float pushInside = 1.5f;
+
+    public event System.Action<int, Bounds> RoomEntered;
+
     Camera cam;
     readonly List<Bounds> rooms = new List<Bounds>();
     int currentRoom = -1;
@@ -88,7 +95,12 @@ public class RoomCamera : MonoBehaviour
             float e = Mathf.SmoothStep(0f, 1f, t);
             transform.position = Vector3.Lerp(fromPos, toPos, e);
             cam.orthographicSize = Mathf.Lerp(fromSize, toSize, e);
-            if (t >= 1f && pauseDuringTransition) Time.timeScale = 1f;
+            // if (t >= 1f && pauseDuringTransition) Time.timeScale = 1f;
+            if (t >= 1f)
+            {
+                if (pauseDuringTransition) Time.timeScale = 1f;
+                RoomEntered?.Invoke(currentRoom, rooms[currentRoom]); // to trigger the push code
+            }
         }
     }
 
@@ -136,6 +148,7 @@ public class RoomCamera : MonoBehaviour
 
     void EnterRoom(int index, bool instant)
     {
+        int prev = currentRoom;
         currentRoom = index;
         var b = rooms[index];
 
@@ -160,6 +173,31 @@ public class RoomCamera : MonoBehaviour
         fromSize = cam.orthographicSize;
         t = 0f;
         if (pauseDuringTransition) Time.timeScale = 0f;
+        if (pushPlayer && prev >= 0 && prev < rooms.Count) PushPlayerIntoRoom(rooms[prev], b);
+    }
+
+    void PushPlayerIntoRoom(Bounds from, Bounds to)
+    {
+        var push = target.GetComponent<RoomEntryPush>();
+        if (push == null) return;
+
+        Vector2 d = to.center - from.center;
+        Vector2 pos = target.position;
+        Vector2 dest = pos;
+
+        if (Mathf.Abs(d.x) > Mathf.Abs(d.y))
+        {
+            // Horizontal move: only push if the player isn't already far enough inside
+            dest.x = d.x > 0 ? Mathf.Max(pos.x, to.min.x + pushInside)
+                            : Mathf.Min(pos.x, to.max.x - pushInside);
+        }
+        else
+        {
+            dest.y = d.y > 0 ? Mathf.Max(pos.y, to.min.y + pushInside)
+                            : Mathf.Min(pos.y, to.max.y - pushInside);
+        }
+
+        push.Push(dest, Mathf.Max(transitionTime, 0.0001f));
     }
 
     void OnDrawGizmosSelected()

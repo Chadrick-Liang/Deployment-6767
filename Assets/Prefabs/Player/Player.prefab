@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 771122316575527625}
   - component: {fileID: 8198439365654908203}
   - component: {fileID: 6973954415223716445}
+  - component: {fileID: 3852642687552133635}
   - component: {fileID: 830555104085894393}
   m_Layer: 6
   m_Name: Player
@@ -232,6 +233,18 @@ MonoBehaviour:
   OnXPChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &3852642687552133635
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 306512460748927734}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee0c86f6f065aa0429adb1823d1e2333, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomEntryPush
 --- !u!82 &830555104085894393
 AudioSource:
   m_ObjectHideFlags: 0
