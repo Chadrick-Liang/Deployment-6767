@@ -38,7 +38,7 @@ public abstract class MobBase : MonoBehaviour, IDamageable
     [Header("Toggle AI")]
     public bool ToggleAI;
 
-    [Tooltip("Tag of the object this mob targets. It must be the player's root, the object with its collider.")]
+    [Tooltip("Tag of the object this mob targets. If the tag is on a child of the player, the object with the player's Rigidbody2D is used.")]
     [SerializeField] protected string playerTag = "Player";
 
     public int Current => currentHealth;
@@ -108,13 +108,26 @@ public abstract class MobBase : MonoBehaviour, IDamageable
 
     protected virtual void Start()
     {
-        GameObject p = GameObject.FindGameObjectWithTag(playerTag);
-        if (p != null) player = p.transform;
-        else Debug.LogWarning($"{name}: no object tagged '{playerTag}' found.");
+        player = FindPlayer();
+        if (player == null) Debug.LogWarning($"{name}: no object tagged '{playerTag}' found.");
 
         if (player != null)
             foreach (Collider2D c in player.GetComponentsInChildren<Collider2D>())
                 if (!c.isTrigger) { playerBody = c; break; }
+    }
+
+    /// <summary>
+    /// The player's root: the object with its Rigidbody2D (and solid collider).
+    /// The tag may also sit on a child (e.g. the sprite "Body"), and FindGameObjectWithTag returns any of the
+    /// tagged objects, so climb from whichever one we got to the body that owns it.
+    /// </summary>
+    protected Transform FindPlayer()
+    {
+        GameObject p = GameObject.FindGameObjectWithTag(playerTag);
+        if (p == null) return null;
+
+        Rigidbody2D body2D = p.GetComponentInParent<Rigidbody2D>();
+        return body2D != null ? body2D.transform : p.transform;
     }
 
     // middle of this mob's visible body. Sprite pivots are at the feet
@@ -300,11 +313,7 @@ public abstract class MobBase : MonoBehaviour, IDamageable
     {
         if (xpReward <= 0) return;
 
-        if (player == null)
-        {
-            GameObject p = GameObject.FindGameObjectWithTag(playerTag);
-            if (p != null) player = p.transform;
-        }
+        if (player == null) player = FindPlayer();
         if (player == null) return;
 
         PlayerExperience experience = player.GetComponentInParent<PlayerExperience>();

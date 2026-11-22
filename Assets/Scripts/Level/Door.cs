@@ -20,6 +20,10 @@ public enum DoorState
 /// Visuals are driven by an Animator (Door.controller). Animator parameters:
 ///   Locked (bool) - red locked panel
 ///   Near   (bool) - player close to an open door: slide open / closed
+///
+/// Every Animator with a controller on this object or its children gets the parameters, so a
+/// two-sided door can give each half (e.g. "Bottom" and a 180°-rotated "Top") its own Door.controller.
+/// Put a <see cref="DoorAnimationRelay"/> on each half so its PlayAudio animation events reach this script.
 /// </summary>
 [RequireComponent(typeof(Animator))]
 public class Door : MonoBehaviour
@@ -32,8 +36,12 @@ public class Door : MonoBehaviour
     [Header("Setup")]
     public DoorDirection direction = DoorDirection.Up;
     [SerializeField] DoorState state = DoorState.Locked;
+    [Tooltip("Rotate the whole door to face its direction (one sprite reused for every side). " +
+             "Turn off for door prefabs drawn for a specific orientation; LevelGeneration does this for its dedicated door prefabs.")]
+    public bool rotateToDirection = true;
 
     [Header("Animation")]
+    [Tooltip("Optional. Animators with a controller on this object and its children are all driven automatically.")]
     public Animator animator;
     [Tooltip("Player within this distance makes an open door slide open.")]
     public float openRadius = 2f;
@@ -47,6 +55,9 @@ public class Door : MonoBehaviour
     static Transform player;
     static float nextPlayerSearch;
 
+    Animator[] animators;     // every Animator with a controller on this door (root and/or halves)
+    int lastAudioFrame = -1;  // both halves fire PlayAudio on the same frame; only play once
+
     public DoorState State => state;
 
     /// <summary>The side of the next room the player arrives through.</summary>
@@ -55,6 +66,15 @@ public class Door : MonoBehaviour
     void Awake()
     {
         if (animator == null) animator = GetComponent<Animator>();
+        CollectAnimators();
+    }
+
+    void CollectAnimators()
+    {
+        var list = new System.Collections.Generic.List<Animator>();
+        foreach (Animator a in GetComponentsInChildren<Animator>(true))
+            if (a.runtimeAnimatorController != null) list.Add(a);
+        animators = list.ToArray();
     }
 
     void Start() => SetState(state);
@@ -67,7 +87,7 @@ public class Door : MonoBehaviour
 
     void Update()
     {
-        if (animator == null || !animator.isActiveAndEnabled) return;
+        if (animators == null || animators.Length == 0) return;
 
         bool near = false;
         if (state == DoorState.Open)
@@ -75,7 +95,13 @@ public class Door : MonoBehaviour
             Transform p = FindPlayer();
             near = p != null && Vector2.Distance(p.position, transform.position) <= openRadius;
         }
-        animator.SetBool(NearHash, near);
+        SetBoolOnAll(NearHash, near);
+    }
+
+    void SetBoolOnAll(int hash, bool value)
+    {
+        foreach (Animator a in animators)
+            if (a != null && a.isActiveAndEnabled) a.SetBool(hash, value);
     }
 
     static Transform FindPlayer()
@@ -99,12 +125,16 @@ public class Door : MonoBehaviour
 
     void ApplyState()
     {
-        transform.localRotation = Quaternion.Euler(0, 0, RotationFor(direction));
+        if (rotateToDirection)
+            transform.localRotation = Quaternion.Euler(0, 0, RotationFor(direction));
 
         if (blocker) blocker.enabled = state == DoorState.Locked;
 
-        if (Application.isPlaying && animator != null && animator.runtimeAnimatorController != null)
-            animator.SetBool(LockedHash, state == DoorState.Locked);
+        if (Application.isPlaying)
+        {
+            if (animators == null) CollectAnimators();
+            SetBoolOnAll(LockedHash, state == DoorState.Locked);
+        }
     }
 
     static float RotationFor(DoorDirection d) => d switch
@@ -123,7 +153,11 @@ public class Door : MonoBehaviour
         ApplyState();
     }
 
-    void PlayAudio(){
+    /// <summary>Called by the PlayAudio animation event (directly, or via a <see cref="DoorAnimationRelay"/> on a half).</summary>
+    public void PlayAudio()
+    {
+        if (audioSource == null || Time.frameCount == lastAudioFrame) return;
+        lastAudioFrame = Time.frameCount;
         audioSource.Play();
     }
 

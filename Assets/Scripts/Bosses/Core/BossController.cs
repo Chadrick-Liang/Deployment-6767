@@ -321,8 +321,10 @@ public class BossController : MobBase
         StopAllCoroutines();   // stops the boss loop and any running attack coroutine
         Stop();
 
-        // Let the running attack clean up its telegraphs/effects first, then turn off the body.
-        if (currentAttack != null) currentAttack.Cancel();
+        // Clean up every attack, not just the running one: earlier attacks can leave hazards behind
+        // that outlive them (e.g. the welder's arc and laser-trail fires). Then turn off the body.
+        foreach (BossAttack a in attacks)
+            if (a != null) a.Cancel();
         currentAttack = null;
 
         SetBodyColliders(false);

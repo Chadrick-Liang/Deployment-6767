@@ -671,6 +671,8 @@ MonoBehaviour:
   - {fileID: 5652163211651997945, guid: 41392bb53beaf0b4ebcd3e8ce09274c1, type: 3}
   - {fileID: 4583240798769157343, guid: 749d704efb158c14d93eb82c0c0646c5, type: 3}
   doorPrefab: {fileID: 4613873291127600884, guid: 5a6824cd888c1b74994572fb623e6b02, type: 3}
+  upDownDoorPrefab: {fileID: 4613873291127600884, guid: 5b74c096b184a1b41a7f459965a407cc, type: 3}
+  leftRightDoorPrefab: {fileID: 4613873291127600884, guid: 23022b6fb09a4e8296b6f8ea76bc7bf4, type: 3}
   combatStarted: {fileID: 11400000, guid: ae55606bf4dc2864285253d02def1cf2, type: 2}
   roomCleared: {fileID: 11400000, guid: a726554acdf451448a151c04d9f9ab53, type: 2}
   roomSize: {x: 16, y: 9}
@@ -1475,6 +1477,10 @@ PrefabInstance:
       propertyPath: m_fontSize
       value: 18
       objectReference: {fileID: 0}
+    - target: {fileID: 2025694423812791381, guid: f0f5a76f1f8a09e49af47fc6474acbcd, type: 3}
+      propertyPath: m_fontSize
+      value: 24
+      objectReference: {fileID: 0}
     - target: {fileID: 2323394368742442351, guid: f0f5a76f1f8a09e49af47fc6474acbcd, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1555,6 +1561,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2340531909983638777, guid: f0f5a76f1f8a09e49af47fc6474acbcd, type: 3}
+      propertyPath: m_fontSize
+      value: 18
+      objectReference: {fileID: 0}
     - target: {fileID: 3184597587999600492, guid: f0f5a76f1f8a09e49af47fc6474acbcd, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1581,7 +1591,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3675835368487523806, guid: f0f5a76f1f8a09e49af47fc6474acbcd, type: 3}
       propertyPath: m_fontSize
-      value: 22
+      value: 28
       objectReference: {fileID: 0}
     - target: {fileID: 3675835368487523806, guid: f0f5a76f1f8a09e49af47fc6474acbcd, type: 3}
       propertyPath: m_fontColor32.rgba
@@ -1599,9 +1609,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: SkillSelectionPanel
       objectReference: {fileID: 0}
+    - target: {fileID: 5587897163989483571, guid: f0f5a76f1f8a09e49af47fc6474acbcd, type: 3}
+      propertyPath: m_fontSize
+      value: 28
+      objectReference: {fileID: 0}
+    - target: {fileID: 5587897163989483571, guid: f0f5a76f1f8a09e49af47fc6474acbcd, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294831177
+      objectReference: {fileID: 0}
     - target: {fileID: 7581305571627426684, guid: f0f5a76f1f8a09e49af47fc6474acbcd, type: 3}
       propertyPath: m_fontSize
-      value: 22
+      value: 28
       objectReference: {fileID: 0}
     - target: {fileID: 7581305571627426684, guid: f0f5a76f1f8a09e49af47fc6474acbcd, type: 3}
       propertyPath: m_fontColor32.rgba

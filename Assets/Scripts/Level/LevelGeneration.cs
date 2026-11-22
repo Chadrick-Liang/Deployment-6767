@@ -10,7 +10,7 @@ using UnityEditor;
 /// Builds a dungeon in the scene from a <see cref="DungeonLayout"/>.
 /// Layout (pure data) comes from <see cref="DungeonLayoutGenerator"/>; this class only spawns it:
 ///   - one random room prefab per grid cell, placed edge-to-edge (16x9 stride) so door gaps line up
-///   - an Open Door on every connected side
+///   - one Open Door per connection, on the boundary between the two rooms (shared by both)
 ///   - every unconnected side's gap bricked up with solid wall tiles
 ///   - a <see cref="GeneratedRoom"/> on each room holding its node data + door references
 ///
@@ -30,7 +30,14 @@ public class LevelGeneration : MonoBehaviour
 
     [Header("Prefabs")]
     public List<GameObject> roomPrefabs = new List<GameObject>();
+    [Tooltip("Fallback door, rotated to fit each side. Used when the matching prefab below is empty.")]
     public Door doorPrefab;
+    [Tooltip("Optional. Door between a room and the one ABOVE/BELOW it (sits in a left-right wall). " +
+             "Drawn as-is, not rotated, centred on its pivot on the seam between the two rooms.")]
+    public Door upDownDoorPrefab;
+    [Tooltip("Optional. Door between a room and the one LEFT/RIGHT of it (sits in an up-down wall). " +
+             "Drawn as-is, not rotated, centred on its pivot on the seam between the two rooms.")]
+    public Door leftRightDoorPrefab;
 
     [Header("Room event channels (optional, given to every spawned room)")]
     [Tooltip("Raised when combat starts in any room.")]
@@ -56,6 +63,7 @@ public class LevelGeneration : MonoBehaviour
     readonly List<GeneratedRoom> spawned = new List<GeneratedRoom>();
 
     // Door socket positions / wall-gap cells inside a 16x9 room (taken from the existing scene doors).
+    // A shared door goes halfway between the two rooms' facing sockets.
     // Indexed by DoorDirection: Up, Right, Down, Left.
     static readonly Vector3[] DoorLocalPos =
     {
@@ -127,7 +135,7 @@ public class LevelGeneration : MonoBehaviour
 
     void Spawn()
     {
-        if (roomPrefabs.Count == 0 || doorPrefab == null)
+        if (roomPrefabs.Count == 0 || (doorPrefab == null && (upDownDoorPrefab == null || leftRightDoorPrefab == null)))
         {
             Debug.LogError("[Dungeon] Assign room prefabs and the Door prefab.", this);
             return;
@@ -149,32 +157,69 @@ public class LevelGeneration : MonoBehaviour
             gen.doors = new Door[4];
 
             for (int i = 0; i < 4; i++)
-            {
-                var dir = (DoorDirection)i;
-                if (node.HasDoor(dir))
-                {
-                    Door door = InstantiateAsset(doorPrefab.gameObject, room.transform).GetComponent<Door>();
-                    door.name = "Door " + dir;
-                    door.transform.localPosition = DoorLocalPos[i];
-                    door.direction = dir;
-                    door.SetState(DoorState.Open);
-                    MarkDirty(door);
-                    gen.doors[i] = door;
-                }
-                else
-                {
-                    SealGap(room, dir);
-                }
-            }
-
-            // The room's controller owns its doors. Use one already on the prefab if there is one.
-            if (!room.TryGetComponent(out RoomController controller))
-                controller = room.AddComponent<RoomController>();
-            controller.Setup(node.type, gen.doors, combatStarted, roomCleared);
-            gen.controller = controller;
-            MarkDirty(controller);
+                if (!node.HasDoor((DoorDirection)i)) SealGap(room, (DoorDirection)i);
 
             spawned.Add(gen);
+        }
+
+        SpawnDoors(root);
+
+        // Each room's controller owns its doors (shared doors are owned by both rooms).
+        // Use one already on the prefab if there is one.
+        foreach (GeneratedRoom gen in spawned)
+        {
+            if (!gen.TryGetComponent(out RoomController controller))
+                controller = gen.gameObject.AddComponent<RoomController>();
+            controller.Setup(gen.node.type, gen.doors, combatStarted, roomCleared);
+            gen.controller = controller;
+            MarkDirty(controller);
+        }
+    }
+
+    /// <summary>
+    /// One door per connection, placed on the boundary between the two rooms and shared by both:
+    /// it's in both rooms' <see cref="GeneratedRoom.doors"/> (on opposite sides), so either room can lock it.
+    /// Doors are parented under a "Doors" object rather than either room.
+    /// </summary>
+    void SpawnDoors(Transform root)
+    {
+        var doorRoot = new GameObject("Doors").transform;
+        doorRoot.SetParent(root, false);
+
+        // Only look Up and Right from each room, so every connection is handled once.
+        foreach (DoorDirection dir in new[] { DoorDirection.Up, DoorDirection.Right })
+        {
+            DoorDirection opposite = Door.Opposite(dir);
+
+            foreach (GeneratedRoom a in spawned)
+            {
+                if (!a.node.HasDoor(dir)) continue;
+                GeneratedRoom b = GetRoom(a.node.gridPos + RoomNode.ToOffset(dir));
+                if (b == null) continue;
+
+                // Halfway between where each room's own door socket would be = the shared wall line.
+                Vector3 socketA = a.transform.TransformPoint(DoorLocalPos[(int)dir]);
+                Vector3 socketB = b.transform.TransformPoint(DoorLocalPos[(int)opposite]);
+
+                Door dedicated = dir == DoorDirection.Up ? upDownDoorPrefab : leftRightDoorPrefab;
+                Door prefab = dedicated != null ? dedicated : doorPrefab;
+                if (prefab == null)
+                {
+                    Debug.LogError($"[Dungeon] No door prefab for a {(dir == DoorDirection.Up ? "up/down" : "left/right")} connection.", this);
+                    continue;
+                }
+
+                Door door = InstantiateAsset(prefab.gameObject, doorRoot).GetComponent<Door>();
+                door.name = $"Door {a.node.gridPos}-{b.node.gridPos}";
+                if (dedicated != null) door.rotateToDirection = false; // already drawn for this orientation
+                door.transform.position = (socketA + socketB) * 0.5f;
+                door.direction = dir;
+                door.SetState(DoorState.Open);
+                MarkDirty(door);
+
+                a.doors[(int)dir] = door;
+                b.doors[(int)opposite] = door;
+            }
         }
     }
 

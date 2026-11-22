@@ -9,7 +9,8 @@ public class GeneratedRoom : MonoBehaviour
 {
     public RoomNode node;
 
-    [Tooltip("Indexed by DoorDirection (Up, Right, Down, Left). Null = sealed wall. Read-only: change doors via the controller.")]
+    [Tooltip("Indexed by DoorDirection (Up, Right, Down, Left). Null = sealed wall. Each door sits between two rooms " +
+             "and is shared with the neighbour (it's in their array on the opposite side). Read-only: change doors via the controller.")]
     public Door[] doors = new Door[4];
 
     [Tooltip("Owns this room's doors and combat state.")]
