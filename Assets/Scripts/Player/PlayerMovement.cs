@@ -37,6 +37,8 @@ public class PlayerMovement : MonoBehaviour
     private float chainEndTime;
     private float nextDashReadyTime;
 
+    RoomEntryPush push;
+
     // Base dash + additional dashes from skills
     private int MaxDashes =>
         baseDashCount + (skillManager != null ? skillManager.DashCount : 0);
@@ -51,6 +53,8 @@ public class PlayerMovement : MonoBehaviour
         playerHealth = GetComponent<PlayerHealth>();
 
         weaponShoot = GetComponentInChildren<WeaponShoot>();
+
+        push = GetComponent<RoomEntryPush>();
 
         rb.freezeRotation = true;
         rb.gravityScale = 0f;
@@ -191,6 +195,8 @@ public class PlayerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (push != null && push.IsPushing) return; // at the top of Update/FixedUpdate input handling
+
         // Dash movement takes priority
         if (isDashing)
         {

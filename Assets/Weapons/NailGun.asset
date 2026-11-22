@@ -16,8 +16,8 @@ MonoBehaviour:
   weaponSprite: {fileID: -2711138677610919738, guid: 2d2a0224571ebe641ac6811cbb7c61e4, type: 3}
   attackSound: {fileID: 8300000, guid: 0c7c8732466ef11489d283a89be6f5fa, type: 3}
   attackVolume: 1
-  damage: 2
-  attackRate: 8
+  damage: 1
+  attackRate: 3
   bulletPrefab: {fileID: 5405991212645378959, guid: ef97c510667eadc48a49879b7b7a44b7, type: 3}
   bulletSpeed: 15
   bulletCount: 1

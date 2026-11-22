@@ -404,9 +404,11 @@ MonoBehaviour:
   OnDied:
     m_PersistentCalls:
       m_Calls: []
+  ToggleAI: 0
   spriteRenderer: {fileID: 97548521325728232}
   animator: {fileID: 7456084956629097168}
   spriteFacesRight: 1
+  bodyCenterOffset: {x: 0, y: 0}
   playerTag: Player
   damageLayers:
     serializedVersion: 2
@@ -425,6 +427,7 @@ MonoBehaviour:
     onPlay:
       m_PersistentCalls:
         m_Calls: []
+  useFallbackShockwave: 1
   fallbackShockwaveRadius: 3.5
   fallbackShockwaveColor: {r: 1, g: 0.8, b: 0.3, a: 0.8}
   onPhaseTwoStart:
@@ -906,7 +909,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 60}
+  m_AnchoredPosition: {x: 0, y: 890}
   m_SizeDelta: {x: 800, y: 30}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &5751999189234293493
