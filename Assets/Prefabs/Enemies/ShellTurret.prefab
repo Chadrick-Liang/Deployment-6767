@@ -206,6 +206,7 @@ MonoBehaviour:
   moveSpeed: 1.5
   damage: 1
   xpReward: 1
+  deathClip: {fileID: 7400000, guid: 04d9ecd26cfe35c458eb7961fcf0251a, type: 2}
   flashColor: {r: 1, g: 0, b: 0, a: 1}
   flashDuration: 0.3
   flashCount: 3

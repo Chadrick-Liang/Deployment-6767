@@ -89,7 +89,7 @@ public class ExploderMob : MobBase
             return;
         }
 
-        Destroy(gameObject);
+        base.OnDeath();   // regular death animation
     }
 
     private void SetMoving(bool moving)

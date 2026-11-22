@@ -35,7 +35,7 @@ public sealed class RoomEncounter : MonoBehaviour
         {
             int count = 0;
             foreach (MobBase enemy in enemies)
-                if (enemy != null)
+                if (enemy != null && !enemy.IsDead)   // dying mobs still playing their death animation don't count
                     count++;
             return count;
         }

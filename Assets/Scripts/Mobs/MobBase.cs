@@ -1,6 +1,8 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Animations;
 using UnityEngine.Events;
+using UnityEngine.Playables;
 
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(BoxCollider2D))]
@@ -21,6 +23,11 @@ public abstract class MobBase : MonoBehaviour, IDamageable
     [SerializeField] protected float flashDuration = 0.3f;
     [Tooltip("How many times it blinks red during the flicker.")]
     [SerializeField] protected int flashCount = 3;
+
+    [Header("Death")]
+    [Tooltip("Played on the mob's Animator when it dies, then the mob is removed. " +
+             "Doesn't need a state in the Animator Controller. Leave empty to remove the mob instantly.")]
+    [SerializeField] protected AnimationClip deathClip;
 
     [Header("Health Events")]
     [Tooltip("Invoked with (current health, max health) after every hit.")]
@@ -52,6 +59,7 @@ public abstract class MobBase : MonoBehaviour, IDamageable
     private Color[] originalColors;   // colours at startup
     private Color[] restColors;       // colours to return to after a flash (original or tinted)
     private Coroutine flashRoutine;
+    private PlayableGraph deathGraph;
 
     /// Editor only: runs when the script is first added (or Reset from the component menu).
     /// Sets up the Rigidbody2D and fits the BoxCollider2D to the sprite, matching the other mobs.
@@ -256,10 +264,36 @@ public abstract class MobBase : MonoBehaviour, IDamageable
         OnDeath();
     }
 
-    /// <summary>What happens to the body after death. Default: removed immediately.</summary>
+    /// <summary>What happens to the body after death. Default: plays deathClip (if set), then removes the mob.</summary>
     protected virtual void OnDeath()
     {
+        Animator animator = GetComponent<Animator>();
+        if (deathClip == null || animator == null)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        // The corpse stops moving and can't be hit or touch the player.
+        // Child colliders (e.g. contact hitboxes) are attached to this body, so this turns them off too.
+        rb.linearVelocity = Vector2.zero;
+        rb.simulated = false;
+
+        // Play the clip directly on the Animator, overriding its controller,
+        // so every mob can share one clip without a Death state in each controller.
+        AnimationPlayableUtilities.PlayClip(animator, deathClip, out deathGraph);
+        StartCoroutine(RemoveAfterDeathClip());
+    }
+
+    private IEnumerator RemoveAfterDeathClip()
+    {
+        yield return new WaitForSeconds(deathClip.length);
         Destroy(gameObject);
+    }
+
+    protected virtual void OnDestroy()
+    {
+        if (deathGraph.IsValid()) deathGraph.Destroy();
     }
 
     private void AwardXP()
