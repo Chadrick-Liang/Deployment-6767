@@ -1,0 +1,33 @@
+{
+  "nativeCanvas": {
+    "width": 418,
+    "height": 236
+  },
+  "assets": [
+    {
+      "file": "Intro_RoomDoor_1x.png",
+      "source": "door_open_sheet_1x.png",
+      "frameCount": 11,
+      "frameWidth": 418,
+      "frameHeight": 236,
+      "purpose": "Full-room background and exit-door opening sequence"
+    },
+    {
+      "file": "Intro_DirectorDescend_1x.png",
+      "source": "director_descend_sheet_1x.png",
+      "frameCount": 16,
+      "frameWidth": 103,
+      "frameHeight": 154,
+      "purpose": "Director descent, lens activation, and idle hold"
+    },
+    {
+      "file": "Intro_DirectorTalk_1x.png",
+      "source": "director_talk_sheet.png",
+      "frameCount": 9,
+      "frameWidth": 89,
+      "frameHeight": 133,
+      "purpose": "Director speaking loop",
+      "preparation": "Split into nine source frames and downsampled 10x with nearest-neighbour filtering"
+    }
+  ]
+}
