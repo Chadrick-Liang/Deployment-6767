@@ -41,6 +41,8 @@ public abstract class MobBase : MonoBehaviour, IDamageable
     [SerializeField] protected AudioClip alertSound;
     [Tooltip("Optional loop while the enemy walks (footsteps, skitter, servo hum...).")]
     [SerializeField] protected AudioClip moveLoopSound;
+    [Tooltip("Mixer group for the movement loop (Enemy Movement). Empty = Audio Output.")]
+    [SerializeField] protected UnityEngine.Audio.AudioMixerGroup moveLoopOutput;
 
     [Header("Health Events")]
     [Tooltip("Invoked with (current health, max health) after every hit.")]
@@ -258,16 +260,24 @@ public abstract class MobBase : MonoBehaviour, IDamageable
 
     public void StopLoopSfx(ref AudioSource loop) => SfxPlayer.StopLoop(ref loop);
 
-    /// <summary>Turns the movement loop on/off. Call wherever the enemy sets its IsMoving animation.</summary>
+    /// <summary>
+    /// Turns the movement loop on/off. Call wherever the enemy sets its IsMoving animation.
+    /// Stopping PAUSES the loop and starting again resumes where it was, so long loops don't keep
+    /// replaying their (often quiet) beginning every time the enemy takes a step. Removed on death.
+    /// </summary>
     protected void SetMoveLoop(bool moving)
     {
         if (moving && !isDead)
         {
-            if (moveLoop == null) moveLoop = SfxPlayer.StartLoop(moveLoopSound, transform, audioOutput);
+            if (moveLoop == null)
+                moveLoop = SfxPlayer.StartLoop(moveLoopSound, transform, moveLoopOutput != null ? moveLoopOutput : audioOutput);
+            else if (!moveLoop.isPlaying)
+                moveLoop.UnPause();
         }
-        else
+        else if (moveLoop != null)
         {
-            SfxPlayer.StopLoop(ref moveLoop);
+            if (isDead) SfxPlayer.StopLoop(ref moveLoop);
+            else moveLoop.Pause();
         }
     }
 

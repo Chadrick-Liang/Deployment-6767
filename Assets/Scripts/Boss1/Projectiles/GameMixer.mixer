@@ -286,9 +286,10 @@ AudioMixerController:
     - 56ecb64a5f266324f827248d3e726650
     - 45424db2640997d4e9e4a03ef0fb870c
     - cd2a75d4ef9c191409d2bf909bc01289
+    - be65b51ab13652d4bac73b4b276d7e4e
     name: View
   m_CurrentViewIndex: 0
-  m_TargetSnapshot: {fileID: 563433128483776099}
+  m_TargetSnapshot: {fileID: 24500006}
 --- !u!243 &24300002
 AudioMixerGroupController:
   m_ObjectHideFlags: 0
@@ -350,10 +351,11 @@ AudioMixerSnapshotController:
     5a43baa8f1c6c2d46832cfd6fc58e7e1: -12
     a2872ae867a42c846bda1d441dcfe55e: 100
     90bd1539f0e087d408c85727c42d1829: -25
-    2e9a4f595a0403240982835a40d4b256: -12
+    2e9a4f595a0403240982835a40d4b256: -4.3535094
     ddec35f9412a98140af9efb7fe4b715c: 0.05
     7a074b2a47e23544681b782fe20bc017: -3
     1e0cca7ae98e8c4489b8eff39682b916: -1000
+    114fd89a553dcd7418b14e039554af9a: 10
     2eb4f0cb8ee0d8e41957ca516e855980: -400
     9ec7492c11c879949b0ddc639dd39b13: -12
     69efa07d47cf54947923a2963f25a0ba: 3
@@ -410,6 +412,7 @@ AudioMixerSnapshotController:
     7a074b2a47e23544681b782fe20bc017: -3
     1e0cca7ae98e8c4489b8eff39682b916: -1000
     f181918a09ed5fc469504c1d94858bb7: -10
+    114fd89a553dcd7418b14e039554af9a: 10
     2eb4f0cb8ee0d8e41957ca516e855980: -400
     9ec7492c11c879949b0ddc639dd39b13: -12
     69efa07d47cf54947923a2963f25a0ba: 3
@@ -456,15 +459,16 @@ AudioMixerSnapshotController:
     5a43baa8f1c6c2d46832cfd6fc58e7e1: -12
     a2872ae867a42c846bda1d441dcfe55e: 100
     90bd1539f0e087d408c85727c42d1829: -25
-    2e9a4f595a0403240982835a40d4b256: -12
+    2e9a4f595a0403240982835a40d4b256: -7.9408927
     ddec35f9412a98140af9efb7fe4b715c: 0.05
     7a074b2a47e23544681b782fe20bc017: -3
     1e0cca7ae98e8c4489b8eff39682b916: -1000
     de5fed8a5460a554084c407eb4cd0711: 0
+    114fd89a553dcd7418b14e039554af9a: -2.9408975
     2eb4f0cb8ee0d8e41957ca516e855980: -400
     9ec7492c11c879949b0ddc639dd39b13: -12
     69efa07d47cf54947923a2963f25a0ba: 3
-    accbac7dd66f331468748b366aae37af: -14
+    accbac7dd66f331468748b366aae37af: -9.980203
     0fd7a2fd4f509b84d927d70a2402956f: -4
     881bd9be6d87c3b418f98a4bb69441c0: -6
     ec25f16f5a49a0b4289778a912a5d017: 10
@@ -513,15 +517,16 @@ AudioMixerSnapshotController:
     5a43baa8f1c6c2d46832cfd6fc58e7e1: -6
     a2872ae867a42c846bda1d441dcfe55e: 100
     90bd1539f0e087d408c85727c42d1829: -25
-    2e9a4f595a0403240982835a40d4b256: -9
+    2e9a4f595a0403240982835a40d4b256: -0.13586031
     ddec35f9412a98140af9efb7fe4b715c: 0.05
     7a074b2a47e23544681b782fe20bc017: -3
     1e0cca7ae98e8c4489b8eff39682b916: -1000
     de5fed8a5460a554084c407eb4cd0711: 0
+    114fd89a553dcd7418b14e039554af9a: 10
     2eb4f0cb8ee0d8e41957ca516e855980: -400
     9ec7492c11c879949b0ddc639dd39b13: -6
     69efa07d47cf54947923a2963f25a0ba: 3
-    accbac7dd66f331468748b366aae37af: -14
+    accbac7dd66f331468748b366aae37af: -10.32236
     0fd7a2fd4f509b84d927d70a2402956f: -4
     881bd9be6d87c3b418f98a4bb69441c0: -6
     ec25f16f5a49a0b4289778a912a5d017: 10
@@ -689,13 +694,47 @@ AudioMixerGroupController:
   m_Name: Enemies
   m_AudioMixer: {fileID: 24100000}
   m_GroupID: ffc78ea60270ce5488e8c88af2027924
-  m_Children: []
+  m_Children:
+  - {fileID: 5471187307535606727}
   m_Volume: a488a3ff074b3624688ad3e6caaedd2e
   m_Pitch: 1c32f8711c9a3a745be6600b0609387a
   m_Send: 00000000000000000000000000000000
   m_Effects:
   - {fileID: -3544809588897370701}
   - {fileID: 6650921464665154216}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
+--- !u!244 &5092622039342153390
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: d4814e03fcf2ea449b9782b383821d75
+  m_EffectName: Attenuation
+  m_MixLevel: 3780c1e1a43d042499cf2d9396d427b0
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
+--- !u!243 &5471187307535606727
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Enemy Movement
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: be65b51ab13652d4bac73b4b276d7e4e
+  m_Children: []
+  m_Volume: 114fd89a553dcd7418b14e039554af9a
+  m_Pitch: 5d76f66b3daac54479b796b71270ff6e
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: 5092622039342153390}
   m_UserColorIndex: 0
   m_Mute: 0
   m_Solo: 0

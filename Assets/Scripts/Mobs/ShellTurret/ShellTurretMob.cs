@@ -106,6 +106,7 @@ public class ShellTurretMob : MobBase
         stateTimer = cooldown;
         Invulnerable = true;
         if (anim != null) anim.SetBool("IsOut", false);
+        SetMoveLoop(false);
     }
 
     private void StartPopOut()
@@ -116,6 +117,7 @@ public class ShellTurretMob : MobBase
         FacePlayer();
         if (anim != null) anim.SetBool("IsOut", true);
         PlaySfx(popOutSound);
+        SetMoveLoop(true);   // turret: the move loop is its servo / machinery hum while out of the shell
     }
 
     private void StartRetract()
