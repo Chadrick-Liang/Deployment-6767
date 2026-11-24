@@ -24,6 +24,13 @@ public class WeaponShoot : MonoBehaviour
 
     private AudioSource fullSpinLoop;
 
+    // special attack references
+    [Header("Wrench Special Attack")]
+    [SerializeField] private WrenchSpecialAttackData wrenchSpecialData;
+    [SerializeField] private GameObject wrenchProjectilePrefab;
+    [Header("Nailgun Special Attack")]
+    [SerializeField] private NailGunSpecialAttackData nailGunSpecialData;
+
     private WeaponData currentWeapon;
     private float nextAttackTime;
     private bool isMeleeAttacking;
@@ -44,6 +51,13 @@ public class WeaponShoot : MonoBehaviour
     isMeleeAttacking &&
     currentWeapon is MeleeWeaponData;
 
+    // special attack variables
+    private SpecialAttackCharge specialCharge;
+    private bool isWrenchAway;
+    private float wrenchReturnTime;
+    private bool isNailGunSpecialActive;
+    private float nailGunSpecialEndTime;
+
     public bool IsAttacking =>
         Mouse.current != null &&
         Mouse.current.leftButton.isPressed &&
@@ -57,6 +71,7 @@ public class WeaponShoot : MonoBehaviour
     private void Awake()
     {
         playerAnimation = GetComponentInParent<PlayerAnimationController>();
+        specialCharge = GetComponentInParent<SpecialAttackCharge>();
 
         if (weaponAim == null)
             weaponAim = GetComponent<WeaponAim>();
@@ -87,6 +102,9 @@ public class WeaponShoot : MonoBehaviour
 
     private void Update()
     {
+        UpdateWrenchRecovery();
+        UpdateNailGunSpecialAttack();
+
         if (currentWeapon == null || Mouse.current == null)
             return;
 
@@ -97,19 +115,36 @@ public class WeaponShoot : MonoBehaviour
         }
 
         // Melee weapons use individual clicks.
-        if (currentWeapon is MeleeWeaponData)
-        {
-            if (Mouse.current.leftButton.wasPressedThisFrame)
-            {
-                HandleMeleeInput();
-            }
+if (currentWeapon is MeleeWeaponData)
+{
+    // Right-click activates the special attack.
+    if (Mouse.current.rightButton.wasPressedThisFrame)
+    {
+        HandleWrenchSpecialAttack();
+    }
 
-            return;
-        }
+    // Cannot perform normal melee attacks while wrench is away.
+    if (isWrenchAway)
+        return;
+
+    if (Mouse.current.leftButton.wasPressedThisFrame)
+    {
+        HandleMeleeInput();
+    }
+
+    return;
+}
 
         // Ranged weapons retain hold-to-fire behaviour.
+        // Right-click activates the Nailgun special attack.
+        if (Mouse.current.rightButton.wasPressedThisFrame)
+        {
+            HandleNailGunSpecialAttack();
+        }
+        
+        // Normal ranged firing.
         if (Mouse.current.leftButton.isPressed &&
-            Time.time >= nextAttackTime)
+        Time.time >= nextAttackTime)
         {
             Attack();
         }
@@ -158,6 +193,208 @@ public class WeaponShoot : MonoBehaviour
 
             StartMeleeAttack();
         }
+    }
+
+    // special melee attack method
+    private void HandleWrenchSpecialAttack()
+{
+    // Prevent throwing during another attack or while wrench is away.
+    if (isWrenchAway || isMeleeAttacking)
+        return;
+
+    if (!(currentWeapon is MeleeWeaponData meleeWeapon))
+        return;
+
+    // Check required references.
+    if (wrenchSpecialData == null ||
+        wrenchProjectilePrefab == null ||
+        specialCharge == null)
+    {
+        Debug.LogWarning(
+            "[Wrench Special] Missing references!"
+        );
+        return;
+    }
+
+    // Check charge.
+    if (!specialCharge.IsReady)
+    {
+        Debug.Log("[Wrench Special] Not enough charge!");
+        return;
+    }
+
+    // Make sure the prefab has its projectile script.
+    if (wrenchProjectilePrefab.GetComponent<WrenchProjectile>() == null)
+    {
+        Debug.LogError(
+            "[Wrench Special] Projectile prefab is missing WrenchProjectile!"
+        );
+        return;
+    }
+
+    // Get direction towards the cursor.
+    Vector2 direction = Vector2.right;
+
+    if (weaponAim != null &&
+        weaponAim.TryGetPointerDirection(out Vector2 pointerDirection))
+    {
+        direction = pointerDirection;
+    }
+    else if (weaponPivot != null)
+    {
+        direction = weaponPivot.right;
+    }
+
+    if (direction.sqrMagnitude < 0.001f)
+        return;
+
+    direction.Normalize();
+
+    // Spawn the projectile at the weapon pivot.
+    Transform spawnPoint = weaponPivot != null
+        ? weaponPivot
+        : transform;
+
+    GameObject projectileObject = Instantiate(
+        wrenchProjectilePrefab,
+        spawnPoint.position,
+        Quaternion.identity
+    );
+
+    WrenchProjectile projectile =
+        projectileObject.GetComponent<WrenchProjectile>();
+
+    // Consume charge only after successfully creating the projectile.
+    if (!specialCharge.TryConsumeCharge())
+    {
+        Destroy(projectileObject);
+        return;
+    }
+
+    // Calculate special attack damage.
+    int specialDamage = Mathf.RoundToInt(
+        meleeWeapon.damage *
+        wrenchSpecialData.DamageMultiplier
+    );
+
+    // Initialise the projectile.
+    projectile.Initialize(
+        direction,
+        specialDamage,
+        wrenchSpecialData.ProjectileSpeed,
+        wrenchSpecialData.MaxTravelDistance,
+        wrenchSpecialData.RotationSpeed,
+        meleeWeapon.EnemyLayers,
+        OnWrenchProjectileDestroyed
+    );
+
+    isWrenchAway = true;
+    wrenchReturnTime = 0f;
+
+    // Hide the wrench from the player's hand.
+    if (weaponSprite != null)
+        weaponSprite.enabled = false;
+
+    Debug.Log(
+        $"[Wrench Special] Thrown! Damage: {specialDamage}"
+    );
+}
+    // 2 additional methods for special attack
+    private void OnWrenchProjectileDestroyed()
+{
+    Debug.Log("[Wrench Special] Projectile disappeared. Recovery started!");
+
+    wrenchReturnTime =
+        Time.time + wrenchSpecialData.RecoveryTime;
+}
+
+    private void UpdateWrenchRecovery()
+    {
+    if (!isWrenchAway || wrenchReturnTime <= 0f)
+        return;
+
+    if (Time.time < wrenchReturnTime)
+        return;
+
+    isWrenchAway = false;
+    wrenchReturnTime = 0f;
+
+    if (weaponSprite != null)
+        weaponSprite.enabled = true;
+
+    Debug.Log("[Wrench Special] Wrench returned!");
+    }
+
+
+    // special ranged attack method
+    private void HandleNailGunSpecialAttack()
+{
+    // Only allow the special while the Nailgun is equipped.
+    if (currentWeapon != nailGunWeapon ||
+        !(currentWeapon is RangedWeaponData))
+    {
+        return;
+    }
+
+    // Prevent activating again while already active.
+    if (isNailGunSpecialActive)
+    {
+        Debug.Log("[Nailgun Special] Already active!");
+        return;
+    }
+
+    // Check references.
+    if (nailGunSpecialData == null ||
+        specialCharge == null)
+    {
+        Debug.LogWarning(
+            "[Nailgun Special] Missing references!"
+        );
+        return;
+    }
+
+    // Check charge.
+    if (!specialCharge.IsReady)
+    {
+        Debug.Log("[Nailgun Special] Not enough charge!");
+        return;
+    }
+
+    // Consume 10 charge.
+    if (!specialCharge.TryConsumeCharge())
+        return;
+
+    // Activate Overdrive.
+    isNailGunSpecialActive = true;
+
+    nailGunSpecialEndTime =
+        Time.time + nailGunSpecialData.Duration;
+
+    // Allow the next shot to fire immediately.
+    nextAttackTime = Time.time;
+
+    Debug.Log(
+        "[Nailgun Special] OVERDRIVE ACTIVATED! " +
+        "Attack rate x" +
+        nailGunSpecialData.AttackRateMultiplier +
+        " for " +
+        nailGunSpecialData.Duration +
+        " seconds."
+    );
+}
+    // expiry method for special ranged attack
+    private void UpdateNailGunSpecialAttack()
+    {
+    if (!isNailGunSpecialActive)
+        return;
+
+    if (Time.time < nailGunSpecialEndTime)
+        return;
+
+    isNailGunSpecialActive = false;
+    nailGunSpecialEndTime = 0f;
+
+    Debug.Log("[Nailgun Special] OVERDRIVE ENDED!");
     }
 
 
@@ -246,8 +483,23 @@ public class WeaponShoot : MonoBehaviour
 
         PlayAttackSound();
 
-        nextAttackTime = Time.time +
-            1f / Mathf.Max(0.1f, currentWeapon.attackRate);
+        // for special range attack
+        float attackRateMultiplier = 1f;
+        
+        // Only apply the multiplier to the Nailgun.
+if (isNailGunSpecialActive &&
+    currentWeapon == nailGunWeapon)
+{
+    attackRateMultiplier =
+        nailGunSpecialData.AttackRateMultiplier;
+}
+
+float effectiveAttackRate =
+    currentWeapon.attackRate * attackRateMultiplier;
+
+nextAttackTime = Time.time +
+    1f / Mathf.Max(0.1f, effectiveAttackRate);
+
     }
 
     private void StartMeleeAttack()
@@ -324,7 +576,6 @@ public class WeaponShoot : MonoBehaviour
         PlayAttackSound();
     }
 
-    // Called by MeleeAnimationRelay at the impact frame.
     // Called by MeleeAnimationRelay at the impact frame.
     public void ApplyMeleeDamage()
     {

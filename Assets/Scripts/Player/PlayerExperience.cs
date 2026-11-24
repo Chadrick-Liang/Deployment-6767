@@ -12,6 +12,7 @@ public class PlayerExperience : MonoBehaviour
     [Header("Events")]
     public UnityEvent<int> OnLevelUp = new();
     public UnityEvent<int, int> OnXPChanged = new();
+    public UnityEvent<int> OnXPGained = new(); // for special attack
 
     public int Level { get; private set; }
     public int CurrentXP { get; private set; }
@@ -38,6 +39,7 @@ public class PlayerExperience : MonoBehaviour
             return;
 
         CurrentXP += amount;
+        OnXPGained.Invoke(amount);
 
         Debug.Log(
             $"[XP] +{amount} XP | " +

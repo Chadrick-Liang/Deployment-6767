@@ -14,6 +14,7 @@ public class MeleeWeaponData : WeaponData
     [Min(0.01f)] public float hitRadius = 0.5f;
 
     [SerializeField] private LayerMask enemyLayers;
+    public LayerMask EnemyLayers => enemyLayers;
 
     [Header("Slash Effect")]
     [SerializeField] private RuntimeAnimatorController slashAnimatorController;
@@ -78,8 +79,8 @@ public class MeleeWeaponData : WeaponData
 
         Collider2D[] hits = Physics2D.OverlapCircleAll(
             hitCenter,
-            hitRadius,
-            enemyLayers
+            hitRadius
+            // ,EnemyLayers
         );
 
         HashSet<IDamageable> damaged = new HashSet<IDamageable>();

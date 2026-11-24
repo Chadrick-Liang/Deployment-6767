@@ -226,66 +226,66 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         if (destroyOnDeath)
             Destroy(gameObject, destroyDelay);
     }
-    
+
     // to set health bonus skill
     public void SetMaxHealthBonus(float percentage)
-{
-    percentage = Mathf.Max(0f, percentage);
-
-    // Calculate bonus from ORIGINAL maximum HP
-    int bonus = Mathf.CeilToInt(
-        baseMaxHealth * percentage
-    );
-
-    int newMaxHealth = baseMaxHealth + bonus;
-
-    // Find how much maximum health changed
-    int difference = newMaxHealth - maxHealth;
-
-    maxHealth = newMaxHealth;
-
-    if (difference > 0) PlayClip(maxHealthUpAudioClip);
-
-    // Increase current HP when max HP increases.
-    // When max HP decreases, clamp current HP.
-    if (!IsDead)
     {
-        Current = Mathf.Clamp(
-            Current + Mathf.Max(0, difference),
-            0,
-            maxHealth
+        percentage = Mathf.Max(0f, percentage);
+
+        // Calculate bonus from ORIGINAL maximum HP
+        int bonus = Mathf.CeilToInt(
+            baseMaxHealth * percentage
+        );
+
+        int newMaxHealth = baseMaxHealth + bonus;
+
+        // Find how much maximum health changed
+        int difference = newMaxHealth - maxHealth;
+
+        maxHealth = newMaxHealth;
+
+        if (difference > 0) PlayClip(maxHealthUpAudioClip);
+
+        // Increase current HP when max HP increases.
+        // When max HP decreases, clamp current HP.
+        if (!IsDead)
+        {
+            Current = Mathf.Clamp(
+                Current + Mathf.Max(0, difference),
+                0,
+                maxHealth
+            );
+        }
+
+        // Update the health UI
+        OnHealthChanged.Invoke(Current, maxHealth);
+        UpdateLowHealthLoop();
+
+        Debug.Log(
+            $"Health: {Current}/{maxHealth}"
         );
     }
 
-    // Update the health UI
-    OnHealthChanged.Invoke(Current, maxHealth);
-    UpdateLowHealthLoop();
 
-    Debug.Log(
-        $"Health: {Current}/{maxHealth}"
-    );
-}
-
-    
     public bool TryDeflectProjectile(Bullet bullet)
     {
-    if (bullet == null)
-        return false;
+        if (bullet == null)
+            return false;
 
-    // Check whether Deflect has been unlocked.
-    if (skillManager == null ||
-        !skillManager.IsDeflectUnlocked)
-        return false;
+        // Check whether Deflect has been unlocked.
+        if (skillManager == null ||
+            !skillManager.IsDeflectUnlocked)
+            return false;
 
-    // Check whether the Wrench is currently swinging.
-    if (weaponShoot == null ||
-        !weaponShoot.CanDeflect)
-        return false;
+        // Check whether the Wrench is currently swinging.
+        if (weaponShoot == null ||
+            !weaponShoot.CanDeflect)
+            return false;
 
-    // Redirect the projectile.
-    bool deflected = bullet.Deflect(gameObject);
-    if (deflected) weaponShoot.PlayDeflectSound();
-    return deflected;
+        // Redirect the projectile.
+        bool deflected = bullet.Deflect(gameObject);
+        if (deflected) weaponShoot.PlayDeflectSound();
+        return deflected;
     }
 
 
@@ -295,7 +295,8 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         if (spriteRenderer != null) spriteRenderer.color = c;
     }
 
-    void PlayHurtAudio(){
+    void PlayHurtAudio()
+    {
         if (hurtAudioSource == null) return;
 
         AudioClip clip = SfxPlayer.Pick(hurtAudioClips);
@@ -303,13 +304,15 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         else if (hurtAudioSource.clip != null) hurtAudioSource.Play();
     }
 
-    void PlayClip(AudioClip clip){
+    void PlayClip(AudioClip clip)
+    {
         if (hurtAudioSource != null && clip != null)
             hurtAudioSource.PlayOneShot(clip);
     }
 
     // Starts/stops the low-health loop to match current health. Uses the hurt source's mixer group.
-    void UpdateLowHealthLoop(){
+    void UpdateLowHealthLoop()
+    {
         bool low = !IsDead && Current <= lowHealthThreshold;
         if (low && lowHealthLoop == null && hurtAudioSource != null)
             lowHealthLoop = SfxPlayer.StartLoop(lowHealthLoopClip, transform, hurtAudioSource.outputAudioMixerGroup);
