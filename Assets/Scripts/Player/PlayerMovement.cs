@@ -195,7 +195,7 @@ public class PlayerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (push != null && push.IsPushing) return; // at the top of Update/FixedUpdate input handling
+        if (push != null && push.IsPushing) return; 
 
         // Dash movement takes priority
         if (isDashing)

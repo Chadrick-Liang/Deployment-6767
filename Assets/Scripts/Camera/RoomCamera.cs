@@ -99,6 +99,7 @@ public class RoomCamera : MonoBehaviour
             if (t >= 1f)
             {
                 if (pauseDuringTransition) Time.timeScale = 1f;
+                Debug.Log("push code is invoked");
                 RoomEntered?.Invoke(currentRoom, rooms[currentRoom]); // to trigger the push code
             }
         }
@@ -166,6 +167,7 @@ public class RoomCamera : MonoBehaviour
             transform.position = toPos;
             cam.orthographicSize = toSize;
             t = 1f;
+            RoomEntered?.Invoke(index, b);
             return;
         }
 
@@ -173,13 +175,18 @@ public class RoomCamera : MonoBehaviour
         fromSize = cam.orthographicSize;
         t = 0f;
         if (pauseDuringTransition) Time.timeScale = 0f;
-        if (pushPlayer && prev >= 0 && prev < rooms.Count) PushPlayerIntoRoom(rooms[prev], b);
+        if (pushPlayer && prev >= 0 && prev < rooms.Count){
+            PushPlayerIntoRoom(rooms[prev], b);
+        }
     }
 
     void PushPlayerIntoRoom(Bounds from, Bounds to)
     {
         var push = target.GetComponent<RoomEntryPush>();
-        if (push == null) return;
+        if (push == null) {
+            Debug.Log("push not found");
+            return;
+            }
 
         Vector2 d = to.center - from.center;
         Vector2 pos = target.position;

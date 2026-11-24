@@ -69,6 +69,7 @@ public class BossController : MobBase
     [SerializeField] private float deathDestroyDelay = 2f;
     [Tooltip("Animation / effect / tint / events when the boss dies.")]
     [SerializeField] private AttackFeedback deathFeedback = new AttackFeedback { animatorTrigger = "Die" };
+    public static event System.Action<BossController> BossDied;
 
     // ---------------------------------------------------------------- public API used by attacks
 
@@ -312,6 +313,8 @@ public class BossController : MobBase
     // Called by MobBase.Die() after XP is awarded and OnDied fires.
     protected override void OnDeath()
     {
+        BossDied?.Invoke(this);
+        
         StopAllCoroutines();   // stops the boss loop and any running attack coroutine
         Stop();
 

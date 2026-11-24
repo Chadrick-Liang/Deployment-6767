@@ -17,10 +17,11 @@ public class RoomEntryPush : MonoBehaviour
 
     IEnumerator PushRoutine(Vector2 dest, float duration)
     {
+        Debug.Log("push routine started");
         IsPushing = true;
         Vector2 start = transform.position;
 
-        if (rb) rb.linearVelocity = Vector2.zero; // use rb.velocity on older Unity versions
+        if (rb) rb.linearVelocity = Vector2.zero; 
 
         for (float t = 0f; t < 1f; )
         {
