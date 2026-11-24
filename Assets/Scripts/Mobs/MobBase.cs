@@ -10,8 +10,9 @@ public abstract class MobBase : MonoBehaviour, IDamageable
     [SerializeField] protected float moveSpeed = 1.5f;
     [SerializeField] protected int damage = 5;
 
-    [Header("Experience")]
+    [Header("Rewards")]
     [SerializeField, Min(0)] protected int xpReward = 1;
+    [SerializeField, Min(0)] protected int ramReward = 0;
 
     [Header("Damage Flash")]
     [SerializeField] protected Color flashColor = Color.red;
@@ -165,6 +166,7 @@ public abstract class MobBase : MonoBehaviour, IDamageable
         }
 
         AwardXP();
+        AwardRAM();
         OnDied.Invoke();
         OnDeath();
     }
@@ -206,6 +208,21 @@ public abstract class MobBase : MonoBehaviour, IDamageable
                 $"{name}: PlayerExperience not found on " +
                 $"{player.name} or its parents/children."
             );
+        }
+    }
+
+    private void AwardRAM()
+    {
+        if (ramReward <= 0)
+            return;
+
+        if (RAMManager.Instance != null)
+        {
+            RAMManager.Instance.AddRAM(ramReward);
+        }
+        else
+        {
+            Debug.LogWarning($"{name}: RAMManager not found!");
         }
     }
 }

@@ -6503,6 +6503,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveSpeed: 5
+  baseDashCount: 1
   dashSpeed: 15
   dashDuration: 0.15
   chainWindow: 0.6
@@ -6787,11 +6788,14 @@ MonoBehaviour:
   - {fileID: 1586438254}
   - {fileID: 1071014742}
   - {fileID: 660668744}
+  levelUpAnimator: {fileID: 0}
   availableSkills:
   - {fileID: 11400000, guid: 8d8a33da226f140e78c5f228430ab4fa, type: 2}
   - {fileID: 11400000, guid: 224e14ce0951b4b4cb7ba605ca075c52, type: 2}
   - {fileID: 11400000, guid: b38aac96fdbaf408a9ff5912ecd7ca69, type: 2}
   - {fileID: 11400000, guid: a9978b5b6a0ec47b49f1c9c5d51802e0, type: 2}
+  slowDownDuration: 0.6
+  selectionInputDelay: 0.2
 --- !u!1 &1989776348
 GameObject:
   m_ObjectHideFlags: 0
@@ -6942,6 +6946,9 @@ MonoBehaviour:
   firePoint: {fileID: 1911379241}
   weaponSprite: {fileID: 1688546415}
   gunAudioSource: {fileID: 1989776350}
+  comboInputWindow: 2
+  nailGunWeapon: {fileID: 0}
+  wrenchWeapon: {fileID: 0}
 --- !u!114 &1989776353
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7684,6 +7691,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2468163486454958963, guid: f007ac1ed9283cf41aea8b3df38b7782, type: 3}
+      propertyPath: ramReward
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 2468163486454958963, guid: f007ac1ed9283cf41aea8b3df38b7782, type: 3}
       propertyPath: damageLayers.m_Bits
       value: 64
