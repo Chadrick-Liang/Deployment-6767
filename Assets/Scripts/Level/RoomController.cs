@@ -72,6 +72,27 @@ public sealed class RoomController : MonoBehaviour
     {
         foreach (Door door in Doors)
             if (door != null) door.SetState(state);
+
+        if (state == DoorState.Locked) PlayLockSoundOnEntryDoor();
+    }
+
+    // All of the room's doors lock at once; only the one the player just came through
+    // (the nearest one) plays its lock sound, so it's heard once and right where the player is.
+    void PlayLockSoundOnEntryDoor()
+    {
+        GameObject p = GameObject.FindGameObjectWithTag("Player");
+        if (p == null) return;
+
+        Door nearest = null;
+        float best = float.MaxValue;
+        foreach (Door door in Doors)
+        {
+            if (door == null) continue;
+            float d = ((Vector2)door.transform.position - (Vector2)p.transform.position).sqrMagnitude;
+            if (d < best) { best = d; nearest = door; }
+        }
+
+        if (nearest != null) nearest.PlayLockSound();
     }
 
     void EnsureDoors()

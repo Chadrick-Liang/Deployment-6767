@@ -30,11 +30,21 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     [SerializeField] private Behaviour[] disableOnDeath;
     [Tooltip("Sound played once when the death sequence begins.")]
     [SerializeField] private AudioClip deathAudioClip;
-    [SerializeField, Range(0f, 1f)] private float deathAudioVolume = 1f;
     [Tooltip("The player's floor glow, hidden when the death sequence begins.")]
     [SerializeField] private SpriteRenderer floorGlowRenderer;
     [SerializeField] private bool destroyOnDeath = false;
     [SerializeField] private float destroyDelay = 1f;
+
+    [Header("Player Audio")]
+    [Tooltip("Hurt sounds, one picked at random per hit. Empty = plays the Hurt Audio Source's own clip.")]
+    [SerializeField] private AudioClip[] hurtAudioClips;
+    [Tooltip("Loop while health is at or below Low Health Threshold (heartbeat / alarm).")]
+    [SerializeField] private AudioClip lowHealthLoopClip;
+    [SerializeField, Min(1)] private int lowHealthThreshold = 1;
+    [Tooltip("Plays when the player is healed.")]
+    [SerializeField] private AudioClip healAudioClip;
+    [Tooltip("Plays when max health goes up (Health Boost skill).")]
+    [SerializeField] private AudioClip maxHealthUpAudioClip;
 
     [Header("Events")]
     [Tooltip("Invoked with (current health, max health) whenever health changes. Hook up your UI here.")]
@@ -57,6 +67,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     private Coroutine hitRoutine;
     private PlayerAnimationController playerAnimation;
     public AudioSource hurtAudioSource;
+    private AudioSource lowHealthLoop;
 
     private WeaponShoot weaponShoot;
     private PlayerSkillManager skillManager;
@@ -104,6 +115,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
         Current = Mathf.Max(0, Current - amount);
         Debug.Log("Player health at " + Current.ToString());
+        UpdateLowHealthLoop();
         OnHealthChanged.Invoke(Current, maxHealth);
 
         if (IsDead)
@@ -132,6 +144,8 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         Current = Mathf.Min(maxHealth, Current + amount);
         OnHealthChanged.Invoke(Current, maxHealth);
         OnHealed.Invoke();
+        UpdateLowHealthLoop();
+        PlayClip(healAudioClip);
     }
 
     /// <summary>Lets other scripts grant invulnerability (e.g. during a dodge roll).</summary>
@@ -188,8 +202,10 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         if (floorGlowRenderer != null)
             floorGlowRenderer.enabled = false;
 
+        SfxPlayer.StopLoop(ref lowHealthLoop);
+
         if (hurtAudioSource != null && deathAudioClip != null)
-            hurtAudioSource.PlayOneShot(deathAudioClip, deathAudioVolume);
+            hurtAudioSource.PlayOneShot(deathAudioClip);
 
         if (body != null)
         {
@@ -228,6 +244,8 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
     maxHealth = newMaxHealth;
 
+    if (difference > 0) PlayClip(maxHealthUpAudioClip);
+
     // Increase current HP when max HP increases.
     // When max HP decreases, clamp current HP.
     if (!IsDead)
@@ -241,6 +259,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
     // Update the health UI
     OnHealthChanged.Invoke(Current, maxHealth);
+    UpdateLowHealthLoop();
 
     Debug.Log(
         $"Health: {Current}/{maxHealth}"
@@ -264,7 +283,9 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         return false;
 
     // Redirect the projectile.
-    return bullet.Deflect(gameObject);
+    bool deflected = bullet.Deflect(gameObject);
+    if (deflected) weaponShoot.PlayDeflectSound();
+    return deflected;
     }
 
 
@@ -275,7 +296,24 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     }
 
     void PlayHurtAudio(){
-        if (hurtAudioSource != null)
-            hurtAudioSource.Play();
+        if (hurtAudioSource == null) return;
+
+        AudioClip clip = SfxPlayer.Pick(hurtAudioClips);
+        if (clip != null) hurtAudioSource.PlayOneShot(clip);
+        else if (hurtAudioSource.clip != null) hurtAudioSource.Play();
+    }
+
+    void PlayClip(AudioClip clip){
+        if (hurtAudioSource != null && clip != null)
+            hurtAudioSource.PlayOneShot(clip);
+    }
+
+    // Starts/stops the low-health loop to match current health. Uses the hurt source's mixer group.
+    void UpdateLowHealthLoop(){
+        bool low = !IsDead && Current <= lowHealthThreshold;
+        if (low && lowHealthLoop == null && hurtAudioSource != null)
+            lowHealthLoop = SfxPlayer.StartLoop(lowHealthLoopClip, transform, hurtAudioSource.outputAudioMixerGroup);
+        else if (!low)
+            SfxPlayer.StopLoop(ref lowHealthLoop);
     }
 }

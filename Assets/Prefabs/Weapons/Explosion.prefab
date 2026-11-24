@@ -131,5 +131,8 @@ MonoBehaviour:
   radius: 0.6
   targetTag: Player
   damageDelay: 0.15
+  explosionSound: {fileID: 0}
+  debrisSound: {fileID: 0}
+  volume: 1
+  audioOutput: {fileID: 4512303047992968733, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
   size: 1
-  lifetime: 0

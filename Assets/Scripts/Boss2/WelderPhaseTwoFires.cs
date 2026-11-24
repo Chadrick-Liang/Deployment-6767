@@ -51,7 +51,18 @@ public class WelderPhaseTwoFires : MonoBehaviour, IPhaseTwoAction
     [SerializeField] private int fireTickDamage = 1;
     [SerializeField] private float fireTickInterval = 0.5f;
 
+    [Header("Phase 2 Audio")]
+    [Tooltip("The boss spewing fire.")]
+    [SerializeField] private AudioClip spewSound;
+    [Tooltip("Each fireball leaving the boss.")]
+    [SerializeField] private AudioClip fireballLaunchSound;
+    [Tooltip("Each fireball landing and catching fire.")]
+    [SerializeField] private AudioClip fireballLandSound;
+    [Tooltip("Fire crackle loop that lasts until the boss dies (the arena is burning).")]
+    [SerializeField] private AudioClip arenaFireLoopSound;
+
     private BossController boss;
+    private AudioSource arenaFireLoop;
     private Vector2 startPosition;
     private readonly List<GameObject> spawned = new List<GameObject>();
     private readonly List<Vector2> spots = new List<Vector2>();
@@ -78,6 +89,8 @@ public class WelderPhaseTwoFires : MonoBehaviour, IPhaseTwoAction
 
         boss.Stop();
         boss.PlayAnim(spewTrigger);
+        boss.PlaySfx(spewSound);
+        if (arenaFireLoop == null) arenaFireLoop = boss.StartLoopSfx(arenaFireLoopSound);
         float start = Time.time;
 
         while (Time.time - start < firstFireballTime) yield return null;
@@ -174,6 +187,7 @@ public class WelderPhaseTwoFires : MonoBehaviour, IPhaseTwoAction
     {
         GameObject ball = Instantiate(fireballPrefab != null ? fireballPrefab : firePrefab, from, Quaternion.identity);
         Track(ball);
+        boss.PlaySfx(fireballLaunchSound);
         var hit = new HashSet<IDamageable>();
         float travelTime = Mathf.Max(minTravelTime, Vector2.Distance(from, to) / fireballSpeed);
 
@@ -194,6 +208,7 @@ public class WelderPhaseTwoFires : MonoBehaviour, IPhaseTwoAction
         FireZone zone = FireZone.Spawn(HazardArea.Circle(to, fireRadius), fireTickDamage, fireTickInterval,
                                        0f, boss.DamageLayers, firePrefab, null, true);
         Track(zone.gameObject);
+        boss.PlaySfx(fireballLandSound);
     }
 
     private void Track(GameObject go)
@@ -206,6 +221,7 @@ public class WelderPhaseTwoFires : MonoBehaviour, IPhaseTwoAction
     private void ClearAll()
     {
         StopAllCoroutines();
+        SfxPlayer.StopLoop(ref arenaFireLoop);
         foreach (GameObject go in spawned) if (go != null) Destroy(go);
         spawned.Clear();
     }

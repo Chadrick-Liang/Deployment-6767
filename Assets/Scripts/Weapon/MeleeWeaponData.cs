@@ -31,6 +31,18 @@ public class MeleeWeaponData : WeaponData
     public float SlashAngleOffset => slashAngleOffset;
     public float SlashScale => slashScale;
 
+    [Header("Hit Audio (plays on top of Attack Sound, only when the swing connects)")]
+    [Tooltip("Played at the impact frame if at least one enemy was hit.")]
+    public AudioClip hitSound;
+    [Tooltip("Optional. Used by the Full Spin finisher instead of Hit Sound. Leave empty to use Hit Sound.")]
+    public AudioClip fullSpinHitSound;
+
+    [Header("Full Spin Audio")]
+    [Tooltip("Plays instead of Attack Sound when the Full Spin finisher starts (wind-up).")]
+    public AudioClip fullSpinStartSound;
+    [Tooltip("Loop while the Full Spin is spinning.")]
+    public AudioClip fullSpinLoopSound;
+
     public override void Attack(
     GameObject owner,
     Transform attackOrigin,
@@ -46,7 +58,8 @@ public class MeleeWeaponData : WeaponData
     );
 }
 
-    public void AttackWithRange(
+    /// <returns>Number of enemies damaged.</returns>
+    public int AttackWithRange(
         GameObject owner,
         Transform attackOrigin,
         Vector2 direction,
@@ -57,7 +70,7 @@ public class MeleeWeaponData : WeaponData
         if (owner == null ||
             attackOrigin == null ||
             direction.sqrMagnitude < 0.001f)
-            return;
+            return 0;
 
         Vector2 hitCenter =
             (Vector2)attackOrigin.position +
@@ -89,10 +102,13 @@ public class MeleeWeaponData : WeaponData
                 }
             }
         }
+
+        return damaged.Count;
     }
 
     // for full spin attack
-    public void AttackInCircle(
+    /// <returns>Number of enemies damaged.</returns>
+    public int AttackInCircle(
     GameObject owner,
     Transform attackOrigin,
     float radius,
@@ -100,7 +116,7 @@ public class MeleeWeaponData : WeaponData
 )
 {
     if (owner == null || attackOrigin == null)
-        return;
+        return 0;
 
     Collider2D[] hits = Physics2D.OverlapCircleAll(
         attackOrigin.position,
@@ -128,5 +144,7 @@ public class MeleeWeaponData : WeaponData
             }
         }
     }
+
+    return damaged.Count;
 }
 }

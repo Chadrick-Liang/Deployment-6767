@@ -209,6 +209,21 @@ MonoBehaviour:
   flashColor: {r: 1, g: 0, b: 0, a: 1}
   flashDuration: 0.3
   flashCount: 3
+  hurtSound: {fileID: 8300000, guid: 0bdfb86d596313c41b16c62243f33338, type: 3}
+  deathSound: {fileID: 8300000, guid: 6c09d33ca354f634c85b78a06e99ee3c, type: 3}
+  pitchVariation: 0
+  minTimeBetweenHurtSounds: 0
+  deathLayerSound: {fileID: 0}
+  audioOutput: {fileID: 4512303047992968733, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
+  alertSound: {fileID: 0}
+  moveLoopSound: {fileID: 0}
+  OnHealthChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  OnDied:
+    m_PersistentCalls:
+      m_Calls: []
+  ToggleAI: 0
   roamRadius: 3
   roamPause: {x: 0.5, y: 1.5}
   detectRange: 6
@@ -217,3 +232,8 @@ MonoBehaviour:
   chargeSpeed: 8
   chargeDuration: 1.09
   recoverTime: 1
+  chargeUpSound: {fileID: 0}
+  chargeLoopSound: {fileID: 0}
+  wallCrashSound: {fileID: 0}
+  ramHitSound: {fileID: 0}
+  recoverSound: {fileID: 0}

@@ -11,6 +11,15 @@ public class Bullet : MonoBehaviour
     [Header("Ricochet")]
     [SerializeField] private LayerMask wallLayer;
 
+    [Header("Audio")]
+    [Tooltip("Plays when this bullet damages something (nail into an enemy, enemy shot into the player).")]
+    [SerializeField] private AudioClip hitTargetSound;
+    [Tooltip("Optional, for enemy bullets: plays when the bullet is stopped by a wall. Leave empty on the player's nails.")]
+    [SerializeField] private AudioClip hitWallSound;
+    [SerializeField, Range(0f, 0.5f)] private float pitchVariation = 0.08f;
+    [Tooltip("Mixer group (Weapon for the player's nails, Enemies for enemy bullets).")]
+    [SerializeField] private UnityEngine.Audio.AudioMixerGroup audioOutput;
+
     private Rigidbody2D rb;
     private Collider2D bulletCollider;
 
@@ -84,6 +93,7 @@ public class Bullet : MonoBehaviour
             }
             else
             {
+                PlaySound(hitWallSound);
                 Destroy(gameObject);
             }
         }
@@ -113,6 +123,11 @@ public class Bullet : MonoBehaviour
 
         transform.rotation =
             Quaternion.Euler(0f, 0f, angle);
+    }
+
+    private void PlaySound(AudioClip clip)
+    {
+        SfxPlayer.Play(clip, transform.position, audioOutput, pitchVariation);
     }
 
     // for defleting bullets using the deflect skill
@@ -197,6 +212,7 @@ MonoBehaviour[] components =
                 Debug.Log($"Bullet hit damageable: {component.name}");
                 
                 damageable.TakeDamage(damage);
+                PlaySound(hitTargetSound);
                 Destroy(gameObject);
                 return;
             }
@@ -207,6 +223,7 @@ MonoBehaviour[] components =
         // such as room-encounter zones so the bullet keeps flying.
         if (!other.isTrigger)
         {
+            PlaySound(hitWallSound);
             Destroy(gameObject);
         }
     }

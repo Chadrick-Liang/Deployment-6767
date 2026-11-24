@@ -209,12 +209,21 @@ MonoBehaviour:
   flashColor: {r: 1, g: 0, b: 0, a: 1}
   flashDuration: 0.3
   flashCount: 3
+  hurtSound: {fileID: 8300000, guid: 0bdfb86d596313c41b16c62243f33338, type: 3}
+  deathSound: {fileID: 8300000, guid: 6c09d33ca354f634c85b78a06e99ee3c, type: 3}
+  pitchVariation: 0
+  minTimeBetweenHurtSounds: 0
+  deathLayerSound: {fileID: 0}
+  audioOutput: {fileID: 4512303047992968733, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
+  alertSound: {fileID: 0}
+  moveLoopSound: {fileID: 0}
   OnHealthChanged:
     m_PersistentCalls:
       m_Calls: []
   OnDied:
     m_PersistentCalls:
       m_Calls: []
+  ToggleAI: 0
   detectRange: 5
   shellAnimTime: 0.52
   exposedTime: 0.5
@@ -223,3 +232,6 @@ MonoBehaviour:
   bulletSpeed: 6
   shotsPerBurst: 3
   timeBetweenShots: 0.6
+  popOutSound: {fileID: 0}
+  retractSound: {fileID: 0}
+  fireSound: {fileID: 0}

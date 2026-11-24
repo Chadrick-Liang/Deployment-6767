@@ -6,6 +6,7 @@ public enum DoorDirection { Up, Right, Down, Left }
 /// A door's gameplay state. Values are pinned because prefabs/scenes store them as numbers
 /// (a removed "Sealed = 0" used to sit in front; unused sides are now bricked up by LevelGeneration).
 /// </summary>
+/// 
 public enum DoorState
 {
     Locked = 1, // room in combat: red door, blocks the player
@@ -25,7 +26,7 @@ public enum DoorState
 public class Door : MonoBehaviour
 {
     static readonly int LockedHash = Animator.StringToHash("Locked");
-    static readonly int NearHash   = Animator.StringToHash("Near");
+    static readonly int NearHash = Animator.StringToHash("Near");
 
     const float PlayerSearchInterval = 1f;
 
@@ -38,6 +39,10 @@ public class Door : MonoBehaviour
     [Tooltip("Player within this distance makes an open door slide open.")]
     public float openRadius = 2f;
     public AudioSource audioSource;
+    [Tooltip("Plays when the door slides open (doors are silent when closing). Empty = plays the Audio Source's own clip.")]
+    public AudioClip openSound;
+    [Tooltip("Plays the moment this door locks for a fight. Only the door the player just came through plays it (see RoomController).")]
+    public AudioClip lockSound;
 
     [Header("Colliders")]
     [Tooltip("Solid collider that stops the player while Locked.")]
@@ -46,6 +51,15 @@ public class Door : MonoBehaviour
     // Shared by all doors so a scene with 40 doors doesn't run 40 tag searches.
     static Transform player;
     static float nextPlayerSearch;
+
+    bool lastNear;   // true while the door is (going) open: the sound only plays on opening
+
+    // Every doorway has two doors (one per room) that open on the same frame.
+    // Only the first one plays the sound; the partner within this distance and time is skipped.
+    const float SharedDoorwayDistance = 2.5f;
+    const float OpenSoundCooldown = 0.3f;
+    static float lastOpenSoundTime = -10f;
+    static Vector2 lastOpenSoundPos;
 
     public DoorState State => state;
 
@@ -76,6 +90,7 @@ public class Door : MonoBehaviour
             near = p != null && Vector2.Distance(p.position, transform.position) <= openRadius;
         }
         animator.SetBool(NearHash, near);
+        lastNear = near;
     }
 
     static Transform FindPlayer()
@@ -95,6 +110,7 @@ public class Door : MonoBehaviour
     {
         player = null;
         nextPlayerSearch = 0f;
+        lastOpenSoundTime = -10f;
     }
 
     void ApplyState()
@@ -123,8 +139,29 @@ public class Door : MonoBehaviour
         ApplyState();
     }
 
-    void PlayAudio(){
-        audioSource.Play();
+    /// <summary>Called by RoomController on the one door nearest the player when the room locks.</summary>
+    public void PlayLockSound()
+    {
+        if (audioSource != null && lockSound != null)
+            audioSource.PlayOneShot(lockSound);
+    }
+
+    // Animation event on Door_Opening (also on Door_Closing, where it does nothing: doors only sound when opening).
+    void PlayAudio()
+    {
+        if (audioSource == null || !lastNear) return;
+
+        // The partner door in the same doorway opens on the same frame: let only one of them play.
+        Vector2 pos = transform.position;
+        if (Time.time - lastOpenSoundTime < OpenSoundCooldown &&
+            Vector2.Distance(pos, lastOpenSoundPos) < SharedDoorwayDistance)
+            return;
+
+        lastOpenSoundTime = Time.time;
+        lastOpenSoundPos = pos;
+
+        if (openSound != null) audioSource.PlayOneShot(openSound);
+        else if (audioSource.clip != null) audioSource.Play();
     }
 
     void OnDrawGizmos()

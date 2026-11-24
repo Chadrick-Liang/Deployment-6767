@@ -49,6 +49,18 @@ public class LineBurnAttack : WelderAttack
     [SerializeField] private int fireTickDamage = 1;
     [SerializeField] private float fireTickInterval = 0.5f;
 
+    [Header("Line Burn Audio")]
+    [Tooltip("Laser charging up at the start of the attack.")]
+    [SerializeField] private AudioClip chargeSound;
+    [Tooltip("The laser firing (at Beam Start Time).")]
+    [SerializeField] private AudioClip fireSound;
+    [Tooltip("Loop while the beam is out.")]
+    [SerializeField] private AudioClip beamLoopSound;
+    [Tooltip("The trail catching fire.")]
+    [SerializeField] private AudioClip trailIgniteSound;
+    [Tooltip("Sizzle loop while the burning trail lasts.")]
+    [SerializeField] private AudioClip trailBurnLoopSound;
+
     protected override IEnumerable<string> MissingPrefabs()
     {
         if (laserPrefab == null) yield return "Laser Prefab";
@@ -87,12 +99,19 @@ public class LineBurnAttack : WelderAttack
 
         Boss.PlayAnim(animationTrigger);
         float start = Time.time;
+        Boss.PlaySfx(chargeSound);
 
         float laserLength = Mathf.Abs(origin.x + side * length - eye.x);
         StartCoroutine(ShowLaser(start, eye, side, laserLength));
 
         // Hitbox grows outward, hits once, drops fire.
         yield return WaitUntilElapsed(start, beamStartTime);
+
+        Boss.PlaySfx(fireSound);
+        Boss.PlaySfx(trailIgniteSound);
+        AudioSource beamLoop = Boss.StartLoopSfx(beamLoopSound);
+        AudioSource trailLoop = SfxPlayer.StartLoop(trailBurnLoopSound, Boss.transform, Boss.AudioOutput);
+        if (trailLoop != null) Destroy(trailLoop.gameObject, extendTime + holdTime + fireDuration);
 
         var hit = new HashSet<IDamageable>();
         float spacing = Mathf.Max(0.1f, fireSpacing);
@@ -112,6 +131,7 @@ public class LineBurnAttack : WelderAttack
             yield return null;
         }
 
+        if (beamLoop != null) Destroy(beamLoop.gameObject);
         yield return new WaitForSeconds(recoveryTime);
     }
 

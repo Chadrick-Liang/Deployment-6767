@@ -135,8 +135,7 @@ MonoBehaviour:
   chainWindow: 0.6
   dashCooldown: 1.5
   playerSfxAudioSource: {fileID: 830555104085894393}
-  dashAudioClip: {fileID: 8300000, guid: 9df2502ef8d24fd4fb766906b13d4c66, type: 3}
-  dashAudioVolume: 1
+  dashAudioClip: {fileID: 8300000, guid: 905b4e499fbff9641a82669e4cb08ecb, type: 3}
 --- !u!114 &785535159356647214
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -153,15 +152,19 @@ MonoBehaviour:
   invulnerabilityDuration: 1
   blinkInterval: 0.1
   blinkAlpha: 0.35
-  spriteRenderer: {fileID: 9107927875269113552}
+  spriteRenderer: {fileID: 0}
   hitFlashColor: {r: 1, g: 0, b: 0, a: 1}
   flashDuration: 0.1
   disableOnDeath: []
   deathAudioClip: {fileID: 8300000, guid: 6dd3319cf6a287a46b557675c7918a17, type: 3}
-  deathAudioVolume: 1
   floorGlowRenderer: {fileID: 4640221494883032887}
   destroyOnDeath: 0
   destroyDelay: 1
+  hurtAudioClips: []
+  lowHealthLoopClip: {fileID: 0}
+  lowHealthThreshold: 1
+  healAudioClip: {fileID: 0}
+  maxHealthUpAudioClip: {fileID: 0}
   OnHealthChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -257,11 +260,11 @@ AudioSource:
   m_GameObject: {fileID: 306512460748927734}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 197411963061678019, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 6f73e695a363f7648bb5f7712512a0bf, type: 3}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 0.6
+  m_Volume: 1
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -518,6 +521,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFacing
   footstepAudio: {fileID: 4866969118022445478}
+  footstepClips:
+  - {fileID: 8300000, guid: 811f2ce2a0c7fd447975249ce3042125, type: 3}
+  footstepPitchVariation: 0.1
 --- !u!212 &9107927875269113552
 SpriteRenderer:
   serializedVersion: 2
@@ -627,7 +633,7 @@ AudioSource:
   m_GameObject: {fileID: 5606410051198890124}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 197411963061678019, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 8d23230a07ad56b4792ed91edeedd2c6, type: 3}
   m_PlayOnAwake: 0
@@ -770,7 +776,6 @@ GameObject:
   - component: {fileID: 2085896212480838152}
   - component: {fileID: 4087690161746160687}
   - component: {fileID: 7096424012016916167}
-  - component: {fileID: 6426502921648705061}
   m_Layer: 6
   m_Name: Weapon
   m_TagString: Untagged
@@ -828,9 +833,10 @@ MonoBehaviour:
   weaponPivot: {fileID: 4798792864123343529}
   firePoint: {fileID: 1671777160953786245}
   weaponSprite: {fileID: 4968830905601858870}
-  weaponAim: {fileID: 2085896212480838152}
-  weaponSwing: {fileID: 6426502921648705061}
+  weaponAim: {fileID: 0}
+  weaponSwing: {fileID: 0}
   gunAudioSource: {fileID: 7096424012016916167}
+  deflectSound: {fileID: 0}
   comboInputWindow: 2
   nailGunWeapon: {fileID: 11400000, guid: 14f7220f959654649a5112a29e57e9b8, type: 2}
   wrenchWeapon: {fileID: 11400000, guid: fcd5cc024bb934050af71a04f29468c3, type: 2}
@@ -843,9 +849,9 @@ AudioSource:
   m_GameObject: {fileID: 6535525213116559188}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 9120853813015494254, guid: 921d911d388f37046adc14515dc717f1, type: 2}
+  OutputAudioMixerGroup: {fileID: 684093375857553732, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: d22d260649f999740bbd6d2d07612c49, type: 3}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -931,29 +937,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &6426502921648705061
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6535525213116559188}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6e2d31e776c0dc54b93407c7af2894eb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WeaponSwing
-  duration: 0.25
-  impactTime: 0.5
-  windupEnd: 0.32
-  strikeEnd: 0.6
-  windupAngle: 75
-  strikeAngle: -45
-  windupHandOffset: {x: -0.08, y: 0.18}
-  strikeHandOffset: {x: 0.12, y: -0.1}
-  weaponAim: {fileID: 2085896212480838152}
-  slashAnimator: {fileID: 0}
-  slashRenderer: {fileID: 0}
 --- !u!1 &7983367258113327455
 GameObject:
   m_ObjectHideFlags: 0

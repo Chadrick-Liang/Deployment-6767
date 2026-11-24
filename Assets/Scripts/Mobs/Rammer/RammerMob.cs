@@ -17,6 +17,19 @@ public class RammerMob : MobBase
     [SerializeField] private float chargeDuration = 1.09f;
     [SerializeField] private float recoverTime = 1f;
 
+    [Header("Rammer Audio")]
+    [Tooltip("Wind-up when it spots the player and revs up.")]
+    [SerializeField] private AudioClip chargeUpSound;
+    [Tooltip("Loop while charging.")]
+    [SerializeField] private AudioClip chargeLoopSound;
+    [Tooltip("Plays when the charge slams into a wall.")]
+    [SerializeField] private AudioClip wallCrashSound;
+    [Tooltip("Plays when the charge rams the player.")]
+    [SerializeField] private AudioClip ramHitSound;
+    [Tooltip("Plays when it stops after a charge (dazed / recovering).")]
+    [SerializeField] private AudioClip recoverSound;
+    private AudioSource chargeLoop;
+
     private Animator anim;
     private SpriteRenderer sr;
 
@@ -41,7 +54,7 @@ public class RammerMob : MobBase
         sr = GetComponent<SpriteRenderer>();
 
         ramHitbox = CreateContactHitbox();
-        ramHitbox.Hit += _ => EndCharge();   // stop on impact
+        ramHitbox.Hit += _ => { PlaySfx(ramHitSound); EndCharge(); };   // stop on impact
     }
 
     protected override void Start()
@@ -115,6 +128,7 @@ public class RammerMob : MobBase
         Face(player.position.x - rb.position.x);
         SetMoving(false);
         if (anim != null) anim.SetTrigger("Alert");
+        PlaySfx(chargeUpSound);
     }
 
     private void Alert()
@@ -135,6 +149,8 @@ public class RammerMob : MobBase
 
         ramHitbox.gameObject.SetActive(true);
         if (anim != null) anim.SetBool("IsCharging", true);
+        StopLoopSfx(ref chargeLoop);
+        chargeLoop = StartLoopSfx(chargeLoopSound);
     }
 
     private void Charge()
@@ -144,6 +160,7 @@ public class RammerMob : MobBase
         // If we barely moved last step, we hit a wall: stop early.
         if (chargeTimer > 0f && (rb.position - lastPos).magnitude < step * 0.2f)
         {
+            PlaySfx(wallCrashSound);
             EndCharge();
             return;
         }
@@ -162,6 +179,8 @@ public class RammerMob : MobBase
         state = State.Recover;
         stateTimer = recoverTime;
         if (anim != null) anim.SetBool("IsCharging", false);
+        StopLoopSfx(ref chargeLoop);
+        PlaySfx(recoverSound);
     }
 
     private void Recover()
@@ -191,6 +210,7 @@ public class RammerMob : MobBase
     private void SetMoving(bool moving)
     {
         if (anim != null) anim.SetBool("IsMoving", moving);
+        SetMoveLoop(moving);
     }
 
     // ---------------- Gizmos ----------------

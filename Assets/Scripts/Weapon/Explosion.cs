@@ -9,6 +9,13 @@ public class Explosion : MonoBehaviour
     [SerializeField] private string targetTag = "Player";
     [SerializeField] private float damageDelay = 0f;
 
+    [Header("Audio")]
+    [Tooltip("The blast.")]
+    [SerializeField] private AudioClip explosionSound;
+    [Tooltip("Optional layer: debris / shrapnel falling after the blast.")]
+    [SerializeField] private AudioClip debrisSound;
+    [SerializeField] private UnityEngine.Audio.AudioMixerGroup audioOutput;
+
     [Header("Size")]
     [SerializeField, Min(0.01f)] private float size = 1f;
 
@@ -51,6 +58,9 @@ public class Explosion : MonoBehaviour
 
     private void Start()
     {
+        SfxPlayer.Play(explosionSound, transform.position, audioOutput, 0.05f);
+        SfxPlayer.Play(debrisSound, transform.position, audioOutput, 0.1f);
+
         damageAt = Time.time + damageDelay;
         if (damageDelay <= 0f) DealDamage();
     }

@@ -60,7 +60,7 @@ public abstract class WelderAttack : BossAttack
 
     protected FireZone SpawnFire(HazardArea area, int tickDamage, float tickInterval, float lifetime, GameObject visualPrefab, bool tickImmediately = false)
     {
-        FireZone zone = FireZone.Spawn(area, tickDamage, tickInterval, lifetime, Boss.DamageLayers, visualPrefab, onHitTarget.Invoke, tickImmediately);
+        FireZone zone = FireZone.Spawn(area, tickDamage, tickInterval, lifetime, Boss.DamageLayers, visualPrefab, NotifyHit, tickImmediately);
         Track(zone.gameObject);
         return zone;
     }
@@ -73,7 +73,7 @@ public abstract class WelderAttack : BossAttack
 
     protected void DealDamage(HazardArea area, int damage, HashSet<IDamageable> alreadyHit = null)
     {
-        area.DealDamage(Boss.DamageLayers, damage, alreadyHit ?? new HashSet<IDamageable>(), onHitTarget.Invoke);
+        area.DealDamage(Boss.DamageLayers, damage, alreadyHit ?? new HashSet<IDamageable>(), NotifyHit);
     }
 
     /// <summary>Body centre, usable in edit mode.</summary>

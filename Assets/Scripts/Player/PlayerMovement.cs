@@ -18,7 +18,6 @@ public class PlayerMovement : MonoBehaviour
     [Header("Audio")]
     [SerializeField] private AudioSource playerSfxAudioSource;
     [SerializeField] private AudioClip dashAudioClip;
-    [SerializeField, Range(0f, 1f)] private float dashAudioVolume = 1f;
 
     private Rigidbody2D rb;
     private PlayerSkillManager skillManager;
@@ -155,7 +154,7 @@ public class PlayerMovement : MonoBehaviour
     private void PlayDashSound()
     {
         if (playerSfxAudioSource != null && dashAudioClip != null)
-            playerSfxAudioSource.PlayOneShot(dashAudioClip, dashAudioVolume);
+            playerSfxAudioSource.PlayOneShot(dashAudioClip);
     }
 
     private void EndDash()

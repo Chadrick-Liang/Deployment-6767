@@ -31,6 +31,16 @@ public class ArcAttack : WelderAttack
     [SerializeField] private int fireDamage = 1;
     [SerializeField] private float tickInterval = 0.4f;
 
+    [Header("Arc Audio")]
+    [Tooltip("Plays as the boss starts drawing the arc (welder crackle).")]
+    [SerializeField] private AudioClip drawSound;
+    [Tooltip("Plays when the arc bursts into flames.")]
+    [SerializeField] private AudioClip igniteSound;
+    [Tooltip("Loop while the arc burns.")]
+    [SerializeField] private AudioClip burnLoopSound;
+    [Tooltip("Plays when the fire goes out.")]
+    [SerializeField] private AudioClip extinguishSound;
+
     protected override void Awake()
     {
         base.Awake();
@@ -62,6 +72,7 @@ public class ArcAttack : WelderAttack
 
         Boss.PlayAnim(animationTrigger);
         float start = Time.time;
+        Boss.PlaySfx(drawSound);
         GameObject fx = SpawnEffect(arcPrefab, origin, 0f);
         if (flipped)
         {
@@ -78,10 +89,13 @@ public class ArcAttack : WelderAttack
     private IEnumerator BurnThenExtinguish(GameObject fx, HazardArea arc, float start)
     {
         yield return WaitUntilElapsed(start, fireStartTime);
-        SpawnFire(arc, fireDamage, tickInterval, fireDuration, null, true);
+        FireZone zone = SpawnFire(arc, fireDamage, tickInterval, fireDuration, null, true);
+        Boss.PlaySfx(igniteSound);
+        SfxPlayer.StartLoop(burnLoopSound, zone.transform, Boss.AudioOutput);   // dies with the fire
 
         yield return WaitUntilElapsed(start, fireStartTime + fireDuration);
         if (fx == null) yield break;
+        Boss.PlaySfx(extinguishSound);
 
         Animator anim = fx.GetComponentInChildren<Animator>();
         if (anim != null && HasTrigger(anim, extinguishTrigger))

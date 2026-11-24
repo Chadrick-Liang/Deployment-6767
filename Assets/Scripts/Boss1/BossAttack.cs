@@ -28,12 +28,18 @@ public class AttackFeedback
     [Tooltip("Seconds until the effect removes itself. 0 = it lasts until this stage ends.")]
     [Min(0f)] public float effectDuration = 0f;
 
+    [Tooltip("Sound played when this stage starts (goes through the boss' mixer group).")]
+    public AudioClip sound;
+    [Tooltip("Optional loop that plays for as long as this stage lasts (charge hum, dash whoosh, airborne wind...).")]
+    public AudioClip loopSound;
+
     [Tooltip("Invoked when this stage starts (sound effects, camera shake...).")]
     public UnityEvent onPlay = new UnityEvent();
 
     private BossController ownerBoss;
     private GameObject instance;          // the running effect (scene object or spawned copy)
     private Coroutine removeRoutine;
+    private AudioSource loop;
 
     /// <summary>Call once at startup: hides scene-object effects until they're needed.</summary>
     public void Initialize()
@@ -53,6 +59,10 @@ public class AttackFeedback
         boss.PlayAnim(animatorTrigger);
         if (tintBoss) boss.SetTint(tint);
         onPlay.Invoke();
+
+        boss.PlaySfx(sound);
+        SfxPlayer.StopLoop(ref loop);
+        loop = boss.StartLoopSfx(loopSound);
 
         if (effect == null) return;
         RemoveEffect();   // restart cleanly if it's still running from before
@@ -84,6 +94,8 @@ public class AttackFeedback
     /// </summary>
     public void Stop(bool force = false)
     {
+        SfxPlayer.StopLoop(ref loop);
+
         if (tintBoss && ownerBoss != null)
             ownerBoss.ClearTint();
 
@@ -132,6 +144,19 @@ public abstract class BossAttack : MonoBehaviour
     [Header("Events")]
     [Tooltip("Invoked each time this attack damages a target (hit sound, screen shake...). Not used by attacks that only spawn projectiles.")]
     public UnityEvent onHitTarget = new UnityEvent();
+    [Tooltip("Optional. Plays when this attack damages the player.")]
+    [SerializeField] protected AudioClip hitTargetSound;
+
+    private float nextHitSoundTime;
+
+    /// <summary>Call whenever this attack damages a target: fires onHitTarget and plays the hit sound (rate-limited).</summary>
+    protected void NotifyHit()
+    {
+        onHitTarget.Invoke();
+        if (Time.time < nextHitSoundTime) return;
+        nextHitSoundTime = Time.time + 0.25f;
+        Boss.PlaySfx(hitTargetSound);
+    }
 
     /// <summary>The boss this attack belongs to.</summary>
     protected BossController Boss { get; private set; }
@@ -243,7 +268,7 @@ public abstract class BossAttack : MonoBehaviour
 
             alreadyHit.Add(target);
             target.TakeDamage(damage);
-            onHitTarget.Invoke();
+            NotifyHit();
         }
     }
 }

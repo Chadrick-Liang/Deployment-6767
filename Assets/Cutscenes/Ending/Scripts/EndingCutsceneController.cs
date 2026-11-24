@@ -251,7 +251,7 @@ public sealed class EndingCutsceneController : MonoBehaviour
                 break;
             case 10:
                 yield return new WaitForSeconds(2.2f);
-                effectsSource.PlayOneShot(dataErasureClip, 0.8f);
+                effectsSource.PlayOneShot(dataErasureClip);
                 StartCoroutine(FadeCanvasGroup(whiteOverlay, whiteOverlay.alpha, 0.05f, 1.6f));
                 break;
             case 11:
@@ -267,14 +267,14 @@ public sealed class EndingCutsceneController : MonoBehaviour
                 backgroundImage.sprite = roomDoorFrames.Length > 0 ? roomDoorFrames[0] : backgroundImage.sprite;
                 SetChamberDisplayVisible(false);
                 chamberDisplayGroup.alpha = 0f;
-                effectsSource.PlayOneShot(bootUpClip, 0.9f);
+                effectsSource.PlayOneShot(bootUpClip);
                 yield return FadeCanvasGroup(blackOverlay, 1f, 0.88f, 0.25f);
                 break;
             case 15:
                 yield return FadeCanvasGroup(blackOverlay, blackOverlay.alpha, 0.62f, 0.45f);
                 break;
             case 16:
-                effectsSource.PlayOneShot(environmentalScanClip, 0.7f);
+                effectsSource.PlayOneShot(environmentalScanClip);
                 opticalScanline.gameObject.SetActive(true);
                 float duration = environmentalScanClip != null ? environmentalScanClip.length : 1.25f;
                 StartCoroutine(SweepScanline(duration));
@@ -345,19 +345,19 @@ public sealed class EndingCutsceneController : MonoBehaviour
 
     private IEnumerator DescendDirector()
     {
-        effectsSource.PlayOneShot(directorDescentClip, 0.8f);
+        effectsSource.PlayOneShot(directorDescentClip);
         directorImage.sprite = directorDescendFrames[0];
         directorImage.rectTransform.anchoredPosition = Vector2.up * directorTravelDistance;
         directorImage.gameObject.SetActive(true);
         yield return SlideDirectorFromCeiling(directorDescentSlideSeconds);
         yield return AnimateSprites(directorImage, directorDescendFrames, false, directorDescentFramesPerSecond);
-        effectsSource.PlayOneShot(activationChirpClip, 0.75f);
+        effectsSource.PlayOneShot(activationChirpClip);
     }
 
     private IEnumerator RetractDirector()
     {
         directorTalking = false;
-        effectsSource.PlayOneShot(directorDescentClip, 0.65f);
+        effectsSource.PlayOneShot(directorDescentClip);
         yield return new WaitForSeconds(0.2f);
         yield return AnimateSprites(directorImage, directorDescendFrames, true, directorRetractionFramesPerSecond);
 
@@ -388,7 +388,7 @@ public sealed class EndingCutsceneController : MonoBehaviour
         RectTransform right = rightEncaseImage.rectTransform;
         left.anchoredPosition = new Vector2(-1672f, 0f);
         right.anchoredPosition = new Vector2(1672f, 0f);
-        effectsSource.PlayOneShot(pneumaticSlidingClip, 0.9f);
+        effectsSource.PlayOneShot(pneumaticSlidingClip);
 
         float elapsed = 0f;
         while (elapsed < encaseSeconds)
@@ -403,7 +403,7 @@ public sealed class EndingCutsceneController : MonoBehaviour
 
         left.anchoredPosition = Vector2.zero;
         right.anchoredPosition = Vector2.zero;
-        effectsSource.PlayOneShot(metalSealLockClip, 0.95f);
+        effectsSource.PlayOneShot(metalSealLockClip);
         yield return new WaitForSeconds(0.35f);
         yield return FadeCanvasGroup(blackOverlay, 0f, 1f, 0.25f);
         backgroundImage.sprite = chamberBackground;

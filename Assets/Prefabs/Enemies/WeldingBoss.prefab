@@ -325,6 +325,12 @@ MonoBehaviour:
   flashColor: {r: 1, g: 0, b: 0, a: 1}
   flashDuration: 0.16
   flashCount: 1
+  hurtSound: {fileID: 0}
+  deathSound: {fileID: 0}
+  hitVolume: 0.8
+  pitchVariation: 0.1
+  minTimeBetweenHurtSounds: 0.06
+  audioOutput: {fileID: 4512303047992968733, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
   OnHealthChanged:
     m_PersistentCalls:
       m_Calls: []

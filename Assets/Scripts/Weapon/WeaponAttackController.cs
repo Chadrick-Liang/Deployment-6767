@@ -19,6 +19,10 @@ public class WeaponShoot : MonoBehaviour
 
     [Header("Audio")]
     [SerializeField] private AudioSource gunAudioSource;
+    [Tooltip("Plays when the wrench deflects an enemy projectile (Deflect skill).")]
+    [SerializeField] private AudioClip deflectSound;
+
+    private AudioSource fullSpinLoop;
 
     private WeaponData currentWeapon;
     private float nextAttackTime;
@@ -267,6 +271,21 @@ public class WeaponShoot : MonoBehaviour
 
             if (playerAnimation != null)
                 playerAnimation.PlayFullSpin();
+
+            if (currentWeapon is MeleeWeaponData spinWeapon)
+            {
+                SfxPlayer.StopLoop(ref fullSpinLoop);
+                fullSpinLoop = SfxPlayer.StartLoop(spinWeapon.fullSpinLoopSound, transform,
+                    gunAudioSource != null ? gunAudioSource.outputAudioMixerGroup : null);
+
+                // A dedicated Full Spin sound replaces the normal swing sound.
+                if (spinWeapon.fullSpinStartSound != null)
+                {
+                    if (gunAudioSource != null)
+                        gunAudioSource.PlayOneShot(spinWeapon.fullSpinStartSound);
+                    return;
+                }
+            }
         }
         else
         {
@@ -333,21 +352,30 @@ public class WeaponShoot : MonoBehaviour
                 $"Radius: {meleeWeapon.finisherAttackRange}"
             );
 
-            meleeWeapon.AttackInCircle(
+            int spinHits = meleeWeapon.AttackInCircle(
                 playerRoot.gameObject,
                 playerRoot,
                 meleeWeapon.finisherAttackRange,
                 fullSpinDamage
             );
 
+            if (spinHits > 0)
+                PlayMeleeHitSound(meleeWeapon, true);
+
             return;
         }
 
-        currentWeapon.Attack(
+        // Normal first and second Wrench swings.
+        int hits = meleeWeapon.AttackWithRange(
             playerRoot.gameObject,
             playerRoot,
-            currentMeleeDirection
+            currentMeleeDirection,
+            meleeWeapon.normalAttackRange,
+            meleeWeapon.damage
         );
+
+        if (hits > 0)
+            PlayMeleeHitSound(meleeWeapon, false);
     }
 
 
@@ -355,6 +383,7 @@ public class WeaponShoot : MonoBehaviour
     public void FinishMeleeAttack()
     {
         isMeleeAttacking = false;
+        SfxPlayer.StopLoop(ref fullSpinLoop);
 
         if (weaponSprite != null)
             weaponSprite.enabled = true;
@@ -383,15 +412,30 @@ public class WeaponShoot : MonoBehaviour
     }
 
 
+    // Layered on top of the swing whoosh, only when the swing connects.
+    private void PlayMeleeHitSound(MeleeWeaponData melee, bool fullSpin)
+    {
+        AudioClip clip = fullSpin && melee.fullSpinHitSound != null
+            ? melee.fullSpinHitSound
+            : melee.hitSound;
+
+        if (gunAudioSource != null && clip != null)
+            gunAudioSource.PlayOneShot(clip);
+    }
+
+    /// <summary>Called by PlayerHealth when a projectile is deflected.</summary>
+    public void PlayDeflectSound()
+    {
+        if (gunAudioSource != null && deflectSound != null)
+            gunAudioSource.PlayOneShot(deflectSound);
+    }
+
     private void PlayAttackSound()
     {
         if (gunAudioSource != null &&
             currentWeapon.attackSound != null)
         {
-            gunAudioSource.PlayOneShot(
-                currentWeapon.attackSound,
-                currentWeapon.attackVolume
-            );
+            gunAudioSource.PlayOneShot(currentWeapon.attackSound);
         }
     }
 }

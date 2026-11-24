@@ -179,7 +179,7 @@ public sealed class IntroCutsceneController : MonoBehaviour
         subtitleGroup.alpha = 0f;
         directorTalking = false;
         SetHologramVisible(false);
-        effectsSource.PlayOneShot(directorDescentClip, 0.65f);
+        effectsSource.PlayOneShot(directorDescentClip);
         yield return new WaitForSeconds(0.2f);
         yield return AnimateSprites(directorImage, directorDescendFrames, true, directorRetractionFramesPerSecond);
         yield return SlideDirectorIntoCeiling(directorRetractionSlideSeconds);
@@ -187,7 +187,7 @@ public sealed class IntroCutsceneController : MonoBehaviour
         directorImage.rectTransform.anchoredPosition = Vector2.zero;
 
         yield return new WaitForSeconds(0.25f);
-        effectsSource.PlayOneShot(doorOpeningClip, 0.85f);
+        effectsSource.PlayOneShot(doorOpeningClip);
         yield return AnimateSprites(roomImage, roomDoorFrames, false, doorFramesPerSecond);
         yield return new WaitForSeconds(0.8f);
         yield return FinishCutscene();
@@ -204,20 +204,20 @@ public sealed class IntroCutsceneController : MonoBehaviour
                 yield return FadeCanvasGroup(blackOverlay, blackOverlay.alpha, 0.62f, 0.45f);
                 break;
             case 2:
-                effectsSource.PlayOneShot(environmentalScanClip, 0.7f);
+                effectsSource.PlayOneShot(environmentalScanClip);
                 scanline.gameObject.SetActive(true);
                 float scanDuration = environmentalScanClip != null ? environmentalScanClip.length : 1.25f;
                 StartCoroutine(SweepScanline(scanDuration));
                 yield return FadeCanvasGroup(blackOverlay, blackOverlay.alpha, 0f, 1.15f);
                 break;
             case 6:
-                effectsSource.PlayOneShot(directorDescentClip, 0.8f);
+                effectsSource.PlayOneShot(directorDescentClip);
                 directorImage.sprite = directorDescendFrames[0];
                 directorImage.rectTransform.anchoredPosition = Vector2.up * directorRetractionDistance;
                 directorImage.gameObject.SetActive(true);
                 yield return SlideDirectorFromCeiling(directorDescentSlideSeconds);
                 yield return AnimateSprites(directorImage, directorDescendFrames, false, directorDescentFramesPerSecond);
-                effectsSource.PlayOneShot(activationChirpClip, 0.75f);
+                effectsSource.PlayOneShot(activationChirpClip);
                 ShowDiagnostics("DEPLOYMENT UNIT\nALPHA // DETECTED");
                 break;
             case 7:

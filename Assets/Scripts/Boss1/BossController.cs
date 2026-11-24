@@ -52,6 +52,10 @@ public class BossController : MobBase
     [Tooltip("The boss stops walking toward the player once it is this close.")]
     [SerializeField] private float idleMinDistance = 3f;
 
+    [Header("Boss Audio")]
+    [Tooltip("Roar / stinger when the fight starts. Walking loop = Move Loop Sound above; phase change and death sounds are on their feedback slots below.")]
+    [SerializeField] private AudioClip introSound;
+
     [Header("Phases")]
     [Tooltip("Phase 2 starts when health drops to this fraction.")]
     [SerializeField, Range(0.05f, 0.95f)] private float phaseTwoHealthPercent = 0.5f;
@@ -184,6 +188,7 @@ public class BossController : MobBase
             yield return null;
         }
 
+        PlaySfx(introSound);
         yield return new WaitForSeconds(startDelay);
 
         BossAttack last = null;
@@ -266,9 +271,9 @@ public class BossController : MobBase
         Vector2 toPlayer = PlayerPosition - Center;
         FaceX(toPlayer.x);
 
-        SetVelocity(toPlayer.magnitude > minDistance
-            ? toPlayer.normalized * moveSpeed
-            : Vector2.zero);
+        bool walking = toPlayer.magnitude > minDistance;
+        SetVelocity(walking ? toPlayer.normalized * moveSpeed : Vector2.zero);
+        SetMoveLoop(walking);
     }
 
     // ---------------------------------------------------------------- phases
@@ -347,6 +352,7 @@ public class BossController : MobBase
     public void Stop()
     {
         SetVelocity(Vector2.zero);
+        SetMoveLoop(false);
     }
 
     /// <summary>Instantly moves the boss.</summary>
