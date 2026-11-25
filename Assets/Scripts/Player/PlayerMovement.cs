@@ -90,7 +90,10 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
 
     void Update()
     {
-        ReadMovement();
+        if (PauseController.BlockGameplayInput)
+            movementInput = Vector2.zero;
+        else
+            ReadMovement();
 
         // Finish a dash when its duration expires
         if (isDashing && Time.time >= dashEndTime)
@@ -106,7 +109,8 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
             EndChain();
         }
 
-        if (Keyboard.current != null &&
+        if (!PauseController.BlockGameplayInput &&
+            Keyboard.current != null &&
             Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             TryDash();

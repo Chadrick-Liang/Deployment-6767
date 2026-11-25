@@ -23,6 +23,9 @@ public class PlayerFacing : MonoBehaviour
 
     void Update()
     {
+        if (PauseController.BlockGameplayInput)
+            return;
+
         if (Mouse.current == null || mainCamera == null)
             return;
 

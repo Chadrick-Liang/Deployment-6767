@@ -196,6 +196,11 @@ public class GameAudioDirector : MonoBehaviour
             return;
         }
         snapshot.TransitionTo(time);
+
+        // SFX volume is player-controlled (exposed param), so the snapshot can't lower it;
+        // AudioVolumeSettings applies the Game Over SFX drop instead.
+        var volume = GetComponent<AudioVolumeSettings>();
+        if (volume != null) volume.SetGameOverDuck(snapshotName == gameOverSnapshot, time);
     }
 
     // ------------------------------------------------------------ helpers

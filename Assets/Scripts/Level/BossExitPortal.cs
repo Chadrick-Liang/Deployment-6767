@@ -211,6 +211,9 @@ public class BossExitPortal : MonoBehaviour
         if (!ready || used || transitioning || !playerInRange)
             return;
 
+        if (PauseController.BlockGameplayInput)
+            return;
+
         if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
             StartCoroutine(TeleportRoutine());
     }

@@ -59,6 +59,7 @@ public class WeaponShoot : MonoBehaviour
     private float nailGunSpecialEndTime;
 
     public bool IsAttacking =>
+        !PauseController.BlockGameplayInput &&
         Mouse.current != null &&
         Mouse.current.leftButton.isPressed &&
         currentWeapon != null;
@@ -106,6 +107,9 @@ public class WeaponShoot : MonoBehaviour
         UpdateNailGunSpecialAttack();
 
         if (currentWeapon == null || Mouse.current == null)
+            return;
+
+        if (PauseController.BlockGameplayInput)
             return;
 
         if (EventSystem.current != null &&

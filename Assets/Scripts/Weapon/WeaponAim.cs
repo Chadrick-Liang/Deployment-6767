@@ -101,6 +101,9 @@ public class WeaponAim : MonoBehaviour
     {
         mouseWorldPosition = Vector3.zero;
 
+        if (PauseController.BlockGameplayInput)
+            return false;
+
         if (Mouse.current == null || mainCamera == null)
             return false;
 
