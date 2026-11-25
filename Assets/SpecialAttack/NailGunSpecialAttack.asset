@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::NailGunSpecialAttackData
   damageMultiplier: 3
   recoveryTime: 3
-  duration: 5
+  duration: 4
   attackRateMultiplier: 2
