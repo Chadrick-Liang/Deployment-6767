@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 8198439365654908203}
   - component: {fileID: 6973954415223716445}
   - component: {fileID: 3852642687552133635}
+  - component: {fileID: 7413905726183940512}
   - component: {fileID: 830555104085894393}
   m_Layer: 6
   m_Name: Player
@@ -251,6 +252,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee0c86f6f065aa0429adb1823d1e2333, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomEntryPush
+--- !u!114 &7413905726183940512
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 306512460748927734}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5904e4be3f0d745cf8bab96c75c0b7c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpecialAttackCharge
+  requiredCharge: 10
+  OnChargeChanged:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!82 &830555104085894393
 AudioSource:
   m_ObjectHideFlags: 0
@@ -775,6 +792,7 @@ GameObject:
   - component: {fileID: 4798792864123343529}
   - component: {fileID: 2085896212480838152}
   - component: {fileID: 4087690161746160687}
+  - component: {fileID: 2698473105562918734}
   - component: {fileID: 7096424012016916167}
   m_Layer: 6
   m_Name: Weapon
@@ -833,13 +851,39 @@ MonoBehaviour:
   weaponPivot: {fileID: 4798792864123343529}
   firePoint: {fileID: 1671777160953786245}
   weaponSprite: {fileID: 4968830905601858870}
-  weaponAim: {fileID: 0}
-  weaponSwing: {fileID: 0}
+  weaponAim: {fileID: 2085896212480838152}
+  weaponSwing: {fileID: 2698473105562918734}
   gunAudioSource: {fileID: 7096424012016916167}
   deflectSound: {fileID: 0}
+  wrenchSpecialData: {fileID: 11400000, guid: c9ec86d8ef2ca49afaaf481006071705, type: 2}
+  wrenchProjectilePrefab: {fileID: 388298523619389870, guid: 7b0e53cda59e047f6b28e01fd63693f1, type: 3}
+  nailGunSpecialData: {fileID: 11400000, guid: 0ceec1696219b418caf22e809215e0f2, type: 2}
   comboInputWindow: 2
   nailGunWeapon: {fileID: 11400000, guid: 14f7220f959654649a5112a29e57e9b8, type: 2}
   wrenchWeapon: {fileID: 11400000, guid: fcd5cc024bb934050af71a04f29468c3, type: 2}
+--- !u!114 &2698473105562918734
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6535525213116559188}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e2d31e776c0dc54b93407c7af2894eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSwing
+  duration: 0.25
+  impactTime: 0.5
+  windupEnd: 0.32
+  strikeEnd: 0.6
+  windupAngle: 75
+  strikeAngle: -45
+  windupHandOffset: {x: -0.08, y: 0.18}
+  strikeHandOffset: {x: 0.12, y: -0.1}
+  weaponAim: {fileID: 0}
+  slashAnimator: {fileID: 0}
+  slashRenderer: {fileID: 0}
 --- !u!82 &7096424012016916167
 AudioSource:
   m_ObjectHideFlags: 0
