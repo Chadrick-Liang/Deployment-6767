@@ -878,6 +878,27 @@ RectTransform:
   m_AnchoredPosition: {x: -793.29114, y: -425.00018}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &114703838
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 114703836}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8a5b4f89016646c59c1608cf486cfd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpecialAttackCooldownUI
+  specialAttackCharge: {fileID: 1900900035}
+  weaponShoot: {fileID: 1989776351}
+  pieFill: {fileID: 1100805552}
+  iconImage: {fileID: 284961024}
+  flashImage: {fileID: 936342545}
+  popTarget: {fileID: 284961023}
+  popDuration: 0.2
+  flashDuration: 0.35
+  popScale: 1.2
 --- !u!1 &117536948
 GameObject:
   m_ObjectHideFlags: 0
@@ -15367,7 +15388,7 @@ MonoBehaviour:
   pauseMenuRoot: {fileID: 1565003927}
   panelOpenSound: {fileID: 8300000, guid: b3e3f9cf17b7e1240bb711580df042b6, type: 3}
   panelCloseSound: {fileID: 0}
-  buttonClickSound: {fileID: 8300000, guid: e541c0dd7a0721a41982b4c5b75c11c7, type: 3}
+  buttonClickSound: {fileID: 8300000, guid: 4ca570fcb4aa13c408f9617f59442aad, type: 3}
   openVolume: 1
   clickVolume: 1
 --- !u!82 &1599297842
@@ -18268,6 +18289,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64ae12082f2f240148a89867a8d4e295, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSkillManager
+--- !u!114 &1900900035 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7413905726183940512, guid: cc89f070a52082047bb358cbc50d3d58, type: 3}
+  m_PrefabInstance: {fileID: 5038154936440493389}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5904e4be3f0d745cf8bab96c75c0b7c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpecialAttackCharge
 --- !u!1 &1941619291
 GameObject:
   m_ObjectHideFlags: 0
@@ -25276,35 +25308,3 @@ SceneRoots:
   - {fileID: 117840559}
   - {fileID: 965229390}
   - {fileID: 1599297840}
---- !u!114 &114703838
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 114703836}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d8a5b4f89016646c59c1608cf486cfd1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpecialAttackCooldownUI
-  specialAttackCharge: {fileID: 1900900035}
-  weaponShoot: {fileID: 1989776351}
-  pieFill: {fileID: 1100805552}
-  iconImage: {fileID: 284961024}
-  flashImage: {fileID: 936342545}
-  popTarget: {fileID: 284961023}
-  popDuration: 0.2
-  flashDuration: 0.35
-  popScale: 1.2
---- !u!114 &1900900035 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7413905726183940512, guid: cc89f070a52082047bb358cbc50d3d58, type: 3}
-  m_PrefabInstance: {fileID: 5038154936440493389}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5904e4be3f0d745cf8bab96c75c0b7c7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpecialAttackCharge
