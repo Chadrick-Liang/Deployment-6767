@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody2D))]
-public class PlayerMovement : MonoBehaviour
+public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
 {
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 5f;
@@ -38,12 +38,41 @@ public class PlayerMovement : MonoBehaviour
 
     RoomEntryPush push;
 
-    // Base dash + additional dashes from skills
+    // Total dashes per chain: the DashChain skill value (dashesPerLevel) when learned,
+    // otherwise the base count.
     private int MaxDashes =>
-        baseDashCount + (skillManager != null ? skillManager.DashCount : 0);
+        skillManager != null && skillManager.DashCount > 0
+            ? skillManager.DashCount
+            : baseDashCount;
 
     /// <summary>The normalized movement input read during the current frame.</summary>
     public Vector2 MovementInput => movementInput;
+
+    /// <summary>True when a new dash can be started (not on cooldown).</summary>
+    public bool IsDashReady => Time.time >= nextDashReadyTime;
+
+    /// <summary>0 = cooldown just started, 1 = dash ready.</summary>
+    public float DashCooldownProgress =>
+        dashCooldown <= 0f
+            ? 1f
+            : Mathf.Clamp01(1f - (nextDashReadyTime - Time.time) / dashCooldown);
+
+    float IAbilityCooldown.CooldownProgress => DashCooldownProgress;
+    bool IAbilityCooldown.IsAbilityReady => IsDashReady;
+
+    /// <summary>Dashes available per chain (base + DashChain skill).</summary>
+    public int MaxDashCount => MaxDashes;
+
+    /// <summary>Dashes left right now: counts down during a chain, 0 while on cooldown.</summary>
+    public int DashesRemaining =>
+        chainActive ? Mathf.Max(0, MaxDashes - dashesUsed)
+                    : (IsDashReady ? MaxDashes : 0);
+
+    int IAbilityCharges.MaxCharges => MaxDashCount;
+    int IAbilityCharges.ChargesRemaining => DashesRemaining;
+
+
+
 
     void Awake()
     {
