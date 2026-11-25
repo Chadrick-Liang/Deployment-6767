@@ -1,85 +1,41 @@
 using UnityEngine;
-using UnityEngine.Events;
 
-public class SpecialAttackCharge : MonoBehaviour // number of XP gained and charge (currently 10) for one charge
+public class SpecialAttackCharge : MonoBehaviour, IAbilityCooldown
 {
-    [Header("Charge Settings")]
-    [SerializeField, Min(1)]
-    private int requiredCharge = 10;
+    [Header("Cooldown Settings")]
+    [SerializeField, Min(0f)]
+    private float cooldownDuration = 10f;
 
-    private int currentCharge;
+    private float cooldownEndTime;
 
-    [Header("Events")]
-    public UnityEvent<int, int> OnChargeChanged = new();
+    public bool IsReady => Time.time >= cooldownEndTime;
 
-    public int CurrentCharge => currentCharge;
-    public int RequiredCharge => requiredCharge;
+    public float RemainingCooldown =>
+        Mathf.Max(0f, cooldownEndTime - Time.time);
 
-    public bool IsReady => currentCharge >= requiredCharge;
+    public float CooldownDuration => cooldownDuration;
 
-    private PlayerExperience playerExperience;
-
-    private void Awake()
-    {
-        playerExperience = GetComponent<PlayerExperience>();
-
-        if (playerExperience == null)
-        {
-            Debug.LogError(
-                "[SpecialAttackCharge] PlayerExperience not found!"
+    // IAbilityCooldown implementation
+    public float CooldownProgress =>
+        cooldownDuration <= 0f
+            ? 1f
+            : Mathf.Clamp01(
+                1f - RemainingCooldown / cooldownDuration
             );
-        }
-    }
 
-    private void OnEnable()
-    {
-        if (playerExperience != null)
-        {
-            playerExperience.OnXPGained.AddListener(AddCharge);
-        }
-    }
+    public bool IsAbilityReady => IsReady;
 
-    private void OnDisable()
-    {
-        if (playerExperience != null)
-        {
-            playerExperience.OnXPGained.RemoveListener(AddCharge);
-        }
-    }
-
-    private void Start()
-    {
-        OnChargeChanged.Invoke(currentCharge, requiredCharge);
-    }
-
-    private void AddCharge(int amount)
-    {
-        if (amount <= 0)
-            return;
-
-        currentCharge += amount;
-
-        Debug.Log(
-            $"[Special Charge] +{amount} | " +
-            $"{currentCharge}/{requiredCharge}"
-        );
-
-        OnChargeChanged.Invoke(currentCharge, requiredCharge);
-    }
-
-    public bool TryConsumeCharge()
+    public bool TryStartCooldown()
     {
         if (!IsReady)
             return false;
 
-        currentCharge -= requiredCharge;
+        cooldownEndTime = Time.time + cooldownDuration;
 
         Debug.Log(
-            $"[Special Charge] Used! " +
-            $"{currentCharge}/{requiredCharge} remaining."
+            $"[Special Attack] Cooldown started! " +
+            $"{cooldownDuration} seconds."
         );
-
-        OnChargeChanged.Invoke(currentCharge, requiredCharge);
 
         return true;
     }

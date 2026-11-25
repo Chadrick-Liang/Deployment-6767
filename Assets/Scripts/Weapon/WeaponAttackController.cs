@@ -51,6 +51,10 @@ public class WeaponShoot : MonoBehaviour
     isMeleeAttacking &&
     currentWeapon is MeleeWeaponData;
 
+    // speacial attack ui
+    public WeaponData CurrentWeapon => currentWeapon;
+    public event System.Action OnWeaponChanged;
+
     // special attack variables
     private SpecialAttackCharge specialCharge;
     private bool isWrenchAway;
@@ -220,12 +224,15 @@ if (currentWeapon is MeleeWeaponData)
         return;
     }
 
-    // Check charge.
-    if (!specialCharge.IsReady)
-    {
-        Debug.Log("[Wrench Special] Not enough charge!");
-        return;
-    }
+    // Check cooldown.
+if (!specialCharge.IsReady)
+{
+    Debug.Log(
+        $"[Wrench Special] On cooldown! " +
+        $"{specialCharge.RemainingCooldown:F1}s remaining."
+    );
+    return;
+}
 
     // Make sure the prefab has its projectile script.
     if (wrenchProjectilePrefab.GetComponent<WrenchProjectile>() == null)
@@ -268,12 +275,12 @@ if (currentWeapon is MeleeWeaponData)
     WrenchProjectile projectile =
         projectileObject.GetComponent<WrenchProjectile>();
 
-    // Consume charge only after successfully creating the projectile.
-    if (!specialCharge.TryConsumeCharge())
-    {
-        Destroy(projectileObject);
-        return;
-    }
+    // Start cooldown only after successfully creating the projectile.
+if (!specialCharge.TryStartCooldown())
+{
+    Destroy(projectileObject);
+    return;
+}
 
     // Calculate special attack damage.
     int specialDamage = Mathf.RoundToInt(
@@ -357,15 +364,18 @@ if (currentWeapon is MeleeWeaponData)
         return;
     }
 
-    // Check charge.
-    if (!specialCharge.IsReady)
-    {
-        Debug.Log("[Nailgun Special] Not enough charge!");
-        return;
-    }
+    // Check cooldown.
+if (!specialCharge.IsReady)
+{
+    Debug.Log(
+        $"[Nailgun Special] On cooldown! " +
+        $"{specialCharge.RemainingCooldown:F1}s remaining."
+    );
+    return;
+}
 
     // Consume 10 charge.
-    if (!specialCharge.TryConsumeCharge())
+    if (!specialCharge.TryStartCooldown())
         return;
 
     // Activate Overdrive.
@@ -430,6 +440,9 @@ if (currentWeapon is MeleeWeaponData)
         }
 
         Debug.Log("[WeaponShoot] Weapon selected: " + currentWeapon.weaponName);
+
+        // for special attack ui
+        OnWeaponChanged?.Invoke();
     }
 
     public void SwitchWeapon()
