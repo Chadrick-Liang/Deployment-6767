@@ -6968,8 +6968,13 @@ MonoBehaviour:
   weaponSwing: {fileID: 0}
   gunAudioSource: {fileID: 1989776350}
   comboInputWindow: 2
+<<<<<<< HEAD:Assets/Scenes/DevScenes/TileMapTestScene.unity
   nailGunWeapon: {fileID: 11400000, guid: 14f7220f959654649a5112a29e57e9b8, type: 2}
   wrenchWeapon: {fileID: 11400000, guid: fcd5cc024bb934050af71a04f29468c3, type: 2}
+=======
+  nailGunWeapon: {fileID: 0}
+  wrenchWeapon: {fileID: 0}
+>>>>>>> feat/player-ui:Assets/Scenes/TileMapTestScene.unity
 --- !u!114 &1989776353
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7714,6 +7719,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2468163486454958963, guid: f007ac1ed9283cf41aea8b3df38b7782, type: 3}
+      propertyPath: ramReward
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 2468163486454958963, guid: f007ac1ed9283cf41aea8b3df38b7782, type: 3}
       propertyPath: damageLayers.m_Bits
       value: 64
