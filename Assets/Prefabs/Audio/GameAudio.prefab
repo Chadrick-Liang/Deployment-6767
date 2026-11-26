@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8012538132166503156
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 480153615997186}
+  - component: {fileID: 355981595096064255}
+  - component: {fileID: 7453102386511857863}
+  m_Layer: 0
+  m_Name: GameAudio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &480153615997186
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8012538132166503156}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &355981595096064255
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8012538132166503156}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8e91392a7a99eb41b45e3c98ec9e66b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameAudioDirector
+  combatStarted: {fileID: 11400000, guid: ae55606bf4dc2864285253d02def1cf2, type: 2}
+  roomCleared: {fileID: 11400000, guid: a726554acdf451448a151c04d9f9ab53, type: 2}
+  mixer: {fileID: 24100000, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
+  exploreSnapshot: Explore
+  combatSnapshot: Combat
+  bossSnapshot: Boss
+  gameOverSnapshot: GameOver
+  snapshotTransitionTime: 0
+  musicOutput: {fileID: 7532024907463755832, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
+  battleMusicOutput: {fileID: 3716140083873589554, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
+  ambientOutput: {fileID: -5896674637861420941, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
+  environmentOutput: {fileID: 1602135046323858574, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
+  explorationMusic: {fileID: 8300000, guid: f9468b8716e11794a8611b2130bcb4d1, type: 3}
+  mobCombatMusic: {fileID: 8300000, guid: 677e87bb52b388746a0ca3024c63b3c3, type: 3}
+  bossMusic: {fileID: 8300000, guid: cb0f21fdd5d089447a399ea5311746f2, type: 3}
+  bossVictorySting: {fileID: 0}
+  gameOverMusic: {fileID: 0}
+  fadeOutTime: 0.5
+  fadeInTime: 0.5
+  explorationAmbience: []
+  bossRoomAmbience: {fileID: 0}
+  bossDoorSealSound: {fileID: 0}
+  doorsUnlockSound: {fileID: 0}
+  roomClearedSound: {fileID: 0}
+--- !u!114 &7453102386511857863
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8012538132166503156}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36130bbc962919946a047353bb20d5d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AmbientSoundEmitter
+  clips: []
+  output: {fileID: -5896674637861420941, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
+  interval: {x: 6, y: 15}
+  pitchVariation: 0.15
+  onlyWhileExploring: 1

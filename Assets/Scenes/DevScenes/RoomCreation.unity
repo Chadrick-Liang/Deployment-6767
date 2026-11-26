@@ -158,11 +158,14 @@ MonoBehaviour:
   - {fileID: 1756124109}
   - {fileID: 1756124108}
   - {fileID: 1756124106}
+  levelUpAnimator: {fileID: 0}
   availableSkills:
   - {fileID: 11400000, guid: 8d8a33da226f140e78c5f228430ab4fa, type: 2}
   - {fileID: 11400000, guid: 224e14ce0951b4b4cb7ba605ca075c52, type: 2}
   - {fileID: 11400000, guid: b38aac96fdbaf408a9ff5912ecd7ca69, type: 2}
   - {fileID: 11400000, guid: a9978b5b6a0ec47b49f1c9c5d51802e0, type: 2}
+  slowDownDuration: 0.6
+  selectionInputDelay: 0.2
 --- !u!114 &44292504
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10375,6 +10378,9 @@ MonoBehaviour:
   hitFlashColor: {r: 1, g: 0, b: 0, a: 1}
   flashDuration: 0.1
   disableOnDeath: []
+  deathAudioClip: {fileID: 0}
+  deathAudioVolume: 1
+  floorGlowRenderer: {fileID: 0}
   destroyOnDeath: 0
   destroyDelay: 1
   OnHealthChanged:
@@ -10389,6 +10395,7 @@ MonoBehaviour:
   OnDied:
     m_PersistentCalls:
       m_Calls: []
+  hurtAudioSource: {fileID: 0}
 --- !u!114 &1104605903
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10402,10 +10409,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveSpeed: 5
+  baseDashCount: 1
   dashSpeed: 15
   dashDuration: 0.15
   chainWindow: 0.6
   dashCooldown: 1.5
+  playerSfxAudioSource: {fileID: 0}
+  dashAudioClip: {fileID: 0}
+  dashAudioVolume: 1
 --- !u!61 &1104605904
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -10543,7 +10554,7 @@ AudioSource:
   m_GameObject: {fileID: 1131947276}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 9120853813015494254, guid: 921d911d388f37046adc14515dc717f1, type: 2}
+  OutputAudioMixerGroup: {fileID: 684093375857553732, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: d22d260649f999740bbd6d2d07612c49, type: 3}
   m_PlayOnAwake: 0
@@ -10647,7 +10658,12 @@ MonoBehaviour:
   weaponPivot: {fileID: 1131947277}
   firePoint: {fileID: 1070896324}
   weaponSprite: {fileID: 1231188307}
+  weaponAim: {fileID: 0}
+  weaponSwing: {fileID: 0}
   gunAudioSource: {fileID: 1131947278}
+  comboInputWindow: 2
+  nailGunWeapon: {fileID: 0}
+  wrenchWeapon: {fileID: 0}
 --- !u!114 &1131947280
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10663,6 +10679,8 @@ MonoBehaviour:
   weaponRenderer: {fileID: 0}
   bodyRenderer: {fileID: 0}
   sortingDirectionThreshold: 0.05
+  drawBehindWhenAimingUp: 0
+  followGunHand: 1
 --- !u!1 &1150831627
 GameObject:
   m_ObjectHideFlags: 0
@@ -14628,6 +14646,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bfc0be4df341a774781101b4754dd5dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFacing
+  footstepAudio: {fileID: 0}
 --- !u!1001 &1540069766
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -20068,8 +20087,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthUI
   playerHealth: {fileID: 1104605902}
-  healthSlider: {fileID: 1814703010}
+  healthFill: {fileID: 0}
+  damageTrail: {fileID: 0}
   healthText: {fileID: 1710527136}
+  trailDelay: 0.35
+  trailSpeed: 1
+  healSpeed: 1.5
+  hitFlashColor: {r: 1, g: 1, b: 1, a: 1}
+  hitFlashTime: 0.08
 --- !u!114 &1814703010
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21997,6 +22022,8 @@ MonoBehaviour:
   enterMargin: 0.6
   transitionTime: 0.3
   pauseDuringTransition: 1
+  pushPlayer: 1
+  pushInside: 1.5
 --- !u!114 &2057997853
 MonoBehaviour:
   m_ObjectHideFlags: 0

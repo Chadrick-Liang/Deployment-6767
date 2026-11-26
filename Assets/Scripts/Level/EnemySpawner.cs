@@ -3,6 +3,17 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>One boss the spawner may choose from.</summary>
+[Serializable]
+public class BossEntry
+{
+    public MobBase prefab;
+
+    [Tooltip("Relative chance of being picked. 0 = never picked. Once a boss has been picked, " +
+             "it is treated as weight 0 for the rest of the run.")]
+    [Min(0f)] public float weight = 1f;
+}
+
 /// <summary>One enemy type the spawner is allowed to use this stage.</summary>
 [Serializable]
 public class EnemyPoolEntry
@@ -29,9 +40,10 @@ public class EnemyPoolEntry
 ///  3. Unspent budget (rooms that were full or had nothing affordable) is handed to other rooms.
 ///  4. Spawned enemies are registered with each room's <see cref="RoomEncounter"/> (created if missing),
 ///     so they stay inactive until the player enters and the doors lock/unlock as usual.
-///  5. If a Boss Prefab is assigned, it is spawned in the boss room (at a child named "BossSpawnPoint" if the
-///     room has one, otherwise the room centre) and registered with that room's RoomEncounter the same way.
-///     The boss is separate from the XP budget and the enemy pool.
+///  5. If any bosses are listed, one is picked at random (by weight) and spawned in the boss room (at a child
+///     named "BossSpawnPoint" if the room has one, otherwise the room centre), registered with that room's
+///     RoomEncounter the same way. A boss that has been picked is not picked again for the rest of the run
+///     (as long as this component lives on). The boss is separate from the XP budget and the enemy pool.
 ///
 /// Put this on the same GameObject as LevelGeneration.
 /// </summary>
@@ -60,9 +72,14 @@ public sealed class EnemySpawner : MonoBehaviour
     [SerializeField, Min(1)] int defaultMaxEnemiesPerRoom = 6;
 
     [Header("Boss")]
-    [Tooltip("Spawned in the boss room. Needs a MobBase-derived component. Not part of the XP budget or the enemy pool. " +
-             "Leave empty for no boss. Add an empty child named 'BossSpawnPoint' to the boss room prefab to choose the exact position.")]
-    [SerializeField] MobBase bossPrefab;
+    [Tooltip("Boss candidates. Each stage one is picked at random (by weight) and then excluded for the rest of the run. " +
+             "Each needs a MobBase-derived component. Not part of the XP budget or the enemy pool. Leave empty for no boss. " +
+             "Add an empty child named 'BossSpawnPoint' to the boss room prefab to choose the exact position.")]
+    [SerializeField] List<BossEntry> bosses = new List<BossEntry>();
+
+    [Tooltip("When every boss has already been used, start over (never the same boss twice in a row). " +
+             "If off, stages after that get no boss.")]
+    [SerializeField] bool repeatBossesWhenExhausted = true;
 
     [Header("Placement validation")]
     [Tooltip("Layers that block spawning: walls, decoration, props, doors, other solid things. " +
@@ -106,6 +123,18 @@ public sealed class EnemySpawner : MonoBehaviour
     // ---------------------------------------------------------------- internals
 
     const string BossSpawnPointName = "BossSpawnPoint";
+
+    // Boss history for this run. It lives as long as this component does, so if the spawner persists between
+    // stages (DontDestroyOnLoad / same scene) a boss is never picked twice; if the scene reloads it starts fresh.
+    readonly HashSet<MobBase> usedBosses = new HashSet<MobBase>();
+    MobBase lastBoss;
+
+    /// <summary>Forget which bosses have been used. Call this when a brand-new run starts.</summary>
+    public void ResetBossHistory()
+    {
+        usedBosses.Clear();
+        lastBoss = null;
+    }
 
     struct Footprint { public Vector2 center; public Vector2 size; public float radius; }
     struct Spawn { public int entry; public Vector2 pos; }
@@ -488,19 +517,31 @@ public sealed class EnemySpawner : MonoBehaviour
 
     void SpawnBoss()
     {
-        if (bossPrefab == null) return;
+        if (bosses.Count == 0) return;
 
         RoomNode bossNode = generator.Layout.boss;
         GeneratedRoom room = bossNode != null ? generator.GetRoom(bossNode.gridPos) : null;
         if (room == null)
         {
-            Debug.LogWarning("[Enemies] A boss prefab is assigned, but the layout has no boss room.", this);
+            // Checked before picking, so a stage without a boss room doesn't use up a boss.
+            Debug.LogWarning("[Enemies] Bosses are assigned, but the layout has no boss room.", this);
             return;
         }
 
+        BossEntry chosen = PickBoss();
+        if (chosen == null)
+        {
+            Debug.LogWarning("[Enemies] No boss available (all used, or none have a prefab and a weight above 0).", this);
+            return;
+        }
+
+        MobBase bossPrefab = chosen.prefab;
+        usedBosses.Add(bossPrefab); // its effective weight is now 0 for the rest of the run
+        lastBoss = bossPrefab;
+
         // A hand-placed spawn point wins. Otherwise use the room centre, or the nearest free spot if that's blocked.
         Transform point = room.transform.Find(BossSpawnPointName);
-        Vector3 pos = point != null ? point.position : (Vector3)FindBossPosition(room);
+        Vector3 pos = point != null ? point.position : (Vector3)FindBossPosition(room, bossPrefab);
         pos.z = bossPrefab.transform.position.z;
 
         MobBase boss = Instantiate(bossPrefab, pos, bossPrefab.transform.rotation, room.transform);
@@ -516,7 +557,53 @@ public sealed class EnemySpawner : MonoBehaviour
     }
 
     // Room centre if it's clear, otherwise a random clear spot inside the room, otherwise the centre anyway (with a warning).
-    Vector2 FindBossPosition(GeneratedRoom room)
+    // Weighted random among bosses not used yet this run. If they've all been used, optionally start a new cycle.
+    BossEntry PickBoss()
+    {
+        BossEntry choice = PickUnusedBoss();
+
+        if (choice == null && repeatBossesWhenExhausted && UsableBossCount() > 0)
+        {
+            usedBosses.Clear();
+            // Don't fight the same boss twice in a row when there's another to choose from.
+            if (lastBoss != null && UsableBossCount() > 1) usedBosses.Add(lastBoss);
+            choice = PickUnusedBoss();
+        }
+        return choice;
+    }
+
+    BossEntry PickUnusedBoss()
+    {
+        float total = 0f;
+        foreach (BossEntry b in bosses)
+            if (IsBossAvailable(b)) total += b.weight;
+        if (total <= 0f) return null;
+
+        float roll = (float)rng.NextDouble() * total;
+        BossEntry last = null;
+        foreach (BossEntry b in bosses)
+        {
+            if (!IsBossAvailable(b)) continue;
+            last = b;
+            roll -= b.weight;
+            if (roll <= 0f) return b;
+        }
+        return last;
+    }
+
+    bool IsBossUsable(BossEntry b) => b != null && b.prefab != null && b.weight > 0f;
+
+    bool IsBossAvailable(BossEntry b) => IsBossUsable(b) && !usedBosses.Contains(b.prefab);
+
+    int UsableBossCount()
+    {
+        int n = 0;
+        foreach (BossEntry b in bosses)
+            if (IsBossUsable(b)) n++;
+        return n;
+    }
+
+    Vector2 FindBossPosition(GeneratedRoom room, MobBase bossPrefab)
     {
         Footprint fp = BuildFootprint(bossPrefab);
         Vector2 centre = (Vector2)room.transform.position + generator.roomSize * 0.5f;

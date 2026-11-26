@@ -36,6 +36,19 @@ public class HomingProjectile : MonoBehaviour
     public UnityEvent onHit = new UnityEvent();
     public UnityEvent onExpire = new UnityEvent();
 
+    private AudioSource flightLoop;
+    private AudioClip hitSound;
+    private UnityEngine.Audio.AudioMixerGroup audioOutput;
+
+    /// <summary>Optional sounds, handed over by HomingAttack right after Launch.</summary>
+    public void SetAudio(AudioClip loop, AudioClip hit, UnityEngine.Audio.AudioMixerGroup output)
+    {
+        hitSound = hit;
+        audioOutput = output;
+        SfxPlayer.StopLoop(ref flightLoop);
+        flightLoop = SfxPlayer.StartLoop(loop, transform, output);
+    }
+
     private Rigidbody2D rb;
     private Transform target;
     private GameObject owner;
@@ -162,6 +175,7 @@ public class HomingProjectile : MonoBehaviour
     {
         finished = true;
         onHit.Invoke();
+        SfxPlayer.Play(hitSound, transform.position, audioOutput, 0.08f);
         SpawnEffect(hitEffectPrefab);
         Destroy(gameObject);
     }

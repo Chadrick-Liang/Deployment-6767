@@ -29,6 +29,28 @@ public abstract class MobBase : MonoBehaviour, IDamageable
              "Doesn't need a state in the Animator Controller. Leave empty to remove the mob instantly.")]
     [SerializeField] protected AnimationClip deathClip;
 
+    [Header("Hit Audio")]
+    [Tooltip("Plays each time this enemy takes damage and survives.")]
+    [SerializeField] protected AudioClip hurtSound;
+    [Tooltip("Optional. Plays when this enemy dies. Leave empty to use Hurt Sound.")]
+    [SerializeField] protected AudioClip deathSound;
+    [Tooltip("Random pitch +/- this amount so repeated hits don't sound identical. 0 = off.")]
+    [SerializeField, Range(0f, 0.5f)] protected float pitchVariation = 0.1f;
+    [Tooltip("Hurt sounds closer together than this (seconds) are skipped, e.g. multi-shot volleys.")]
+    [SerializeField, Min(0f)] protected float minTimeBetweenHurtSounds = 0.06f;
+    [Tooltip("Optional. Extra layer on death (e.g. gore splat), played on top of Death Sound.")]
+    [SerializeField] protected AudioClip deathLayerSound;
+    [Tooltip("Mixer group every sound from this enemy goes through (Enemies).")]
+    [SerializeField] protected UnityEngine.Audio.AudioMixerGroup audioOutput;
+
+    [Header("Behaviour Audio")]
+    [Tooltip("Plays once when the enemy wakes up and starts hunting the player.")]
+    [SerializeField] protected AudioClip alertSound;
+    [Tooltip("Optional loop while the enemy walks (footsteps, skitter, servo hum...).")]
+    [SerializeField] protected AudioClip moveLoopSound;
+    [Tooltip("Mixer group for the movement loop (Enemy Movement). Empty = Audio Output.")]
+    [SerializeField] protected UnityEngine.Audio.AudioMixerGroup moveLoopOutput;
+
     [Header("Health Events")]
     [Tooltip("Invoked with (current health, max health) after every hit.")]
     public UnityEvent<int, int> OnHealthChanged = new UnityEvent<int, int>();
@@ -60,6 +82,12 @@ public abstract class MobBase : MonoBehaviour, IDamageable
     private Color[] restColors;       // colours to return to after a flash (original or tinted)
     private Coroutine flashRoutine;
     private PlayableGraph deathGraph;
+    private float nextHurtSoundTime;
+    private bool alerted;
+    private AudioSource moveLoop;
+
+    /// <summary>Mixer group this enemy's sounds use (attacks can borrow it).</summary>
+    public UnityEngine.Audio.AudioMixerGroup AudioOutput => audioOutput;
 
     /// Editor only: runs when the script is first added (or Reset from the component menu).
     /// Sets up the Rigidbody2D and fits the BoxCollider2D to the sprite, matching the other mobs.
@@ -184,8 +212,17 @@ public abstract class MobBase : MonoBehaviour, IDamageable
     {
         if (isDead || player == null) return;
         if (ToggleAI){
+            PlayAlertOnce();
             HandleAI();
         }
+    }
+
+    /// <summary>Plays the alert sound the first time the AI runs.</summary>
+    protected void PlayAlertOnce()
+    {
+        if (alerted) return;
+        alerted = true;
+        PlaySfx(alertSound);
     }
 
     protected abstract void HandleAI();
@@ -205,11 +242,73 @@ public abstract class MobBase : MonoBehaviour, IDamageable
 
         if (currentHealth <= 0)
         {
+            PlayHitAudio(deathSound != null ? deathSound : hurtSound);
+            PlayHitAudio(deathLayerSound);
             Die();
             return;
         }
 
+        if (Time.time >= nextHurtSoundTime)
+        {
+            PlayHitAudio(hurtSound);
+            nextHurtSoundTime = Time.time + minTimeBetweenHurtSounds;
+        }
+
         Flash();
+    }
+
+    /// <summary>Plays a clip from a short-lived object, so it isn't cut off if this enemy is destroyed.</summary>
+    protected void PlayHitAudio(AudioClip clip)
+    {
+        if (clip == null) return;
+
+        var go = new GameObject("SFX " + clip.name);
+        go.transform.position = transform.position;
+        var src = go.AddComponent<AudioSource>();
+        src.clip = clip;
+        src.volume = 1f;   // loudness is set by the mixer group
+        src.spatialBlend = 0f; // 2D: same loudness anywhere on screen
+        src.pitch = 1f + Random.Range(-pitchVariation, pitchVariation);
+        src.outputAudioMixerGroup = audioOutput;
+        src.Play();
+        Destroy(go, clip.length / Mathf.Max(0.05f, src.pitch) + 0.1f);
+    }
+
+    // ------------------------------------------------------------ general sfx helpers
+
+    /// <summary>Plays a one-shot from this enemy through its mixer group (with slight pitch variation).</summary>
+    public void PlaySfx(AudioClip clip)
+    {
+        SfxPlayer.Play(clip, transform.position, audioOutput, pitchVariation);
+    }
+
+    /// <summary>Starts a loop that follows this enemy. Keep the result and stop it with StopLoopSfx.</summary>
+    public AudioSource StartLoopSfx(AudioClip clip)
+    {
+        return SfxPlayer.StartLoop(clip, transform, audioOutput);
+    }
+
+    public void StopLoopSfx(ref AudioSource loop) => SfxPlayer.StopLoop(ref loop);
+
+    /// <summary>
+    /// Turns the movement loop on/off. Call wherever the enemy sets its IsMoving animation.
+    /// Stopping PAUSES the loop and starting again resumes where it was, so long loops don't keep
+    /// replaying their (often quiet) beginning every time the enemy takes a step. Removed on death.
+    /// </summary>
+    protected void SetMoveLoop(bool moving)
+    {
+        if (moving && !isDead)
+        {
+            if (moveLoop == null)
+                moveLoop = SfxPlayer.StartLoop(moveLoopSound, transform, moveLoopOutput != null ? moveLoopOutput : audioOutput);
+            else if (!moveLoop.isPlaying)
+                moveLoop.UnPause();
+        }
+        else if (moveLoop != null)
+        {
+            if (isDead) SfxPlayer.StopLoop(ref moveLoop);
+            else moveLoop.Pause();
+        }
     }
 
     // ------------------------------------------------------------ flash / tint
@@ -270,6 +369,7 @@ public abstract class MobBase : MonoBehaviour, IDamageable
         if (isDead) return;
 
         isDead = true;
+        SetMoveLoop(false);
 
         if (flashRoutine != null)
         {

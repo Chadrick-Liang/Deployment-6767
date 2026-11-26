@@ -18,6 +18,14 @@ public class ShellTurretMob : MobBase
     [SerializeField, Min(1)] private int shotsPerBurst = 3;
     [SerializeField] private float timeBetweenShots = 0.6f;
 
+    [Header("Turret Audio")]
+    [Tooltip("Plays when the shell opens.")]
+    [SerializeField] private AudioClip popOutSound;
+    [Tooltip("Plays when it hides back in its shell.")]
+    [SerializeField] private AudioClip retractSound;
+    [Tooltip("Plays on each shot.")]
+    [SerializeField] private AudioClip fireSound;
+
     private Animator anim;
     private SpriteRenderer sr;
 
@@ -98,6 +106,7 @@ public class ShellTurretMob : MobBase
         stateTimer = cooldown;
         Invulnerable = true;
         if (anim != null) anim.SetBool("IsOut", false);
+        SetMoveLoop(false);
     }
 
     private void StartPopOut()
@@ -107,12 +116,15 @@ public class ShellTurretMob : MobBase
         Invulnerable = false;   // exposed from the moment the shell opens
         FacePlayer();
         if (anim != null) anim.SetBool("IsOut", true);
+        PlaySfx(popOutSound);
+        SetMoveLoop(true);   // turret: the move loop is its servo / machinery hum while out of the shell
     }
 
     private void StartRetract()
     {
         state = State.Retracting;
         stateTimer = shellAnimTime;   // still hittable until fully back in
+        PlaySfx(retractSound);
         if (anim != null)
         {
             anim.ResetTrigger("Attack");   // never carry a leftover shot into the next pop-out
@@ -144,6 +156,7 @@ public class ShellTurretMob : MobBase
         float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
         Bullet bullet = Instantiate(bulletPrefab, spawnPos, Quaternion.Euler(0f, 0f, angle));
         bullet.Launch(dir, bulletSpeed, damage, gameObject);
+        PlaySfx(fireSound);
     }
 
 

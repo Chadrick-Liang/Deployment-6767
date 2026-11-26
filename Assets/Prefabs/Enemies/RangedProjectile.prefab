@@ -170,3 +170,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
   lifetime: 5
+  wallLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  hitTargetSound: {fileID: 0}
+  hitWallSound: {fileID: 0}
+  hitVolume: 0.8
+  pitchVariation: 0.08
+  audioOutput: {fileID: 4512303047992968733, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}

@@ -6,11 +6,9 @@ public abstract class WeaponData : ScriptableObject
     [Header("Weapon Information")]
     public string weaponName;
     public Sprite weaponSprite;
+    public Sprite specialAttackIcon;
     [Header("Audio")]
     public AudioClip attackSound;
-
-    [Range(0f, 1f)]
-    public float attackVolume = 1f;
 
     [Header("Combat")]
     [Min(0f)] public int damage = 1;

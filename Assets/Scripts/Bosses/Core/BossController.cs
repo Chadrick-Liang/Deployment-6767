@@ -67,6 +67,10 @@ public class BossController : MobBase
     [Tooltip("The boss stops walking toward the player once it is this close.")]
     [SerializeField] private float idleMinDistance = 3f;
 
+    [Header("Boss Audio")]
+    [Tooltip("Roar / stinger when the fight starts. Walking loop = Move Loop Sound above; phase change and death sounds are on their feedback slots below.")]
+    [SerializeField] private AudioClip introSound;
+
     [Header("Phases")]
     [Tooltip("The boss starts in phase 1; each entry adds one more phase (entry 1 = phase 2, entry 2 = phase 3...).")]
     [SerializeField] private List<BossPhaseChange> phaseChanges = new List<BossPhaseChange> { new BossPhaseChange() };
@@ -77,6 +81,7 @@ public class BossController : MobBase
     [SerializeField] private float deathDestroyDelay = 2f;
     [Tooltip("Animation / effect / tint / events when the boss dies.")]
     [SerializeField] private AttackFeedback deathFeedback = new AttackFeedback { animatorTrigger = "Die" };
+    public static event System.Action<BossController> BossDied;
 
     // ---------------------------------------------------------------- public API used by attacks
 
@@ -182,6 +187,7 @@ public class BossController : MobBase
     // ---------------------------------------------------------------- main loop
     private IEnumerator BossLoop()
     {
+        PlaySfx(introSound);
         yield return new WaitForSeconds(startDelay);
 
         BossAttack last = null;
@@ -273,9 +279,9 @@ public class BossController : MobBase
         Vector2 toPlayer = PlayerPosition - Center;
         FaceX(toPlayer.x);
 
-        SetVelocity(toPlayer.magnitude > minDistance
-            ? toPlayer.normalized * moveSpeed
-            : Vector2.zero);
+        bool walking = toPlayer.magnitude > minDistance;
+        SetVelocity(walking ? toPlayer.normalized * moveSpeed : Vector2.zero);
+        SetMoveLoop(walking);
     }
 
     // ---------------------------------------------------------------- phases
@@ -318,6 +324,8 @@ public class BossController : MobBase
     // Called by MobBase.Die() after XP is awarded and OnDied fires.
     protected override void OnDeath()
     {
+        BossDied?.Invoke(this);
+        
         StopAllCoroutines();   // stops the boss loop and any running attack coroutine
         Stop();
 
@@ -352,6 +360,7 @@ public class BossController : MobBase
     public void Stop()
     {
         SetVelocity(Vector2.zero);
+        SetMoveLoop(false);
     }
 
     /// <summary>Instantly moves the boss.</summary>

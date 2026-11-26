@@ -164,16 +164,28 @@ MonoBehaviour:
   flashColor: {r: 1, g: 0, b: 0, a: 1}
   flashDuration: 0.3
   flashCount: 3
+  hurtSound: {fileID: 8300000, guid: 0bdfb86d596313c41b16c62243f33338, type: 3}
+  deathSound: {fileID: 8300000, guid: d4a8c47f447860d41beb8159dcfaf9da, type: 3}
+  pitchVariation: 0
+  minTimeBetweenHurtSounds: 0
+  deathLayerSound: {fileID: 0}
+  audioOutput: {fileID: 4512303047992968733, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
+  alertSound: {fileID: 8300000, guid: 77b10d1f8b6ab9447b66882e2500c50c, type: 3}
+  moveLoopSound: {fileID: 8300000, guid: c49e9d30cd04a12439fb529dfdd2c9ac, type: 3}
+  moveLoopOutput: {fileID: 5471187307535606727, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
   OnHealthChanged:
     m_PersistentCalls:
       m_Calls: []
   OnDied:
     m_PersistentCalls:
       m_Calls: []
+  ToggleAI: 0
   triggerRange: 0.8
   explosionSize: 1
   explodeWhenKilled: 0
   explosionPrefab: {fileID: 1517883655360203118, guid: bf73b855c3c83d9498840e0be9db03bc, type: 3}
+  fuseLoopSound: {fileID: 8300000, guid: d4a8c47f447860d41beb8159dcfaf9da, type: 3}
+  fuseEndPitch: 2
 --- !u!61 &8329852982579150504
 BoxCollider2D:
   m_ObjectHideFlags: 0

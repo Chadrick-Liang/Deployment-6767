@@ -293,6 +293,8 @@ MonoBehaviour:
   animator: {fileID: 8151414631218751961}
   openRadius: 2
   audioSource: {fileID: 2044548630020346818}
+  openSound: {fileID: 8300000, guid: cec939ca9b86f8047a7c42f2763c4d02, type: 3}
+  lockSound: {fileID: 8300000, guid: f06b286dcbda23241ab21c5cdec4f0d3, type: 3}
   blocker: {fileID: 4646686846679639477}
 --- !u!61 &4646686846679639477
 BoxCollider2D:
@@ -395,11 +397,11 @@ AudioSource:
   m_GameObject: {fileID: 8169419729973006918}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 1602135046323858574, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: bc26544e459ff5e4995f2df8f1a83aa0, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 0.1
+  m_Volume: 1
   m_Pitch: 1.5
   Loop: 0
   Mute: 0

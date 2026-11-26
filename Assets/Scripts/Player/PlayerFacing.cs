@@ -8,6 +8,9 @@ public class PlayerFacing : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     private Camera mainCamera;
     public AudioSource footstepAudio;
+    [Tooltip("Footstep clips, one picked at random each step. Empty = plays the Audio Source's own clip.")]
+    public AudioClip[] footstepClips;
+    [Range(0f, 0.5f)] public float footstepPitchVariation = 0.1f;
 
     public bool IsFacingLeft =>
     spriteRenderer != null && spriteRenderer.flipX;
@@ -20,6 +23,9 @@ public class PlayerFacing : MonoBehaviour
 
     void Update()
     {
+        if (PauseController.BlockGameplayInput)
+            return;
+
         if (Mouse.current == null || mainCamera == null)
             return;
 
@@ -51,6 +57,16 @@ public class PlayerFacing : MonoBehaviour
 
     void PlayFootstepAudio()
     {
-        footstepAudio.Play();
+        if (footstepAudio == null) return;
+
+        AudioClip clip = SfxPlayer.Pick(footstepClips);
+        if (clip == null)
+        {
+            if (footstepAudio.clip != null) footstepAudio.Play();
+            return;
+        }
+
+        footstepAudio.pitch = 1f + Random.Range(-footstepPitchVariation, footstepPitchVariation);
+        footstepAudio.PlayOneShot(clip);
     }
 }

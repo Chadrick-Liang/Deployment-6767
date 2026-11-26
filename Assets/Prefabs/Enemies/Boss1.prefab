@@ -398,6 +398,15 @@ MonoBehaviour:
   flashColor: {r: 1, g: 1, b: 1, a: 1}
   flashDuration: 0.16
   flashCount: 1
+  hurtSound: {fileID: 8300000, guid: 0bdfb86d596313c41b16c62243f33338, type: 3}
+  deathSound: {fileID: 8300000, guid: 313c449524257a24c8dd07a100ebc0b8, type: 3}
+  pitchVariation: 0.1
+  minTimeBetweenHurtSounds: 0.06
+  deathLayerSound: {fileID: 0}
+  audioOutput: {fileID: 4512303047992968733, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
+  alertSound: {fileID: 8300000, guid: 77b10d1f8b6ab9447b66882e2500c50c, type: 3}
+  moveLoopSound: {fileID: 8300000, guid: 0961e8b3d5927e54abbe37a1c5688ba2, type: 3}
+  moveLoopOutput: {fileID: 5471187307535606727, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
   OnHealthChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -416,6 +425,7 @@ MonoBehaviour:
   startDelay: 1.5
   idleTime: 1
   idleMinDistance: 3
+  introSound: {fileID: 0}
   phaseChanges:
   - healthPercent: 0.5
     transitionTime: 1.5
@@ -444,6 +454,8 @@ MonoBehaviour:
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
+    sound: {fileID: 0}
+    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -464,6 +476,7 @@ MonoBehaviour:
   onHitTarget:
     m_PersistentCalls:
       m_Calls: []
+  hitTargetSound: {fileID: 0}
   radius: 2.5
   damage: 2
   windupTime: 1.3
@@ -477,6 +490,8 @@ MonoBehaviour:
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
+    sound: {fileID: 0}
+    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -486,6 +501,8 @@ MonoBehaviour:
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0.8
+    sound: {fileID: 0}
+    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -506,6 +523,7 @@ MonoBehaviour:
   onHitTarget:
     m_PersistentCalls:
       m_Calls: []
+  hitTargetSound: {fileID: 0}
   windupTime: 0.35
   dashSpeed: 14
   dashMaxTime: 1
@@ -524,6 +542,8 @@ MonoBehaviour:
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
+    sound: {fileID: 0}
+    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -533,6 +553,8 @@ MonoBehaviour:
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
+    sound: {fileID: 0}
+    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -542,6 +564,8 @@ MonoBehaviour:
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
+    sound: {fileID: 0}
+    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -551,6 +575,8 @@ MonoBehaviour:
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
+    sound: {fileID: 0}
+    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -571,6 +597,7 @@ MonoBehaviour:
   onHitTarget:
     m_PersistentCalls:
       m_Calls: []
+  hitTargetSound: {fileID: 0}
   chargeTime: 1.2
   chargeRadius: 1.5
   chargeColor: {r: 1, g: 0.55, b: 0.1, a: 0.6}
@@ -591,6 +618,8 @@ MonoBehaviour:
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
+    sound: {fileID: 0}
+    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -600,9 +629,14 @@ MonoBehaviour:
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
+    sound: {fileID: 0}
+    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
+  projectileLaunchSound: {fileID: 0}
+  projectileLoopSound: {fileID: 0}
+  projectileHitSound: {fileID: 0}
 --- !u!114 &2068984558242487518
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -620,6 +654,7 @@ MonoBehaviour:
   onHitTarget:
     m_PersistentCalls:
       m_Calls: []
+  hitTargetSound: {fileID: 0}
   windupTime: 0.4
   leapHeight: 14
   riseTime: 0.5
@@ -638,6 +673,8 @@ MonoBehaviour:
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
+    sound: {fileID: 0}
+    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -647,6 +684,8 @@ MonoBehaviour:
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
+    sound: {fileID: 0}
+    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -656,6 +695,8 @@ MonoBehaviour:
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0.8
+    sound: {fileID: 0}
+    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []

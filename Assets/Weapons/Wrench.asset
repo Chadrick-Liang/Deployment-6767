@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Wrench
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeaponData
   weaponName: Wrench
-  weaponSprite: {fileID: 0}
-  attackSound: {fileID: 8300000, guid: 7ff37679340b5004685ff47f2c07f8b0, type: 3}
-  attackVolume: 1
+  weaponSprite: {fileID: 21300000, guid: 6835aec7b4786334a9df6766f8a5ca83, type: 3}
+  specialAttackIcon: {fileID: 21300000, guid: 6835aec7b4786334a9df6766f8a5ca83, type: 3}
+  attackSound: {fileID: 8300000, guid: d0abf6788c47b2c4a8f0d6fd254c4eac, type: 3}
   damage: 2
   attackRate: 2
   normalAttackRange: 1
@@ -24,3 +24,13 @@ MonoBehaviour:
   enemyLayers:
     serializedVersion: 2
     m_Bits: 512
+  slashAnimatorController: {fileID: 9100000, guid: a424502fdeabaaa41bd8b008b7422d63, type: 2}
+  slashStartTime: 0.2
+  slashEndTime: 0.92
+  slashOffset: {x: 0, y: 0}
+  slashAngleOffset: 15
+  slashScale: 1.1
+  hitSound: {fileID: 8300000, guid: a8bd6083f44c2434abe0ebe5400fb4af, type: 3}
+  fullSpinHitSound: {fileID: 0}
+  fullSpinStartSound: {fileID: 0}
+  fullSpinLoopSound: {fileID: 0}

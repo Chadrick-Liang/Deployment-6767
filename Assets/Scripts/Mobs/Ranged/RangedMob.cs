@@ -14,6 +14,12 @@ public class RangedMob : MobBase
     [SerializeField] private float fireDelay = 0.2f;
     [SerializeField] private float shotDuration = 0.5f;
 
+    [Header("Ranged Audio")]
+    [Tooltip("Plays when it starts aiming / charging a shot.")]
+    [SerializeField] private AudioClip windupSound;
+    [Tooltip("Plays when the bullet is fired.")]
+    [SerializeField] private AudioClip fireSound;
+
     private Animator anim;
     private SpriteRenderer sr;
 
@@ -55,6 +61,7 @@ public class RangedMob : MobBase
         ApplyFacing();
 
         if (anim != null) anim.SetBool("IsMoving", !inRange);
+        SetMoveLoop(!inRange);
 
         if (!inRange)
         {
@@ -72,6 +79,8 @@ public class RangedMob : MobBase
         shotTimer = 0f;
         bulletFired = false;
         nextFireTime = Time.time + fireCooldown;
+        SetMoveLoop(false);
+        PlaySfx(windupSound);
 
         if (anim != null)
         {
@@ -112,6 +121,7 @@ public class RangedMob : MobBase
         float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
         Bullet bullet = Instantiate(bulletPrefab, spawnPos, Quaternion.Euler(0f, 0f, angle));
         bullet.Launch(dir, bulletSpeed, damage, gameObject);
+        PlaySfx(fireSound);
     }
 
     private void ApplyFacing()

@@ -9,6 +9,12 @@ public class MeleeMob : MobBase
     [Tooltip("Safety net: the mob unlocks after this long even if the OnAttackEnd animation event is missing.")]
     [SerializeField] private float maxAttackTime = 1.5f;
 
+    [Header("Melee Audio")]
+    [Tooltip("Plays when the attack starts (wind-up).")]
+    [SerializeField] private AudioClip attackSound;
+    [Tooltip("Optional. Played by a 'PlaySwingSound' animation event on the swing frame.")]
+    [SerializeField] private AudioClip swingSound;
+
     [Header("Swing Hitbox")]
     [Tooltip("Empty child object the swing rotates around. Moved to the body's center automatically.")]
     [SerializeField] private Transform hitboxPivot;
@@ -50,6 +56,7 @@ public class MeleeMob : MobBase
         ApplyFacing();
 
         if (anim != null) anim.SetBool("IsMoving", moving);
+        SetMoveLoop(moving);
 
         if (moving)
         {
@@ -63,6 +70,8 @@ public class MeleeMob : MobBase
 
             anim.SetBool("IsMoving", false);
             anim.SetTrigger("Attack");
+            SetMoveLoop(false);
+            PlaySfx(attackSound);
         }
     }
 
@@ -77,5 +86,11 @@ public class MeleeMob : MobBase
     public void OnAttackEnd()
     {
         attacking = false;
+    }
+
+    /// <summary>Animation event: put it on the swing frame of the attack clip.</summary>
+    public void PlaySwingSound()
+    {
+        PlaySfx(swingSound);
     }    
 }

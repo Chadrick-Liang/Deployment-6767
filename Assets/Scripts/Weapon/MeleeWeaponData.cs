@@ -14,6 +14,35 @@ public class MeleeWeaponData : WeaponData
     [Min(0.01f)] public float hitRadius = 0.5f;
 
     [SerializeField] private LayerMask enemyLayers;
+    public LayerMask EnemyLayers => enemyLayers;
+
+    [Header("Slash Effect")]
+    [SerializeField] private RuntimeAnimatorController slashAnimatorController;
+    [SerializeField, Range(0f, 1f)] private float slashStartTime = 0.2f;
+    [SerializeField, Range(0f, 1f)] private float slashEndTime = 0.92f;
+    [SerializeField] private Vector2 slashOffset = Vector2.zero;
+    [SerializeField] private float slashAngleOffset = 15f;
+    [SerializeField, Min(0.01f)] private float slashScale = 1.1f;
+
+    public RuntimeAnimatorController SlashAnimatorController =>
+        slashAnimatorController;
+    public float SlashStartTime => slashStartTime;
+    public float SlashEndTime => slashEndTime;
+    public Vector2 SlashOffset => slashOffset;
+    public float SlashAngleOffset => slashAngleOffset;
+    public float SlashScale => slashScale;
+
+    [Header("Hit Audio (plays on top of Attack Sound, only when the swing connects)")]
+    [Tooltip("Played at the impact frame if at least one enemy was hit.")]
+    public AudioClip hitSound;
+    [Tooltip("Optional. Used by the Full Spin finisher instead of Hit Sound. Leave empty to use Hit Sound.")]
+    public AudioClip fullSpinHitSound;
+
+    [Header("Full Spin Audio")]
+    [Tooltip("Plays instead of Attack Sound when the Full Spin finisher starts (wind-up).")]
+    public AudioClip fullSpinStartSound;
+    [Tooltip("Loop while the Full Spin is spinning.")]
+    public AudioClip fullSpinLoopSound;
 
     public override void Attack(
     GameObject owner,
@@ -30,7 +59,8 @@ public class MeleeWeaponData : WeaponData
     );
 }
 
-    public void AttackWithRange(
+    /// <returns>Number of enemies damaged.</returns>
+    public int AttackWithRange(
         GameObject owner,
         Transform attackOrigin,
         Vector2 direction,
@@ -41,7 +71,7 @@ public class MeleeWeaponData : WeaponData
         if (owner == null ||
             attackOrigin == null ||
             direction.sqrMagnitude < 0.001f)
-            return;
+            return 0;
 
         Vector2 hitCenter =
             (Vector2)attackOrigin.position +
@@ -49,8 +79,8 @@ public class MeleeWeaponData : WeaponData
 
         Collider2D[] hits = Physics2D.OverlapCircleAll(
             hitCenter,
-            hitRadius,
-            enemyLayers
+            hitRadius
+            // ,EnemyLayers
         );
 
         HashSet<IDamageable> damaged = new HashSet<IDamageable>();
@@ -73,10 +103,13 @@ public class MeleeWeaponData : WeaponData
                 }
             }
         }
+
+        return damaged.Count;
     }
 
     // for full spin attack
-    public void AttackInCircle(
+    /// <returns>Number of enemies damaged.</returns>
+    public int AttackInCircle(
     GameObject owner,
     Transform attackOrigin,
     float radius,
@@ -84,7 +117,7 @@ public class MeleeWeaponData : WeaponData
 )
 {
     if (owner == null || attackOrigin == null)
-        return;
+        return 0;
 
     Collider2D[] hits = Physics2D.OverlapCircleAll(
         attackOrigin.position,
@@ -112,5 +145,7 @@ public class MeleeWeaponData : WeaponData
             }
         }
     }
+
+    return damaged.Count;
 }
 }

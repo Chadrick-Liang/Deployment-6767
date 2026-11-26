@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody2D))]
-public class PlayerMovement : MonoBehaviour
+public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
 {
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 5f;
@@ -18,21 +18,12 @@ public class PlayerMovement : MonoBehaviour
     [Header("Hitboxes")]
     [Tooltip("Trigger over the whole body: what enemy attacks and projectiles hit.")]
     [SerializeField] private Collider2D hurtbox;
-    [Tooltip("Solid collider at the feet: what bumps into walls, doors and enemies. Also used to tell when the player is halfway through a door.")]
+    [Tooltip("Solid collider at the feet: what bumps into walls, doors and enemies.")]
     [SerializeField] private Collider2D feet;
-
-    [Header("Doorway Push")]
-    [Tooltip("In a generated dungeon, push the player into the next room once they're halfway through a door.")]
-    [SerializeField] private bool pushThroughDoors = true;
-    [Tooltip("How far inside the new room's edge the push ends (measured at the feet).")]
-    [SerializeField, Min(0f)] private float doorPushInside = 1.5f;
-    [Tooltip("Seconds the push takes.")]
-    [SerializeField, Min(0.01f)] private float doorPushDuration = 0.3f;
 
     [Header("Audio")]
     [SerializeField] private AudioSource playerSfxAudioSource;
     [SerializeField] private AudioClip dashAudioClip;
-    [SerializeField, Range(0f, 1f)] private float dashAudioVolume = 1f;
 
     private Rigidbody2D rb;
     private PlayerSkillManager skillManager;
@@ -55,19 +46,14 @@ public class PlayerMovement : MonoBehaviour
     private float knockbackDuration;
     private float knockbackEndTime;
 
-    private LevelGeneration generator;
-    private float nextGeneratorSearch;
-    private Vector2Int lastRoomCell;
-    private bool hasRoomCell;
+    RoomEntryPush push;
 
-    private bool isDoorPushing;
-    private Vector2 doorPushTarget;
-    private float doorPushSpeed;
-    private float doorPushEndTime;
-
-    // Base dash + additional dashes from skills
+    // Total dashes per chain: the DashChain skill value (dashesPerLevel) when learned,
+    // otherwise the base count.
     private int MaxDashes =>
-        baseDashCount + (skillManager != null ? skillManager.DashCount : 0);
+        skillManager != null && skillManager.DashCount > 0
+            ? skillManager.DashCount
+            : baseDashCount;
 
     /// <summary>The normalized movement input read during the current frame.</summary>
     public Vector2 MovementInput => movementInput;
@@ -77,8 +63,28 @@ public class PlayerMovement : MonoBehaviour
     /// <summary>Solid collider at the feet that collides with the world.</summary>
     public Collider2D Feet => feet;
 
-    // Offset from the rigidbody to the middle of the feet (zero if no feet collider is assigned).
-    private Vector2 FeetOffset => feet != null ? (Vector2)feet.bounds.center - rb.position : Vector2.zero;
+    /// <summary>True when a new dash can be started (not on cooldown).</summary>
+    public bool IsDashReady => Time.time >= nextDashReadyTime;
+
+    /// <summary>0 = cooldown just started, 1 = dash ready.</summary>
+    public float DashCooldownProgress =>
+        dashCooldown <= 0f
+            ? 1f
+            : Mathf.Clamp01(1f - (nextDashReadyTime - Time.time) / dashCooldown);
+
+    float IAbilityCooldown.CooldownProgress => DashCooldownProgress;
+    bool IAbilityCooldown.IsAbilityReady => IsDashReady;
+
+    /// <summary>Dashes available per chain (base + DashChain skill).</summary>
+    public int MaxDashCount => MaxDashes;
+
+    /// <summary>Dashes left right now: counts down during a chain, 0 while on cooldown.</summary>
+    public int DashesRemaining =>
+        chainActive ? Mathf.Max(0, MaxDashes - dashesUsed)
+                    : (IsDashReady ? MaxDashes : 0);
+
+    int IAbilityCharges.MaxCharges => MaxDashCount;
+    int IAbilityCharges.ChargesRemaining => DashesRemaining;
 
     void Awake()
     {
@@ -88,13 +94,18 @@ public class PlayerMovement : MonoBehaviour
 
         weaponShoot = GetComponentInChildren<WeaponShoot>();
 
+        push = GetComponent<RoomEntryPush>();
+
         rb.freezeRotation = true;
         rb.gravityScale = 0f;
     }
 
     void Update()
     {
-        ReadMovement();
+        if (PauseController.BlockGameplayInput)
+            movementInput = Vector2.zero;
+        else
+            ReadMovement();
 
         // Finish a dash when its duration expires
         if (isDashing && Time.time >= dashEndTime)
@@ -110,7 +121,8 @@ public class PlayerMovement : MonoBehaviour
             EndChain();
         }
 
-        if (Keyboard.current != null &&
+        if (!PauseController.BlockGameplayInput &&
+            Keyboard.current != null &&
             Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             TryDash();
@@ -187,7 +199,7 @@ public class PlayerMovement : MonoBehaviour
     private void PlayDashSound()
     {
         if (playerSfxAudioSource != null && dashAudioClip != null)
-            playerSfxAudioSource.PlayOneShot(dashAudioClip, dashAudioVolume);
+            playerSfxAudioSource.PlayOneShot(dashAudioClip);
     }
 
     private void EndDash()
@@ -242,24 +254,8 @@ public class PlayerMovement : MonoBehaviour
 
     void FixedUpdate()
     {
-        // Halfway through a door: push into the next room (overrides input, dash and knockback)
-        if (!isDoorPushing) CheckDoorway();
-        if (isDoorPushing)
-        {
-            Vector2 toTarget = doorPushTarget - rb.position;
-            float step = doorPushSpeed * Time.fixedDeltaTime;
-
-            if (toTarget.magnitude <= step || Time.time >= doorPushEndTime)
-            {
-                isDoorPushing = false;
-                rb.linearVelocity = Vector2.zero;
-            }
-            else
-            {
-                rb.linearVelocity = toTarget.normalized * doorPushSpeed;
-            }
-            return;
-        }
+        // RoomCamera is pushing the player into a new room: don't fight it
+        if (push != null && push.IsPushing) return;
 
         // Dash movement takes priority
         if (isDashing)
@@ -289,68 +285,10 @@ public class PlayerMovement : MonoBehaviour
         rb.linearVelocity = movementInput * moveSpeed;
     }
 
-    /// <summary>
-    /// Watches which room grid cell the player is in. Rooms meet exactly at the shared doors, so the cell
-    /// changes when the player is halfway through one; then start a push into the new room.
-    /// </summary>
-    private void CheckDoorway()
-    {
-        if (!pushThroughDoors) return;
-
-        if (generator == null)
-        {
-            if (Time.time < nextGeneratorSearch) return;   // no dungeon in this scene: look again later
-            nextGeneratorSearch = Time.time + 1f;
-            generator = FindFirstObjectByType<LevelGeneration>();
-            if (generator == null) return;
-        }
-        if (generator.Layout == null) return;
-
-        // Measure from the middle of the feet: they're what passes through the door gap, and the
-        // pivot sits above them, which would trigger early going up and late going down.
-        Vector2 feetOffset = FeetOffset;
-        Vector2 pos = rb.position + feetOffset;
-        Vector2Int cell = generator.WorldToGrid(pos);
-
-        // First check, or the dungeon was regenerated: start tracking from here.
-        if (!hasRoomCell || generator.GetRoom(lastRoomCell) == null)
-        {
-            lastRoomCell = cell;
-            hasRoomCell = true;
-            return;
-        }
-        if (cell == lastRoomCell) return;
-
-        Vector2Int stepDir = cell - lastRoomCell;
-        lastRoomCell = cell;
-
-        // Only a walk into a neighbouring room (not a teleport, and not out into empty grid).
-        if (Mathf.Abs(stepDir.x) + Mathf.Abs(stepDir.y) != 1 || generator.GetRoom(cell) == null) return;
-
-        Vector2 min = generator.GridToWorld(cell);   // new room's bottom-left corner
-        Vector2 max = min + generator.roomSize;
-        Vector2 target = pos;
-
-        // Along the crossing direction only, and never backwards if already far enough in.
-        if (stepDir.x > 0)      target.x = Mathf.Max(pos.x, min.x + doorPushInside);
-        else if (stepDir.x < 0) target.x = Mathf.Min(pos.x, max.x - doorPushInside);
-        else if (stepDir.y > 0) target.y = Mathf.Max(pos.y, min.y + doorPushInside);
-        else                    target.y = Mathf.Min(pos.y, max.y - doorPushInside);
-
-        float distance = Vector2.Distance(pos, target);
-        if (distance < 0.01f) return;
-
-        isDoorPushing = true;
-        doorPushTarget = target - feetOffset;   // target was worked out for the feet; move the body so the feet land there
-        doorPushSpeed = distance / doorPushDuration;
-        doorPushEndTime = Time.time + doorPushDuration * 2f;   // give up if something blocks the way
-    }
-
     void OnDisable()
     {
         CancelDash();
         knockbackEndTime = 0f;
-        isDoorPushing = false;
 
         if (rb != null)
             rb.linearVelocity = Vector2.zero;

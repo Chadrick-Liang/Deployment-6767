@@ -21,7 +21,7 @@ public class GameOverUI : MonoBehaviour
 
     [Header("Behaviour")]
     [Tooltip("Delay (real seconds) before the screen appears, so the death animation can play.")]
-    [SerializeField] private float showDelay = 0.6f;
+    [SerializeField] private float showDelay = 1.9f;
     [Tooltip("Freeze the game (Time.timeScale = 0) while the Game Over screen is up.")]
     [SerializeField] private bool pauseOnDeath = true;
 

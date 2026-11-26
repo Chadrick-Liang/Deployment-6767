@@ -8,6 +8,12 @@ public class ExploderMob : MobBase
     [SerializeField] private bool explodeWhenKilled = false;
     [SerializeField] private Explosion explosionPrefab;
 
+    [Header("Exploder Audio")]
+    [Tooltip("Loop while the fuse burns (beeping / hiss). Its pitch rises as the fuse runs out. The blast sound is on the Explosion prefab.")]
+    [SerializeField] private AudioClip fuseLoopSound;
+    [SerializeField, Min(0.1f)] private float fuseEndPitch = 2f;
+    private AudioSource fuseLoop;
+
     private Animator anim;
     private SpriteRenderer sr;
 
@@ -24,6 +30,9 @@ public class ExploderMob : MobBase
 
     private void Update()
     {
+        if (fuseLit && !exploded && fuseLoop != null)
+            fuseLoop.pitch = Mathf.Lerp(1f, fuseEndPitch, 1f - Mathf.Clamp01((explodeAt - Time.time) / fuseTime));
+
         if (fuseLit && !exploded && Time.time >= explodeAt)
             Explode();
     }
@@ -55,6 +64,7 @@ public class ExploderMob : MobBase
 
         SetMoving(false);
         if (anim != null) anim.SetTrigger("Explode");
+        fuseLoop = StartLoopSfx(fuseLoopSound);
     }
 
     public void OnFuseEnd()
@@ -66,6 +76,7 @@ public class ExploderMob : MobBase
     {
         if (exploded) return;
         exploded = true;
+        StopLoopSfx(ref fuseLoop);
 
         // The explosion prefab handles the blast
         if (explosionPrefab != null)
@@ -95,6 +106,7 @@ public class ExploderMob : MobBase
     private void SetMoving(bool moving)
     {
         if (anim != null) anim.SetBool("IsMoving", moving);
+        SetMoveLoop(moving);
     }
 
     private void Face(float xDir)
