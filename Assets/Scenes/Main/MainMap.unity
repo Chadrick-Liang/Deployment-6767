@@ -2044,6 +2044,8 @@ MonoBehaviour:
   - {fileID: 5652163211651997945, guid: 41392bb53beaf0b4ebcd3e8ce09274c1, type: 3}
   - {fileID: 4583240798769157343, guid: 749d704efb158c14d93eb82c0c0646c5, type: 3}
   doorPrefab: {fileID: 4613873291127600884, guid: 5a6824cd888c1b74994572fb623e6b02, type: 3}
+  upDownDoorPrefab: {fileID: 4613873291127600884, guid: 5b74c096b184a1b41a7f459965a407cc, type: 3}
+  leftRightDoorPrefab: {fileID: 4613873291127600884, guid: 23022b6fb09a4e8296b6f8ea76bc7bf4, type: 3}
   combatStarted: {fileID: 11400000, guid: ae55606bf4dc2864285253d02def1cf2, type: 2}
   roomCleared: {fileID: 11400000, guid: a726554acdf451448a151c04d9f9ab53, type: 2}
   roomSize: {x: 16, y: 9}
