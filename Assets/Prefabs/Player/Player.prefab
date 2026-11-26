@@ -210,10 +210,11 @@ MonoBehaviour:
   floorGlowRenderer: {fileID: 4640221494883032887}
   destroyOnDeath: 0
   destroyDelay: 1
-  hurtAudioClips: []
+  hurtAudioClips:
+  - {fileID: 8300000, guid: c5df2b884432d474fb87edc254db49ab, type: 3}
   lowHealthLoopClip: {fileID: 0}
   lowHealthThreshold: 1
-  healAudioClip: {fileID: 0}
+  healAudioClip: {fileID: 8300000, guid: 900d022db666b7c469c1c3cd75781f6e, type: 3}
   maxHealthUpAudioClip: {fileID: 0}
   OnHealthChanged:
     m_PersistentCalls:
@@ -289,6 +290,9 @@ MonoBehaviour:
   OnXPChanged:
     m_PersistentCalls:
       m_Calls: []
+  OnXPGained:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &3852642687552133635
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -313,10 +317,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5904e4be3f0d745cf8bab96c75c0b7c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpecialAttackCharge
-  requiredCharge: 10
-  OnChargeChanged:
-    m_PersistentCalls:
-      m_Calls: []
+  cooldownDuration: 10
 --- !u!82 &830555104085894393
 AudioSource:
   m_ObjectHideFlags: 0

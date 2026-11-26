@@ -23796,21 +23796,9 @@ PrefabInstance:
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 785535159356647214, guid: cc89f070a52082047bb358cbc50d3d58, type: 3}
-      propertyPath: healAudioClip
-      value: 
-      objectReference: {fileID: 8300000, guid: 900d022db666b7c469c1c3cd75781f6e, type: 3}
-    - target: {fileID: 785535159356647214, guid: cc89f070a52082047bb358cbc50d3d58, type: 3}
       propertyPath: spriteRenderer
       value: 
       objectReference: {fileID: 1848289218}
-    - target: {fileID: 785535159356647214, guid: cc89f070a52082047bb358cbc50d3d58, type: 3}
-      propertyPath: hurtAudioClips.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 785535159356647214, guid: cc89f070a52082047bb358cbc50d3d58, type: 3}
-      propertyPath: 'hurtAudioClips.Array.data[0]'
-      value: 
-      objectReference: {fileID: 8300000, guid: c5df2b884432d474fb87edc254db49ab, type: 3}
     - target: {fileID: 785535159356647214, guid: cc89f070a52082047bb358cbc50d3d58, type: 3}
       propertyPath: OnDied.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
