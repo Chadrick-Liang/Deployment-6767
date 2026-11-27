@@ -776,10 +776,11 @@ MonoBehaviour:
   sortingOrderOffset: -1
   pulseAmount: 0.25
   pulseSpeed: 0.8
+  flameMaterial: {fileID: 2100000, guid: 8d09efdb97d25554691ca78e0678969d, type: 2}
   previewFlame: 0
   flameFadeTime: 0.25
-  flameThicknessPixels: 2.5
-  flameSwayPixels: 1.2
+  flameThicknessPixels: 3.5
+  flameSwayPixels: 0.8
   flameRisePixels: 1.5
   flameSwaySpeed: 3
   flameColorSpeed: 1.2
@@ -790,8 +791,8 @@ MonoBehaviour:
   - {r: 1, g: 0.5, b: 0.15, a: 1}
   flameAlpha: 0.9
   outerRing: 1
-  outerScale: 2
-  outerAlpha: 0.45
+  outerScale: 1.7
+  outerAlpha: 0.5
   flameLight: {fileID: 5372646235747385043}
   flameLightBoost: 0.5
   flameLightFlicker: 0.3
