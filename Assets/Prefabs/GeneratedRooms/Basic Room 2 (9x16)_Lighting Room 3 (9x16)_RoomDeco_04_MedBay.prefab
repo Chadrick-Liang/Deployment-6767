@@ -232,6 +232,38 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1917426749194266964}
     m_Modifications:
+    - target: {fileID: 1175503177519157390, guid: 5bbd47d6154935742bb8b52eb16bd43c, type: 3}
+      propertyPath: m_ApplyToSortingLayers.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1175503177519157390, guid: 5bbd47d6154935742bb8b52eb16bd43c, type: 3}
+      propertyPath: 'm_ApplyToSortingLayers.Array.data[1]'
+      value: 1872243504
+      objectReference: {fileID: 0}
+    - target: {fileID: 1482184567179701130, guid: 5bbd47d6154935742bb8b52eb16bd43c, type: 3}
+      propertyPath: m_ApplyToSortingLayers.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1482184567179701130, guid: 5bbd47d6154935742bb8b52eb16bd43c, type: 3}
+      propertyPath: 'm_ApplyToSortingLayers.Array.data[1]'
+      value: 1872243504
+      objectReference: {fileID: 0}
+    - target: {fileID: 3503654000704426784, guid: 5bbd47d6154935742bb8b52eb16bd43c, type: 3}
+      propertyPath: m_ApplyToSortingLayers.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3503654000704426784, guid: 5bbd47d6154935742bb8b52eb16bd43c, type: 3}
+      propertyPath: 'm_ApplyToSortingLayers.Array.data[1]'
+      value: 1872243504
+      objectReference: {fileID: 0}
+    - target: {fileID: 5459311881436025293, guid: 5bbd47d6154935742bb8b52eb16bd43c, type: 3}
+      propertyPath: m_ApplyToSortingLayers.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5459311881436025293, guid: 5bbd47d6154935742bb8b52eb16bd43c, type: 3}
+      propertyPath: 'm_ApplyToSortingLayers.Array.data[1]'
+      value: 1872243504
+      objectReference: {fileID: 0}
     - target: {fileID: 5575332358789023780, guid: 5bbd47d6154935742bb8b52eb16bd43c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -272,9 +304,49 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5588589824210387604, guid: 5bbd47d6154935742bb8b52eb16bd43c, type: 3}
+      propertyPath: m_ApplyToSortingLayers.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5588589824210387604, guid: 5bbd47d6154935742bb8b52eb16bd43c, type: 3}
+      propertyPath: 'm_ApplyToSortingLayers.Array.data[1]'
+      value: 1872243504
+      objectReference: {fileID: 0}
     - target: {fileID: 7666108021586717963, guid: 5bbd47d6154935742bb8b52eb16bd43c, type: 3}
       propertyPath: m_Name
       value: RoomDeco_04_MedBay
+      objectReference: {fileID: 0}
+    - target: {fileID: 8695024592934670433, guid: 5bbd47d6154935742bb8b52eb16bd43c, type: 3}
+      propertyPath: m_ApplyToSortingLayers.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8695024592934670433, guid: 5bbd47d6154935742bb8b52eb16bd43c, type: 3}
+      propertyPath: 'm_ApplyToSortingLayers.Array.data[1]'
+      value: 1872243504
+      objectReference: {fileID: 0}
+    - target: {fileID: 8706595074131179237, guid: 5bbd47d6154935742bb8b52eb16bd43c, type: 3}
+      propertyPath: m_ApplyToSortingLayers.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8706595074131179237, guid: 5bbd47d6154935742bb8b52eb16bd43c, type: 3}
+      propertyPath: 'm_ApplyToSortingLayers.Array.data[1]'
+      value: 1872243504
+      objectReference: {fileID: 0}
+    - target: {fileID: 8845191576505474059, guid: 5bbd47d6154935742bb8b52eb16bd43c, type: 3}
+      propertyPath: m_ApplyToSortingLayers.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8845191576505474059, guid: 5bbd47d6154935742bb8b52eb16bd43c, type: 3}
+      propertyPath: 'm_ApplyToSortingLayers.Array.data[1]'
+      value: 1872243504
+      objectReference: {fileID: 0}
+    - target: {fileID: 8881295071003793001, guid: 5bbd47d6154935742bb8b52eb16bd43c, type: 3}
+      propertyPath: m_ApplyToSortingLayers.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8881295071003793001, guid: 5bbd47d6154935742bb8b52eb16bd43c, type: 3}
+      propertyPath: 'm_ApplyToSortingLayers.Array.data[1]'
+      value: 1872243504
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -298,6 +370,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Lighting Room 3 (9x16)
       objectReference: {fileID: 0}
+    - target: {fileID: 790514473417416615, guid: 38c770c76daa3244ca8e03c906ba4fc8, type: 3}
+      propertyPath: m_ApplyToSortingLayers.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 790514473417416615, guid: 38c770c76daa3244ca8e03c906ba4fc8, type: 3}
+      propertyPath: 'm_ApplyToSortingLayers.Array.data[1]'
+      value: 1872243504
+      objectReference: {fileID: 0}
     - target: {fileID: 2689052970709203359, guid: 38c770c76daa3244ca8e03c906ba4fc8, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -337,6 +417,22 @@ PrefabInstance:
     - target: {fileID: 2689052970709203359, guid: 38c770c76daa3244ca8e03c906ba4fc8, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6960826603144292697, guid: 38c770c76daa3244ca8e03c906ba4fc8, type: 3}
+      propertyPath: m_Tiles.Array.data[0].second.m_AllTileFlags
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6960826603144292697, guid: 38c770c76daa3244ca8e03c906ba4fc8, type: 3}
+      propertyPath: m_Tiles.Array.data[1].second.m_AllTileFlags
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7224334826517691173, guid: 38c770c76daa3244ca8e03c906ba4fc8, type: 3}
+      propertyPath: m_ApplyToSortingLayers.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7224334826517691173, guid: 38c770c76daa3244ca8e03c906ba4fc8, type: 3}
+      propertyPath: 'm_ApplyToSortingLayers.Array.data[1]'
+      value: 1872243504
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -197,8 +197,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1872243504
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -6051521588232645407, guid: d857d057057eca04b9cedb7c299620ca, type: 3}
@@ -322,9 +322,11 @@ MonoBehaviour:
   moveSpeed: 1.5
   damage: 3
   xpReward: 10
+  ramReward: 0
   flashColor: {r: 1, g: 0, b: 0, a: 1}
   flashDuration: 0.16
   flashCount: 1
+  deathClip: {fileID: 0}
   hurtSound: {fileID: 8300000, guid: 0bdfb86d596313c41b16c62243f33338, type: 3}
   deathSound: {fileID: 8300000, guid: 313c449524257a24c8dd07a100ebc0b8, type: 3}
   pitchVariation: 0.1
@@ -341,11 +343,12 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   ToggleAI: 0
+  playerTag: Player
   spriteRenderer: {fileID: 0}
   animator: {fileID: 0}
   spriteFacesRight: 1
   bodyCenterOffset: {x: 0, y: 0}
-  playerTag: Player
+  healthBarRoot: {fileID: 0}
   damageLayers:
     serializedVersion: 2
     m_Bits: 64
@@ -362,6 +365,8 @@ MonoBehaviour:
       tint: {r: 1, g: 1, b: 1, a: 1}
       effect: {fileID: 0}
       effectDuration: 0
+      sound: {fileID: 0}
+      loopSound: {fileID: 0}
       onPlay:
         m_PersistentCalls:
           m_Calls: []
@@ -399,7 +404,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcAttack
   availableFromPhase: 1
+  availableUntilPhase: 0
   weight: 1
+  minRange: 0
+  maxRange: 0
+  cooldown: 0
   onHitTarget:
     m_PersistentCalls:
       m_Calls: []
@@ -432,7 +441,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HeatBurstAttack
   availableFromPhase: 1
+  availableUntilPhase: 0
   weight: 1
+  minRange: 0
+  maxRange: 0
+  cooldown: 0
   onHitTarget:
     m_PersistentCalls:
       m_Calls: []
@@ -459,7 +472,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LineBurnAttack
   availableFromPhase: 1
+  availableUntilPhase: 0
   weight: 1
+  minRange: 0
+  maxRange: 0
+  cooldown: 0
   onHitTarget:
     m_PersistentCalls:
       m_Calls: []
@@ -506,6 +523,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d1449bd297554943b41d471a7213f00, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WelderPhaseTwoFires
+  triggerPhase: 2
   spewTrigger: Spew
   firstFireballTime: 0.3
   spewDuration: 1.5

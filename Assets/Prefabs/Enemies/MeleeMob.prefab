@@ -82,8 +82,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1872243504
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 4588836830595812243, guid: 1bdf520f0cf6f7b499c8e9037a1d66ad, type: 3}
@@ -112,10 +112,11 @@ MonoBehaviour:
   moveSpeed: 1.5
   damage: 1
   xpReward: 5
-  deathClip: {fileID: 7400000, guid: 04d9ecd26cfe35c458eb7961fcf0251a, type: 2}
+  ramReward: 0
   flashColor: {r: 1, g: 0, b: 0, a: 1}
   flashDuration: 0.3
   flashCount: 3
+  deathClip: {fileID: 7400000, guid: 04d9ecd26cfe35c458eb7961fcf0251a, type: 2}
   hurtSound: {fileID: 8300000, guid: 0bdfb86d596313c41b16c62243f33338, type: 3}
   deathSound: {fileID: 8300000, guid: 6c09d33ca354f634c85b78a06e99ee3c, type: 3}
   pitchVariation: 0
@@ -132,6 +133,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   ToggleAI: 0
+  playerTag: Player
   audioSource: {fileID: 0}
   attackRange: 1
   attackCooldown: 2

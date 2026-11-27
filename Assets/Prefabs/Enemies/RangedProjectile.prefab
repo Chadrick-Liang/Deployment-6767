@@ -85,7 +85,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -175,6 +175,7 @@ MonoBehaviour:
     m_Bits: 0
   hitTargetSound: {fileID: 0}
   hitWallSound: {fileID: 0}
-  hitVolume: 0.8
   pitchVariation: 0.08
   audioOutput: {fileID: 4512303047992968733, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
+  wallImpactPrefab: {fileID: 0}
+  impactOnRicochet: 1

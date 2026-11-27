@@ -292,8 +292,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1872243504
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -6051521588232645407, guid: 428bb241a41d03b47977229030eb0527, type: 3}
@@ -395,9 +395,11 @@ MonoBehaviour:
   moveSpeed: 2
   damage: 5
   xpReward: 10
+  ramReward: 0
   flashColor: {r: 1, g: 1, b: 1, a: 1}
   flashDuration: 0.16
   flashCount: 1
+  deathClip: {fileID: 0}
   hurtSound: {fileID: 8300000, guid: 0bdfb86d596313c41b16c62243f33338, type: 3}
   deathSound: {fileID: 8300000, guid: 313c449524257a24c8dd07a100ebc0b8, type: 3}
   pitchVariation: 0.1
@@ -414,11 +416,12 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   ToggleAI: 0
+  playerTag: Player
   spriteRenderer: {fileID: 97548521325728232}
   animator: {fileID: 7456084956629097168}
   spriteFacesRight: 1
   bodyCenterOffset: {x: 0, y: 0}
-  playerTag: Player
+  healthBarRoot: {fileID: 0}
   damageLayers:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -435,6 +438,8 @@ MonoBehaviour:
       tint: {r: 1, g: 1, b: 1, a: 1}
       effect: {fileID: 0}
       effectDuration: 0
+      sound: {fileID: 0}
+      loopSound: {fileID: 0}
       onPlay:
         m_PersistentCalls:
           m_Calls: []
@@ -472,7 +477,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AreaAttack
   availableFromPhase: 1
+  availableUntilPhase: 0
   weight: 1
+  minRange: 0
+  maxRange: 0
+  cooldown: 0
   onHitTarget:
     m_PersistentCalls:
       m_Calls: []
@@ -519,7 +528,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DashAttack
   availableFromPhase: 1
+  availableUntilPhase: 0
   weight: 1
+  minRange: 0
+  maxRange: 0
+  cooldown: 0
   onHitTarget:
     m_PersistentCalls:
       m_Calls: []
@@ -593,7 +606,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HomingAttack
   availableFromPhase: 2
+  availableUntilPhase: 0
   weight: 1
+  minRange: 0
+  maxRange: 0
+  cooldown: 0
   onHitTarget:
     m_PersistentCalls:
       m_Calls: []
@@ -650,7 +667,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LeapAttack
   availableFromPhase: 2
+  availableUntilPhase: 0
   weight: 1
+  minRange: 0
+  maxRange: 0
+  cooldown: 0
   onHitTarget:
     m_PersistentCalls:
       m_Calls: []
