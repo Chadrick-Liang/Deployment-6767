@@ -20,6 +20,7 @@ GameObject:
   - component: {fileID: 3852642687552133635}
   - component: {fileID: 7413905726183940512}
   - component: {fileID: 830555104085894393}
+  - component: {fileID: 8443208085162267532}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -199,7 +200,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 030b57dfc42fdc84aa3465342740af9d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
-  maxHealth: 5
   invulnerabilityDuration: 1
   blinkInterval: 0.1
   blinkAlpha: 0.35
@@ -416,6 +416,26 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &8443208085162267532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 306512460748927734}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8436c15aa41b834eaba7032e063941a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
+  defenseLevel: 1
+  healthLevel: 1
+  attackDamageLevel: 1
+  attackSpeedLevel: 1
+  movementSpeedLevel: 1
+  OnStatLevelChanged:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &521541642301984971
 GameObject:
   m_ObjectHideFlags: 0

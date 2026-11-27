@@ -135,9 +135,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2bbe04683df0f1d49a49a570baac2439, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RangedMob
-  maxHealth: 5
+  maxHealth: 10
   moveSpeed: 1.5
-  damage: 1
+  damage: 5
   xpReward: 1
   ramReward: 0
   flashColor: {r: 1, g: 0, b: 0, a: 1}

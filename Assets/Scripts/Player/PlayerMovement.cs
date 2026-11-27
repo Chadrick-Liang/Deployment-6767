@@ -8,6 +8,10 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 5f;
 
+    /// <summary>Multiplier on Move Speed (set by PlayerStats' Movement Speed level). Dash is unaffected.</summary>
+    public float SpeedMultiplier { get; private set; } = 1f;
+    public void SetSpeedMultiplier(float multiplier) => SpeedMultiplier = Mathf.Max(0f, multiplier);
+
     [Header("Dash Settings")]
     [SerializeField, Min(1)] private int baseDashCount = 1;
     [SerializeField] private float dashSpeed = 15f;
@@ -282,7 +286,7 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
         }
 
         // Normal WASD movement (including melee attacks)
-        rb.linearVelocity = movementInput * moveSpeed;
+        rb.linearVelocity = movementInput * moveSpeed * SpeedMultiplier;
     }
 
     void OnDisable()

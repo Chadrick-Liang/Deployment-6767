@@ -204,7 +204,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RammerMob
   maxHealth: 15
   moveSpeed: 1.5
-  damage: 2
+  damage: 10
   xpReward: 1
   ramReward: 0
   flashColor: {r: 1, g: 0, b: 0, a: 1}
