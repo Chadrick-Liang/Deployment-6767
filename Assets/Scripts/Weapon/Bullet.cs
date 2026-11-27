@@ -20,6 +20,12 @@ public class Bullet : MonoBehaviour
     [Tooltip("Mixer group (Weapon for the player's nails, Enemies for enemy bullets).")]
     [SerializeField] private UnityEngine.Audio.AudioMixerGroup audioOutput;
 
+    [Header("Impact VFX")]
+    [Tooltip("Spawned where the bullet hits a wall or solid object (not enemies or the player). Leave empty for none.")]
+    [SerializeField] private ShockImpact wallImpactPrefab;
+    [Tooltip("Also play the impact effect each time the bullet ricochets off a wall.")]
+    [SerializeField] private bool impactOnRicochet = true;
+
     private Rigidbody2D rb;
     private Collider2D bulletCollider;
 
@@ -76,23 +82,50 @@ public class Bullet : MonoBehaviour
             return;
 
         float distance = bulletSpeed * Time.fixedDeltaTime;
+        float castLength = distance + 0.05f;
 
         // Cast ahead to detect wall surfaces
         RaycastHit2D hit = Physics2D.Raycast(
             rb.position,
             currentDirection,
-            distance + 0.05f,
+            castLength,
             wallLayer
         );
+
+        // Doorways count as walls for bullets, even when the door is open, so shots
+        // can't fly into the next room. Use whichever surface is reached first.
+        if (TryHitDoorway(rb.position, rb.position + currentDirection * castLength,
+                out float doorDistance, out Vector2 doorPoint, out Vector2 doorNormal) &&
+            (hit.collider == null || doorDistance < hit.distance))
+        {
+            if (bouncesRemaining > 0)
+            {
+                if (impactOnRicochet)
+                    SpawnImpact(doorPoint, doorNormal);
+                Bounce(doorNormal, doorPoint);
+            }
+            else
+            {
+                SpawnImpact(doorPoint, doorNormal);
+                PlaySound(hitWallSound);
+                Destroy(gameObject);
+            }
+
+            previousPosition = rb.position;
+            return;
+        }
 
         if (hit.collider != null)
         {
             if (bouncesRemaining > 0)
             {
+                if (impactOnRicochet)
+                    SpawnImpact(hit.point, hit.normal);
                 Bounce(hit.normal, hit.point);
             }
             else
             {
+                SpawnImpact(hit.point, hit.normal);
                 PlaySound(hitWallSound);
                 Destroy(gameObject);
             }
@@ -123,6 +156,61 @@ public class Bullet : MonoBehaviour
 
         transform.rotation =
             Quaternion.Euler(0f, 0f, angle);
+    }
+
+    /// <summary>
+    /// Does the segment a->b cross a doorway? Each door's blocker box spans the doorway along its
+    /// longer side; crossing the box's centre line within that span counts as a hit.
+    /// </summary>
+    private static bool TryHitDoorway(Vector2 a, Vector2 b,
+        out float distance, out Vector2 point, out Vector2 normal)
+    {
+        distance = float.MaxValue;
+        point = Vector2.zero;
+        normal = Vector2.zero;
+        bool found = false;
+        float segmentLength = (b - a).magnitude;
+
+        var doors = Door.Active;
+        for (int i = 0; i < doors.Count; i++)
+        {
+            Door door = doors[i];
+            if (door == null) continue;
+            BoxCollider2D box = door.Blocker as BoxCollider2D;
+            if (box == null) continue;
+
+            Transform t = box.transform;
+            Vector2 la = (Vector2)t.InverseTransformPoint(a) - box.offset;
+            Vector2 lb = (Vector2)t.InverseTransformPoint(b) - box.offset;
+
+            bool spanX = box.size.x >= box.size.y;
+            float halfSpan = (spanX ? box.size.x : box.size.y) * 0.5f;
+            float acrossA = spanX ? la.y : la.x;
+            float acrossB = spanX ? lb.y : lb.x;
+
+            if (acrossA * acrossB >= 0f) continue; // didn't cross the doorway line
+
+            float f = acrossA / (acrossA - acrossB);
+            Vector2 lp = Vector2.Lerp(la, lb, f);
+            if (Mathf.Abs(spanX ? lp.x : lp.y) > halfSpan) continue; // passed beside the doorway
+
+            float d = f * segmentLength;
+            if (d >= distance) continue;
+
+            distance = d;
+            point = Vector2.Lerp(a, b, f);
+            Vector2 acrossAxis = t.TransformDirection(spanX ? Vector3.up : Vector3.right);
+            normal = acrossAxis.normalized * Mathf.Sign(acrossA); // faces back toward the shooter's side
+            found = true;
+        }
+
+        return found;
+    }
+
+    private void SpawnImpact(Vector2 point, Vector2 normal)
+    {
+        if (wallImpactPrefab != null)
+            ShockImpact.Spawn(wallImpactPrefab, point, normal);
     }
 
     private void PlaySound(AudioClip clip)
@@ -223,6 +311,12 @@ MonoBehaviour[] components =
         // such as room-encounter zones so the bullet keeps flying.
         if (!other.isTrigger)
         {
+            Vector2 hitPoint = other.ClosestPoint(rb.position);
+            Vector2 hitNormal = rb.position - hitPoint;
+            if (hitNormal.sqrMagnitude < 0.0001f)
+                hitNormal = -currentDirection;
+            SpawnImpact(hitPoint, hitNormal);
+
             PlaySound(hitWallSound);
             Destroy(gameObject);
         }

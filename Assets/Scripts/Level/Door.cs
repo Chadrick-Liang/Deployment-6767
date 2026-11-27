@@ -73,6 +73,15 @@ public class Door : MonoBehaviour
 
     public DoorState State => state;
 
+    /// <summary>Doors currently active in the scene. Bullets use this to stop at doorways, open or locked.</summary>
+    public static readonly System.Collections.Generic.List<Door> Active = new System.Collections.Generic.List<Door>();
+
+    /// <summary>The doorway-sized blocker collider (its shape is valid even while disabled).</summary>
+    public Collider2D Blocker => blocker;
+
+    void OnEnable() { if (!Active.Contains(this)) Active.Add(this); }
+    void OnDisable() => Active.Remove(this);
+
     /// <summary>The side of the next room the player arrives through.</summary>
     public static DoorDirection Opposite(DoorDirection d) => (DoorDirection)(((int)d + 2) % 4);
 
@@ -136,6 +145,7 @@ public class Door : MonoBehaviour
         player = null;
         nextPlayerSearch = 0f;
         lastOpenSoundTime = -10f;
+        Active.Clear();
     }
 
     void ApplyState()

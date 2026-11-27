@@ -20,6 +20,9 @@ public class WeaponAim : MonoBehaviour
     [SerializeField] private bool followGunHand = true;
 
     private Vector2 gunHandOffset; // this object's starting local position = the gun hand while facing right
+    private float weaponSpriteOffsetY; // the sprite's local Y while aiming right (puts the muzzle on the aim line)
+    private Transform firePoint;       // child of the weapon sprite; mirrored with it so bullets leave the nozzle
+    private float firePointOffsetY;
     private WeaponSwing weaponSwing;
 
     private Camera mainCamera;
@@ -43,6 +46,14 @@ public class WeaponAim : MonoBehaviour
             Transform body = transform.root.Find("Body");
             if (body != null)
                 bodyRenderer = body.GetComponent<SpriteRenderer>();
+        }
+
+        if (weaponRenderer != null)
+        {
+            weaponSpriteOffsetY = weaponRenderer.transform.localPosition.y;
+            firePoint = weaponRenderer.transform.Find("FirePoint");
+            if (firePoint != null)
+                firePointOffsetY = firePoint.localPosition.y;
         }
 
         if (weaponRenderer != null && bodyRenderer != null)
@@ -136,7 +147,27 @@ public class WeaponAim : MonoBehaviour
 
         // Rotating past 90 degrees turns the gun upside down. Flip only the
         // weapon sprite so its grip remains below the barrel when aiming left.
-        weaponRenderer.flipY = direction.x < 0f;
+        bool aimingLeft = direction.x < 0f;
+        weaponRenderer.flipY = aimingLeft;
+
+        // flipY mirrors the art around the sprite's pivot, so the sprite's own
+        // offset has to be mirrored too, or the nozzle drifts off the FirePoint
+        // line when aiming left. Melee weapons sit at zero and are left alone.
+        Transform spriteTransform = weaponRenderer.transform;
+        Vector3 spritePos = spriteTransform.localPosition;
+        if (Mathf.Abs(weaponSpriteOffsetY) > 0.0001f &&
+            Mathf.Abs(Mathf.Abs(spritePos.y) - Mathf.Abs(weaponSpriteOffsetY)) < 0.0001f)
+        {
+            spritePos.y = aimingLeft ? -weaponSpriteOffsetY : weaponSpriteOffsetY;
+            spriteTransform.localPosition = spritePos;
+
+            if (firePoint != null)
+            {
+                Vector3 fp = firePoint.localPosition;
+                fp.y = aimingLeft ? -firePointOffsetY : firePointOffsetY;
+                firePoint.localPosition = fp;
+            }
+        }
 
         if (bodyRenderer == null || direction.sqrMagnitude < 0.0001f)
             return;
