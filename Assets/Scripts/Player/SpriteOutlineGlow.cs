@@ -36,9 +36,6 @@ public class SpriteOutlineGlow : MonoBehaviour
     public float pulseSpeed = 2f;
 
     [Header("Flame (special attack)")]
-    [Tooltip("Material using Custom/SpriteFlameOutline. Colours sections of the outline from rising noise and ripples the edge. " +
-             "Assets/Materials/SpriteFlameOutline.mat. Leave empty to fall back to per-copy colours.")]
-    public Material flameMaterial;
     [Tooltip("Tick to preview flame mode in the editor / force it on.")]
     public bool previewFlame;
     [Tooltip("Seconds to fade flame mode in/out.")]
@@ -81,30 +78,6 @@ public class SpriteOutlineGlow : MonoBehaviour
     };
 
     SpriteRenderer[] copies;   // 0..7 inner ring, 8..15 outer ring
-    Material flameMatInstance; // private copy so _Flame never touches the asset
-
-    static readonly int FlameId = Shader.PropertyToID("_Flame");
-    static readonly int[] PaletteIds =
-    {
-        Shader.PropertyToID("_Color0"), Shader.PropertyToID("_Color1"),
-        Shader.PropertyToID("_Color2"), Shader.PropertyToID("_Color3"),
-    };
-
-    Material CopyMaterial()
-    {
-        if (flameMaterial == null) return glowMaterial;
-        if (flameMatInstance == null || flameMatInstance.shader != flameMaterial.shader)
-        {
-            flameMatInstance = new Material(flameMaterial) { name = flameMaterial.name + " (Instance)", hideFlags = HideFlags.DontSave };
-        }
-        return flameMatInstance;
-    }
-
-    void OnDestroy()
-    {
-        if (flameMatInstance == null) return;
-        if (Application.isPlaying) Destroy(flameMatInstance); else DestroyImmediate(flameMatInstance);
-    }
     bool flameRequested;
     float flame;               // 0..1 current blend
     Color lightBaseColor;
@@ -172,7 +145,7 @@ public class SpriteOutlineGlow : MonoBehaviour
             go.hideFlags = HideFlags.DontSave | HideFlags.NotEditable;
             go.transform.SetParent(root, false);
             var sr = go.AddComponent<SpriteRenderer>();
-            sr.sharedMaterial = CopyMaterial();
+            sr.sharedMaterial = glowMaterial;
             copies[i] = sr;
         }
     }
@@ -209,17 +182,6 @@ public class SpriteOutlineGlow : MonoBehaviour
         if (pulseAmount > 0f)
             baseCol.a *= 1f - pulseAmount * (0.5f + 0.5f * Mathf.Sin((Application.isPlaying ? Time.time : 0f) * pulseSpeed * Mathf.PI * 2f));
 
-        // Shader-driven flame: one value + palette for all copies.
-        Material mat = CopyMaterial();
-        bool shaderFlame = flameMaterial != null;
-        if (shaderFlame)
-        {
-            mat.SetFloat(FlameId, flame);
-            if (flamePalette != null)
-                for (int p = 0; p < PaletteIds.Length && flamePalette.Length > 0; p++)
-                    mat.SetColor(PaletteIds[p], flamePalette[Mathf.Min(p, flamePalette.Length - 1)]);
-        }
-
         bool visible = source.enabled && source.gameObject.activeInHierarchy && sprite != null;
         for (int i = 0; i < copies.Length; i++)
         {
@@ -231,7 +193,6 @@ public class SpriteOutlineGlow : MonoBehaviour
             sr.enabled = show;
             if (!show) continue;
 
-            if (sr.sharedMaterial != mat) sr.sharedMaterial = mat;
             sr.sprite = sprite;
             sr.flipX = source.flipX;
             sr.flipY = source.flipY;
@@ -254,13 +215,9 @@ public class SpriteOutlineGlow : MonoBehaviour
                 offset += flame * scale * px *
                           (new Vector2(nx, ny) * 2f * flameSwayPixels + Vector2.up * rise * flameRisePixels);
 
-                // Colour: the shader colours sections itself; otherwise one palette colour per copy.
-                Color fc = baseCol;
-                if (!shaderFlame)
-                {
-                    float ct = Mathf.PerlinNoise(time * flameColorSpeed + seed, 7.9f);
-                    fc = SamplePalette(Mathf.InverseLerp(0.2f, 0.8f, ct));
-                }
+                // Colour patch for this copy.
+                float ct = Mathf.PerlinNoise(time * flameColorSpeed + seed, 7.9f);
+                Color fc = SamplePalette(Mathf.InverseLerp(0.2f, 0.8f, ct));
                 float flicker = 0.75f + 0.25f * Mathf.PerlinNoise(time * 8f + seed, 1.9f);
                 fc.a = (outer ? outerAlpha : flameAlpha) * flicker;
 
