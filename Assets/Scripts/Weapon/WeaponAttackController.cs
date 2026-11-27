@@ -15,6 +15,8 @@ public class WeaponShoot : MonoBehaviour
 
     [Header("Attack Presentation")]
     [SerializeField] private WeaponAim weaponAim;
+    [Tooltip("Optional muzzle flash at the fire point (ranged weapons). Found under the FirePoint if left empty.")]
+    [SerializeField] private MuzzleFlash muzzleFlash;
     [SerializeField] private WeaponSwing weaponSwing;
 
     [Header("Audio")]
@@ -89,6 +91,9 @@ public class WeaponShoot : MonoBehaviour
 
         if (weaponSwing == null)
             weaponSwing = GetComponent<WeaponSwing>();
+
+        if (muzzleFlash == null && firePoint != null)
+            muzzleFlash = firePoint.GetComponentInChildren<MuzzleFlash>(true);
 
         // Keeps older prefab and scene instances functional until they are
         // resaved with the component explicitly attached.
@@ -507,6 +512,9 @@ if (!specialCharge.IsReady)
 
         if (playerAnimation != null)
             playerAnimation.PlayShoot();
+
+        if (muzzleFlash != null)
+            muzzleFlash.Flash();
 
         PlayAttackSound();
 
