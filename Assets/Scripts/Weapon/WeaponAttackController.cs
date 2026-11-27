@@ -62,6 +62,9 @@ public class WeaponShoot : MonoBehaviour
     private bool isNailGunSpecialActive;
     private float nailGunSpecialEndTime;
 
+    // Flame outline on the player while a special is active.
+    private SpriteOutlineGlow outlineGlow;
+
     public bool IsAttacking =>
         !PauseController.BlockGameplayInput &&
         Mouse.current != null &&
@@ -77,6 +80,9 @@ public class WeaponShoot : MonoBehaviour
     {
         playerAnimation = GetComponentInParent<PlayerAnimationController>();
         specialCharge = GetComponentInParent<SpecialAttackCharge>();
+
+        Transform playerRoot = playerAnimation != null ? playerAnimation.transform : transform.root;
+        outlineGlow = playerRoot.GetComponentInChildren<SpriteOutlineGlow>(true);
 
         if (weaponAim == null)
             weaponAim = GetComponent<WeaponAim>();
@@ -109,6 +115,10 @@ public class WeaponShoot : MonoBehaviour
     {
         UpdateWrenchRecovery();
         UpdateNailGunSpecialAttack();
+
+        // Flame outline while a special is active: Nailgun overdrive, or the wrench is away.
+        if (outlineGlow != null)
+            outlineGlow.SetFlame(isNailGunSpecialActive || isWrenchAway);
 
         if (currentWeapon == null || Mouse.current == null)
             return;
