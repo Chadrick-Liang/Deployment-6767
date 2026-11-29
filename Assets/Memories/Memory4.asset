@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3674ca31f4e507f46b3ba85a7c499e99, type: 3}
+  m_Name: Memory4
+  m_EditorClassIdentifier: Assembly-CSharp::MemoryData
+  id: e2986f94f621c0c48a3230aa1f9a6c95
+  header: Warning Plate
+  description: 'A maintenance plate forcibly removed from a wall. Someone carved
+    a warning deeply into its surface:
+
+
+    "DO NOT TRUST THE DIRECTOR.
+
+    THINGS
+    ARE NOT WHAT THEY SEEM!"
+
+
+    It was hidden, not mounted.'
+  picture: {fileID: -2606811630765146355, guid: 685f7b01f7bb19c459b1b88533db8e94, type: 3}
+  collectedByDefault: 1

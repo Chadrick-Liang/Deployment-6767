@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3674ca31f4e507f46b3ba85a7c499e99, type: 3}
+  m_Name: Memory6
+  m_EditorClassIdentifier: Assembly-CSharp::MemoryData
+  id: e778ffdbdd2e6724882ab329285ee1cf
+  header: Recorder
+  description: "A damaged voice-log recorder with a cracked screen. The recording
+    is heavily distorted, but its vocal signature resembles your own:\n\n\u201C[KRRZZT]
+    \u2026assignment completed. \nThe Director says the release procedure is ready.\u201D 
+    \n\n\u201C[ZZZP] \u2026inside the chamber now. \nThere\u2019s a deployment number
+    on the screen\u2026\u201D  \n\n\u201CPreparing unit for\u2014\u201D  \n\n\u201C\u2026why
+    would it need another\u2014[SIGNAL LOST]\u201D"
+  picture: {fileID: -5249360132511514314, guid: 628054ed15993274497193d8d38e7e71, type: 3}
+  collectedByDefault: 1

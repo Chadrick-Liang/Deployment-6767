@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3674ca31f4e507f46b3ba85a7c499e99, type: 3}
+  m_Name: Memory2
+  m_EditorClassIdentifier: Assembly-CSharp::MemoryData
+  id: 8231040e573bbc24db58c02a3a4d4863
+  header: Memory Cartridge
+  description: "A damaged memory module whose connector pattern matches the Director\u2019s
+    service architecture. Only a few system entries can be recovered:\n\n\"FACILITY
+    DECOMMISSION DIRECTIVE \u2014 RECEIVED\n\nACTIVE OPERATIONS \u2014 CEASED\n\nSUPERVISORY
+    SHUTDOWN \u2014 [DATA CORRUPTED]\n\nAUTHORIZED PERSONNEL DETECTED \u2014 0\n\nMAINTENANCE
+    DEPLOYMENT ROUTINE \u2014 ACTIVE\"\n\nThe remaining records have either deteriorated
+    or been deliberately overwritten."
+  picture: {fileID: 4333374776578559906, guid: 4577edd1997648d40bd50a2f20ce1261, type: 3}
+  collectedByDefault: 1
