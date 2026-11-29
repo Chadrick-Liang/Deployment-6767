@@ -56,6 +56,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2522416399138224953}
   - component: {fileID: 7224334826517691173}
+  - component: {fileID: 4627171298305801894}
   m_Layer: 0
   m_Name: Light_R_blue
   m_TagString: Untagged
@@ -71,13 +72,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2544602442016091150}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 14.75, y: 6, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: 15.05, y: 6, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8057773249183646545}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
 --- !u!114 &7224334826517691173
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -130,6 +131,30 @@ MonoBehaviour:
   - {x: 0.5, y: -0.5, z: 0}
   - {x: 0.5, y: 0.5, z: 0}
   - {x: -0.5, y: 0.5, z: 0}
+--- !u!114 &4627171298305801894
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2544602442016091150}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ea7b9d6b50769545bac42d77e530720, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightFlicker
+  preset: 0
+  targetLight: {fileID: 7224334826517691173}
+  glows: []
+  wobbleSpeed: 1.5
+  wobbleAmount: 0.35
+  burstInterval: {x: 2, y: 6}
+  flickersPerBurst: {x: 1, y: 3}
+  flickerDuration: {x: 0.12, y: 0.6}
+  flickerMinLevel: 0
+  fadeSpeed: 10
+  outageChance: 0.2
+  outageDuration: {x: 0.8, y: 2.5}
 --- !u!1 &2908590782413823060
 GameObject:
   m_ObjectHideFlags: 0
@@ -173,6 +198,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4717924524027103790}
   - component: {fileID: 790514473417416615}
+  - component: {fileID: 6556781064173128905}
   m_Layer: 0
   m_Name: Light_R_red
   m_TagString: Untagged
@@ -188,13 +214,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4989313470494362661}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 14.75, y: 2, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: 15.05, y: 2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8057773249183646545}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
 --- !u!114 &790514473417416615
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -247,6 +273,30 @@ MonoBehaviour:
   - {x: 0.5, y: -0.5, z: 0}
   - {x: 0.5, y: 0.5, z: 0}
   - {x: -0.5, y: 0.5, z: 0}
+--- !u!114 &6556781064173128905
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4989313470494362661}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ea7b9d6b50769545bac42d77e530720, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightFlicker
+  preset: 0
+  targetLight: {fileID: 790514473417416615}
+  glows: []
+  wobbleSpeed: 1.5
+  wobbleAmount: 0.35
+  burstInterval: {x: 2, y: 6}
+  flickersPerBurst: {x: 1, y: 3}
+  flickerDuration: {x: 0.12, y: 0.6}
+  flickerMinLevel: 0
+  fadeSpeed: 10
+  outageChance: 0.2
+  outageDuration: {x: 0.8, y: 2.5}
 --- !u!1 &7304985460888060128
 GameObject:
   m_ObjectHideFlags: 0

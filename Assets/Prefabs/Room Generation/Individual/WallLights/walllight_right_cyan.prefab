@@ -186,6 +186,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8918902555578823336}
+  - component: {fileID: 4670024185997909688}
   m_Layer: 0
   m_Name: walllight_right_cyan
   m_TagString: Untagged
@@ -209,6 +210,31 @@ Transform:
   - {fileID: 4984573778720257358}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4670024185997909688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4364490515009975179}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ea7b9d6b50769545bac42d77e530720, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightFlicker
+  preset: 0
+  targetLight: {fileID: 1503242607166521636}
+  glows:
+  - {fileID: 3091549410615322154}
+  wobbleSpeed: 1.5
+  wobbleAmount: 0.35
+  burstInterval: {x: 2, y: 6}
+  flickersPerBurst: {x: 1, y: 3}
+  flickerDuration: {x: 0.12, y: 0.6}
+  flickerMinLevel: 0
+  fadeSpeed: 10
+  outageChance: 0.2
+  outageDuration: {x: 0.8, y: 2.5}
 --- !u!1 &4710590348074098454
 GameObject:
   m_ObjectHideFlags: 0

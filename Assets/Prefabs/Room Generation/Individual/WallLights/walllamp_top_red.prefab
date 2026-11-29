@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8975571258031022895}
+  - component: {fileID: 6562802971722077423}
   m_Layer: 0
   m_Name: walllamp_top_red
   m_TagString: Untagged
@@ -32,6 +33,31 @@ Transform:
   - {fileID: 2244125800684767254}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6562802971722077423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 171463641099056102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ea7b9d6b50769545bac42d77e530720, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightFlicker
+  preset: 0
+  targetLight: {fileID: 2597851432007795769}
+  glows:
+  - {fileID: 5311997208395475667}
+  wobbleSpeed: 1.5
+  wobbleAmount: 0.35
+  burstInterval: {x: 2, y: 6}
+  flickersPerBurst: {x: 1, y: 3}
+  flickerDuration: {x: 0.12, y: 0.6}
+  flickerMinLevel: 0
+  fadeSpeed: 10
+  outageChance: 0.2
+  outageDuration: {x: 0.8, y: 2.5}
 --- !u!1 &1637135496345685480
 GameObject:
   m_ObjectHideFlags: 0

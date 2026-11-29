@@ -186,6 +186,7 @@ GameObject:
   - component: {fileID: 1639028880371741934}
   - component: {fileID: 4889186021087521564}
   - component: {fileID: 6191107906096933633}
+  - component: {fileID: 939747329457838084}
   m_Layer: 0
   m_Name: drone
   m_TagString: Untagged
@@ -315,3 +316,28 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.75, y: 0.6875}
   m_EdgeRadius: 0
+--- !u!114 &939747329457838084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9219569711352410343}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ea7b9d6b50769545bac42d77e530720, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightFlicker
+  preset: 1
+  targetLight: {fileID: 772737607942823923}
+  glows:
+  - {fileID: 5218950121172108558}
+  wobbleSpeed: 0.6
+  wobbleAmount: 0.25
+  burstInterval: {x: 5, y: 15}
+  flickersPerBurst: {x: 1, y: 2}
+  flickerDuration: {x: 0.25, y: 0.8}
+  flickerMinLevel: 0.3
+  fadeSpeed: 4
+  outageChance: 0
+  outageDuration: {x: 0.8, y: 2.5}
