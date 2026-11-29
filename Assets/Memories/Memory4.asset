@@ -26,4 +26,4 @@ MonoBehaviour:
 
     It was hidden, not mounted.'
   picture: {fileID: -2606811630765146355, guid: 685f7b01f7bb19c459b1b88533db8e94, type: 3}
-  collectedByDefault: 1
+  collectedByDefault: 0

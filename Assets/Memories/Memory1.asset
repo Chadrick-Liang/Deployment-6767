@@ -20,4 +20,4 @@ MonoBehaviour:
     all active operations, archive the final facility status, then initiate the Director\u2019s
     immediate self-shutdown.\n\nIt must not remain operational after we leave.\u201D"
   picture: {fileID: -4922153889885157838, guid: 78b87d6e1954f244e8307b260b06f11e, type: 3}
-  collectedByDefault: 1
+  collectedByDefault: 0

@@ -19,4 +19,4 @@ MonoBehaviour:
     and markings are identical to your own yet you have no memory of this happening.
     When was this photograph taken and why?"
   picture: {fileID: -3375773930511365851, guid: 78561619cdbb4a242b10d2f46e4fde1d, type: 3}
-  collectedByDefault: 1
+  collectedByDefault: 0

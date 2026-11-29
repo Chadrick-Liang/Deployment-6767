@@ -39,6 +39,17 @@ public class LevelGeneration : MonoBehaviour
              "Drawn as-is, not rotated, centred on its pivot on the seam between the two rooms.")]
     public Door leftRightDoorPrefab;
 
+    [Header("Chests")]
+    [Tooltip("Spawned in the bottom-left corner of a few random rooms each run. Leave empty for no chests.")]
+    public GameObject chestPrefab;
+    [Tooltip("Every run gets between Min and Max chests (inclusive), each in a different room.")]
+    [Min(0)] public int minChests = 2;
+    [Min(0)] public int maxChests = 3;
+    [Tooltip("Where the chest sits inside a room, in room-local units (origin = room's bottom-left corner).")]
+    public Vector2 chestLocalPos = new Vector2(1.75f, 1.6f);
+    public bool chestsInStartRoom = false;
+    public bool chestsInBossRoom = false;
+
     [Header("Room event channels (optional, given to every spawned room)")]
     [Tooltip("Raised when combat starts in any room.")]
     public RoomEvent combatStarted;
@@ -174,6 +185,44 @@ public class LevelGeneration : MonoBehaviour
             gen.controller = controller;
             MarkDirty(controller);
         }
+
+        SpawnChests();
+    }
+
+    /// <summary>
+    /// Pick a random number of chests (minChests..maxChests) and put each one in a different
+    /// random eligible room (Normal rooms, plus Start/Boss if allowed), so every run is guaranteed
+    /// that many chests. Uses its own random stream so it doesn't change the layout or room picks.
+    /// </summary>
+    void SpawnChests()
+    {
+        if (chestPrefab == null) return;
+
+        var eligible = spawned.FindAll(r =>
+            r.node.type == RoomType.Normal ||
+            (r.node.type == RoomType.Start && chestsInStartRoom) ||
+            (r.node.type == RoomType.Boss && chestsInBossRoom));
+
+        var rng = new System.Random(seed ^ 0x2c1b3c6d);
+        int lo = Mathf.Min(minChests, maxChests), hi = Mathf.Max(minChests, maxChests);
+        int count = Mathf.Min(rng.Next(lo, hi + 1), eligible.Count);
+        if (count < lo)
+            Debug.LogWarning($"[Dungeon] Only {eligible.Count} rooms can hold a chest; spawning {count} instead of at least {lo}.", this);
+
+        // Partial shuffle: the first `count` rooms after this are a uniform random pick.
+        for (int i = 0; i < count; i++)
+        {
+            int j = rng.Next(i, eligible.Count);
+            GeneratedRoom tmp = eligible[i]; eligible[i] = eligible[j]; eligible[j] = tmp;
+
+            GeneratedRoom room = eligible[i];
+            GameObject chest = InstantiateAsset(chestPrefab, room.transform);
+            chest.name = "Chest";
+            chest.transform.localPosition = chestLocalPos;
+            room.chest = chest;
+        }
+
+        Debug.Log($"[Dungeon] {count} chest(s) placed.", this);
     }
 
     /// <summary>

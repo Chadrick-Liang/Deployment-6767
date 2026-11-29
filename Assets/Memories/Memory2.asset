@@ -21,4 +21,4 @@ MonoBehaviour:
     DEPLOYMENT ROUTINE \u2014 ACTIVE\"\n\nThe remaining records have either deteriorated
     or been deliberately overwritten."
   picture: {fileID: 4333374776578559906, guid: 4577edd1997648d40bd50a2f20ce1261, type: 3}
-  collectedByDefault: 1
+  collectedByDefault: 0

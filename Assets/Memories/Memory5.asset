@@ -18,4 +18,4 @@ MonoBehaviour:
     drained power core. Its grip has been worn smooth in the shape of your hand,
     yet your own sits in your toolbelt currently. Who did this belong to?
   picture: {fileID: 303193542772771429, guid: bcec85b1b2f339848ad42822e0462649, type: 3}
-  collectedByDefault: 1
+  collectedByDefault: 0

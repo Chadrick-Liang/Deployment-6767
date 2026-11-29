@@ -21,4 +21,4 @@ MonoBehaviour:
     on the screen\u2026\u201D  \n\n\u201CPreparing unit for\u2014\u201D  \n\n\u201C\u2026why
     would it need another\u2014[SIGNAL LOST]\u201D"
   picture: {fileID: -5249360132511514314, guid: 628054ed15993274497193d8d38e7e71, type: 3}
-  collectedByDefault: 1
+  collectedByDefault: 0
