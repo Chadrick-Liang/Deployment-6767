@@ -34,9 +34,12 @@ public void AttackWithBulletCount(
     Transform attackOrigin,
     Vector2 direction,
     int requestedBulletCount,
-    int ricochetCount = 0
+    int ricochetCount = 0,
+    int damageAmount = -1 // < 0 = use this asset's damage
 )
 {
+        int bulletDamage = damageAmount >= 0 ? damageAmount : damage;
+
         if (bulletPrefab == null || attackOrigin == null)
             return;
 
@@ -70,7 +73,7 @@ public void AttackWithBulletCount(
                 bullet.Launch(
                     bulletDirection,
                     bulletSpeed,
-                    damage,
+                    bulletDamage,
                     owner,
                     ricochetCount
                 );

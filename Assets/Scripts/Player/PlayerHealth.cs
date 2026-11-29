@@ -9,8 +9,9 @@ using UnityEngine.Events;
 /// </summary>
 public class PlayerHealth : MonoBehaviour, IDamageable
 {
-    [Header("Health")]
-    [SerializeField] private int maxHealth = 5;
+    // Max health and defense are driven by PlayerStats (SetBaseMaxHealth / SetDefense).
+    private int maxHealth;
+    private float defense;
 
     [Header("Invulnerability Frames")]
     [Tooltip("After being hit the player can't be hurt for this many seconds (stops multi-hits).")]
@@ -56,7 +57,19 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     public int Current { get; private set; }
     public int Max => maxHealth;
     private int baseMaxHealth; // for health bonus skill
+    private float maxHealthBonus; // Health Boost skill percentage (0.2 = +20%)
+    private bool started; // before Start, max-health changes just fill health to full
     public bool IsDead => Current <= 0;
+
+    private const float DefenseScaling = 5f;
+    public float Defense => defense;
+    /// <summary>Fraction of incoming damage blocked (0..1): defense / (defense + 5).</summary>
+    public float DamageReduction => defense / (defense + DefenseScaling);
+
+    // Health is an int, so reduced damage keeps its fractional part here and carries it over
+    // to the next hit. Without this, 1-damage hits would round to 0 or 1 and defense would
+    // either make the player immortal or do nothing.
+    private float damageRemainder;
 
     /// <summary>True during hit invulnerability OR when set externally (e.g. a dodge roll).</summary>
     public bool IsInvulnerable => hitInvulnerable || externalInvulnerable;
@@ -77,8 +90,6 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
     void Awake()
     {
-        baseMaxHealth = maxHealth;
-
         weaponShoot = GetComponentInChildren<WeaponShoot>(true);
         skillManager = GetComponent<PlayerSkillManager>();
         playerMovement = GetComponent<PlayerMovement>();
@@ -105,6 +116,10 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     // Tell listeners (health UI) the starting values.
     void Start()
     {
+        started = true;
+        if (maxHealth <= 0)
+            Debug.LogError("[PlayerHealth] Max health is 0. Add a PlayerStats component to the player.", this);
+
         OnHealthChanged.Invoke(Current, maxHealth);
     }
 
@@ -113,7 +128,12 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     {
         if (IsDead || IsInvulnerable || amount <= 0) return;
 
-        Current = Mathf.Max(0, Current - amount);
+        // Apply defense, carrying the fractional leftover into the next hit.
+        float reduced = amount * (1f - DamageReduction) + damageRemainder;
+        int dealt = Mathf.FloorToInt(reduced + 0.0001f); // epsilon guards float error (0.9999 -> 1)
+        damageRemainder = Mathf.Max(0f, reduced - dealt);
+
+        Current = Mathf.Max(0, Current - dealt);
         Debug.Log("Player health at " + Current.ToString());
         UpdateLowHealthLoop();
         OnHealthChanged.Invoke(Current, maxHealth);
@@ -227,14 +247,38 @@ public class PlayerHealth : MonoBehaviour, IDamageable
             Destroy(gameObject, destroyDelay);
     }
 
+    /// <summary>Sets the defense stat (clamped to >= 0).</summary>
+    public void SetDefense(float value)
+    {
+        defense = Mathf.Max(0f, value);
+        Debug.Log($"Defense: {defense} ({DamageReduction * 100f:0.#}% damage reduction)");
+    }
+
+    /// <summary>Adds to (or subtracts from) the defense stat.</summary>
+    public void AddDefense(float amount) => SetDefense(defense + amount);
+
+    /// <summary>
+    /// Sets the max HP before skill bonuses (driven by PlayerStats' Health level).
+    /// The Health Boost percentage is re-applied on top.
+    /// </summary>
+    public void SetBaseMaxHealth(int value, bool playSound = true)
+    {
+        baseMaxHealth = Mathf.Max(1, value);
+        RecalculateMaxHealth(playSound);
+    }
+
     // to set health bonus skill
     public void SetMaxHealthBonus(float percentage)
     {
-        percentage = Mathf.Max(0f, percentage);
+        maxHealthBonus = Mathf.Max(0f, percentage);
+        RecalculateMaxHealth(true);
+    }
 
-        // Calculate bonus from ORIGINAL maximum HP
+    private void RecalculateMaxHealth(bool playSound)
+    {
+        // Calculate bonus from the BASE maximum HP
         int bonus = Mathf.CeilToInt(
-            baseMaxHealth * percentage
+            baseMaxHealth * maxHealthBonus
         );
 
         int newMaxHealth = baseMaxHealth + bonus;
@@ -244,11 +288,16 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
         maxHealth = newMaxHealth;
 
-        if (difference > 0) PlayClip(maxHealthUpAudioClip);
+        if (playSound && difference > 0) PlayClip(maxHealthUpAudioClip);
 
         // Increase current HP when max HP increases.
         // When max HP decreases, clamp current HP.
-        if (!IsDead)
+        // Before Start (initial setup from PlayerStats), just begin at full health.
+        if (!started)
+        {
+            Current = maxHealth;
+        }
+        else if (!IsDead)
         {
             Current = Mathf.Clamp(
                 Current + Mathf.Max(0, difference),

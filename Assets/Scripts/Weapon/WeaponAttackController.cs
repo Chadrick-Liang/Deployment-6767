@@ -45,6 +45,16 @@ public class WeaponShoot : MonoBehaviour
     [SerializeField] private float comboInputWindow = 2f;
 
     private PlayerSkillManager skillManager;
+    private PlayerStats playerStats;
+
+    // Attack speed / damage come from PlayerStats; fall back to the weapon asset without one.
+    private float BaseAttackRate =>
+        playerStats != null ? playerStats.AttackSpeed : currentWeapon.attackRate;
+
+    private int RollDamage(float multiplier = 1f) =>
+        playerStats != null
+            ? playerStats.RollAttackDamage(multiplier)
+            : Mathf.RoundToInt(currentWeapon.damage * multiplier);
     private PlayerAnimationController playerAnimation;
 
     public bool IsRangedWeapon => currentWeapon is RangedWeaponData;
@@ -82,6 +92,7 @@ public class WeaponShoot : MonoBehaviour
     {
         playerAnimation = GetComponentInParent<PlayerAnimationController>();
         specialCharge = GetComponentInParent<SpecialAttackCharge>();
+        playerStats = GetComponentInParent<PlayerStats>();
 
         Transform playerRoot = playerAnimation != null ? playerAnimation.transform : transform.root;
         outlineGlow = playerRoot.GetComponentInChildren<SpriteOutlineGlow>(true);
@@ -181,6 +192,10 @@ if (currentWeapon is MeleeWeaponData)
             Debug.Log("[Wrench Combo] Click ignored: swing still playing.");
             return;
         }
+
+        // Respect the attack speed stat between swings.
+        if (Time.time < nextAttackTime)
+            return;
 
         // Check whether the previous combo window expired.
         if (currentComboSwing > 0 &&
@@ -298,10 +313,7 @@ if (!specialCharge.TryStartCooldown())
 }
 
     // Calculate special attack damage.
-    int specialDamage = Mathf.RoundToInt(
-        meleeWeapon.damage *
-        wrenchSpecialData.DamageMultiplier
-    );
+    int specialDamage = RollDamage(wrenchSpecialData.DamageMultiplier);
 
     // Initialise the projectile.
     projectile.Initialize(
@@ -502,8 +514,14 @@ if (!specialCharge.IsReady)
                 origin,
                 direction,
                 nailCount,
-                bounceCount
+                bounceCount,
+                RollDamage()
             );
+        }
+        else if (currentWeapon is RangedWeaponData plainRanged)
+        {
+            plainRanged.AttackWithBulletCount(
+                gameObject, origin, direction, plainRanged.bulletCount, 0, RollDamage());
         }
         else
         {
@@ -530,7 +548,7 @@ if (isNailGunSpecialActive &&
 }
 
 float effectiveAttackRate =
-    currentWeapon.attackRate * attackRateMultiplier;
+    BaseAttackRate * attackRateMultiplier;
 
 nextAttackTime = Time.time +
     1f / Mathf.Max(0.1f, effectiveAttackRate);
@@ -540,7 +558,7 @@ nextAttackTime = Time.time +
     private void StartMeleeAttack()
     {
         nextAttackTime = Time.time +
-            1f / Mathf.Max(0.1f, currentWeapon.attackRate);
+            1f / Mathf.Max(0.1f, BaseAttackRate);
 
         // Third swing + Full Spin skill unlocked.
         if (currentComboSwing == 3 &&
@@ -595,12 +613,16 @@ nextAttackTime = Time.time +
             currentMeleeDirection = direction.normalized;
             Transform playerRoot = transform.root;
 
+            // One swing lasts exactly one attack interval, so swings/sec = attack speed.
+            weaponSwing.SetDuration(1f / Mathf.Max(0.1f, BaseAttackRate));
+
             if (!weaponSwing.TrySwing(
                     meleeWeapon,
                     playerRoot.gameObject,
                     playerRoot,
                     currentMeleeDirection,
-                    FinishMeleeAttack))
+                    FinishMeleeAttack,
+                    RollDamage()))
             {
                 return;
             }
@@ -628,10 +650,7 @@ nextAttackTime = Time.time +
 
         if (isFullSpin)
         {
-            int fullSpinDamage = Mathf.RoundToInt(
-                meleeWeapon.damage *
-                skillManager.FullSpinDamageMultiplier
-            );
+            int fullSpinDamage = RollDamage(skillManager.FullSpinDamageMultiplier);
 
             Debug.Log(
                 $"[Full Spin] 360 attack! Damage: {fullSpinDamage}, " +
@@ -657,7 +676,7 @@ nextAttackTime = Time.time +
             playerRoot,
             currentMeleeDirection,
             meleeWeapon.normalAttackRange,
-            meleeWeapon.damage
+            RollDamage()
         );
 
         if (hits > 0)

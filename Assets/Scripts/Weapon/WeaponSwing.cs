@@ -40,6 +40,16 @@ public sealed class WeaponSwing : MonoBehaviour
     public bool IsSwinging => swingRoutine != null;
     public float Duration => duration;
 
+    /// <summary>
+    /// Sets how long one swing lasts (e.g. 1 / attacks-per-second). Takes effect on the next
+    /// swing; the one in progress keeps its timing.
+    /// </summary>
+    public void SetDuration(float seconds)
+    {
+        if (IsSwinging) return;
+        duration = Mathf.Max(0.05f, seconds);
+    }
+
     private void Awake()
     {
         if (weaponAim == null)
@@ -53,7 +63,8 @@ public sealed class WeaponSwing : MonoBehaviour
         GameObject owner,
         Transform attackOrigin,
         Vector2 direction,
-        Action onFinished)
+        Action onFinished,
+        int damageAmount = -1) // < 0 = use the weapon asset's damage
     {
         if (IsSwinging ||
             weapon == null ||
@@ -70,7 +81,8 @@ public sealed class WeaponSwing : MonoBehaviour
             owner,
             attackOrigin,
             lockedDirection,
-            onFinished));
+            onFinished,
+            damageAmount));
         return true;
     }
 
@@ -96,7 +108,8 @@ public sealed class WeaponSwing : MonoBehaviour
         GameObject owner,
         Transform attackOrigin,
         Vector2 lockedDirection,
-        Action onFinished)
+        Action onFinished,
+        int damageAmount)
     {
         EnsureSlashVisual();
 
@@ -144,7 +157,7 @@ public sealed class WeaponSwing : MonoBehaviour
 
             if (!damageApplied && normalizedTime >= impactTime)
             {
-                weapon.Attack(owner, attackOrigin, lockedDirection);
+                DealSwingDamage(weapon, owner, attackOrigin, lockedDirection, damageAmount);
                 damageApplied = true;
             }
 
@@ -153,7 +166,7 @@ public sealed class WeaponSwing : MonoBehaviour
         }
 
         if (!damageApplied)
-            weapon.Attack(owner, attackOrigin, lockedDirection);
+            DealSwingDamage(weapon, owner, attackOrigin, lockedDirection, damageAmount);
 
         transform.localPosition = restLocalPosition;
         transform.rotation = Quaternion.Euler(0f, 0f, aimAngle);
@@ -163,6 +176,19 @@ public sealed class WeaponSwing : MonoBehaviour
 
         swingRoutine = null;
         onFinished?.Invoke();
+    }
+
+    private static void DealSwingDamage(
+        MeleeWeaponData weapon,
+        GameObject owner,
+        Transform attackOrigin,
+        Vector2 direction,
+        int damageAmount)
+    {
+        if (damageAmount < 0)
+            weapon.Attack(owner, attackOrigin, direction);
+        else
+            weapon.AttackWithRange(owner, attackOrigin, direction, weapon.normalAttackRange, damageAmount);
     }
 
     private void ApplySwingPose(
