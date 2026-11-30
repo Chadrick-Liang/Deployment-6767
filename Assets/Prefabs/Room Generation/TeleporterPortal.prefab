@@ -29,7 +29,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 7.51379, y: -26.8, z: 0}
-  m_LocalScale: {x: 2.471669, y: 2.471669, z: 2.471669}
+  m_LocalScale: {x: 0.4, y: 0.4, z: 0.4}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2743716689278016211}
@@ -84,7 +84,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 3
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -3603556060819865620, guid: 5fb28986d71afdd4ebc161299fada927, type: 3}
+  m_Sprite: {fileID: 5619622998717619164, guid: 2b3812b313e5ecf40960d69d9d62181c, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -128,8 +128,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 0.5
+  m_Offset: {x: 0, y: 1.1657376}
+  m_Radius: 2
 --- !u!114 &3845383915807874605
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -146,11 +146,22 @@ MonoBehaviour:
   promptObject: {fileID: 8938657954722574228}
   promptText: {fileID: 3761159550922308216}
   playerTag: Player
+  portalAnimator: {fileID: 0}
+  spawnTrigger: Spawn
   spawnDuration: 0.8
   flashCount: 4
   flashColor: {r: 1, g: 1, b: 1, a: 1}
-  teleportDelay: 1.2
+  onSpawnStarted:
+    m_PersistentCalls:
+      m_Calls: []
+  portalTeleportTrigger: Teleport
+  playerTeleportTrigger: TeleportOut
+  teleportDelay: 1.1
+  pullPlayerToCenter: 1
   playerSpinSpeed: 720
+  onTeleportStarted:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &8938657954722574228
 GameObject:
   m_ObjectHideFlags: 0
@@ -178,14 +189,14 @@ RectTransform:
   m_GameObject: {fileID: 8938657954722574228}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.31941, y: 0.31941, z: 0.31941}
+  m_LocalScale: {x: 3, y: 3, z: 3}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2208076772567545900}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.0055208, y: 0.54}
+  m_AnchoredPosition: {x: 0.0055208, y: 2.75}
   m_SizeDelta: {x: 20, y: 5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!23 &6582538992758340966

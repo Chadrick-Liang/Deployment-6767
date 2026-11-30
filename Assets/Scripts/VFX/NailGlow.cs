@@ -43,6 +43,9 @@ public class NailGlow : MonoBehaviour
     public Color BaseColor => baseColor;
     public Color CurrentColor { get; private set; }
 
+    /// <summary>Raised whenever the stacked glow colour changes (for effects that follow it, e.g. trails).</summary>
+    public event System.Action<Color> Changed;
+
     // Size pulse ("pop"), shared by any skill that wants a moment of emphasis.
     private Vector3 baseScale = Vector3.one;
     private float pulsePeak = 1f;
@@ -178,5 +181,6 @@ public class NailGlow : MonoBehaviour
         CurrentColor = c;
         if (glowRenderer != null)
             glowRenderer.color = c;
+        Changed?.Invoke(c);
     }
 }

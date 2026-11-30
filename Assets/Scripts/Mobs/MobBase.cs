@@ -583,7 +583,10 @@ if (isKnockedBack)
     }
 
     // get stunned by nailgun using stunned skill method
-    public void Stun(float duration)
+    public void Stun(float duration) => Stun(duration, stunnedTint);
+
+    /// <summary>Stun with a specific tint (e.g. Wall Pin uses grey instead of the default blue).</summary>
+    public void Stun(float duration, Color tint)
 {
     if (isDead || duration <= 0f)
         return;
@@ -603,7 +606,7 @@ if (isKnockedBack)
     if (!stunTintActive)
     {
         stunTintActive = true;
-        SetTint(stunnedTint);
+        SetTint(tint);
     }
 
     Debug.Log($"{name} stunned for {duration:F1} seconds!");
@@ -662,6 +665,39 @@ if (isKnockedBack)
 
     return false;
 }
+
+    // ---- Wall Pin support ----
+
+    /// <summary>Gap knockback leaves between this mob and a wall; closer than this = already at the wall.</summary>
+    public float KnockbackWallPadding => wallPadding;
+
+    /// <summary>
+    /// Sweeps this mob's hitbox along 'direction' and returns the first wall it would touch within
+    /// maxDistance (hit.distance = gap between the mob and that wall). False if none.
+    /// </summary>
+    public bool TryFindWallAlong(Vector2 direction, float maxDistance, LayerMask walls, out RaycastHit2D wallHit)
+    {
+        wallHit = default;
+        if (isDead || body == null || maxDistance <= 0f || direction.sqrMagnitude < 0.0001f)
+            return false;
+
+        ContactFilter2D filter = new ContactFilter2D();
+        filter.SetLayerMask(walls);
+        filter.useTriggers = false;
+
+        RaycastHit2D[] hits = new RaycastHit2D[4];
+        int count = body.Cast(direction.normalized, filter, hits, maxDistance);
+        float best = float.PositiveInfinity;
+        for (int i = 0; i < count; i++)
+        {
+            if (hits[i].distance < best)
+            {
+                best = hits[i].distance;
+                wallHit = hits[i];
+            }
+        }
+        return count > 0;
+    }
 
     // get thrown back method
     public void ApplyKnockback(Vector2 direction, float distance)

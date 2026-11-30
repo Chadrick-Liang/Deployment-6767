@@ -67,6 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "Deployment 6767.slnx=======dotnet.defaultSolution": "Deployment-6767.slnx>>>>>>>feat/player-ui",
     "dotnet.defaultSolution": "Deployment-6767.slnx"
 }

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Esc pauses / resumes the game.
@@ -81,6 +82,11 @@ public class PauseController : MonoBehaviour
 
         if (pausePanel != null) pausePanel.SetActive(false);
         if (pauseChanged != null) pauseChanged.Raise(false);
+    }
+
+    public void BacktoLobby()
+    {
+        SceneManager.LoadScene("Lobby");
     }
 
     private void OnDestroy()

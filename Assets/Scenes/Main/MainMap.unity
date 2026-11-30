@@ -826,9 +826,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1599297839}
+      - m_Target: {fileID: 1599297838}
         m_TargetAssemblyTypeName: PauseController, Assembly-CSharp
-        m_MethodName: Resume
+        m_MethodName: 
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2515,6 +2515,7 @@ MonoBehaviour:
   nextStageLabel: '[E] Next Stage'
   lobbyTint: {r: 0.4, g: 0.7, b: 1, a: 1}
   nextStageTint: {r: 1, g: 0.004697588, b: 0, a: 1}
+  mobHealthMultiplierPerLoop: 1.5
   extraDelayAfterBossGone: 0.4
   maxWaitForBoss: 8
 --- !u!1 &218006699
@@ -11160,7 +11161,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 978258942}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1599297839}
+        m_TargetAssemblyTypeName: PauseController, Assembly-CSharp
+        m_MethodName: BacktoLobby
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &978258942
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14757,7 +14770,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d295fb130e71c41008e2a531a2601a63, type: 2}
   - {fileID: 11400000, guid: 9aa208739ade148ffbfd95339f374b4a, type: 2}
   - {fileID: 11400000, guid: d39d182acdb74a34ab2a0b464fde0f72, type: 2}
-  - {fileID: 11400000, guid: f3b74aa29e2d4d768e5e5c832690f117, type: 2}
+  - {fileID: 11400000, guid: 2bde301311f044f989231fb208154288, type: 2}
   - {fileID: 11400000, guid: 4c4d1872d3cd7438cab170c2ffbc6c29, type: 2}
   - {fileID: 11400000, guid: 578340206df7646ba8aaa96c63a6ee31, type: 2}
   - {fileID: 11400000, guid: 4489cbee00c2249de8a378211fd8d0a5, type: 2}
@@ -14766,6 +14779,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ea4198b2f934e455bbb17858974f0232, type: 2}
   - {fileID: 11400000, guid: 633438010c313431297d93f1ec97e571, type: 2}
   - {fileID: 11400000, guid: 0dd52abc264474e4e84d72b29b77539b, type: 2}
+  - {fileID: 11400000, guid: 034ac8b0897d3477787916eb854ce100, type: 2}
   skillDropdown: {fileID: 1985863544}
   levelText: {fileID: 291197264}
 --- !u!114 &1225983253
@@ -21941,12 +21955,22 @@ MonoBehaviour:
   availableSkills:
   - {fileID: 11400000, guid: 8d8a33da226f140e78c5f228430ab4fa, type: 2}
   - {fileID: 11400000, guid: 224e14ce0951b4b4cb7ba605ca075c52, type: 2}
+  - {fileID: 11400000, guid: 4489cbee00c2249de8a378211fd8d0a5, type: 2}
+  - {fileID: 11400000, guid: f4fd7f2751ec942e38eead1f7f00e1f5, type: 2}
+  - {fileID: 11400000, guid: 4c4d1872d3cd7438cab170c2ffbc6c29, type: 2}
+  - {fileID: 11400000, guid: 578340206df7646ba8aaa96c63a6ee31, type: 2}
+  - {fileID: 11400000, guid: 1c7b233fd3b2f487cb0d0f719fd9cfe9, type: 2}
   - {fileID: 11400000, guid: b38aac96fdbaf408a9ff5912ecd7ca69, type: 2}
   - {fileID: 11400000, guid: a9978b5b6a0ec47b49f1c9c5d51802e0, type: 2}
+  - {fileID: 11400000, guid: 034ac8b0897d3477787916eb854ce100, type: 2}
+  - {fileID: 11400000, guid: 0dd52abc264474e4e84d72b29b77539b, type: 2}
+  - {fileID: 11400000, guid: ea4198b2f934e455bbb17858974f0232, type: 2}
+  - {fileID: 11400000, guid: 633438010c313431297d93f1ec97e571, type: 2}
   - {fileID: 11400000, guid: d295fb130e71c41008e2a531a2601a63, type: 2}
   - {fileID: 11400000, guid: 9aa208739ade148ffbfd95339f374b4a, type: 2}
   - {fileID: 11400000, guid: d39d182acdb74a34ab2a0b464fde0f72, type: 2}
   - {fileID: 11400000, guid: f3b74aa29e2d4d768e5e5c832690f117, type: 2}
+  - {fileID: 11400000, guid: 2bde301311f044f989231fb208154288, type: 2}
   slowDownDuration: 0.6
   selectionInputDelay: 0.2
 --- !u!114 &1962882686

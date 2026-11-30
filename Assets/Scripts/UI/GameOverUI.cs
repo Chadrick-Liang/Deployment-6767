@@ -76,6 +76,6 @@ public class GameOverUI : MonoBehaviour
         // timeScale persists across scene loads, so restore it before reloading.
         Time.timeScale = 1f;
         CurrentRun.StartNew();   // fresh progress and loop count, same weapon
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        SceneManager.LoadScene("Lobby");
     }
 }
