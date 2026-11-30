@@ -1,4 +1,4 @@
-
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -8,9 +8,29 @@ public class Bullet : MonoBehaviour
     [Header("Bullet Settings")]
     [SerializeField] private float lifetime = 5f;
 
+    // skills related 
     [Header("Ricochet")]
     [SerializeField] private LayerMask wallLayer;
 
+    [Header("Piercing")]
+    private int piercingRemaining;
+    private HashSet<GameObject> hitEnemies = new();
+
+    [Header("Wall Pin")]
+    private float wallPinStunDuration;
+    private float wallPinDistance;
+
+    [Header("Magnetic Nails")]
+    private bool homingEnabled;
+    private float homingRadius;
+    private float homingTurnSpeed;
+    private Transform homingTarget;
+
+    [Header("Thrown Back")]
+    private float knockbackChance;
+    private float knockbackDistance;
+
+    // audio and impact effects
     [Header("Audio")]
     [Tooltip("Plays when this bullet damages something (nail into an enemy, enemy shot into the player).")]
     [SerializeField] private AudioClip hitTargetSound;
@@ -61,7 +81,14 @@ public class Bullet : MonoBehaviour
         float speed,
         int bulletDamage = 1,
         GameObject bulletOwner = null,
-        int ricochetCount = 0
+        int ricochetCount = 0,
+        int piercingCount = 0,
+        float stunDuration = 0f,
+        float stunDistance = 3f,
+        float homingRadius = 0f,
+        float homingTurnSpeed = 0f,
+        float bulletKnockbackChance = 0f,
+        float bulletKnockbackDistance = 0f
     )
     {
         damage = bulletDamage;
@@ -69,9 +96,25 @@ public class Bullet : MonoBehaviour
 
         bulletSpeed = speed;
         bouncesRemaining = Mathf.Max(0, ricochetCount);
+        piercingRemaining = Mathf.Max(0, piercingCount);
 
         currentDirection = direction.normalized;
         previousPosition = rb.position;
+
+        wallPinStunDuration = Mathf.Max(0f, stunDuration);
+        wallPinDistance = Mathf.Max(0f, stunDistance);
+        hitEnemies.Clear();
+
+        this.homingRadius = Mathf.Max(0f, homingRadius);
+        this.homingTurnSpeed = Mathf.Max(0f, homingTurnSpeed);
+        
+        homingEnabled = this.homingRadius > 0f &&
+                this.homingTurnSpeed > 0f;
+
+        homingTarget = null;
+
+        knockbackChance = Mathf.Clamp01(bulletKnockbackChance);
+        knockbackDistance = bulletKnockbackDistance;
 
         rb.linearVelocity = currentDirection * bulletSpeed;
     }
@@ -80,6 +123,8 @@ public class Bullet : MonoBehaviour
     {
         if (bulletSpeed <= 0f)
             return;
+        
+        UpdateHoming();
 
         float distance = bulletSpeed * Time.fixedDeltaTime;
         float castLength = distance + 0.05f;
@@ -133,6 +178,107 @@ public class Bullet : MonoBehaviour
 
         previousPosition = rb.position;
     }
+
+    // for magnetic nails skill
+    private void UpdateHoming()
+{
+    if (!homingEnabled)
+        return;
+
+    // Find a target if we don't have one.
+    if (homingTarget == null)
+    {
+        homingTarget = FindNearestEnemy();
+
+        if (homingTarget == null)
+            return;
+    }
+
+    // Check whether the target is still alive and nearby.
+    MobBase mob = homingTarget.GetComponent<MobBase>();
+
+    if (mob == null || mob.IsDead)
+    {
+        homingTarget = FindNearestEnemy();
+
+        if (homingTarget == null)
+            return;
+    }
+
+    Vector2 directionToTarget =
+        (Vector2)homingTarget.position - rb.position;
+
+    if (directionToTarget.sqrMagnitude < 0.0001f)
+        return;
+
+    directionToTarget.Normalize();
+
+    // Gradually rotate towards the target.
+    float angle = Vector2.SignedAngle(
+    currentDirection,
+    directionToTarget
+);
+
+float maxTurn = homingTurnSpeed * Time.fixedDeltaTime;
+
+float turn = Mathf.Clamp(angle, -maxTurn, maxTurn);
+
+currentDirection =
+    Quaternion.Euler(0f, 0f, turn) * currentDirection;
+
+currentDirection.Normalize();
+
+rb.linearVelocity = currentDirection * bulletSpeed;
+
+float rotationAngle = Mathf.Atan2(
+    currentDirection.y,
+    currentDirection.x
+) * Mathf.Rad2Deg;
+
+transform.rotation = Quaternion.Euler(0f, 0f, rotationAngle);
+
+}
+
+private Transform FindNearestEnemy()
+{
+    Collider2D[] nearby = Physics2D.OverlapCircleAll(
+        rb.position,
+        homingRadius,
+        LayerMask.GetMask("Enemy")
+    );
+
+    Transform nearest = null;
+    float nearestDistance = float.MaxValue;
+
+    foreach (Collider2D col in nearby)
+    {
+        MobBase mob = col.GetComponentInParent<MobBase>();
+
+        if (mob == null || mob.IsDead)
+            continue;
+        
+        // Don't home towards an enemy this bullet has already hit.
+        if (hitEnemies.Contains(mob.gameObject))
+        continue;
+
+        if (owner != null &&
+            mob.transform.root == owner.transform.root)
+            continue;
+
+        float distance = Vector2.Distance(
+            rb.position,
+            mob.transform.position
+        );
+
+        if (distance < nearestDistance)
+        {
+            nearestDistance = distance;
+            nearest = mob.transform;
+        }
+    }
+
+    return nearest;
+}
 
     private void Bounce(Vector2 normal, Vector2 hitPoint)
     {
@@ -294,17 +440,58 @@ MonoBehaviour[] components =
 
 
         foreach (MonoBehaviour component in components)
+{
+    if (component is IDamageable damageable)
+    {
+        GameObject enemyRoot = component.gameObject;
+
+        // Prevent hitting the same enemy multiple times.
+        if (hitEnemies.Contains(enemyRoot))
+            return;
+
+        hitEnemies.Add(enemyRoot);
+
+        // If this was our current target, find another one.
+if (component is MobBase hitMob &&
+    homingTarget == hitMob.transform)
+{
+    homingTarget = null;
+}
+
+        Debug.Log($"Bullet hit damageable: {component.name}");
+
+        damageable.TakeDamage(damage);
+        PlaySound(hitTargetSound);
+
+        // Wall Pin: stun enemies if they are close enough to a wall.
+if (component is MobBase mob)
+{
+    mob.TryStunNearWall(
+        wallPinDistance,
+        wallPinStunDuration,
+        wallLayer
+    );
+}
+        // Nailgun knockback skill
+if (knockbackChance > 0f &&
+    knockbackDistance > 0f &&
+    Random.value <= knockbackChance &&
+    component is MobBase knockbackMob)
+{
+    knockbackMob.ApplyKnockback(currentDirection, knockbackDistance);
+}
+
+        // Continue travelling if piercing is available.
+        if (piercingRemaining > 0)
         {
-            if (component is IDamageable damageable)
-            {
-                Debug.Log($"Bullet hit damageable: {component.name}");
-                
-                damageable.TakeDamage(damage);
-                PlaySound(hitTargetSound);
-                Destroy(gameObject);
-                return;
-            }
+            piercingRemaining--;
+            return;
         }
+
+        Destroy(gameObject);
+        return;
+    }
+}
 
         // Not a damageable target. Only stop on solid obstacles
         // (non-trigger colliders). Ignore unrelated trigger volumes

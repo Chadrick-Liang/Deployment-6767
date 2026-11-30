@@ -12,6 +12,8 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     // Max health and defense are driven by PlayerStats (SetBaseMaxHealth / SetDefense).
     private int maxHealth;
     private float defense;
+    private float baseDefense;
+    private float defenseMultiplier = 1f;
 
     [Header("Invulnerability Frames")]
     [Tooltip("After being hit the player can't be hurt for this many seconds (stops multi-hits).")]
@@ -128,8 +130,13 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     {
         if (IsDead || IsInvulnerable || amount <= 0) return;
 
-        // Apply defense, carrying the fractional leftover into the next hit.
-        float reduced = amount * (1f - DamageReduction) + damageRemainder;
+        // Apply defense and Glass Cannon damage multiplier.
+        float damageMultiplier = skillManager != null
+        ? skillManager.DamageTakenMultiplier
+        : 1f;
+        float reduced = amount * (1f - DamageReduction)
+                * damageMultiplier
+                + damageRemainder;
         int dealt = Mathf.FloorToInt(reduced + 0.0001f); // epsilon guards float error (0.9999 -> 1)
         damageRemainder = Mathf.Max(0f, reduced - dealt);
 
@@ -247,15 +254,38 @@ public class PlayerHealth : MonoBehaviour, IDamageable
             Destroy(gameObject, destroyDelay);
     }
 
-    /// <summary>Sets the defense stat (clamped to >= 0).</summary>
-    public void SetDefense(float value)
-    {
-        defense = Mathf.Max(0f, value);
-        Debug.Log($"Defense: {defense} ({DamageReduction * 100f:0.#}% damage reduction)");
-    }
+    /// <summary>Sets the base defense stat, driven by PlayerStats.</summary>
+public void SetDefense(float value)
+{
+    baseDefense = Mathf.Max(0f, value);
+    ApplyDefense();
+}
 
-    /// <summary>Adds to (or subtracts from) the defense stat.</summary>
-    public void AddDefense(float amount) => SetDefense(defense + amount);
+/// <summary>Sets the defense multiplier from player skills.</summary>
+public void SetDefenseMultiplier(float multiplier)
+{
+    defenseMultiplier = Mathf.Max(0f, multiplier);
+    ApplyDefense();
+}
+
+/// <summary>Adds to the base defense stat.</summary>
+public void AddDefense(float amount)
+{
+    baseDefense = Mathf.Max(0f, baseDefense + amount);
+    ApplyDefense();
+}
+
+private void ApplyDefense()
+{
+    defense = baseDefense * defenseMultiplier;
+
+    Debug.Log(
+        $"[PlayerHealth] Base Defense: {baseDefense:0.##} | " +
+        $"Multiplier: x{defenseMultiplier:0.##} | " +
+        $"Effective Defense: {defense:0.##} | " +
+        $"Damage Reduction: {DamageReduction * 100f:0.#}%"
+    );
+}
 
     /// <summary>
     /// Sets the max HP before skill bonuses (driven by PlayerStats' Health level).

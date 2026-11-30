@@ -251,4 +251,41 @@ public class RammerMob : MobBase
         Gizmos.DrawLine(transform.position + Vector3.left * reach,
                         transform.position + Vector3.right * reach);
     }
+
+    // Stun interruption
+protected override void OnStunStarted()
+{
+    InterruptMovement();
+}
+
+// Knockback interruption
+protected override void OnKnockbackStarted()
+{
+    InterruptMovement();
+}
+
+// Shared interruption logic
+private void InterruptMovement()
+{
+    // Stop the active charge and enter recovery.
+    if (state == State.Charge)
+    {
+        EndCharge();
+    }
+    else
+    {
+        state = State.Recover;
+        stateTimer = recoverTime;
+
+        if (ramHitbox != null)
+            ramHitbox.gameObject.SetActive(false);
+
+        if (anim != null)
+            anim.SetBool("IsCharging", false);
+
+        SetMoving(false);
+        StopLoopSfx(ref chargeLoop);
+    }
+}
+
 }

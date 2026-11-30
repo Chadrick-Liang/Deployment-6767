@@ -51,10 +51,19 @@ public class WeaponShoot : MonoBehaviour
     private float BaseAttackRate =>
         playerStats != null ? playerStats.AttackSpeed : currentWeapon.attackRate;
 
-    private int RollDamage(float multiplier = 1f) =>
-        playerStats != null
-            ? playerStats.RollAttackDamage(multiplier)
-            : Mathf.RoundToInt(currentWeapon.damage * multiplier);
+    // updated based on glass cannon skill and player stats
+    private int RollDamage(float multiplier = 1f)
+{
+    float glassCannonMultiplier = skillManager != null
+        ? skillManager.DamageDealtMultiplier
+        : 1f;
+
+    float finalMultiplier = multiplier * glassCannonMultiplier;
+
+    return playerStats != null
+        ? playerStats.RollAttackDamage(finalMultiplier)
+        : Mathf.RoundToInt(currentWeapon.damage * finalMultiplier);
+}
     private PlayerAnimationController playerAnimation;
 
     public bool IsRangedWeapon => currentWeapon is RangedWeaponData;
@@ -509,14 +518,46 @@ if (!specialCharge.IsReady)
 
             int bounceCount = skillManager.RicochetCount;
 
-            rangedWeapon.AttackWithBulletCount(
-                gameObject,
-                origin,
-                direction,
-                nailCount,
-                bounceCount,
-                RollDamage()
-            );
+            // Wall Pin only applies to the Nailgun.
+float stunDuration = currentWeapon == nailGunWeapon
+    ? skillManager.WallPinStunDuration
+    : 0f;
+
+float stunDistance = skillManager.WallPinDistance;
+
+            // Magnetic Nails only applies to the Nailgun.
+float homingRadius = currentWeapon == nailGunWeapon
+    ? skillManager.MagneticHomingRadius
+    : 0f;
+
+float homingTurnSpeed = currentWeapon == nailGunWeapon
+    ? skillManager.MagneticTurningSpeed
+    : 0f;
+
+            // Knockback only applies to the Nailgun
+float knockbackChance = currentWeapon == nailGunWeapon
+    ? skillManager.KnockbackChance
+    : 0f;
+
+float knockbackDistance = currentWeapon == nailGunWeapon
+    ? skillManager.KnockbackDistance
+    : 0f;
+
+rangedWeapon.AttackWithBulletCount(
+    gameObject,
+    origin,
+    direction,
+    nailCount,
+    bounceCount,
+    RollDamage(),
+    skillManager.PiercingCount,
+    stunDuration,
+    stunDistance,
+    homingRadius,
+    homingTurnSpeed,knockbackChance,
+    knockbackDistance
+    
+);
         }
         else if (currentWeapon is RangedWeaponData plainRanged)
         {

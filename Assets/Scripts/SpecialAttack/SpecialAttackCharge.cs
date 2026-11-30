@@ -8,12 +8,19 @@ public class SpecialAttackCharge : MonoBehaviour, IAbilityCooldown
 
     private float cooldownEndTime;
 
+    // Reference to the PlayerSkillManager to access special skill cooldown reduction
+    private PlayerSkillManager skillManager;
+
     public bool IsReady => Time.time >= cooldownEndTime;
 
     public float RemainingCooldown =>
         Mathf.Max(0f, cooldownEndTime - Time.time);
 
-    public float CooldownDuration => cooldownDuration;
+    public float CooldownDuration =>
+    Mathf.Max(0f, cooldownDuration -
+        (skillManager != null
+            ? skillManager.SpecialCooldownReduction
+            : 0f));
 
     // IAbilityCooldown implementation
     public float CooldownProgress =>
@@ -25,16 +32,21 @@ public class SpecialAttackCharge : MonoBehaviour, IAbilityCooldown
 
     public bool IsAbilityReady => IsReady;
 
+    private void Awake()
+    {
+        skillManager = GetComponent<PlayerSkillManager>();
+    }
+
     public bool TryStartCooldown()
     {
         if (!IsReady)
             return false;
 
-        cooldownEndTime = Time.time + cooldownDuration;
+        cooldownEndTime = Time.time + CooldownDuration;
 
         Debug.Log(
             $"[Special Attack] Cooldown started! " +
-            $"{cooldownDuration} seconds."
+            $"{CooldownDuration} seconds."
         );
 
         return true;

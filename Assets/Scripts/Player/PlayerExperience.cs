@@ -17,6 +17,7 @@ public class PlayerExperience : MonoBehaviour
     public int Level { get; private set; }
     public int CurrentXP { get; private set; }
     public int XPToNextLevel { get; private set; }
+    private PlayerSkillManager skillManager; // for XP multiplier skill
 
 
     void Awake()
@@ -26,6 +27,8 @@ public class PlayerExperience : MonoBehaviour
         XPToNextLevel = Mathf.Max(1,
             startingXPRequirement +
             (Level - 1) * xpIncreasePerLevel);
+        
+        skillManager = GetComponent<PlayerSkillManager>();
     }
 
     void Start()
@@ -38,8 +41,21 @@ public class PlayerExperience : MonoBehaviour
         if (amount <= 0)
             return;
 
-        CurrentXP += amount;
-        OnXPGained.Invoke(amount);
+        // Apply XP multiplier from skills if available
+        float multiplier = skillManager != null
+    ? skillManager.XPMultiplier
+    : 1f;
+
+int bonusXP = Mathf.RoundToInt(amount * multiplier);
+
+CurrentXP += bonusXP;
+OnXPGained.Invoke(bonusXP);
+
+Debug.Log(
+    $"[XP Boost] Base XP: {amount} | " +
+    $"Multiplier: x{multiplier:0.##} | " +
+    $"Final XP: {bonusXP}"
+);
 
         Debug.Log(
             $"[XP] +{amount} XP | " +

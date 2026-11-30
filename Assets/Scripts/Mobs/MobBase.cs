@@ -64,6 +64,22 @@ public abstract class MobBase : MonoBehaviour, IDamageable
     [Tooltip("Tag of the object this mob targets. If the tag is on a child of the player, the object with the player's Rigidbody2D is used.")]
     [SerializeField] protected string playerTag = "Player";
 
+    // get stunned by nailgun using stunned skill
+    [Header("Stun")]
+    private float stunTimer;
+    protected bool IsStunned => stunTimer > 0f;
+
+    // get thrown back
+    [Header("Knockback")]
+    private bool isKnockedBack;
+    private Vector2 knockbackDirection;
+    private float knockbackRemaining;
+    private float knockbackSpeed;
+
+    // layer mask for the wall to check for nearby walls when thrown back
+    private int wallLayerMask;
+    [SerializeField, Min(0f)] private float wallPadding = 0.02f;
+
     public int Current => currentHealth;
     public int Max => maxHealth;
     public bool IsDead => isDead;
@@ -120,6 +136,13 @@ public abstract class MobBase : MonoBehaviour, IDamageable
     {
         rb = GetComponent<Rigidbody2D>();
         body = GetComponent<BoxCollider2D>();
+
+        wallLayerMask = LayerMask.GetMask("Wall");
+
+if (wallLayerMask == 0)
+{
+    Debug.LogWarning($"{name}: Wall layer not found. Knockback wall detection is disabled.");
+}
 
         rb.gravityScale = 0f;
         rb.freezeRotation = true;
@@ -210,13 +233,85 @@ public abstract class MobBase : MonoBehaviour, IDamageable
     }
 
     protected virtual void FixedUpdate()
+{
+    if (isDead)
+        return;
+
+    // Handle stun before running enemy AI.
+    if (IsStunned)
     {
-        if (isDead || player == null) return;
-        if (ToggleAI){
-            PlayAlertOnce();
-            HandleAI();
+        stunTimer -= Time.fixedDeltaTime;
+        rb.linearVelocity = Vector2.zero;
+        SetMoveLoop(false);
+
+        if (stunTimer <= 0f)
+        {
+            stunTimer = 0f;
+            OnStunEnded();
+        }
+
+        return;
+    }
+
+    // Handle knockback before normal AI
+// Handle knockback before normal AI
+if (isKnockedBack)
+{
+    float step = Mathf.Min(
+        knockbackSpeed * Time.fixedDeltaTime,
+        knockbackRemaining
+    );
+
+    float allowedStep = step;
+    bool hitWall = false;
+
+    if (wallLayerMask != 0 && body != null)
+    {
+        RaycastHit2D hit = Physics2D.BoxCast(
+            body.bounds.center,
+            body.bounds.size,
+            0f,
+            knockbackDirection,
+            step,
+            wallLayerMask
+        );
+
+        if (hit.collider != null)
+        {
+            hitWall = true;
+            allowedStep = Mathf.Max(0f, hit.distance - wallPadding);
         }
     }
+
+    if (allowedStep > 0f)
+    {
+        rb.MovePosition(
+            rb.position + knockbackDirection * allowedStep
+        );
+
+        knockbackRemaining -= allowedStep;
+    }
+
+    // Stop knockback if a wall blocks the enemy.
+    if (hitWall || knockbackRemaining <= 0.001f)
+    {
+        isKnockedBack = false;
+        knockbackRemaining = 0f;
+        OnKnockbackEnded();
+    }
+
+    return;
+}
+
+    if (player == null)
+        return;
+
+    if (ToggleAI)
+    {
+        PlayAlertOnce();
+        HandleAI();
+    }
+}
 
     /// <summary>Plays the alert sound the first time the AI runs.</summary>
     protected void PlayAlertOnce()
@@ -461,4 +556,108 @@ public abstract class MobBase : MonoBehaviour, IDamageable
             Debug.LogWarning($"{name}: RAMManager not found!");
         }
     }
+
+    // get stunned by nailgun using stunned skill method
+    public void Stun(float duration)
+{
+    if (isDead || duration <= 0f)
+        return;
+
+    bool wasAlreadyStunned = IsStunned;
+
+    // Refresh the stun if another stun is applied.
+    stunTimer = Mathf.Max(stunTimer, duration);
+
+    if (!wasAlreadyStunned)
+    {
+        rb.linearVelocity = Vector2.zero;
+        SetMoveLoop(false);
+        OnStunStarted();
+    }
+
+    Debug.Log($"{name} stunned for {duration:F1} seconds!");
+}
+    protected virtual void OnStunStarted() { }
+    protected virtual void OnStunEnded() { }
+
+
+    // check distance between mob and wall
+    public bool TryStunNearWall(
+    float maxDistance,
+    float duration,
+    LayerMask wallLayer)
+{
+    if (isDead || maxDistance <= 0f || duration <= 0f)
+        return false;
+
+    if (body == null)
+        return false;
+
+    // Search around the enemy for nearby wall colliders.
+    Vector2 enemyCenter = body.bounds.center;
+
+    // Include the enemy's size in the search radius.
+    float searchRadius = maxDistance + body.bounds.extents.magnitude;
+
+    Collider2D[] nearbyWalls = Physics2D.OverlapCircleAll(
+        enemyCenter,
+        searchRadius,
+        wallLayer
+    );
+
+    foreach (Collider2D wall in nearbyWalls)
+    {
+        if (wall == null)
+            continue;
+
+        // Find the closest points between the enemy and wall.
+        Vector2 wallPoint = wall.ClosestPoint(enemyCenter);
+        Vector2 enemyPoint = body.ClosestPoint(wallPoint);
+
+        float distance = Vector2.Distance(enemyPoint, wallPoint);
+
+        if (distance <= maxDistance)
+        {
+            Stun(duration);
+
+            Debug.Log(
+                $"[Wall Pin] {name} stunned! " +
+                $"Wall distance: {distance:F2}"
+            );
+
+            return true;
+        }
+    }
+
+    return false;
+}
+
+    // get thrown back method
+    public void ApplyKnockback(Vector2 direction, float distance)
+{
+    if (isDead || IsStunned || isKnockedBack ||
+        distance <= 0f || direction.sqrMagnitude < 0.0001f)
+        return;
+
+    direction.Normalize();
+
+    isKnockedBack = true;
+    knockbackDirection = direction;
+    knockbackRemaining = distance;
+    knockbackSpeed = distance / 0.2f;
+
+    rb.linearVelocity = Vector2.zero;
+
+    OnKnockbackStarted();
+}
+    protected virtual void OnKnockbackStarted()
+    {
+        
+    }
+    
+    protected virtual void OnKnockbackEnded()
+    {
+        
+    }
+
 }

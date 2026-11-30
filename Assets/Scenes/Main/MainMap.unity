@@ -14660,6 +14660,14 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 224e14ce0951b4b4cb7ba605ca075c52, type: 2}
   - {fileID: 11400000, guid: d295fb130e71c41008e2a531a2601a63, type: 2}
   - {fileID: 11400000, guid: 9aa208739ade148ffbfd95339f374b4a, type: 2}
+  - {fileID: 11400000, guid: 4c4d1872d3cd7438cab170c2ffbc6c29, type: 2}
+  - {fileID: 11400000, guid: 578340206df7646ba8aaa96c63a6ee31, type: 2}
+  - {fileID: 11400000, guid: 4489cbee00c2249de8a378211fd8d0a5, type: 2}
+  - {fileID: 11400000, guid: f4fd7f2751ec942e38eead1f7f00e1f5, type: 2}
+  - {fileID: 11400000, guid: 1c7b233fd3b2f487cb0d0f719fd9cfe9, type: 2}
+  - {fileID: 11400000, guid: ea4198b2f934e455bbb17858974f0232, type: 2}
+  - {fileID: 11400000, guid: 633438010c313431297d93f1ec97e571, type: 2}
+  - {fileID: 11400000, guid: 0dd52abc264474e4e84d72b29b77539b, type: 2}
   skillDropdown: {fileID: 1985863544}
   levelText: {fileID: 291197264}
 --- !u!114 &1225983253
