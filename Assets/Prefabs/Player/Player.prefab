@@ -1535,6 +1535,8 @@ MonoBehaviour:
   slashRenderer: {fileID: 0}
   slashMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   slashColor: {r: 1, g: 1, b: 1, a: 1}
+  dualSlashAngle: 45
+  dualSlashArtworkCenterOffset: 0.82
 --- !u!82 &7096424012016916167
 AudioSource:
   m_ObjectHideFlags: 0

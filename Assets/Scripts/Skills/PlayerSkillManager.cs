@@ -19,6 +19,8 @@ public class PlayerSkillManager : MonoBehaviour
     public float ElectricWrenchDamageBonus { get; private set; }
     public float ElectricWrenchStunDuration { get; private set; }
     public float ElectricWrenchRobotDamageBonus { get; private set; }
+    public bool IsDualWrenchUnlocked { get; private set; }
+    public float DualWrenchDamageMultiplier { get; private set; } = 1f;
 
     private void Awake()
 {
@@ -67,6 +69,14 @@ public class PlayerSkillManager : MonoBehaviour
         ElectricWrenchDamageBonus = Mathf.Max(0f, damageBonus);
         ElectricWrenchStunDuration = Mathf.Max(0f, stunDuration);
         ElectricWrenchRobotDamageBonus = Mathf.Max(0f, robotDamageBonus);
+    }
+
+    public void SetDualWrench(bool unlocked, float damageMultiplier)
+    {
+        IsDualWrenchUnlocked = unlocked;
+        DualWrenchDamageMultiplier = unlocked
+            ? Mathf.Max(1f, damageMultiplier)
+            : 1f;
     }
 
     public int GetSkillLevel(SkillData skill)

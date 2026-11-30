@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a9c1d548e784fd0b7bca23a109e6f42, type: 3}
+  m_Name: DualWrench
+  m_EditorClassIdentifier: Assembly-CSharp::DualWrenchSkill
+  skillName: Dual Wrench
+  description: Swing two wrenches in a crossed attack that deals double damage.
+  skillIcon: {fileID: 629090364975218633, guid: a2d4fe78452f744fa8254012ec3cef82, type: 3}
+  maxLevel: 1
+  playstyleSkills: []
+  damageMultiplier: 2
