@@ -32,6 +32,13 @@ public class PlayerSkillManager : MonoBehaviour
     public float ElectricWrenchRobotDamageBonus { get; private set; }
     public bool IsDualWrenchUnlocked { get; private set; }
     public float DualWrenchDamageMultiplier { get; private set; } = 1f;
+    public float ElectricDualWrenchAttackSpeedMultiplier { get; private set; } = 1f;
+    public bool IsElectricDualWrenchSynergyUnlocked =>
+        ElectricWrenchLevel >= 3 && IsDualWrenchUnlocked;
+    public float WrenchAttackSpeedMultiplier =>
+        IsElectricDualWrenchSynergyUnlocked
+            ? ElectricDualWrenchAttackSpeedMultiplier
+            : 1f;
 
     // True while re-applying skills carried over from the previous stage (no sounds).
     private bool restoring;
@@ -145,12 +152,15 @@ public class PlayerSkillManager : MonoBehaviour
         int level,
         float damageBonus,
         float stunDuration,
-        float robotDamageBonus)
+        float robotDamageBonus,
+        float dualWrenchAttackSpeedMultiplier)
     {
         ElectricWrenchLevel = Mathf.Clamp(level, 0, 3);
         ElectricWrenchDamageBonus = Mathf.Max(0f, damageBonus);
         ElectricWrenchStunDuration = Mathf.Max(0f, stunDuration);
         ElectricWrenchRobotDamageBonus = Mathf.Max(0f, robotDamageBonus);
+        ElectricDualWrenchAttackSpeedMultiplier =
+            Mathf.Max(1f, dualWrenchAttackSpeedMultiplier);
     }
 
     public void SetDualWrench(bool unlocked, float damageMultiplier)
