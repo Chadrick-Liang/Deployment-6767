@@ -107,6 +107,9 @@ GameObject:
   - component: {fileID: 2789844614793859697}
   - component: {fileID: 3184720504300280827}
   - component: {fileID: 8677739972931030237}
+  - component: {fileID: 8511058365158360114}
+  - component: {fileID: 785584895520859418}
+  - component: {fileID: 8343240362457636399}
   m_Layer: 7
   m_Name: Bullet
   m_TagString: Untagged
@@ -272,6 +275,8 @@ MonoBehaviour:
   hitWallSound: {fileID: 0}
   pitchVariation: 0.08
   audioOutput: {fileID: 684093375857553732, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
+  deflectedColor: {r: 0.75, g: 0.92, b: 1, a: 1}
+  deflectedGlowColor: {r: 0.55, g: 0.85, b: 1, a: 1}
   wallImpactPrefab: {fileID: 1389583299431320365, guid: a524961fb1f933f43a95d580a5625367, type: 3}
   impactOnRicochet: 1
   impactScalePerBounce:
@@ -335,3 +340,73 @@ MonoBehaviour:
   - 2.4
   popDuration: 0.12
   order: 100
+--- !u!114 &8511058365158360114
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5405991212645378959}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 602cd287e1453874b90cc2028e1f161f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PiercingNailVisual
+  material: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  trailTimePerLevel:
+  - 0.05
+  - 0.1
+  - 0.15
+  trailWidth: 0.05
+  trailOpacity: 0.85
+  trailSortingOrderOffset: -2
+  showGlow: 1
+  glowHeightScale: 1
+--- !u!114 &785584895520859418
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5405991212645378959}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2da638baae604fe4c80c75d6b4a93d99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MagneticNailVisual
+  material: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  markerSprite: {fileID: 5091146171140590353, guid: f84bfb6de468abb4794b0a87bb796d8d, type: 3}
+  markerColor: {r: 1, g: 1, b: 1, a: 1}
+  markerSizeOfEnemy: 0.6
+  markerSortingOrderAboveTarget: 10
+  showPath: 1
+  pathColor: {r: 1, g: 1, b: 1, a: 0.85}
+  pathWidth: 0.03
+  dotsPerUnit: 6
+  maxPathLength: 8
+  hitDistance: 0.25
+  pathSortingOrderOffset: -3
+--- !u!114 &8343240362457636399
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5405991212645378959}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5ad0abf549f688408cb1544b8fdbc19, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NailWallPin
+  stunTint: {r: 0.55, g: 0.55, b: 0.55, a: 1}
+  stunEffect: {fileID: 9100000, guid: 8b3bffcb16067734399c20adb9505d48, type: 2}
+  stunEffectWidthOfEnemy: 1.1
+  stunEffectContentBottom: 0.23
+  stunEffectHeight: -0.05
+  drawOnTopOfEnemy: 1
+  sortingOrderAboveEnemy: 6
+  embedDepth: 0.15
+  pulseEvery: 0.4
+  pulseScale: 2.6
+  pulseDuration: 0.35
+  fadeTime: 0.3

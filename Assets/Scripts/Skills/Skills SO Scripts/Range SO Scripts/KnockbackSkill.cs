@@ -20,6 +20,13 @@ public class KnockbackSkill : SkillData
         if (manager == null)
             return;
 
+        // Level 0 = skill off (the clamp below would otherwise turn it into level 1).
+        if (level <= 0)
+        {
+            manager.SetKnockback(0f, 0f);
+            return;
+        }
+
         level = Mathf.Clamp(level, 1, 3);
 
         manager.SetKnockback(
