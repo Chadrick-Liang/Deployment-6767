@@ -29,6 +29,6 @@ public class MeleeAnimationRelay : MonoBehaviour
     {
         Debug.Log("[Melee Relay] MeleeFinished event fired!");
         if (weaponShoot != null)
-            weaponShoot.FinishMeleeAttack();
+            weaponShoot.OnMeleeAnimationFinished();
     }
 }

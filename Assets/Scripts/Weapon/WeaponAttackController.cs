@@ -36,6 +36,9 @@ public class WeaponShoot : MonoBehaviour
     private WeaponData currentWeapon;
     private float nextAttackTime;
     private bool isMeleeAttacking;
+    // True only while the Full Spin body clip drives the attack. Normal swings are driven by
+    // WeaponSwing, which deals its own damage, so the body clip's events must be ignored then.
+    private bool isFullSpinAttack;
     private Vector2 currentMeleeDirection = Vector2.right;
     private Vector3 rangedSpriteLocalPosition;
 
@@ -451,6 +454,7 @@ if (!specialCharge.IsReady)
         currentWeapon = newWeapon;
         nextAttackTime = 0f;
         isMeleeAttacking = false;
+        isFullSpinAttack = false;
         weaponSwing?.CancelSwing();
 
         currentComboSwing = 0;
@@ -568,6 +572,7 @@ nextAttackTime = Time.time +
             Debug.Log("[Wrench Combo] FULL SPIN ACTIVATED!");
 
             isMeleeAttacking = true;
+            isFullSpinAttack = true;
 
             // The full-spin body clip already contains the wrench artwork.
             // Hide the standalone weapon so it is not drawn twice.
@@ -628,6 +633,11 @@ nextAttackTime = Time.time +
             }
 
             isMeleeAttacking = true;
+            isFullSpinAttack = false;
+
+            // Play the body's swing clip so the arm/hand animates, like Shoot does for the gun.
+            if (playerAnimation != null)
+                playerAnimation.PlayMelee();
         }
 
         PlayAttackSound();
@@ -636,7 +646,9 @@ nextAttackTime = Time.time +
     // Called by MeleeAnimationRelay at the impact frame.
     public void ApplyMeleeDamage()
     {
+        // Normal swings: WeaponSwing already dealt the damage at its impact time.
         if (!isMeleeAttacking ||
+            !isFullSpinAttack ||
             !(currentWeapon is MeleeWeaponData meleeWeapon))
             return;
 
@@ -685,9 +697,18 @@ nextAttackTime = Time.time +
 
 
     // Called by MeleeAnimationRelay at the end of the swing.
+    // Called by MeleeAnimationRelay when a body melee clip ends. Only the Full Spin is
+    // finished by its clip; normal swings are finished by WeaponSwing's callback.
+    public void OnMeleeAnimationFinished()
+    {
+        if (isMeleeAttacking && isFullSpinAttack)
+            FinishMeleeAttack();
+    }
+
     public void FinishMeleeAttack()
     {
         isMeleeAttacking = false;
+        isFullSpinAttack = false;
         SfxPlayer.StopLoop(ref fullSpinLoop);
 
         if (weaponSprite != null)
