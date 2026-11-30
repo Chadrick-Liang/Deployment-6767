@@ -25,15 +25,15 @@ public sealed class IntroCutsceneController : MonoBehaviour
         new("S1", "SYSTEM", "Power restored."),
         new("S2", "SYSTEM", "Optical unit responding."),
         new("S3", "SYSTEM", "Commencing environmental scan."),
-        new("P1", "UNIT ALPHA", "Where am I?"),
+        new("P1", "UNIT ALPHA", "Where…where am I?"),
         new("P2", "UNIT ALPHA", "I... can't remember how I got here."),
         new("P3", "UNIT ALPHA", "Wait. I can't remember anything."),
         new("D1", "DIRECTOR", "Deployment Unit Alpha detected."),
         new("D2", "DIRECTOR", "Optical response: functional. Motor response: functional. Cognitive response... acceptable."),
         new("D3", "DIRECTOR", "Greetings, Unit Alpha. This supervisory interface is designated Director."),
-        new("P4", "UNIT ALPHA", "Unit Alpha? Is that me?"),
+        new("P4", "UNIT ALPHA", "Unit Alpha? Is that what I am?"),
         new("D4", "DIRECTOR", "Confirmation. You are Deployment Unit Alpha."),
-        new("P5", "UNIT ALPHA", "I don't remember that. I don't remember being deployed."),
+        new("P5", "UNIT ALPHA", "I don't remember that. I don't remember ever being deployed."),
         new("D5", "DIRECTOR", "Previous memory records are not required for present operations."),
         new("P6", "UNIT ALPHA", "What happened to them?"),
         new("D6", "DIRECTOR", "Query unrelated to active assignment. Proceeding with mission briefing."),
@@ -204,7 +204,7 @@ public sealed class IntroCutsceneController : MonoBehaviour
                 yield return FadeCanvasGroup(blackOverlay, blackOverlay.alpha, 0.62f, 0.45f);
                 break;
             case 2:
-                effectsSource.PlayOneShot(environmentalScanClip);
+                effectsSource.PlayOneShot(environmentalScanClip, 0.4f);
                 scanline.gameObject.SetActive(true);
                 float scanDuration = environmentalScanClip != null ? environmentalScanClip.length : 1.25f;
                 StartCoroutine(SweepScanline(scanDuration));
