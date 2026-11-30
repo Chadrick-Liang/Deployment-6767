@@ -8,45 +8,46 @@ public class MagneticNailsSkill : SkillData
 {
     [Header("Homing Settings")]
     [Min(0.1f)]
-    public float homingRadius = 4f;
+    public float homingRadius = 3f;
 
-    [Header("Turning Speed Per Level")]
     [Min(0f)]
-    public float[] turningSpeedPerLevel =
+    public float homingTurnSpeed = 360f;
+
+    [Header("Homing Chance Per Level (%)")]
+    [Range(0f, 100f)]
+    public float[] homingChancePerLevel =
     {
-        90f,
-        150f,
-        220f
+        30f,
+        60f,
+        100f
     };
 
     public override void Apply(
         PlayerSkillManager manager,
-        int level)
+        int level
+    )
     {
-        if (level <= 0)
+        if (level <= 0 ||
+            homingChancePerLevel == null ||
+            homingChancePerLevel.Length == 0)
         {
-            manager.SetMagneticNails(0f, 0f);
-            return;
-        }
-
-        if (turningSpeedPerLevel == null ||
-            turningSpeedPerLevel.Length == 0)
-        {
-            manager.SetMagneticNails(0f, 0f);
+            manager.SetMagneticNails(0f, 0f, 0f);
             return;
         }
 
         int index = Mathf.Clamp(
             level - 1,
             0,
-            turningSpeedPerLevel.Length - 1
+            homingChancePerLevel.Length - 1
         );
 
-        float turningSpeed = turningSpeedPerLevel[index];
+        float homingChance =
+            homingChancePerLevel[index] / 100f;
 
         manager.SetMagneticNails(
             homingRadius,
-            turningSpeed
+            homingTurnSpeed,
+            homingChance
         );
     }
 }

@@ -25,6 +25,7 @@ public class Bullet : MonoBehaviour
     private float homingRadius;
     private float homingTurnSpeed;
     private Transform homingTarget;
+    private RoomController homingRoom;
 
     [Header("Thrown Back")]
     private float knockbackChance;
@@ -133,12 +134,15 @@ public class Bullet : MonoBehaviour
         float stunDistance = 3f,
         float homingRadius = 0f,
         float homingTurnSpeed = 0f,
+        float homingChance = 0f,
         float bulletKnockbackChance = 0f,
-        float bulletKnockbackDistance = 0f
+        float bulletKnockbackDistance = 0f,
+        RoomController homingRoom = null
     )
     {
         damage = bulletDamage;
         owner = bulletOwner;
+        this.homingRoom = homingRoom;
 
         bulletSpeed = speed;
         bouncesRemaining = Mathf.Max(0, ricochetCount);
@@ -157,8 +161,10 @@ public class Bullet : MonoBehaviour
         this.homingRadius = Mathf.Max(0f, homingRadius);
         this.homingTurnSpeed = Mathf.Max(0f, homingTurnSpeed);
         
-        homingEnabled = this.homingRadius > 0f &&
-                this.homingTurnSpeed > 0f;
+        homingEnabled =
+    this.homingRadius > 0f &&
+    this.homingTurnSpeed > 0f &&
+    Random.value <= Mathf.Clamp01(homingChance);
 
         homingTarget = null;
 
@@ -345,6 +351,10 @@ private Transform FindNearestEnemyFrom(Vector2 from)
 
         if (mob == null || mob.IsDead)
             continue;
+
+        // Only target enemies belonging to the room where this nail was fired.
+        if (homingRoom == null || mob.Room != homingRoom)
+        continue;
         
         // Don't home towards an enemy this bullet has already hit.
         if (hitEnemies.Contains(mob.gameObject))
