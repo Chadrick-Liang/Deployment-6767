@@ -14756,6 +14756,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 224e14ce0951b4b4cb7ba605ca075c52, type: 2}
   - {fileID: 11400000, guid: d295fb130e71c41008e2a531a2601a63, type: 2}
   - {fileID: 11400000, guid: 9aa208739ade148ffbfd95339f374b4a, type: 2}
+  - {fileID: 11400000, guid: d39d182acdb74a34ab2a0b464fde0f72, type: 2}
   skillDropdown: {fileID: 1985863544}
   levelText: {fileID: 291197264}
 --- !u!114 &1225983253
@@ -21935,6 +21936,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a9978b5b6a0ec47b49f1c9c5d51802e0, type: 2}
   - {fileID: 11400000, guid: d295fb130e71c41008e2a531a2601a63, type: 2}
   - {fileID: 11400000, guid: 9aa208739ade148ffbfd95339f374b4a, type: 2}
+  - {fileID: 11400000, guid: d39d182acdb74a34ab2a0b464fde0f72, type: 2}
   slowDownDuration: 0.6
   selectionInputDelay: 0.2
 --- !u!114 &1962882686

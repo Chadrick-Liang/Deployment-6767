@@ -71,7 +71,10 @@ public sealed class WeaponSwing : MonoBehaviour
         Transform attackOrigin,
         Vector2 direction,
         Action onFinished,
-        int damageAmount = -1) // < 0 = use the weapon asset's damage
+        int damageAmount = -1,
+        Func<int, IDamageable, int> damageResolver = null,
+        Action<IDamageable> onHit = null,
+        RuntimeAnimatorController slashControllerOverride = null) // < 0 = use the weapon asset's damage
     {
         if (IsSwinging ||
             weapon == null ||
@@ -89,7 +92,10 @@ public sealed class WeaponSwing : MonoBehaviour
             attackOrigin,
             lockedDirection,
             onFinished,
-            damageAmount));
+            damageAmount,
+            damageResolver,
+            onHit,
+            slashControllerOverride));
         return true;
     }
 
@@ -116,7 +122,10 @@ public sealed class WeaponSwing : MonoBehaviour
         Transform attackOrigin,
         Vector2 lockedDirection,
         Action onFinished,
-        int damageAmount)
+        int damageAmount,
+        Func<int, IDamageable, int> damageResolver,
+        Action<IDamageable> onHit,
+        RuntimeAnimatorController slashControllerOverride)
     {
         EnsureSlashVisual();
 
@@ -158,13 +167,20 @@ public sealed class WeaponSwing : MonoBehaviour
 
             if (!slashStarted && normalizedTime >= weapon.SlashStartTime)
             {
-                StartSlashVisual(weapon);
+                StartSlashVisual(weapon, slashControllerOverride);
                 slashStarted = true;
             }
 
             if (!damageApplied && normalizedTime >= impactTime)
             {
-                DealSwingDamage(weapon, owner, attackOrigin, lockedDirection, damageAmount);
+                DealSwingDamage(
+                    weapon,
+                    owner,
+                    attackOrigin,
+                    lockedDirection,
+                    damageAmount,
+                    damageResolver,
+                    onHit);
                 damageApplied = true;
             }
 
@@ -173,7 +189,14 @@ public sealed class WeaponSwing : MonoBehaviour
         }
 
         if (!damageApplied)
-            DealSwingDamage(weapon, owner, attackOrigin, lockedDirection, damageAmount);
+            DealSwingDamage(
+                weapon,
+                owner,
+                attackOrigin,
+                lockedDirection,
+                damageAmount,
+                damageResolver,
+                onHit);
 
         transform.localPosition = restLocalPosition;
         transform.rotation = Quaternion.Euler(0f, 0f, aimAngle);
@@ -190,12 +213,21 @@ public sealed class WeaponSwing : MonoBehaviour
         GameObject owner,
         Transform attackOrigin,
         Vector2 direction,
-        int damageAmount)
+        int damageAmount,
+        Func<int, IDamageable, int> damageResolver,
+        Action<IDamageable> onHit)
     {
         if (damageAmount < 0)
             weapon.Attack(owner, attackOrigin, direction);
         else
-            weapon.AttackWithRange(owner, attackOrigin, direction, weapon.normalAttackRange, damageAmount);
+            weapon.AttackWithRange(
+                owner,
+                attackOrigin,
+                direction,
+                weapon.normalAttackRange,
+                damageAmount,
+                damageResolver,
+                onHit);
     }
 
     private void ApplySwingPose(
@@ -330,26 +362,32 @@ public sealed class WeaponSwing : MonoBehaviour
         slashRenderer.color = slashColor;
     }
 
-    private void StartSlashVisual(MeleeWeaponData weapon)
+    private void StartSlashVisual(
+        MeleeWeaponData weapon,
+        RuntimeAnimatorController slashControllerOverride)
     {
+        RuntimeAnimatorController controller = slashControllerOverride != null
+            ? slashControllerOverride
+            : weapon.SlashAnimatorController;
+
         if (slashAnimator == null ||
-            weapon.SlashAnimatorController == null)
+            controller == null)
         {
             return;
         }
 
         if (slashAnimator.runtimeAnimatorController !=
-            weapon.SlashAnimatorController)
+            controller)
         {
             slashAnimator.runtimeAnimatorController =
-                weapon.SlashAnimatorController;
+                controller;
         }
 
         float targetDuration = duration * Mathf.Max(
             0.001f,
             weapon.SlashEndTime - weapon.SlashStartTime);
         float clipDuration = GetSlashClipDuration(
-            weapon.SlashAnimatorController);
+            controller);
 
         slashAnimator.speed = clipDuration > 0f
             ? clipDuration / targetDuration

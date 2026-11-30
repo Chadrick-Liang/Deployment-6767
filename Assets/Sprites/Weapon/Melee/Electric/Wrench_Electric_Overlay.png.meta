@@ -1,0 +1,639 @@
+fileFormatVersion: 2
+guid: eb1a7a66c1b852649a45cde4203c8625
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1407992699010980191
+    second: Wrench_Electric_Overlay_0
+  - first:
+      213: 4470980851319625574
+    second: Wrench_Electric_Overlay_1
+  - first:
+      213: 4729265370444943962
+    second: Wrench_Electric_Overlay_2
+  - first:
+      213: 6270173871512823770
+    second: Wrench_Electric_Overlay_3
+  - first:
+      213: -529996772246593274
+    second: Wrench_Electric_Overlay_4
+  - first:
+      213: 5931592356579203918
+    second: Wrench_Electric_Overlay_5
+  - first:
+      213: 6954078570072488698
+    second: Wrench_Electric_Overlay_6
+  - first:
+      213: 4782389186877796303
+    second: Wrench_Electric_Overlay_7
+  - first:
+      213: 3781155734959380321
+    second: Wrench_Electric_Overlay_8
+  - first:
+      213: -1157893602050128572
+    second: Wrench_Electric_Overlay_9
+  - first:
+      213: 7566109247020235502
+    second: Wrench_Electric_Overlay_10
+  - first:
+      213: -3478078965304148743
+    second: Wrench_Electric_Overlay_11
+  - first:
+      213: 4577945443066328040
+    second: Wrench_Electric_Overlay_12
+  - first:
+      213: 8870049414018861126
+    second: Wrench_Electric_Overlay_13
+  - first:
+      213: -832159181789972435
+    second: Wrench_Electric_Overlay_14
+  - first:
+      213: -6490322250834502539
+    second: Wrench_Electric_Overlay_15
+  - first:
+      213: 6737710313286514823
+    second: Wrench_Electric_Overlay_16
+  - first:
+      213: -8211773532322295617
+    second: Wrench_Electric_Overlay_17
+  - first:
+      213: 5404539408115277905
+    second: Wrench_Electric_Overlay_18
+  - first:
+      213: -4963420884735468158
+    second: Wrench_Electric_Overlay_19
+  - first:
+      213: 1708985799757271688
+    second: Wrench_Electric_Overlay_20
+  - first:
+      213: -8592761372715864555
+    second: Wrench_Electric_Overlay_21
+  - first:
+      213: -6661170586827823395
+    second: Wrench_Electric_Overlay_22
+  - first:
+      213: -369968202197376100
+    second: Wrench_Electric_Overlay_23
+  - first:
+      213: 4611979923319829639
+    second: Wrench_Electric_Overlay_24
+  - first:
+      213: -4839417844913055450
+    second: Wrench_Electric_Overlay_25
+  - first:
+      213: -6985151698538845469
+    second: Wrench_Electric_Overlay_26
+  - first:
+      213: -2796518126160424655
+    second: Wrench_Electric_Overlay_27
+  - first:
+      213: 7908085660772931732
+    second: Wrench_Electric_Overlay_28
+  - first:
+      213: -6341144727093515999
+    second: Wrench_Electric_Overlay_29
+  - first:
+      213: -618096314323560058
+    second: Wrench_Electric_Overlay_30
+  - first:
+      213: -5579310058682809633
+    second: Wrench_Electric_Overlay_31
+  - first:
+      213: -1486490539723899415
+    second: Wrench_Electric_Overlay_32
+  - first:
+      213: -5370508089368752540
+    second: Wrench_Electric_Overlay_33
+  - first:
+      213: -4084840657853982256
+    second: Wrench_Electric_Overlay_34
+  - first:
+      213: 8249236653265990167
+    second: Wrench_Electric_Overlay_35
+  - first:
+      213: 3152805590003032408
+    second: Wrench_Electric_Overlay_36
+  - first:
+      213: 6958046267211062825
+    second: Wrench_Electric_Overlay_37
+  - first:
+      213: -2613066708281400027
+    second: Wrench_Electric_Overlay_38
+  - first:
+      213: -7353357142841881136
+    second: Wrench_Electric_Overlay_39
+  - first:
+      213: -1449531474192810415
+    second: Wrench_Electric_Overlay_40
+  - first:
+      213: -8296557382716833095
+    second: Wrench_Electric_Overlay_41
+  - first:
+      213: -2293108312224815180
+    second: Wrench_Electric_Overlay_42
+  - first:
+      213: 4304624523957272460
+    second: Wrench_Electric_Overlay_43
+  - first:
+      213: -8524929827362730948
+    second: Wrench_Electric_Overlay_44
+  - first:
+      213: -44541851001992756
+    second: Wrench_Electric_Overlay_45
+  - first:
+      213: -7638803462496086830
+    second: Wrench_Electric_Overlay_46
+  - first:
+      213: -1454396549755852200
+    second: Wrench_Electric_Overlay_47
+  - first:
+      213: -6013100245518887073
+    second: Wrench_Electric_Overlay_48
+  - first:
+      213: 5315987114872107578
+    second: Wrench_Electric_Overlay_49
+  - first:
+      213: -3460332126934104459
+    second: Wrench_Electric_Overlay_50
+  - first:
+      213: 682512197724920820
+    second: Wrench_Electric_Overlay_51
+  - first:
+      213: -5378487815693984618
+    second: Wrench_Electric_Overlay_52
+  - first:
+      213: -6502910372227805278
+    second: Wrench_Electric_Overlay_53
+  - first:
+      213: 2230574451763229190
+    second: Wrench_Electric_Overlay_54
+  - first:
+      213: 5299720286546899352
+    second: Wrench_Electric_Overlay_55
+  - first:
+      213: -350124390503571438
+    second: Wrench_Electric_Overlay_56
+  - first:
+      213: -1743097797599526894
+    second: Wrench_Electric_Overlay_57
+  - first:
+      213: -9100962455015182652
+    second: Wrench_Electric_Overlay_58
+  - first:
+      213: 2572552764517360945
+    second: Wrench_Electric_Overlay_59
+  - first:
+      213: -6349157111738562454
+    second: Wrench_Electric_Overlay_60
+  - first:
+      213: 2824293674265267898
+    second: Wrench_Electric_Overlay_61
+  - first:
+      213: -941936398891659722
+    second: Wrench_Electric_Overlay_62
+  - first:
+      213: -4739573124511799064
+    second: Wrench_Electric_Overlay_63
+  - first:
+      213: 5926994657503664163
+    second: Wrench_Electric_Overlay_64
+  - first:
+      213: 5192049373435676829
+    second: Wrench_Electric_Overlay_65
+  - first:
+      213: -5006320694436276734
+    second: Wrench_Electric_Overlay_66
+  - first:
+      213: -3302668032699867026
+    second: Wrench_Electric_Overlay_67
+  - first:
+      213: -930003339096213287
+    second: Wrench_Electric_Overlay_68
+  - first:
+      213: 416674715016784439
+    second: Wrench_Electric_Overlay_69
+  - first:
+      213: -4709407371037693704
+    second: Wrench_Electric_Overlay_70
+  - first:
+      213: -5081731613901013654
+    second: Wrench_Electric_Overlay_71
+  - first:
+      213: -9207935159168170623
+    second: Wrench_Electric_Overlay_72
+  - first:
+      213: 7869641388887212553
+    second: Wrench_Electric_Overlay_73
+  - first:
+      213: -1572296527818151171
+    second: Wrench_Electric_Overlay_74
+  - first:
+      213: -4009804254353963171
+    second: Wrench_Electric_Overlay_75
+  - first:
+      213: -8539662803532330891
+    second: Wrench_Electric_Overlay_76
+  - first:
+      213: 8655894455361926677
+    second: Wrench_Electric_Overlay_77
+  - first:
+      213: 4576720847631666194
+    second: Wrench_Electric_Overlay_78
+  - first:
+      213: -2913431701702641646
+    second: Wrench_Electric_Overlay_79
+  - first:
+      213: -4004328745263408300
+    second: Wrench_Electric_Overlay_80
+  - first:
+      213: -7404104059529633487
+    second: Wrench_Electric_Overlay_81
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 317
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: electric_wrench_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 318
+        height: 138
+      alignment: 9
+      pivot: {x: 0.08, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9612c871cd4d2a34fbc8663a6dfcdba4
+      internalID: 350526740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: electric_wrench_01
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 0
+        width: 318
+        height: 138
+      alignment: 9
+      pivot: {x: 0.08, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a77af62f6550fb54b8b743bb3cb9cbc9
+      internalID: -423927216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: electric_wrench_02
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 0
+        width: 318
+        height: 138
+      alignment: 9
+      pivot: {x: 0.08, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89890cd519b026c4fa013b70ae81acbb
+      internalID: -1228350440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: electric_wrench_03
+      rect:
+        serializedVersion: 2
+        x: 954
+        y: 0
+        width: 318
+        height: 138
+      alignment: 9
+      pivot: {x: 0.08, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0666ac9c584ace547b35d8a483a47711
+      internalID: -1781584602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: electric_wrench_04
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 0
+        width: 318
+        height: 138
+      alignment: 9
+      pivot: {x: 0.08, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86c919606d7068644b52a5366bc7b7eb
+      internalID: -325532996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: electric_wrench_05
+      rect:
+        serializedVersion: 2
+        x: 1590
+        y: 0
+        width: 318
+        height: 138
+      alignment: 9
+      pivot: {x: 0.08, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4dec9bf0676d2754ab797fb88bda65ea
+      internalID: 171668040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: electric_wrench_06
+      rect:
+        serializedVersion: 2
+        x: 1908
+        y: 0
+        width: 318
+        height: 138
+      alignment: 9
+      pivot: {x: 0.08, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5cf44e7fc8599e3489103ea5d2049efc
+      internalID: -1399385520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: electric_wrench_07
+      rect:
+        serializedVersion: 2
+        x: 2226
+        y: 0
+        width: 318
+        height: 138
+      alignment: 9
+      pivot: {x: 0.08, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16e2e58d1872bde4d932b6eb617937b2
+      internalID: 152977019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: electric_wrench_08
+      rect:
+        serializedVersion: 2
+        x: 2544
+        y: 0
+        width: 318
+        height: 138
+      alignment: 9
+      pivot: {x: 0.08, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 108bd2521827ff543990a4a62cfe149f
+      internalID: -1092693887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: electric_wrench_09
+      rect:
+        serializedVersion: 2
+        x: 2862
+        y: 0
+        width: 318
+        height: 138
+      alignment: 9
+      pivot: {x: 0.08, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b8b02d3540c6ab45946cf484e8aaad5
+      internalID: -1807095211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: electric_wrench_10
+      rect:
+        serializedVersion: 2
+        x: 3180
+        y: 0
+        width: 318
+        height: 138
+      alignment: 9
+      pivot: {x: 0.08, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfbf950afe3639243affea320a9910e5
+      internalID: 942098905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: electric_wrench_11
+      rect:
+        serializedVersion: 2
+        x: 3498
+        y: 0
+        width: 318
+        height: 138
+      alignment: 9
+      pivot: {x: 0.08, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 247de66bc2d2f4540b108031f067fd82
+      internalID: 1019603449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 71f4ceac9428aee499563302fc50b835
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      electric_wrench_00: 350526740
+      electric_wrench_01: -423927216
+      electric_wrench_02: -1228350440
+      electric_wrench_03: -1781584602
+      electric_wrench_04: -325532996
+      electric_wrench_05: 171668040
+      electric_wrench_06: -1399385520
+      electric_wrench_07: 152977019
+      electric_wrench_08: -1092693887
+      electric_wrench_09: -1807095211
+      electric_wrench_10: 942098905
+      electric_wrench_11: 1019603449
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,4 +1,5 @@
 
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -65,7 +66,9 @@ public class MeleeWeaponData : WeaponData
         Transform attackOrigin,
         Vector2 direction,
         float range,
-        int damageAmount
+        int damageAmount,
+        Func<int, IDamageable, int> damageResolver = null,
+        Action<IDamageable> onHit = null
     )
     {
         if (owner == null ||
@@ -98,7 +101,11 @@ public class MeleeWeaponData : WeaponData
                 if (component is IDamageable target &&
                     damaged.Add(target))
                 {
-                    target.TakeDamage(damageAmount);
+                    int resolvedDamage = damageResolver != null
+                        ? damageResolver(damageAmount, target)
+                        : damageAmount;
+                    target.TakeDamage(resolvedDamage);
+                    onHit?.Invoke(target);
                     break;
                 }
             }
@@ -113,7 +120,9 @@ public class MeleeWeaponData : WeaponData
     GameObject owner,
     Transform attackOrigin,
     float radius,
-    int damageAmount
+    int damageAmount,
+    Func<int, IDamageable, int> damageResolver = null,
+    Action<IDamageable> onHit = null
 )
 {
     if (owner == null || attackOrigin == null)
@@ -140,7 +149,11 @@ public class MeleeWeaponData : WeaponData
             if (component is IDamageable target &&
                 damaged.Add(target))
             {
-                target.TakeDamage(damageAmount);
+                int resolvedDamage = damageResolver != null
+                    ? damageResolver(damageAmount, target)
+                    : damageAmount;
+                target.TakeDamage(resolvedDamage);
+                onHit?.Invoke(target);
                 break;
             }
         }

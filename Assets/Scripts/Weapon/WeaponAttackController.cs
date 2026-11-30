@@ -24,6 +24,14 @@ public class WeaponShoot : MonoBehaviour
              "part of the body artwork) shows at full brightness like the normal slash. Empty = no change.")]
     [SerializeField] private Material fullSpinBodyMaterial;
 
+    [Header("Electric Wrench Presentation")]
+    [Tooltip("Looping electricity overlay parented to the held weapon sprite.")]
+    [SerializeField] private SpriteRenderer electricWrenchOverlay;
+    [SerializeField] private Animator electricWrenchOverlayAnimator;
+    [Tooltip("Uses the same Slash trigger and Hidden/Slash states as the normal melee slash controller.")]
+    [SerializeField] private RuntimeAnimatorController electricSlashAnimatorController;
+    [SerializeField] private AudioClip electricWrenchLoopSound;
+
     private SpriteRenderer bodyRenderer;
     private Material bodyDefaultMaterial;
 
@@ -35,6 +43,8 @@ public class WeaponShoot : MonoBehaviour
     [SerializeField] private AudioSource deflectAudioSource;
 
     private AudioSource fullSpinLoop;
+    private AudioSource electricWrenchLoop;
+    private float electricRobotDamageRemainder;
 
     // special attack references
     [Header("Wrench Special Attack")]
@@ -68,6 +78,14 @@ public class WeaponShoot : MonoBehaviour
         playerStats != null
             ? playerStats.RollAttackDamage(multiplier)
             : Mathf.RoundToInt(currentWeapon.damage * multiplier);
+
+    private int RollWrenchDamage(float multiplier = 1f)
+    {
+        float electricMultiplier = IsElectricWrenchActive
+            ? 1f + skillManager.ElectricWrenchDamageBonus
+            : 1f;
+        return RollDamage(multiplier * electricMultiplier);
+    }
     private PlayerAnimationController playerAnimation;
 
     public bool IsRangedWeapon => currentWeapon is RangedWeaponData;
@@ -145,12 +163,14 @@ public class WeaponShoot : MonoBehaviour
 
         SetWeapon(selectedWeapon);
         skillManager = GetComponentInParent<PlayerSkillManager>();
+        RefreshElectricWrenchPresentation();
     }
 
     private void Update()
     {
         UpdateWrenchRecovery();
         UpdateNailGunSpecialAttack();
+        RefreshElectricWrenchPresentation();
 
         // Flame outline while a special is active: Nailgun overdrive, or the wrench is away.
         if (outlineGlow != null)
@@ -352,6 +372,7 @@ if (!specialCharge.TryStartCooldown())
     // Hide the wrench from the player's hand.
     if (weaponSprite != null)
         weaponSprite.enabled = false;
+    RefreshElectricWrenchPresentation();
 
     Debug.Log(
         $"[Wrench Special] Thrown! Damage: {specialDamage}"
@@ -379,6 +400,7 @@ if (!specialCharge.TryStartCooldown())
 
     if (weaponSprite != null)
         weaponSprite.enabled = true;
+    RefreshElectricWrenchPresentation();
 
     Debug.Log("[Wrench Special] Wrench returned!");
     }
@@ -488,6 +510,8 @@ if (!specialCharge.IsReady)
                     ? Vector3.zero
                     : rangedSpriteLocalPosition;
         }
+
+        RefreshElectricWrenchPresentation();
 
         Debug.Log("[WeaponShoot] Weapon selected: " + currentWeapon.weaponName);
 
@@ -600,6 +624,7 @@ nextAttackTime = Time.time +
             // Hide the standalone weapon so it is not drawn twice.
             if (weaponSprite != null)
                 weaponSprite.enabled = false;
+            RefreshElectricWrenchPresentation();
 
             if (playerAnimation != null)
                 playerAnimation.PlayFullSpin();
@@ -651,7 +676,12 @@ nextAttackTime = Time.time +
                     playerRoot,
                     currentMeleeDirection,
                     FinishMeleeAttack,
-                    RollDamage()))
+                    RollWrenchDamage(),
+                    ResolveElectricWrenchDamage,
+                    ApplyElectricWrenchHit,
+                    IsElectricWrenchActive
+                        ? electricSlashAnimatorController
+                        : null))
             {
                 return;
             }
@@ -686,7 +716,7 @@ nextAttackTime = Time.time +
 
         if (isFullSpin)
         {
-            int fullSpinDamage = RollDamage(skillManager.FullSpinDamageMultiplier);
+            int fullSpinDamage = RollWrenchDamage(skillManager.FullSpinDamageMultiplier);
 
             Debug.Log(
                 $"[Full Spin] 360 attack! Damage: {fullSpinDamage}, " +
@@ -697,7 +727,9 @@ nextAttackTime = Time.time +
                 playerRoot.gameObject,
                 playerRoot,
                 meleeWeapon.finisherAttackRange,
-                fullSpinDamage
+                fullSpinDamage,
+                ResolveElectricWrenchDamage,
+                ApplyElectricWrenchHit
             );
 
             if (spinHits > 0)
@@ -712,7 +744,9 @@ nextAttackTime = Time.time +
             playerRoot,
             currentMeleeDirection,
             meleeWeapon.normalAttackRange,
-            RollDamage()
+            RollWrenchDamage(),
+            ResolveElectricWrenchDamage,
+            ApplyElectricWrenchHit
         );
 
         if (hits > 0)
@@ -738,6 +772,7 @@ nextAttackTime = Time.time +
 
         if (weaponSprite != null)
             weaponSprite.enabled = true;
+        RefreshElectricWrenchPresentation();
 
         // Final swing completed. Reset everything.
         if (currentComboSwing >= 3)
@@ -786,6 +821,74 @@ nextAttackTime = Time.time +
     private void OnDisable()
     {
         SetFullSpinBodyLook(false);
+        SfxPlayer.StopLoop(ref electricWrenchLoop);
+    }
+
+    private bool IsElectricWrenchActive =>
+        skillManager != null &&
+        skillManager.ElectricWrenchLevel > 0 &&
+        currentWeapon == wrenchWeapon;
+
+    private int ResolveElectricWrenchDamage(int baseDamage, IDamageable target)
+    {
+        if (!IsElectricWrenchActive)
+            return baseDamage;
+
+        if (!(target is IRobotTarget robotTarget) ||
+            !robotTarget.IsRobot ||
+            skillManager.ElectricWrenchRobotDamageBonus <= 0f)
+            return baseDamage;
+
+        float generalMultiplier = 1f + skillManager.ElectricWrenchDamageBonus;
+        float extraDamage =
+            baseDamage *
+            (skillManager.ElectricWrenchRobotDamageBonus / generalMultiplier) +
+            electricRobotDamageRemainder;
+        int wholeExtraDamage = Mathf.FloorToInt(extraDamage + 0.0001f);
+        electricRobotDamageRemainder = Mathf.Max(0f, extraDamage - wholeExtraDamage);
+        return baseDamage + wholeExtraDamage;
+    }
+
+    private void ApplyElectricWrenchHit(IDamageable target)
+    {
+        if (!IsElectricWrenchActive ||
+            skillManager.ElectricWrenchStunDuration <= 0f)
+            return;
+
+        if (target is IStunnable stunnable)
+            stunnable.Stun(skillManager.ElectricWrenchStunDuration);
+    }
+
+    private void RefreshElectricWrenchPresentation()
+    {
+        bool show = IsElectricWrenchActive &&
+            !isWrenchAway &&
+            !isFullSpinAttack &&
+            weaponSprite != null &&
+            weaponSprite.enabled;
+
+        if (electricWrenchOverlay != null)
+            electricWrenchOverlay.enabled = show;
+
+        if (electricWrenchOverlayAnimator != null)
+            electricWrenchOverlayAnimator.enabled = show;
+
+        if (show)
+        {
+            if (electricWrenchLoop == null)
+            {
+                electricWrenchLoop = SfxPlayer.StartLoop(
+                    electricWrenchLoopSound,
+                    transform,
+                    gunAudioSource != null
+                        ? gunAudioSource.outputAudioMixerGroup
+                        : null);
+            }
+        }
+        else
+        {
+            SfxPlayer.StopLoop(ref electricWrenchLoop);
+        }
     }
 
     // Layered on top of the swing whoosh, only when the swing connects.
