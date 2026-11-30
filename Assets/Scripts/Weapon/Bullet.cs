@@ -25,15 +25,32 @@ public class Bullet : MonoBehaviour
     [SerializeField] private ShockImpact wallImpactPrefab;
     [Tooltip("Also play the impact effect each time the bullet ricochets off a wall.")]
     [SerializeField] private bool impactOnRicochet = true;
+    [Tooltip("Impact size after the 1st, 2nd, 3rd... bounce (1 = prefab size). The last value repeats. " +
+             "The final hit that destroys the nail uses the size for the bounces it made.")]
+    [SerializeField, Min(0f)] private float[] impactScalePerBounce = { 1.3f, 1.6f, 2f };
 
     private Rigidbody2D rb;
     private Collider2D bulletCollider;
+    private NailGlow glow; // optional: player nails only
 
     private int damage = 1;
     private GameObject owner;
 
     private int bouncesRemaining;
     private float bulletSpeed;
+
+    /// <summary>How many surfaces this bullet has ricocheted off so far.</summary>
+    public int BounceCount { get; private set; }
+    /// <summary>Total ricochets this bullet was launched with.</summary>
+    public int MaxBounces { get; private set; }
+    public int BouncesRemaining => bouncesRemaining;
+
+    /// <summary>This bullet's slot in the volley it was fired in (0-based), and the volley size.</summary>
+    public int VolleyIndex { get; private set; }
+    public int VolleyCount { get; private set; } = 1;
+
+    /// <summary>Raised after each ricochet with the new BounceCount (1 = first bounce).</summary>
+    public event System.Action<Bullet, int> Bounced;
 
     private Vector2 currentDirection;
     private Vector2 previousPosition;
@@ -42,6 +59,7 @@ public class Bullet : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         bulletCollider = GetComponent<Collider2D>();
+        glow = GetComponent<NailGlow>();
 
         rb.gravityScale = 0f;
         rb.collisionDetectionMode =
@@ -69,6 +87,8 @@ public class Bullet : MonoBehaviour
 
         bulletSpeed = speed;
         bouncesRemaining = Mathf.Max(0, ricochetCount);
+        MaxBounces = bouncesRemaining;
+        BounceCount = 0;
 
         currentDirection = direction.normalized;
         previousPosition = rb.position;
@@ -100,9 +120,9 @@ public class Bullet : MonoBehaviour
         {
             if (bouncesRemaining > 0)
             {
+                Bounce(doorNormal, doorPoint);
                 if (impactOnRicochet)
                     SpawnImpact(doorPoint, doorNormal);
-                Bounce(doorNormal, doorPoint);
             }
             else
             {
@@ -119,9 +139,9 @@ public class Bullet : MonoBehaviour
         {
             if (bouncesRemaining > 0)
             {
+                Bounce(hit.normal, hit.point);
                 if (impactOnRicochet)
                     SpawnImpact(hit.point, hit.normal);
-                Bounce(hit.normal, hit.point);
             }
             else
             {
@@ -156,6 +176,16 @@ public class Bullet : MonoBehaviour
 
         transform.rotation =
             Quaternion.Euler(0f, 0f, angle);
+
+        BounceCount++;
+        Bounced?.Invoke(this, BounceCount);
+    }
+
+    /// <summary>Call before Launch: where this bullet sits in a multi-bullet volley.</summary>
+    public void SetVolley(int index, int count)
+    {
+        VolleyCount = Mathf.Max(1, count);
+        VolleyIndex = Mathf.Clamp(index, 0, VolleyCount - 1);
     }
 
     /// <summary>
@@ -209,8 +239,21 @@ public class Bullet : MonoBehaviour
 
     private void SpawnImpact(Vector2 point, Vector2 normal)
     {
-        if (wallImpactPrefab != null)
-            ShockImpact.Spawn(wallImpactPrefab, point, normal);
+        if (wallImpactPrefab == null)
+            return;
+
+        ShockImpact impact = ShockImpact.Spawn(wallImpactPrefab, point, normal);
+        if (impact == null)
+            return;
+
+        // Grows with each ricochet so bounces read even when the nail is too fast to follow.
+        if (BounceCount > 0 && impactScalePerBounce != null && impactScalePerBounce.Length > 0)
+            impact.SetSizeMultiplier(
+                impactScalePerBounce[Mathf.Min(BounceCount, impactScalePerBounce.Length) - 1]);
+
+        // Ring takes the nail's current (stacked) glow colour.
+        if (glow != null)
+            impact.SetColor(glow.CurrentColor);
     }
 
     private void PlaySound(AudioClip clip)

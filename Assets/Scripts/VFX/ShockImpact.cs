@@ -22,6 +22,7 @@ public class ShockImpact : MonoBehaviour
     [SerializeField, Min(0f)] private float flashScale = 1.2f;
 
     private float age;
+    private float sizeMultiplier = 1f;
 
     /// <summary>Spawns the effect at a hit point. The surface normal is accepted for callers but not needed by a ring.</summary>
     public static ShockImpact Spawn(ShockImpact prefab, Vector2 point, Vector2 surfaceNormal)
@@ -29,6 +30,18 @@ public class ShockImpact : MonoBehaviour
         if (prefab == null)
             return null;
         return Instantiate(prefab, point, Quaternion.identity);
+    }
+
+    /// <summary>Recolour the effect (e.g. to the bullet's glow). Keeps this effect's own alpha.</summary>
+    public void SetColor(Color c)
+    {
+        color = new Color(c.r, c.g, c.b, color.a);
+    }
+
+    /// <summary>Scale the ring and flash size (1 = prefab size). Call right after Spawn.</summary>
+    public void SetSizeMultiplier(float multiplier)
+    {
+        sizeMultiplier = Mathf.Max(0f, multiplier);
     }
 
     private void Start()
@@ -48,14 +61,14 @@ public class ShockImpact : MonoBehaviour
         if (ring != null)
         {
             float ease = 1f - (1f - t) * (1f - t); // fast out, slows as it grows
-            ring.transform.localScale = Vector3.one * Mathf.Lerp(ringStartScale, ringEndScale, ease);
+            ring.transform.localScale = Vector3.one * (Mathf.Lerp(ringStartScale, ringEndScale, ease) * sizeMultiplier);
             ring.color = WithAlpha(color, color.a * (1f - t));
         }
 
         if (flash != null)
         {
             float f = Mathf.Clamp01(t / flashPortion);
-            flash.transform.localScale = Vector3.one * flashScale;
+            flash.transform.localScale = Vector3.one * (flashScale * sizeMultiplier);
             // Brighter-than-glow pop that fades out quickly.
             Color bright = Color.Lerp(color, Color.white, 0.5f);
             flash.color = WithAlpha(bright, (1f - f) * (1f - f));

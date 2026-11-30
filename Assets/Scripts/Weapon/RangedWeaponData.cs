@@ -70,6 +70,7 @@ public void AttackWithBulletCount(
 
             if (bulletObject.TryGetComponent(out Bullet bullet))
             {
+                bullet.SetVolley(i, count);
                 bullet.Launch(
                     bulletDirection,
                     bulletSpeed,
