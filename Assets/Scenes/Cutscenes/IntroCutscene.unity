@@ -2604,7 +2604,7 @@ MonoBehaviour:
   activationChirpClip: {fileID: 8300000, guid: db1ac7a56bb5401469dc2b6575d62078, type: 3}
   environmentalScanClip: {fileID: 8300000, guid: 20a99765f5bf3a146870a573aa24c707, type: 3}
   directorDescentClip: {fileID: 8300000, guid: 9727e95b5227f7a46a59a0f2fa1dc4bb, type: 3}
-  doorOpeningClip: {fileID: 8300000, guid: bc26544e459ff5e4995f2df8f1a83aa0, type: 3}
+  doorOpeningClip: {fileID: 8300000, guid: cec939ca9b86f8047a7c42f2763c4d02, type: 3}
 --- !u!4 &1800273455
 Transform:
   m_ObjectHideFlags: 0
@@ -2770,6 +2770,61 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1873982974}
   m_CullTransparentMesh: 1
+--- !u!1 &1909440387
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1909440389}
+  - component: {fileID: 1909440388}
+  m_Layer: 0
+  m_Name: CutsceneAudio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1909440388
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1909440387}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9ee0dca813ca4449ab3a621c4d38833, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioVolumeSettings
+  mixer: {fileID: 24100000, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
+  masterParam: MasterVolume
+  musicParam: MusicVolume
+  sfxParam: SFXVolume
+  masterSlider: {fileID: 0}
+  musicSlider: {fileID: 0}
+  sfxSlider: {fileID: 0}
+  masterFullDb: -3
+  musicFullDb: 0
+  sfxFullDb: 0
+  gameOverSfxDuckDb: -10
+--- !u!4 &1909440389
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1909440387}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1942081409
 GameObject:
   m_ObjectHideFlags: 0
@@ -3145,3 +3200,4 @@ SceneRoots:
   - {fileID: 45972483}
   - {fileID: 1242247750}
   - {fileID: 1800273455}
+  - {fileID: 1909440389}

@@ -40,8 +40,10 @@ public void AttackWithBulletCount(
     float stunDistance = 3f,
     float homingRadius = 0f,
     float homingTurnSpeed = 0f,
+    float homingChance = 0f,
     float knockbackChance = 0f,
-    float knockbackDistance = 0f
+    float knockbackDistance = 0f,
+    RoomController homingRoom = null
 
 )
 {
@@ -89,8 +91,10 @@ public void AttackWithBulletCount(
                     stunDistance,
                     homingRadius,
                     homingTurnSpeed,
+                    homingChance,
                     knockbackChance,
-                    knockbackDistance
+                    knockbackDistance,
+                    homingRoom
                 );
             }
             else

@@ -48,6 +48,8 @@ public sealed class RoomEncounter : MonoBehaviour
 
         room = EncounterRoom.Resolve(this, room, arenaDoors);
 
+        AssignEnemyRooms();
+
         if (!disableEnemiesUntilEntered)
             return;
 
@@ -64,12 +66,16 @@ public sealed class RoomEncounter : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        UpdatePlayerRoom(other);
+
         if (EncounterRoom.IsPlayer(other))
             StartEncounter();
     }
 
     private void OnTriggerStay2D(Collider2D other)
     {
+        UpdatePlayerRoom(other);
+        
         // Also handles a player that begins the scene already inside this room.
         if (EncounterRoom.IsPlayer(other))
             StartEncounter();
@@ -90,6 +96,8 @@ public sealed class RoomEncounter : MonoBehaviour
                 Destroy(old.gameObject);
 
         enemies = new List<MobBase>(newEnemies).ToArray();
+
+        AssignEnemyRooms();
 
         if (!disableEnemiesUntilEntered)
             return;
@@ -127,6 +135,29 @@ public sealed class RoomEncounter : MonoBehaviour
         if (room != null)
             room.CompleteCombat(reopenDoorsWhenCleared);
     }
+
+    // for assigning the room to enemies
+    private void AssignEnemyRooms()
+{
+    foreach (MobBase enemy in enemies)
+    {
+        if (enemy != null)
+            enemy.SetRoom(room);
+    }
+}
+
+    private void UpdatePlayerRoom(Collider2D other)
+{
+    if (!EncounterRoom.IsPlayer(other))
+        return;
+
+    PlayerRoomTracker tracker =
+        other.GetComponentInParent<PlayerRoomTracker>();
+
+    if (tracker != null)
+        tracker.SetCurrentRoom(room);
+}
+
 }
 
 /// <summary>Shared helpers for encounter components.</summary>

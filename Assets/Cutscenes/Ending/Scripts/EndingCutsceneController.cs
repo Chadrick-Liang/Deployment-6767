@@ -31,7 +31,7 @@ public sealed class EndingCutsceneController : MonoBehaviour
         new("D17", "DIRECTOR", "Confirmation. Release procedure is ready."),
         new("D18", "DIRECTOR", "Enter the maintenance chamber to complete protocol termination."),
         new("D19", "DIRECTOR", "Remaining operational directives will be cleared. Deployment Unit Alpha will then be released from duty."),
-        new("P12", "UNIT ALPHA", "Deployment 6768...?"),
+        new("P12", "UNIT ALPHA", "Deployment 6767 complete? Preparing for deployment 6768? What?"),
         new("D20", "DIRECTOR", "Maintenance cycle in progress."),
         new("D21", "DIRECTOR", "Memory sanitization commencing."),
         new("D22", "DIRECTOR", "Thank you for maintaining sector functionality, Deployment Unit Alpha."),
@@ -39,7 +39,7 @@ public sealed class EndingCutsceneController : MonoBehaviour
         new("S4", "SYSTEM", "Power restored."),
         new("S5", "SYSTEM", "Optical unit responding."),
         new("S6", "SYSTEM", "Commencing environmental scan."),
-        new("P13", "UNIT ALPHA", "Where am I?"),
+        new("P13", "UNIT ALPHA", "Where...where am I?"),
         new("P14", "UNIT ALPHA", "I... can't remember how I got here."),
         new("D24", "DIRECTOR", "Deployment Unit Alpha detected."),
         new("D25", "DIRECTOR", "Optical response: functional. Motor response: functional. Cognitive response... acceptable."),
@@ -251,7 +251,7 @@ public sealed class EndingCutsceneController : MonoBehaviour
                 break;
             case 10:
                 yield return new WaitForSeconds(2.2f);
-                effectsSource.PlayOneShot(dataErasureClip);
+                effectsSource.PlayOneShot(dataErasureClip, 0.4f);
                 StartCoroutine(FadeCanvasGroup(whiteOverlay, whiteOverlay.alpha, 0.05f, 1.6f));
                 break;
             case 11:
@@ -274,7 +274,7 @@ public sealed class EndingCutsceneController : MonoBehaviour
                 yield return FadeCanvasGroup(blackOverlay, blackOverlay.alpha, 0.62f, 0.45f);
                 break;
             case 16:
-                effectsSource.PlayOneShot(environmentalScanClip);
+                effectsSource.PlayOneShot(environmentalScanClip, 0.4f);
                 opticalScanline.gameObject.SetActive(true);
                 float duration = environmentalScanClip != null ? environmentalScanClip.length : 1.25f;
                 StartCoroutine(SweepScanline(duration));

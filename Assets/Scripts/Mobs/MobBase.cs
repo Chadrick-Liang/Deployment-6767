@@ -92,6 +92,13 @@ public abstract class MobBase : MonoBehaviour, IDamageable, IStunnable, IRobotTa
     public bool IsRobot => isRobot;
     public bool IsStunned => stunTimer > 0f;
 
+    // check room
+    public RoomController Room { get; private set; }
+    public void SetRoom(RoomController room)
+    {
+        Room = room;
+    }
+
     /// <summary>While true, TakeDamage is ignored.</summary>
     public bool Invulnerable { get; set; }
 

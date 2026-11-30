@@ -18,6 +18,7 @@ public class PlayerSkillManager : MonoBehaviour
     public float WallPinDistance { get; private set; } = 3f;
     public float MagneticHomingRadius { get; private set; }
     public float MagneticTurningSpeed { get; private set; }
+    public float MagneticHomingChance { get; private set; }
     public float KnockbackChance { get; private set; }
     public float KnockbackDistance { get; private set; }
 
@@ -92,11 +93,15 @@ public class PlayerSkillManager : MonoBehaviour
         WallPinStunDuration = Mathf.Max(0f, stunDuration);
         WallPinDistance = Mathf.Max(0f, wallDistance);
     }
-    public void SetMagneticNails(float homingRadius, float turningSpeed)
-    {
-        MagneticHomingRadius = Mathf.Max(0f, homingRadius);
-        MagneticTurningSpeed = Mathf.Max(0f, turningSpeed);
-    }
+    public void SetMagneticNails(
+    float homingRadius,
+    float turningSpeed,
+    float homingChance)
+{
+    MagneticHomingRadius = Mathf.Max(0f, homingRadius);
+    MagneticTurningSpeed = Mathf.Max(0f, turningSpeed);
+    MagneticHomingChance = Mathf.Clamp01(homingChance);
+}
 
     public void SetKnockback(float chance, float distance)
     {

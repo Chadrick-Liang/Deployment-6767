@@ -77,6 +77,7 @@ public class WeaponShoot : MonoBehaviour
 
     private PlayerSkillManager skillManager;
     private PlayerStats playerStats;
+    private PlayerRoomTracker playerRoomTracker;
 
     // Attack speed / damage come from PlayerStats; fall back to the weapon asset without one.
     private float BaseAttackRate =>
@@ -151,6 +152,7 @@ public class WeaponShoot : MonoBehaviour
         playerAnimation = GetComponentInParent<PlayerAnimationController>();
         specialCharge = GetComponentInParent<SpecialAttackCharge>();
         playerStats = GetComponentInParent<PlayerStats>();
+        playerRoomTracker = transform.root.GetComponent<PlayerRoomTracker>();
 
         Transform playerRoot = playerAnimation != null ? playerAnimation.transform : transform.root;
         outlineGlow = playerRoot.GetComponentInChildren<SpriteOutlineGlow>(true);
@@ -562,10 +564,12 @@ public class WeaponShoot : MonoBehaviour
         if (currentWeapon == nailGunWeapon)
         {
             SetWeapon(wrenchWeapon);
+            CurrentRun.StartNew(wrenchWeapon);
         }
         else
         {
             SetWeapon(nailGunWeapon);
+            CurrentRun.StartNew(nailGunWeapon);
         }
     }
 
@@ -610,6 +614,10 @@ public class WeaponShoot : MonoBehaviour
                 ? skillManager.MagneticTurningSpeed
                 : 0f;
 
+            float homingChance = currentWeapon == nailGunWeapon
+            ? skillManager.MagneticHomingChance
+            : 0f;
+
             // Knockback only applies to the Nailgun
             float knockbackChance = currentWeapon == nailGunWeapon
                 ? skillManager.KnockbackChance
@@ -630,8 +638,13 @@ public class WeaponShoot : MonoBehaviour
                 stunDuration,
                 stunDistance,
                 homingRadius,
-                homingTurnSpeed, knockbackChance,
-                knockbackDistance
+                homingTurnSpeed, 
+                homingChance,
+                knockbackChance,
+                knockbackDistance,
+playerRoomTracker != null
+    ? playerRoomTracker.CurrentRoom
+    : null
 
             );
         }

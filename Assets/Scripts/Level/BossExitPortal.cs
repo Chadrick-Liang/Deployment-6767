@@ -50,11 +50,9 @@ public class BossExitPortal : MonoBehaviour
     [SerializeField] private string portalTeleportTrigger = "Teleport";
     [Tooltip("Trigger on the PLAYER's Animator (found automatically on the player or its children) played when " +
              "the player presses E. Empty = placeholder spin + shrink. The player's Animator Controller needs this Trigger parameter.")]
-    [SerializeField] private string playerTeleportTrigger = "Teleport";
+    [SerializeField] private string playerTeleportTrigger = "TeleportOut";
     [Tooltip("Pause between pressing E and the scene actually changing. Set this to the length of your teleport animation.")]
     [SerializeField] private float teleportDelay = 1.2f;
-    [Tooltip("Slide the player to the middle of the platform during the teleport.")]
-    [SerializeField] private bool pullPlayerToCenter = true;
     [Tooltip("Placeholder only.")]
     [SerializeField] private float playerSpinSpeed = 720f;
     [Tooltip("Fires when the teleport starts (the moment E is pressed). Hook up sounds / particles here.")]
@@ -230,12 +228,23 @@ public class BossExitPortal : MonoBehaviour
 
     private IEnumerator TeleportRoutine()
     {
+        Animator playerAnimator = null;
+        Transform playerBodyTransform;
+        Transform playerWeaponTransform = playerRoot.transform.Find("Weapon");
+        GameObject playerBody;
+        GameObject playerWeapon;
+
+        if (playerWeaponTransform != null)
+            {
+                playerWeapon = playerWeaponTransform.gameObject;
+                playerWeapon.SetActive(false);
+            }
         used = true;
         transitioning = true;
         RefreshPrompt();
         onTeleportStarted?.Invoke();
-
-        Animator playerAnimator = null;
+        
+        
 
         // Lock the player so they can't move, dash or shoot during the animation.
         if (playerRoot != null)
@@ -249,7 +258,12 @@ public class BossExitPortal : MonoBehaviour
             WeaponShoot weapon = playerRoot.GetComponentInChildren<WeaponShoot>();
             if (weapon != null) weapon.enabled = false;
 
-            playerAnimator = playerRoot.GetComponentInChildren<Animator>();
+            playerBodyTransform = playerRoot.transform.Find("Body");
+            if (playerBodyTransform != null)
+            {
+                playerBody = playerBodyTransform.gameObject;
+                playerAnimator = playerBody.GetComponent<Animator>();
+            }
         }
 
         // Fire the Animator triggers. Anything that doesn't fire gets the placeholder instead.
@@ -268,9 +282,6 @@ public class BossExitPortal : MonoBehaviour
 
             if (playerRoot != null)
             {
-                if (pullPlayerToCenter)
-                    playerRoot.position = Vector3.Lerp(startPos, targetPos, k);
-
                 if (!playerAnimated)   // placeholder: spin + shrink
                 {
                     playerRoot.localScale = Vector3.Lerp(startScale, Vector3.zero, k * k);
