@@ -71,6 +71,21 @@ public class Bullet : MonoBehaviour
     public int MaxBounces { get; private set; }
     public int BouncesRemaining => bouncesRemaining;
 
+    /// <summary>How many enemies this bullet was launched able to pierce (0 = none).</summary>
+    public int MaxPiercing { get; private set; }
+
+    // Read-only flight state for visuals (e.g. Magnetic Nails' target marker and predicted path).
+    public Transform HomingTarget => homingTarget;
+    /// <summary>True while Magnetic Nails is active on this nail (whether or not it has a target yet).</summary>
+    public bool IsHoming => homingEnabled;
+    public float HomingRadius => homingRadius;
+    /// <summary>Where the nail is steering: the centre of the target's sprite.</summary>
+    public Vector2 HomingAimPoint => homingTarget != null ? AimPointOf(homingTarget) : (Vector2)transform.position;
+    public float HomingTurnSpeed => homingTurnSpeed;
+    public float Speed => bulletSpeed;
+    public Vector2 Direction => currentDirection;
+    public LayerMask WallLayer => wallLayer;
+
     /// <summary>This bullet's slot in the volley it was fired in (0-based), and the volley size.</summary>
     public int VolleyIndex { get; private set; }
     public int VolleyCount { get; private set; } = 1;
@@ -95,9 +110,16 @@ public class Bullet : MonoBehaviour
         bulletCollider.isTrigger = true;
     }
 
+    private float dieAt;
+
+    /// <summary>True once this nail has pinned an enemy (it stops flying; NailWallPin owns it).</summary>
+    public bool IsPinned { get; private set; }
+
     void Start()
     {
-        Destroy(gameObject, lifetime);
+        // Lifetime is checked in FixedUpdate (not Destroy(gameObject, lifetime)) so a pinned nail
+        // isn't destroyed halfway through its pin.
+        dieAt = Time.time + lifetime;
     }
 
     public void Launch(
@@ -123,6 +145,7 @@ public class Bullet : MonoBehaviour
         MaxBounces = bouncesRemaining;
         BounceCount = 0;
         piercingRemaining = Mathf.Max(0, piercingCount);
+        MaxPiercing = piercingRemaining;
 
         currentDirection = direction.normalized;
         previousPosition = rb.position;
@@ -147,6 +170,12 @@ public class Bullet : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (!IsPinned && dieAt > 0f && Time.time >= dieAt)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         if (bulletSpeed <= 0f)
             return;
         
@@ -231,8 +260,9 @@ public class Bullet : MonoBehaviour
             return;
     }
 
+    // Steer at the centre of the enemy's sprite, not its pivot (which is usually at its feet).
     Vector2 directionToTarget =
-        (Vector2)homingTarget.position - rb.position;
+        AimPointOf(homingTarget) - rb.position;
 
     if (directionToTarget.sqrMagnitude < 0.0001f)
         return;
@@ -265,10 +295,43 @@ transform.rotation = Quaternion.Euler(0f, 0f, rotationAngle);
 
 }
 
-private Transform FindNearestEnemy()
+// Centre of the target's sprite, falling back to its pivot. The renderer is cached per target.
+private Transform aimCacheTarget;
+private SpriteRenderer aimCacheRenderer;
+
+/// <summary>Centre of an enemy's sprite (what homing steers at). Not cached; for visuals.</summary>
+public static Vector2 SpriteCentreOf(Transform target)
+{
+    SpriteRenderer sr = target.GetComponentInChildren<SpriteRenderer>();
+    return sr != null && sr.enabled && sr.sprite != null ? (Vector2)sr.bounds.center : (Vector2)target.position;
+}
+
+private Vector2 AimPointOf(Transform target)
+{
+    if (target != aimCacheTarget)
+    {
+        aimCacheTarget = target;
+        aimCacheRenderer = target.GetComponentInChildren<SpriteRenderer>();
+    }
+
+    if (aimCacheRenderer != null && aimCacheRenderer.enabled && aimCacheRenderer.sprite != null)
+        return aimCacheRenderer.bounds.center;
+
+    return target.position;
+}
+
+private Transform FindNearestEnemy() => FindNearestEnemyFrom(rb.position);
+
+/// <summary>
+/// The enemy this nail would lock onto if it were at 'from' (same rules as the real homing).
+/// Used by MagneticNailVisual to predict where the straight flight turns.
+/// </summary>
+public Transform FindHomingTargetFrom(Vector2 from) => homingEnabled ? FindNearestEnemyFrom(from) : null;
+
+private Transform FindNearestEnemyFrom(Vector2 from)
 {
     Collider2D[] nearby = Physics2D.OverlapCircleAll(
-        rb.position,
+        from,
         homingRadius,
         LayerMask.GetMask("Enemy")
     );
@@ -292,7 +355,7 @@ private Transform FindNearestEnemy()
             continue;
 
         float distance = Vector2.Distance(
-            rb.position,
+            from,
             mob.transform.position
         );
 
@@ -332,6 +395,20 @@ private Transform FindNearestEnemy()
         BounceCount++;
         Bounced?.Invoke(this, BounceCount);
     }
+
+    /// <summary>Stops the nail where it is so it can act as a pin (no more flying, hits or homing).</summary>
+    public void BeginPin()
+    {
+        IsPinned = true;
+        bulletSpeed = 0f;
+        rb.linearVelocity = Vector2.zero;
+        bulletCollider.enabled = false;
+        homingEnabled = false;
+        homingTarget = null;
+    }
+
+    /// <summary>Spawns this nail's wall impact ring (glow colour, bounce size) at a point.</summary>
+    public void SpawnImpactAt(Vector2 point, Vector2 normal) => SpawnImpact(point, normal);
 
     /// <summary>Call before Launch: where this bullet sits in a multi-bullet volley.</summary>
     public void SetVolley(int index, int count)
@@ -518,23 +595,34 @@ if (component is MobBase hitMob &&
         damageable.TakeDamage(damage);
         PlaySound(hitTargetSound);
 
-        // Wall Pin: stun enemies if they are close enough to a wall.
-if (component is MobBase mob)
-{
-    mob.TryStunNearWall(
-        wallPinDistance,
-        wallPinStunDuration,
-        wallLayer
-    );
-}
-        // Nailgun knockback skill
-if (knockbackChance > 0f &&
-    knockbackDistance > 0f &&
-    Random.value <= knockbackChance &&
-    component is MobBase knockbackMob)
-{
-    knockbackMob.ApplyKnockback(currentDirection, knockbackDistance);
-}
+        // Wall Pin + Knockback (they stack):
+        // - Wall Pin: if the enemy is touching a wall behind it (along the nail's direction), the nail
+        //   pins it there (stun). A pinned nail stops here.
+        // - Otherwise Knockback rolls as normal and pushes the enemy along the nail's direction,
+        //   stopping at walls - so knockbacks can drive an enemy into a wall for the next nail to pin.
+        if (component is MobBase mob && !mob.IsDead)
+        {
+            bool knockbackRolled =
+                knockbackChance > 0f &&
+                knockbackDistance > 0f &&
+                Random.value <= knockbackChance;
+
+            NailWallPin pin = wallPinStunDuration > 0f ? GetComponent<NailWallPin>() : null;
+            RaycastHit2D wallHit = default;
+            bool wallBehind = pin != null &&
+                mob.TryFindWallAlong(currentDirection, wallPinDistance, wallLayer, out wallHit);
+            bool atWall = wallBehind &&
+                wallHit.distance <= Mathf.Max(pin.TouchDistance, mob.KnockbackWallPadding + 0.01f);
+
+            if (atWall)
+            {
+                pin.Pin(mob, currentDirection, wallHit, wallPinStunDuration);
+                return;
+            }
+
+            if (knockbackRolled)
+                mob.ApplyKnockback(currentDirection, knockbackDistance);
+        }
 
         // Continue travelling if piercing is available.
         if (piercingRemaining > 0)

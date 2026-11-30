@@ -16,6 +16,7 @@ MonoBehaviour:
   description: Stuns enemies if they are close to a wall for a brief perido
   skillIcon: {fileID: 0}
   maxLevel: 3
+  playstyleSkills: []
   stunDurationPerLevel:
   - 0.5
   - 1

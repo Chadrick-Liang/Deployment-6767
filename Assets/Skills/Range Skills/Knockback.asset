@@ -12,12 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7950dbda925645b58fb14305285c370, type: 3}
   m_Name: Knockback
   m_EditorClassIdentifier: Assembly-CSharp::KnockbackSkill
-  skillName: 
-  description: 
+  skillName: Knockback
+  description: Chance to knock enemies back 2 units
   skillIcon: {fileID: 0}
   maxLevel: 3
+  playstyleSkills: []
   chances:
-  - 0.3
-  - 0.6
-  - 1
+  - 0.05
+  - 0.1
+  - 0.15
   knockbackDistance: 2
