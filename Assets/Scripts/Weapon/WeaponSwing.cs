@@ -49,6 +49,16 @@ public sealed class WeaponSwing : MonoBehaviour
     [SerializeField, Range(20f, 70f)] private float dualSlashAngle = 45f;
     [Tooltip("Local X distance from the slash sprite pivot to the visible arc centre.")]
     [SerializeField, Min(0f)] private float dualSlashArtworkCenterOffset = 0.82f;
+    [Header("Slash Placement (single slash = dual main stroke)")]
+    [Tooltip("Place the single-wrench slash exactly like the Dual Wrench main stroke, so switching between " +
+             "one and two wrenches only adds the second stroke. Off = the old single slash placement.")]
+    [SerializeField] private bool singleMatchesDualStroke = true;
+    [Tooltip("Main stroke sprite pivot relative to the player, in aim space (x = forward along the aim, " +
+             "y = sideways, negative = right of the aim), for a 1-unit hit range. The second stroke mirrors " +
+             "it across the aim. Default makes the strokes sweep in to out and cross on the hit centre.")]
+    [SerializeField] private Vector2 strokePivot = new Vector2(0.12f, -0.605f);
+    [Tooltip("Colour of the second (off-hand) Dual Wrench stroke.")]
+    [SerializeField] private Color offhandSlashTint = new Color(1f, 0.35f, 0.35f, 1f);
 
     private Coroutine swingRoutine;
     private Vector3 restLocalPosition;
@@ -204,7 +214,7 @@ public sealed class WeaponSwing : MonoBehaviour
         float secondaryFollowThroughAngle =
             aimAngle + 180f - strikeAngle;
 
-        ConfigureSlashTransform(weapon, owner.transform.root, aimAngle, dualWield);
+        ConfigureSlashTransform(weapon, owner.transform.root, aimAngle, dualWield, rangeBonus);
         StopSlashVisual();
 
         bool damageApplied = false;
@@ -432,40 +442,56 @@ else
         MeleeWeaponData weapon,
         Transform ownerRoot,
         float aimAngle,
-        bool dualWield)
+        bool dualWield,
+        float rangeBonus = 0f)
     {
-        Vector2 slashOffset = weapon.SlashOffset;
-        if (dualWield)
+        if (dualWield || singleMatchesDualStroke)
         {
-            // Match the visual X centre to AttackWithRange's hit centre:
-            // player position + aim direction * normal attack range.
-            slashOffset += Vector2.right * weapon.normalAttackRange;
+            // Main stroke: sweeps in to out and crosses the aim line on the hit centre. The pivot is
+            // tuned for a 1-unit hit range; extra range moves the strokes forward with the hit centre.
+            float hitRange = weapon.normalAttackRange + Mathf.Max(0f, rangeBonus);
+            Vector2 pivot = strokePivot + Vector2.right * (hitRange - 1f);
+
+            ConfigureSlashTransform(
+                slashAnimator,
+                slashRenderer,
+                pivot,
+                aimAngle,
+                aimAngle + dualSlashAngle,
+                weapon.SlashScale,
+                ownerRoot,
+                0f,
+                false);
+            if (slashRenderer != null) slashRenderer.color = slashColor;
+
+            if (!dualWield)
+                return;
+
+            // Second stroke: the main one mirrored across the aim, tinted.
+            ConfigureSlashTransform(
+                secondarySlashAnimator,
+                secondarySlashRenderer,
+                new Vector2(pivot.x, -pivot.y),
+                aimAngle,
+                aimAngle - dualSlashAngle,
+                weapon.SlashScale,
+                ownerRoot,
+                0f,
+                true);
+            if (secondarySlashRenderer != null) secondarySlashRenderer.color = slashColor * offhandSlashTint;
+            return;
         }
 
+        // Old single-slash placement (singleMatchesDualStroke off).
         ConfigureSlashTransform(
             slashAnimator,
             slashRenderer,
-            slashOffset,
+            weapon.SlashOffset,
             aimAngle,
-            aimAngle + (dualWield
-                ? dualSlashAngle
-                : weapon.SlashAngleOffset),
+            aimAngle + weapon.SlashAngleOffset,
             weapon.SlashScale,
             ownerRoot,
-            dualWield ? dualSlashArtworkCenterOffset : 0f);
-
-        if (!dualWield)
-            return;
-
-        ConfigureSlashTransform(
-            secondarySlashAnimator,
-            secondarySlashRenderer,
-            slashOffset,
-            aimAngle,
-            aimAngle - dualSlashAngle,
-            weapon.SlashScale,
-            ownerRoot,
-            dualSlashArtworkCenterOffset);
+            0f);
     }
 
     private static void ConfigureSlashTransform(
@@ -476,7 +502,8 @@ else
         float angle,
         float scale,
         Transform ownerRoot,
-        float artworkCenterOffset)
+        float artworkCenterOffset,
+        bool mirror = false)
     {
         if (animator == null || renderer == null)
             return;
@@ -498,8 +525,10 @@ else
         // Rotation supplies the two diagonals. Keeping both sprites
         // unmirrored preserves their shared top-to-bottom frame direction
         // and prevents them joining into one larger arc.
+        // One dual stroke may be mirrored across its own length (flipY) so the X is symmetric about
+        // the aim line.
         renderer.flipX = false;
-        renderer.flipY = false;
+        renderer.flipY = mirror;
     }
 
     private void EnsureSlashVisual(bool includeSecondary)

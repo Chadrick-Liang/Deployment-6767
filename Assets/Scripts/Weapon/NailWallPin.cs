@@ -4,7 +4,8 @@ using UnityEngine;
 /// <summary>
 /// Wall Pin skill (stun only). An enemy touching a wall behind it (along the nail's direction) gets
 /// pinned; Bullet.OnTriggerEnter2D decides this (and Knockback otherwise). This component plays the pin: the enemy is stunned and greyed out in place,
-/// the nail's impact ring appears on the wall behind it, stunned birds appear above its head, and the
+/// the nail's impact ring appears on the wall behind it (the grey tint and birds come from the shared
+/// StunEffectSettings), and the
 /// nail stays stuck on the enemy's body with its glow pulsing for the stun, then fades out.
 /// </summary>
 [RequireComponent(typeof(Bullet))]
@@ -16,20 +17,9 @@ public class NailWallPin : MonoBehaviour
 
     public float TouchDistance => touchDistance;
 
-    [Header("Enemy While Stunned")]
-    [Tooltip("Tint on the enemy's sprite during the stun (multiplies its colours; grey = darker/dimmer).")]
-    [SerializeField] private Color stunTint = new Color(0.55f, 0.55f, 0.55f, 1f);
-
-    [Header("Stunned Effect")]
-    [Tooltip("Animator controller for the effect above the enemy (Stunned_Birds_Combined).")]
-    [SerializeField] private RuntimeAnimatorController stunEffect;
-    [Tooltip("Width of the effect as a fraction of the enemy's sprite width.")]
-    [SerializeField, Min(0.1f)] private float stunEffectWidthOfEnemy = 1.1f;
-    [Tooltip("Where the drawing starts inside each animation frame, as a fraction of the frame height " +
-             "from the bottom (the birds frames have empty space below the birds: 0.23).")]
-    [SerializeField, Range(0f, 1f)] private float stunEffectContentBottom = 0.23f;
-    [Tooltip("Extra height above the top of the enemy's sprite (world units). Negative = overlap the head.")]
-    [SerializeField] private float stunEffectHeight = -0.05f;
+    [Header("Stun Look")]
+    [Tooltip("Shared stunned look (grey tint + birds), also used by the Electric Wrench.")]
+    [SerializeField] private StunEffectSettings stunLook;
 
     [Header("Nail While Pinned")]
     [Tooltip("Draw the pinned nail (and its glow) on top of the enemy instead of behind it.")]
@@ -69,7 +59,8 @@ public class NailWallPin : MonoBehaviour
 
     private IEnumerator PinRoutine(MobBase mob, Vector2 dir, RaycastHit2D wallHit, float stunDuration)
     {
-        mob.Stun(stunDuration, stunTint);
+        if (stunLook != null) stunLook.Apply(mob, stunDuration);
+        else mob.Stun(stunDuration);
 
         if (drawOnTopOfEnemy)
             DrawOnTopOf(mob);
@@ -80,9 +71,6 @@ public class NailWallPin : MonoBehaviour
 
         // Impact ring on the wall behind the enemy (the wall that pinned it).
         bullet.SpawnImpactAt(wallHit.point, wallHit.normal);
-
-        StunIndicator indicator = StunIndicator.Show(mob, stunEffect, stunEffectWidthOfEnemy,
-            stunEffectContentBottom, stunEffectHeight, stunDuration);
 
         float t = 0f;
         float nextPulse = 0f;
@@ -98,8 +86,6 @@ public class NailWallPin : MonoBehaviour
             t += Time.deltaTime;
             yield return null;
         }
-
-        if (indicator != null) indicator.Hide();
 
         // Fade the nail out, then remove it.
         Color glowColor = glow != null ? glow.CurrentColor : Color.white;

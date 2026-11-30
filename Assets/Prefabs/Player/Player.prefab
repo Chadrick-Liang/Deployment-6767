@@ -804,7 +804,7 @@ Animator:
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
-  m_WarningMessage:
+  m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
@@ -1472,6 +1472,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponAim
   weaponRenderer: {fileID: 0}
+  secondaryWeaponTransform: {fileID: 0}
+  secondaryWeaponRenderer: {fileID: 0}
   bodyRenderer: {fileID: 0}
   sortingDirectionThreshold: 0.05
   drawBehindWhenAimingUp: 0
@@ -1496,7 +1498,11 @@ MonoBehaviour:
   muzzleFlash: {fileID: 5705718124071429313}
   weaponSwing: {fileID: 2698473105562918734}
   weaponGlint: {fileID: 8125912680929810517}
+  electricStunLook: {fileID: 11400000, guid: 34eb2b9aefa376948b1b3aac1ec19c80, type: 2}
   fullSpinBodyMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  secondaryWrenchRenderer: {fileID: 0}
+  secondaryElectricWrenchOverlay: {fileID: 0}
+  secondaryElectricWrenchOverlayAnimator: {fileID: 0}
   electricWrenchOverlay: {fileID: 2354521761215452851}
   electricWrenchOverlayAnimator: {fileID: 5732252836067302274}
   electricSlashAnimatorController: {fileID: 9100000, guid: 509d26f7710cbb84db93d8a95280b76f, type: 2}
@@ -1531,8 +1537,12 @@ MonoBehaviour:
   windupHandOffset: {x: -0.08, y: 0.18}
   strikeHandOffset: {x: 0.12, y: -0.1}
   weaponAim: {fileID: 0}
+  secondaryWeaponTransform: {fileID: 0}
+  secondaryWeaponRenderer: {fileID: 0}
   slashAnimator: {fileID: 0}
   slashRenderer: {fileID: 0}
+  secondarySlashAnimator: {fileID: 0}
+  secondarySlashRenderer: {fileID: 0}
   slashMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   slashColor: {r: 1, g: 1, b: 1, a: 1}
   dualSlashAngle: 45

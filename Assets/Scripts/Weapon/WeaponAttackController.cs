@@ -20,6 +20,8 @@ public class WeaponShoot : MonoBehaviour
     [SerializeField] private WeaponSwing weaponSwing;
     [Tooltip("Glint on the wrench after swing 2 when the Full Spin is unlocked. Found on the weapon sprite if left empty.")]
     [SerializeField] private WeaponGlint weaponGlint;
+    [Tooltip("Stunned look for the Electric Wrench stun (shared with Wall Pin: grey tint + birds).")]
+    [SerializeField] private StunEffectSettings electricStunLook;
     [Tooltip("Body material while the Full Spin plays. Use an UNLIT sprite material so the spin (whose arc is " +
              "part of the body artwork) shows at full brightness like the normal slash. Empty = no change.")]
     [SerializeField] private Material fullSpinBodyMaterial;
@@ -959,7 +961,10 @@ if (!weaponSwing.TrySwing(
             skillManager.ElectricWrenchStunDuration <= 0f)
             return;
 
-        if (target is IStunnable stunnable)
+        // Same stunned look as Wall Pin (grey tint + birds) when the shared settings are assigned.
+        if (target is MobBase mob && electricStunLook != null)
+            electricStunLook.Apply(mob, skillManager.ElectricWrenchStunDuration);
+        else if (target is IStunnable stunnable)
             stunnable.Stun(skillManager.ElectricWrenchStunDuration);
     }
 

@@ -398,11 +398,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5ad0abf549f688408cb1544b8fdbc19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NailWallPin
-  stunTint: {r: 0.55, g: 0.55, b: 0.55, a: 1}
-  stunEffect: {fileID: 9100000, guid: 8b3bffcb16067734399c20adb9505d48, type: 2}
-  stunEffectWidthOfEnemy: 1.1
-  stunEffectContentBottom: 0.23
-  stunEffectHeight: -0.05
+  touchDistance: 0.1
+  stunLook: {fileID: 11400000, guid: 34eb2b9aefa376948b1b3aac1ec19c80, type: 2}
   drawOnTopOfEnemy: 1
   sortingOrderAboveEnemy: 6
   embedDepth: 0.15

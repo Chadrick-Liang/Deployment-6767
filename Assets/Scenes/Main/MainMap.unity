@@ -14768,6 +14768,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 633438010c313431297d93f1ec97e571, type: 2}
   - {fileID: 11400000, guid: 0dd52abc264474e4e84d72b29b77539b, type: 2}
   - {fileID: 11400000, guid: 034ac8b0897d3477787916eb854ce100, type: 2}
+  - {fileID: 11400000, guid: f3b74aa29e2d4d768e5e5c832690f117, type: 2}
   skillDropdown: {fileID: 1985863544}
   levelText: {fileID: 291197264}
 --- !u!114 &1225983253

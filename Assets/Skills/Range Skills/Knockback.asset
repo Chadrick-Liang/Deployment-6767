@@ -18,7 +18,7 @@ MonoBehaviour:
   maxLevel: 3
   playstyleSkills: []
   chances:
-  - 0.3
-  - 0.6
-  - 1
+  - 0.05
+  - 0.1
+  - 0.15
   knockbackDistance: 2
