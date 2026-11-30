@@ -20,6 +20,7 @@ public class ExploderMob : MobBase
     private bool fuseLit;
     private bool exploded;
     private float explodeAt;
+    private float fuseRemaining;
 
     protected override void Awake()
     {
@@ -29,13 +30,24 @@ public class ExploderMob : MobBase
     }
 
     private void Update()
-    {
-        if (fuseLit && !exploded && fuseLoop != null)
-            fuseLoop.pitch = Mathf.Lerp(1f, fuseEndPitch, 1f - Mathf.Clamp01((explodeAt - Time.time) / fuseTime));
+{
+    if (IsStunned)
+        return;
 
-        if (fuseLit && !exploded && Time.time >= explodeAt)
+    if (fuseLit && !exploded)
+    {
+        fuseRemaining -= Time.deltaTime;
+
+        if (fuseLoop != null)
+        {
+            float progress = 1f - Mathf.Clamp01(fuseRemaining / fuseTime);
+            fuseLoop.pitch = Mathf.Lerp(1f, fuseEndPitch, progress);
+        }
+
+        if (fuseRemaining <= 0f)
             Explode();
     }
+}
 
     protected override void HandleAI()
     {
@@ -59,7 +71,7 @@ public class ExploderMob : MobBase
         if (fuseLit) return;
 
         fuseLit = true;
-        explodeAt = Time.time + fuseTime;
+        fuseRemaining = fuseTime;
         rb.linearVelocity = Vector2.zero;
 
         SetMoving(false);
@@ -69,7 +81,8 @@ public class ExploderMob : MobBase
 
     public void OnFuseEnd()
     {
-        if (fuseLit && !exploded) Explode();
+        if (fuseLit && !exploded && !IsStunned)
+            Explode();
     }
 
     private void Explode()
@@ -128,4 +141,21 @@ public class ExploderMob : MobBase
             Gizmos.DrawWireSphere(center, explosionPrefab.WorldRadiusAtSize(explosionSize));
         }
     }
+
+    // for getting stunned skill
+    protected override void OnStunStarted()
+{
+    SetMoving(false);
+}
+
+protected override void OnStunEnded()
+{
+    // AI will resume automatically through MobBase.FixedUpdate().
+}
+
+    protected override void OnKnockbackStarted()
+{
+    SetMoving(false);
+}
+
 }

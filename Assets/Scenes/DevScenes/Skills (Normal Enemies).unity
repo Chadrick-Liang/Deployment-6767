@@ -1057,6 +1057,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 224e14ce0951b4b4cb7ba605ca075c52, type: 2}
   - {fileID: 11400000, guid: d295fb130e71c41008e2a531a2601a63, type: 2}
   - {fileID: 11400000, guid: 9aa208739ade148ffbfd95339f374b4a, type: 2}
+  - {fileID: 11400000, guid: ea4198b2f934e455bbb17858974f0232, type: 2}
   skillDropdown: {fileID: 1793840058}
   levelText: {fileID: 157427957}
 --- !u!114 &381869313
@@ -1943,6 +1944,10 @@ PrefabInstance:
       propertyPath: movement
       value: 
       objectReference: {fileID: 2087270999}
+    - target: {fileID: 1105563691615651134, guid: cc89f070a52082047bb358cbc50d3d58, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3505980885473698149, guid: cc89f070a52082047bb358cbc50d3d58, type: 3}
       propertyPath: m_Layer
       value: 6
@@ -5210,10 +5215,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5904e4be3f0d745cf8bab96c75c0b7c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpecialAttackCharge
-  requiredCharge: 10
-  OnChargeChanged:
-    m_PersistentCalls:
-      m_Calls: []
+  cooldownDuration: 10
 --- !u!1 &2123259715
 GameObject:
   m_ObjectHideFlags: 0
