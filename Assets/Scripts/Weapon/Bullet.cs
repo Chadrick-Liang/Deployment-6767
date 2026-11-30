@@ -20,6 +20,12 @@ public class Bullet : MonoBehaviour
     [Tooltip("Mixer group (Weapon for the player's nails, Enemies for enemy bullets).")]
     [SerializeField] private UnityEngine.Audio.AudioMixerGroup audioOutput;
 
+    [Header("Deflect")]
+    [Tooltip("Bullet sprite colour once the player deflects it (matches the wrench slash).")]
+    [SerializeField] private Color deflectedColor = new Color(0.75f, 0.92f, 1f, 1f);
+    [Tooltip("Glow colour once deflected. Needs a NailGlow on the bullet.")]
+    [SerializeField] private Color deflectedGlowColor = new Color(0.55f, 0.85f, 1f, 1f);
+
     [Header("Impact VFX")]
     [Tooltip("Spawned where the bullet hits a wall or solid object (not enemies or the player). Leave empty for none.")]
     [SerializeField] private ShockImpact wallImpactPrefab;
@@ -279,6 +285,12 @@ public class Bullet : MonoBehaviour
 
     // Transfer ownership to the Player.
     owner = newOwner;
+
+    // Recolour right away (same frame) so it reads as "the player's bullet now".
+    if (TryGetComponent(out SpriteRenderer bodySprite))
+        bodySprite.color = deflectedColor;
+    if (glow != null)
+        glow.SetLayer("deflect", deflectedGlowColor, 1f, 50, GlowBlend.Tint);
 
     // Redirect the projectile.
     currentDirection = direction;

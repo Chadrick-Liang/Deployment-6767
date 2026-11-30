@@ -32,6 +32,13 @@ public sealed class WeaponSwing : MonoBehaviour
     [SerializeField] private Animator slashAnimator;
     [SerializeField] private SpriteRenderer slashRenderer;
 
+    [Header("Slash Look")]
+    [Tooltip("Material for the slash effect. Empty = the body's lit material, so the slash reacts to room light " +
+             "exactly like the Full Spin artwork. Assign an unlit material only if you want it to ignore lighting.")]
+    [SerializeField] private Material slashMaterial;
+    [Tooltip("Tint for the slash effect (white = the artwork's own colours).")]
+    [SerializeField] private Color slashColor = Color.white;
+
     private Coroutine swingRoutine;
     private Vector3 restLocalPosition;
     private Quaternion restRotation;
@@ -309,10 +316,18 @@ public sealed class WeaponSwing : MonoBehaviour
             ownerRoot.Find("Body")?.GetComponent<SpriteRenderer>();
         if (bodyRenderer != null)
         {
-            slashRenderer.sharedMaterial = bodyRenderer.sharedMaterial;
+            slashRenderer.sharedMaterial = slashMaterial != null
+                ? slashMaterial
+                : bodyRenderer.sharedMaterial;
             slashRenderer.sortingLayerID = bodyRenderer.sortingLayerID;
             slashRenderer.sortingOrder = bodyRenderer.sortingOrder + 2;
         }
+        else if (slashMaterial != null)
+        {
+            slashRenderer.sharedMaterial = slashMaterial;
+        }
+
+        slashRenderer.color = slashColor;
     }
 
     private void StartSlashVisual(MeleeWeaponData weapon)

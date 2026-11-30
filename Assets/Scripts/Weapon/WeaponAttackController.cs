@@ -18,11 +18,21 @@ public class WeaponShoot : MonoBehaviour
     [Tooltip("Optional muzzle flash at the fire point (ranged weapons). Found under the FirePoint if left empty.")]
     [SerializeField] private MuzzleFlash muzzleFlash;
     [SerializeField] private WeaponSwing weaponSwing;
+    [Tooltip("Glint on the wrench after swing 2 when the Full Spin is unlocked. Found on the weapon sprite if left empty.")]
+    [SerializeField] private WeaponGlint weaponGlint;
+    [Tooltip("Body material while the Full Spin plays. Use an UNLIT sprite material so the spin (whose arc is " +
+             "part of the body artwork) shows at full brightness like the normal slash. Empty = no change.")]
+    [SerializeField] private Material fullSpinBodyMaterial;
+
+    private SpriteRenderer bodyRenderer;
+    private Material bodyDefaultMaterial;
 
     [Header("Audio")]
     [SerializeField] private AudioSource gunAudioSource;
     [Tooltip("Plays when the wrench deflects an enemy projectile (Deflect skill).")]
     [SerializeField] private AudioClip deflectSound;
+    [Tooltip("AudioSource on the wrench that plays the deflect sound. Falls back to the gun audio source if empty.")]
+    [SerializeField] private AudioSource deflectAudioSource;
 
     private AudioSource fullSpinLoop;
 
@@ -108,6 +118,13 @@ public class WeaponShoot : MonoBehaviour
 
         if (muzzleFlash == null && firePoint != null)
             muzzleFlash = firePoint.GetComponentInChildren<MuzzleFlash>(true);
+
+        if (weaponGlint == null && weaponSprite != null)
+            weaponGlint = weaponSprite.GetComponent<WeaponGlint>();
+
+        bodyRenderer = transform.root.Find("Body")?.GetComponent<SpriteRenderer>();
+        if (bodyRenderer != null)
+            bodyDefaultMaterial = bodyRenderer.sharedMaterial;
 
         // Keeps older prefab and scene instances functional until they are
         // resaved with the component explicitly attached.
@@ -456,6 +473,8 @@ if (!specialCharge.IsReady)
         isMeleeAttacking = false;
         isFullSpinAttack = false;
         weaponSwing?.CancelSwing();
+        weaponGlint?.Stop();
+        SetFullSpinBodyLook(false);
 
         currentComboSwing = 0;
         comboWindowEnd = 0f;
@@ -561,6 +580,9 @@ nextAttackTime = Time.time +
 
     private void StartMeleeAttack()
     {
+        if (weaponGlint != null)
+            weaponGlint.Stop();
+
         nextAttackTime = Time.time +
             1f / Mathf.Max(0.1f, BaseAttackRate);
 
@@ -581,6 +603,8 @@ nextAttackTime = Time.time +
 
             if (playerAnimation != null)
                 playerAnimation.PlayFullSpin();
+
+            SetFullSpinBodyLook(true);
 
             if (currentWeapon is MeleeWeaponData spinWeapon)
             {
@@ -707,6 +731,7 @@ nextAttackTime = Time.time +
 
     public void FinishMeleeAttack()
     {
+        SetFullSpinBodyLook(false);
         isMeleeAttacking = false;
         isFullSpinAttack = false;
         SfxPlayer.StopLoop(ref fullSpinLoop);
@@ -728,6 +753,17 @@ nextAttackTime = Time.time +
         // Open the next combo input window.
         comboWindowEnd = Time.time + comboInputWindow;
 
+        // Tell the player the next swing is the Full Spin.
+        if (currentComboSwing == 2 &&
+            weaponGlint != null &&
+            currentWeapon is MeleeWeaponData &&
+            skillManager != null &&
+            skillManager.FullSpinDamageMultiplier > 0f)
+        {
+            // One twinkle to signal the Full Spin is ready.
+            weaponGlint.Play();
+        }
+
         Debug.Log(
             "[Wrench Combo] Swing " +
             currentComboSwing +
@@ -737,6 +773,20 @@ nextAttackTime = Time.time +
         );
     }
 
+
+    // Swap the body to the bright (unlit) material for the Full Spin, and back.
+    private void SetFullSpinBodyLook(bool spinning)
+    {
+        if (bodyRenderer == null || fullSpinBodyMaterial == null || bodyDefaultMaterial == null)
+            return;
+
+        bodyRenderer.sharedMaterial = spinning ? fullSpinBodyMaterial : bodyDefaultMaterial;
+    }
+
+    private void OnDisable()
+    {
+        SetFullSpinBodyLook(false);
+    }
 
     // Layered on top of the swing whoosh, only when the swing connects.
     private void PlayMeleeHitSound(MeleeWeaponData melee, bool fullSpin)
@@ -752,8 +802,9 @@ nextAttackTime = Time.time +
     /// <summary>Called by PlayerHealth when a projectile is deflected.</summary>
     public void PlayDeflectSound()
     {
-        if (gunAudioSource != null && deflectSound != null)
-            gunAudioSource.PlayOneShot(deflectSound);
+        AudioSource source = deflectAudioSource != null ? deflectAudioSource : gunAudioSource;
+        if (source != null && deflectSound != null)
+            source.PlayOneShot(deflectSound);
     }
 
     private void PlayAttackSound()
