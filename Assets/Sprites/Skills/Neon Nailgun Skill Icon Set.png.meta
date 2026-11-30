@@ -1,0 +1,3497 @@
+fileFormatVersion: 2
+guid: e6eb06db5c82542aa80b6f7de25c6a83
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8157122617267063913
+    second: Neon Nailgun Skill Icon Set_0
+  - first:
+      213: -8554607242057694242
+    second: Neon Nailgun Skill Icon Set_1
+  - first:
+      213: -7002901072022037383
+    second: Neon Nailgun Skill Icon Set_2
+  - first:
+      213: 7019549899689361162
+    second: Neon Nailgun Skill Icon Set_3
+  - first:
+      213: -8387262032617812202
+    second: Neon Nailgun Skill Icon Set_4
+  - first:
+      213: 4732819216778888072
+    second: Neon Nailgun Skill Icon Set_5
+  - first:
+      213: -18459555514826850
+    second: Neon Nailgun Skill Icon Set_6
+  - first:
+      213: 5470401634089937681
+    second: Neon Nailgun Skill Icon Set_7
+  - first:
+      213: 2830773652971891803
+    second: Neon Nailgun Skill Icon Set_8
+  - first:
+      213: -6302248741471447156
+    second: Neon Nailgun Skill Icon Set_9
+  - first:
+      213: 4854890219746134310
+    second: Neon Nailgun Skill Icon Set_10
+  - first:
+      213: 8008429304820034410
+    second: Neon Nailgun Skill Icon Set_11
+  - first:
+      213: 638415818511200156
+    second: Neon Nailgun Skill Icon Set_12
+  - first:
+      213: -3910610203339553991
+    second: Neon Nailgun Skill Icon Set_13
+  - first:
+      213: -8948631887034441657
+    second: Neon Nailgun Skill Icon Set_14
+  - first:
+      213: 1309390187222844992
+    second: Neon Nailgun Skill Icon Set_15
+  - first:
+      213: -4757719465791567389
+    second: Neon Nailgun Skill Icon Set_16
+  - first:
+      213: -851180080702895797
+    second: Neon Nailgun Skill Icon Set_17
+  - first:
+      213: -8383976668817015814
+    second: Neon Nailgun Skill Icon Set_18
+  - first:
+      213: -5095259278946708604
+    second: Neon Nailgun Skill Icon Set_19
+  - first:
+      213: -5336767486959631350
+    second: Neon Nailgun Skill Icon Set_20
+  - first:
+      213: 6775076576537279846
+    second: Neon Nailgun Skill Icon Set_21
+  - first:
+      213: 3792505653496215380
+    second: Neon Nailgun Skill Icon Set_22
+  - first:
+      213: -5428680561636182052
+    second: Neon Nailgun Skill Icon Set_23
+  - first:
+      213: -2972902920975579046
+    second: Neon Nailgun Skill Icon Set_24
+  - first:
+      213: -7579773689190558314
+    second: Neon Nailgun Skill Icon Set_25
+  - first:
+      213: 1303153919224049442
+    second: Neon Nailgun Skill Icon Set_26
+  - first:
+      213: -302211864745915961
+    second: Neon Nailgun Skill Icon Set_27
+  - first:
+      213: -7614009743733008892
+    second: Neon Nailgun Skill Icon Set_28
+  - first:
+      213: -8054869223306598198
+    second: Neon Nailgun Skill Icon Set_29
+  - first:
+      213: 5538345285339092756
+    second: Neon Nailgun Skill Icon Set_30
+  - first:
+      213: -970753948640195349
+    second: Neon Nailgun Skill Icon Set_31
+  - first:
+      213: -4248371131851168473
+    second: Neon Nailgun Skill Icon Set_32
+  - first:
+      213: 5967749366676957916
+    second: Neon Nailgun Skill Icon Set_33
+  - first:
+      213: 2296168476714089425
+    second: Neon Nailgun Skill Icon Set_34
+  - first:
+      213: 6737170714801661827
+    second: Neon Nailgun Skill Icon Set_35
+  - first:
+      213: -4516013318302419148
+    second: Neon Nailgun Skill Icon Set_36
+  - first:
+      213: -1940268040322749633
+    second: Neon Nailgun Skill Icon Set_37
+  - first:
+      213: -5921444122382071360
+    second: Neon Nailgun Skill Icon Set_38
+  - first:
+      213: 5834320650688213579
+    second: Neon Nailgun Skill Icon Set_39
+  - first:
+      213: -2511128490937403114
+    second: Neon Nailgun Skill Icon Set_40
+  - first:
+      213: 3593010978959663065
+    second: Neon Nailgun Skill Icon Set_41
+  - first:
+      213: 7837498222594233487
+    second: Neon Nailgun Skill Icon Set_42
+  - first:
+      213: 3827505418042638836
+    second: Neon Nailgun Skill Icon Set_43
+  - first:
+      213: -5279665962405458681
+    second: Neon Nailgun Skill Icon Set_44
+  - first:
+      213: 7405186952948852637
+    second: Neon Nailgun Skill Icon Set_45
+  - first:
+      213: -9026161642225867996
+    second: Neon Nailgun Skill Icon Set_46
+  - first:
+      213: -6350149430167714826
+    second: Neon Nailgun Skill Icon Set_47
+  - first:
+      213: -5624664866856722262
+    second: Neon Nailgun Skill Icon Set_48
+  - first:
+      213: -2385646534700248323
+    second: Neon Nailgun Skill Icon Set_49
+  - first:
+      213: -6710423848490446078
+    second: Neon Nailgun Skill Icon Set_50
+  - first:
+      213: 8620499209992989258
+    second: Neon Nailgun Skill Icon Set_51
+  - first:
+      213: 4241138936626295634
+    second: Neon Nailgun Skill Icon Set_52
+  - first:
+      213: 7101933521917138891
+    second: Neon Nailgun Skill Icon Set_53
+  - first:
+      213: 6057088598477287777
+    second: Neon Nailgun Skill Icon Set_54
+  - first:
+      213: 1901147762628167587
+    second: Neon Nailgun Skill Icon Set_55
+  - first:
+      213: -4107485640321488106
+    second: Neon Nailgun Skill Icon Set_56
+  - first:
+      213: 2827276341994021487
+    second: Neon Nailgun Skill Icon Set_57
+  - first:
+      213: 6920181483112089763
+    second: Neon Nailgun Skill Icon Set_58
+  - first:
+      213: -4807042829830140456
+    second: Neon Nailgun Skill Icon Set_59
+  - first:
+      213: -7414211917167771981
+    second: Neon Nailgun Skill Icon Set_60
+  - first:
+      213: -3755712516179862579
+    second: Neon Nailgun Skill Icon Set_61
+  - first:
+      213: 2822197715729716335
+    second: Neon Nailgun Skill Icon Set_62
+  - first:
+      213: -2043494612268495588
+    second: Neon Nailgun Skill Icon Set_63
+  - first:
+      213: 5319738854520150996
+    second: Neon Nailgun Skill Icon Set_64
+  - first:
+      213: 5762597684687660386
+    second: Neon Nailgun Skill Icon Set_65
+  - first:
+      213: -6653662190194591623
+    second: Neon Nailgun Skill Icon Set_66
+  - first:
+      213: 8819775464405432013
+    second: Neon Nailgun Skill Icon Set_67
+  - first:
+      213: -1849099369364640683
+    second: Neon Nailgun Skill Icon Set_68
+  - first:
+      213: 9190335697545031977
+    second: Neon Nailgun Skill Icon Set_69
+  - first:
+      213: 6927429887109081893
+    second: Neon Nailgun Skill Icon Set_70
+  - first:
+      213: 6007323796431850072
+    second: Neon Nailgun Skill Icon Set_71
+  - first:
+      213: 3124769506137542106
+    second: Neon Nailgun Skill Icon Set_72
+  - first:
+      213: -8103093014366562745
+    second: Neon Nailgun Skill Icon Set_73
+  - first:
+      213: -3926136641253308848
+    second: Neon Nailgun Skill Icon Set_74
+  - first:
+      213: -1412865214761934583
+    second: Neon Nailgun Skill Icon Set_75
+  - first:
+      213: 833681323260592974
+    second: Neon Nailgun Skill Icon Set_76
+  - first:
+      213: -4150732371841934725
+    second: Neon Nailgun Skill Icon Set_77
+  - first:
+      213: 8763198301120007956
+    second: Neon Nailgun Skill Icon Set_78
+  - first:
+      213: 6419738616955737600
+    second: Neon Nailgun Skill Icon Set_79
+  - first:
+      213: -5007806758317805767
+    second: Neon Nailgun Skill Icon Set_80
+  - first:
+      213: -3542103778187800731
+    second: Neon Nailgun Skill Icon Set_81
+  - first:
+      213: 2620662735685748291
+    second: Neon Nailgun Skill Icon Set_82
+  - first:
+      213: 5953794759400334118
+    second: Neon Nailgun Skill Icon Set_83
+  - first:
+      213: -1191212393344666297
+    second: Neon Nailgun Skill Icon Set_84
+  - first:
+      213: -4183313610387385787
+    second: Neon Nailgun Skill Icon Set_85
+  - first:
+      213: -3917949774769490227
+    second: Neon Nailgun Skill Icon Set_86
+  - first:
+      213: 6900025724295777891
+    second: Neon Nailgun Skill Icon Set_87
+  - first:
+      213: -6169278308506024349
+    second: Neon Nailgun Skill Icon Set_88
+  - first:
+      213: 8341289349723614378
+    second: Neon Nailgun Skill Icon Set_89
+  - first:
+      213: -1456350013471703700
+    second: Neon Nailgun Skill Icon Set_90
+  - first:
+      213: -82305106700593084
+    second: Neon Nailgun Skill Icon Set_91
+  - first:
+      213: -7089623607176232510
+    second: Neon Nailgun Skill Icon Set_92
+  - first:
+      213: 5304320386954557485
+    second: Neon Nailgun Skill Icon Set_93
+  - first:
+      213: -8287441148319554029
+    second: Neon Nailgun Skill Icon Set_94
+  - first:
+      213: -8809187613541305732
+    second: Neon Nailgun Skill Icon Set_95
+  - first:
+      213: -2962949307870899707
+    second: Neon Nailgun Skill Icon Set_96
+  - first:
+      213: -2998641110651355505
+    second: Neon Nailgun Skill Icon Set_97
+  - first:
+      213: -5382982894800744627
+    second: Neon Nailgun Skill Icon Set_98
+  - first:
+      213: 517106193697894631
+    second: Neon Nailgun Skill Icon Set_99
+  - first:
+      213: 2382496065092284896
+    second: Neon Nailgun Skill Icon Set_100
+  - first:
+      213: -8006128294409924487
+    second: Neon Nailgun Skill Icon Set_101
+  - first:
+      213: -590076057435896985
+    second: Neon Nailgun Skill Icon Set_102
+  - first:
+      213: -6060465095996344081
+    second: Neon Nailgun Skill Icon Set_103
+  - first:
+      213: -282844964580623455
+    second: Neon Nailgun Skill Icon Set_104
+  - first:
+      213: 1512337107814472700
+    second: Neon Nailgun Skill Icon Set_105
+  - first:
+      213: -1635805259620555137
+    second: Neon Nailgun Skill Icon Set_106
+  - first:
+      213: 4881804925136480594
+    second: Neon Nailgun Skill Icon Set_107
+  - first:
+      213: 3661320898404974207
+    second: Neon Nailgun Skill Icon Set_108
+  - first:
+      213: 5683241414302918292
+    second: Neon Nailgun Skill Icon Set_109
+  - first:
+      213: 1603671697040983843
+    second: Neon Nailgun Skill Icon Set_110
+  - first:
+      213: -7439981474816226190
+    second: Neon Nailgun Skill Icon Set_111
+  - first:
+      213: -2717352303912543814
+    second: Neon Nailgun Skill Icon Set_112
+  - first:
+      213: 4125620044903694742
+    second: Neon Nailgun Skill Icon Set_113
+  - first:
+      213: 5229894462031762549
+    second: Neon Nailgun Skill Icon Set_114
+  - first:
+      213: 5093264697623867536
+    second: Neon Nailgun Skill Icon Set_115
+  - first:
+      213: 2653307998379594302
+    second: Neon Nailgun Skill Icon Set_116
+  - first:
+      213: 4621898408206023899
+    second: Neon Nailgun Skill Icon Set_117
+  - first:
+      213: 4522583116038802104
+    second: Neon Nailgun Skill Icon Set_118
+  - first:
+      213: 3634278214382461463
+    second: Neon Nailgun Skill Icon Set_119
+  - first:
+      213: 288181179627440960
+    second: Neon Nailgun Skill Icon Set_120
+  - first:
+      213: -4912362856953404439
+    second: Neon Nailgun Skill Icon Set_121
+  - first:
+      213: -3511117493118131242
+    second: Neon Nailgun Skill Icon Set_122
+  - first:
+      213: -1156896331441434998
+    second: Neon Nailgun Skill Icon Set_123
+  - first:
+      213: -7686587835589871225
+    second: Neon Nailgun Skill Icon Set_124
+  - first:
+      213: -2421642554801395445
+    second: Neon Nailgun Skill Icon Set_125
+  - first:
+      213: -4448383355312835058
+    second: Neon Nailgun Skill Icon Set_126
+  - first:
+      213: 3883865757434331827
+    second: Neon Nailgun Skill Icon Set_127
+  - first:
+      213: -3705887936789817275
+    second: Neon Nailgun Skill Icon Set_128
+  - first:
+      213: -6147675222737108205
+    second: Neon Nailgun Skill Icon Set_129
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1177
+        width: 47
+        height: 77
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 793fd78a2341cce80800000000000000
+      internalID: -8157122617267063913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1112
+        width: 112
+        height: 106
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed3ca20a90ee74980800000000000000
+      internalID: -8554607242057694242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_2
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 1181
+        width: 59
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97c9ce4f392b0de90800000000000000
+      internalID: -7002901072022037383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_3
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 1173
+        width: 55
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0ffc1e41737a6160800000000000000
+      internalID: 7019549899689361162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_4
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 1170
+        width: 47
+        height: 76
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61fc1b37e957a9b80800000000000000
+      internalID: -8387262032617812202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_5
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 1195
+        width: 51
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8838f3a800a5ea140800000000000000
+      internalID: 4732819216778888072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_6
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 1177
+        width: 82
+        height: 39
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9fb3dec12b6ebff0800000000000000
+      internalID: -18459555514826850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: magnetic nails
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 701
+        width: 525
+        height: 498
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11ba5a28d45caeb40800000000000000
+      internalID: 5470401634089937681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_8
+      rect:
+        serializedVersion: 2
+        x: 717
+        y: 1213
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5cace8a3ade84720800000000000000
+      internalID: 2830773652971891803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_9
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 1179
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c87117e092ae988a0800000000000000
+      internalID: -6302248741471447156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_10
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 1161
+        width: 10
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6298c7bbee8006340800000000000000
+      internalID: 4854890219746134310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_11
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 1173
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6b60a2b508a32f60800000000000000
+      internalID: 8008429304820034410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_12
+      rect:
+        serializedVersion: 2
+        x: 1214
+        y: 1179
+        width: 23
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9fa951fdcb1cd800800000000000000
+      internalID: 638415818511200156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: knockback
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 699
+        width: 575
+        height: 457
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9338de64db8bab9c0800000000000000
+      internalID: -3910610203339553991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_14
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 1156
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 740249be5b210d380800000000000000
+      internalID: -8948631887034441657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_15
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 1130
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 046ccc51073eb2210800000000000000
+      internalID: 1309390187222844992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_16
+      rect:
+        serializedVersion: 2
+        x: 657
+        y: 1110
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e948847a5f29fdb0800000000000000
+      internalID: -4757719465791567389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_17
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 883
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b49c0d1f9300034f0800000000000000
+      internalID: -851180080702895797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_18
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 889
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afbbff1d3a126ab80800000000000000
+      internalID: -8383976668817015814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_19
+      rect:
+        serializedVersion: 2
+        x: 1230
+        y: 885
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4835edf7ea00a49b0800000000000000
+      internalID: -5095259278946708604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_20
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 843
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a04caeafe3effe5b0800000000000000
+      internalID: -5336767486959631350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_21
+      rect:
+        serializedVersion: 2
+        x: 1214
+        y: 803
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66df29e1048e50e50800000000000000
+      internalID: 6775076576537279846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_22
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 690
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4577d4d5ccfa1a430800000000000000
+      internalID: 3792505653496215380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_23
+      rect:
+        serializedVersion: 2
+        x: 629
+        y: 692
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd77b94aac379a4b0800000000000000
+      internalID: -5428680561636182052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_24
+      rect:
+        serializedVersion: 2
+        x: 703
+        y: 660
+        width: 74
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5887836b802eb6d0800000000000000
+      internalID: -2972902920975579046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 645
+        width: 7
+        height: 34
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 695d1f13dfb3fc690800000000000000
+      internalID: -7579773689190558314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_26
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 674
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22fe10bc59bb51210800000000000000
+      internalID: 1303153919224049442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_27
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 664
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c949e209e35ecbf0800000000000000
+      internalID: -302211864745915961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_28
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 664
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4065e649a7a955690800000000000000
+      internalID: -7614009743733008892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_29
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 666
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac865903e1b573090800000000000000
+      internalID: -8054869223306598198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_30
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 648
+        width: 18
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 417981091b72cdc40800000000000000
+      internalID: 5538345285339092756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_31
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 610
+        width: 31
+        height: 55
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bec4efe4d603782f0800000000000000
+      internalID: -970753948640195349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_32
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 660
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 725acf3e6f0ca05c0800000000000000
+      internalID: -4248371131851168473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_33
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 650
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdaa7553e64b1d250800000000000000
+      internalID: 5967749366676957916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_34
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 642
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1db3efe5011addf10800000000000000
+      internalID: 2296168476714089425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_35
+      rect:
+        serializedVersion: 2
+        x: 743
+        y: 646
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 387eaeee11d3f7d50800000000000000
+      internalID: 6737170714801661827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_36
+      rect:
+        serializedVersion: 2
+        x: 1011
+        y: 632
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 437b6a950d5e351c0800000000000000
+      internalID: -4516013318302419148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_37
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 610
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3be48f4f78c215e0800000000000000
+      internalID: -1940268040322749633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_38
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 630
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c98710a1fdc2dda0800000000000000
+      internalID: -5921444122382071360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_39
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 626
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b423ff168bba7f050800000000000000
+      internalID: 5834320650688213579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_40
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 594
+        width: 39
+        height: 37
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 619305821fda62dd0800000000000000
+      internalID: -2511128490937403114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: piercing_shot
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 134
+        width: 582
+        height: 403
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9df18f2e270fcd130800000000000000
+      internalID: 3593010978959663065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_42
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 597
+        width: 16
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f841c7dcb1364cc60800000000000000
+      internalID: 7837498222594233487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_43
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 612
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f1805216e70e1530800000000000000
+      internalID: 3827505418042638836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_44
+      rect:
+        serializedVersion: 2
+        x: 693
+        y: 612
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70d0a12b7cbdab6b0800000000000000
+      internalID: -5279665962405458681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_45
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 602
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d97afd1ac4284c660800000000000000
+      internalID: 7405186952948852637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_46
+      rect:
+        serializedVersion: 2
+        x: 739
+        y: 597
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 423eedd1fc1acb280800000000000000
+      internalID: -9026161642225867996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: wallpin
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 60
+        width: 535
+        height: 534
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f34430ecbcbfd7a0800000000000000
+      internalID: -6350149430167714826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_48
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 552
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa0a266ba1d21f1b0800000000000000
+      internalID: -5624664866856722262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_49
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 562
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df2dc8bcd1b74eed0800000000000000
+      internalID: -2385646534700248323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_50
+      rect:
+        serializedVersion: 2
+        x: 647
+        y: 542
+        width: 41
+        height: 49
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 203da6a2019cfd2a0800000000000000
+      internalID: -6710423848490446078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_51
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 556
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4aea2eab5a22a770800000000000000
+      internalID: 8620499209992989258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_52
+      rect:
+        serializedVersion: 2
+        x: 719
+        y: 562
+        width: 30
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25330b0746d8bda30800000000000000
+      internalID: 4241138936626295634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_53
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 403
+        width: 91
+        height: 149
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc75f4819e22f8260800000000000000
+      internalID: 7101933521917138891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_54
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 526
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 161be4d0df91f0450800000000000000
+      internalID: 6057088598477287777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_55
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 484
+        width: 42
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a70bf041db326a10800000000000000
+      internalID: 1901147762628167587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_56
+      rect:
+        serializedVersion: 2
+        x: 737
+        y: 538
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61bae9092974ff6c0800000000000000
+      internalID: -4107485640321488106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_57
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 513
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f626b6e7ad08c3720800000000000000
+      internalID: 2827276341994021487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_58
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 515
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a8c12ae46c690060800000000000000
+      internalID: 6920181483112089763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_59
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 479
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ddc2ebd304f94db0800000000000000
+      internalID: -4807042829830140456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_60
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 455
+        width: 25
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3be3fb32b8d6b1990800000000000000
+      internalID: -7414211917167771981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_61
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 455
+        width: 20
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcb5c9a7d5701ebc0800000000000000
+      internalID: -3755712516179862579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_62
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 452
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f641dfbaed57a2720800000000000000
+      internalID: 2822197715729716335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_63
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 451
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1dcf4f1a7c04a3e0800000000000000
+      internalID: -2043494612268495588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_64
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 371
+        width: 45
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4db54819d4283d940800000000000000
+      internalID: 5319738854520150996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_65
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 389
+        width: 29
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 265eb4b001cd8ff40800000000000000
+      internalID: 5762597684687660386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_66
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 403
+        width: 52
+        height: 49
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 978f00a9d7179a3a0800000000000000
+      internalID: -6653662190194591623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_67
+      rect:
+        serializedVersion: 2
+        x: 713
+        y: 400
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc677924e03266a70800000000000000
+      internalID: 8819775464405432013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_68
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 409
+        width: 13
+        height: 25
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55c2f96abeda656e0800000000000000
+      internalID: -1849099369364640683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_69
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 365
+        width: 63
+        height: 58
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92173cadf91aa8f70800000000000000
+      internalID: 9190335697545031977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_70
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 359
+        width: 16
+        height: 37
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52baf8b77cc232060800000000000000
+      internalID: 6927429887109081893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_71
+      rect:
+        serializedVersion: 2
+        x: 717
+        y: 383
+        width: 28
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85a42192a2d4e5350800000000000000
+      internalID: 6007323796431850072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_72
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 375
+        width: 16
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: add0d426f496d5b20800000000000000
+      internalID: 3124769506137542106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_73
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 0
+        width: 77
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7465bb0e5d70c8f80800000000000000
+      internalID: -8103093014366562745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_74
+      rect:
+        serializedVersion: 2
+        x: 633
+        y: 322
+        width: 29
+        height: 49
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 056837eb68f8389c0800000000000000
+      internalID: -3926136641253308848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_75
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 357
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 901eb96a29e746ce0800000000000000
+      internalID: -1412865214761934583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_76
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 125
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4343d81fb4d19b00800000000000000
+      internalID: 833681323260592974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_77
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 28
+        width: 65
+        height: 75
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7a95aa36e2a566c0800000000000000
+      internalID: -4150732371841934725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_78
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 87
+        width: 19
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41f809aec622d9970800000000000000
+      internalID: 8763198301120007956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_79
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 78
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0061186424e771950800000000000000
+      internalID: 6419738616955737600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_80
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 95
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93faaaa2942b08ab0800000000000000
+      internalID: -5007806758317805767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_81
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 93
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56f0c8f616be7dec0800000000000000
+      internalID: -3542103778187800731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_82
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 76
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34607ac8fd67e5420800000000000000
+      internalID: 2620662735685748291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_83
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 81
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 623a3a30ac020a250800000000000000
+      internalID: 5953794759400334118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_84
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 39
+        width: 58
+        height: 53
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 745f5aab3a6f77fe0800000000000000
+      internalID: -1191212393344666297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_85
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 77
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5429dcc7f62e1f5c0800000000000000
+      internalID: -4183313610387385787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_86
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 69
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc6fa032075a0a9c0800000000000000
+      internalID: -3917949774769490227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_87
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 0
+        width: 118
+        height: 82
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36e05bd96d0d1cf50800000000000000
+      internalID: 6900025724295777891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_88
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 65
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 366c9fc8012526aa0800000000000000
+      internalID: -6169278308506024349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_89
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 65
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aac6603387632c370800000000000000
+      internalID: 8341289349723614378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_90
+      rect:
+        serializedVersion: 2
+        x: 541
+        y: 77
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6d326af0610acbe0800000000000000
+      internalID: -1456350013471703700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_91
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 61
+        width: 31
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44819e701f79bdef0800000000000000
+      internalID: -82305106700593084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_92
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 45
+        width: 9
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c1890744e89c9d90800000000000000
+      internalID: -7089623607176232510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_93
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 65
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d28f947d94bbc9940800000000000000
+      internalID: 5304320386954557485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_94
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 39
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31625713f281dfc80800000000000000
+      internalID: -8287441148319554029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_95
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 51
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c72791fd98a7fb580800000000000000
+      internalID: -8809187613541305732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_96
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 39
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5029dd88d4d71e6d0800000000000000
+      internalID: -2962949307870899707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_97
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 47
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8e3ebe1ccfa266d0800000000000000
+      internalID: -2998641110651355505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_98
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 47
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4fc563d39dcb45b0800000000000000
+      internalID: -5382982894800744627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_99
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 47
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e0748ae7512d2700800000000000000
+      internalID: 517106193697894631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_100
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 45
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e177965c83501120800000000000000
+      internalID: 2382496065092284896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_101
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 20
+        width: 39
+        height: 37
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9701e790cb484e090800000000000000
+      internalID: -8006128294409924487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_102
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 48
+        width: 24
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 763021eb3f0afc7f0800000000000000
+      internalID: -590076057435896985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_103
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 39
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe8fb7bda17e4eba0800000000000000
+      internalID: -6060465095996344081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_104
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 23
+        width: 17
+        height: 28
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1abf9a7d002231cf0800000000000000
+      internalID: -282844964580623455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_105
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 37
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfb5ceb3696ecf410800000000000000
+      internalID: 1512337107814472700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_106
+      rect:
+        serializedVersion: 2
+        x: 965
+        y: 39
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f76e99288c37c49e0800000000000000
+      internalID: -1635805259620555137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_107
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 35
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2592389e6b7afb340800000000000000
+      internalID: 4881804925136480594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_108
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 31
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7e742665ff9fc230800000000000000
+      internalID: 3661320898404974207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_109
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 15
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 496605884fdeede40800000000000000
+      internalID: 5683241414302918292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_110
+      rect:
+        serializedVersion: 2
+        x: 575
+        y: 29
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 327c97e69e2614610800000000000000
+      internalID: 1603671697040983843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_111
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 22
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27c87127440efb890800000000000000
+      internalID: -7439981474816226190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_112
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 15
+        width: 13
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab914bb0a760a4ad0800000000000000
+      internalID: -2717352303912543814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_113
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 28
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69147b68295214930800000000000000
+      internalID: 4125620044903694742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_114
+      rect:
+        serializedVersion: 2
+        x: 927
+        y: 33
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5749f26dd41549840800000000000000
+      internalID: 5229894462031762549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_115
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 13
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09078e8d149eea640800000000000000
+      internalID: 5093264697623867536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_116
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 7
+        width: 35
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e325e13119172d420800000000000000
+      internalID: 2653307998379594302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_117
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 15
+        width: 18
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdc30194d18442040800000000000000
+      internalID: 4621898408206023899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_118
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 12
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ba0ca2e16173ce30800000000000000
+      internalID: 4522583116038802104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_119
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 19
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 712253fd7cc8f6230800000000000000
+      internalID: 3634278214382461463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_120
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 15
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04b85aa8143dff300800000000000000
+      internalID: 288181179627440960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_121
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 0
+        width: 68
+        height: 22
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e328772208c3dbb0800000000000000
+      internalID: -4912362856953404439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_122
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 6
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d3a8022e31064fc0800000000000000
+      internalID: -3511117493118131242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_123
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 15
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8e0b728ae0e1ffe0800000000000000
+      internalID: -1156896331441434998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_124
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 15
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 789b3dcb611c35590800000000000000
+      internalID: -7686587835589871225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_125
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 16
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b09e7144de8946ed0800000000000000
+      internalID: -2421642554801395445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_126
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 19
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0671d928ea2442c0800000000000000
+      internalID: -4448383355312835058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_127
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 17
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b24d2b245346e530800000000000000
+      internalID: 3883865757434331827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_128
+      rect:
+        serializedVersion: 2
+        x: 1053
+        y: 9
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 548dc3e5e8a029cc0800000000000000
+      internalID: -3705887936789817275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Neon Nailgun Skill Icon Set_129
+      rect:
+        serializedVersion: 2
+        x: 1061
+        y: 12
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 313c84ae4f11faaa0800000000000000
+      internalID: -6147675222737108205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 60ab77c3973be4924a3544a4aa9d0406
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Neon Nailgun Skill Icon Set_0: -8157122617267063913
+      Neon Nailgun Skill Icon Set_1: -8554607242057694242
+      Neon Nailgun Skill Icon Set_10: 4854890219746134310
+      Neon Nailgun Skill Icon Set_100: 2382496065092284896
+      Neon Nailgun Skill Icon Set_101: -8006128294409924487
+      Neon Nailgun Skill Icon Set_102: -590076057435896985
+      Neon Nailgun Skill Icon Set_103: -6060465095996344081
+      Neon Nailgun Skill Icon Set_104: -282844964580623455
+      Neon Nailgun Skill Icon Set_105: 1512337107814472700
+      Neon Nailgun Skill Icon Set_106: -1635805259620555137
+      Neon Nailgun Skill Icon Set_107: 4881804925136480594
+      Neon Nailgun Skill Icon Set_108: 3661320898404974207
+      Neon Nailgun Skill Icon Set_109: 5683241414302918292
+      Neon Nailgun Skill Icon Set_11: 8008429304820034410
+      Neon Nailgun Skill Icon Set_110: 1603671697040983843
+      Neon Nailgun Skill Icon Set_111: -7439981474816226190
+      Neon Nailgun Skill Icon Set_112: -2717352303912543814
+      Neon Nailgun Skill Icon Set_113: 4125620044903694742
+      Neon Nailgun Skill Icon Set_114: 5229894462031762549
+      Neon Nailgun Skill Icon Set_115: 5093264697623867536
+      Neon Nailgun Skill Icon Set_116: 2653307998379594302
+      Neon Nailgun Skill Icon Set_117: 4621898408206023899
+      Neon Nailgun Skill Icon Set_118: 4522583116038802104
+      Neon Nailgun Skill Icon Set_119: 3634278214382461463
+      Neon Nailgun Skill Icon Set_12: 638415818511200156
+      Neon Nailgun Skill Icon Set_120: 288181179627440960
+      Neon Nailgun Skill Icon Set_121: -4912362856953404439
+      Neon Nailgun Skill Icon Set_122: -3511117493118131242
+      Neon Nailgun Skill Icon Set_123: -1156896331441434998
+      Neon Nailgun Skill Icon Set_124: -7686587835589871225
+      Neon Nailgun Skill Icon Set_125: -2421642554801395445
+      Neon Nailgun Skill Icon Set_126: -4448383355312835058
+      Neon Nailgun Skill Icon Set_127: 3883865757434331827
+      Neon Nailgun Skill Icon Set_128: -3705887936789817275
+      Neon Nailgun Skill Icon Set_129: -6147675222737108205
+      Neon Nailgun Skill Icon Set_14: -8948631887034441657
+      Neon Nailgun Skill Icon Set_15: 1309390187222844992
+      Neon Nailgun Skill Icon Set_16: -4757719465791567389
+      Neon Nailgun Skill Icon Set_17: -851180080702895797
+      Neon Nailgun Skill Icon Set_18: -8383976668817015814
+      Neon Nailgun Skill Icon Set_19: -5095259278946708604
+      Neon Nailgun Skill Icon Set_2: -7002901072022037383
+      Neon Nailgun Skill Icon Set_20: -5336767486959631350
+      Neon Nailgun Skill Icon Set_21: 6775076576537279846
+      Neon Nailgun Skill Icon Set_22: 3792505653496215380
+      Neon Nailgun Skill Icon Set_23: -5428680561636182052
+      Neon Nailgun Skill Icon Set_24: -2972902920975579046
+      Neon Nailgun Skill Icon Set_25: -7579773689190558314
+      Neon Nailgun Skill Icon Set_26: 1303153919224049442
+      Neon Nailgun Skill Icon Set_27: -302211864745915961
+      Neon Nailgun Skill Icon Set_28: -7614009743733008892
+      Neon Nailgun Skill Icon Set_29: -8054869223306598198
+      Neon Nailgun Skill Icon Set_3: 7019549899689361162
+      Neon Nailgun Skill Icon Set_30: 5538345285339092756
+      Neon Nailgun Skill Icon Set_31: -970753948640195349
+      Neon Nailgun Skill Icon Set_32: -4248371131851168473
+      Neon Nailgun Skill Icon Set_33: 5967749366676957916
+      Neon Nailgun Skill Icon Set_34: 2296168476714089425
+      Neon Nailgun Skill Icon Set_35: 6737170714801661827
+      Neon Nailgun Skill Icon Set_36: -4516013318302419148
+      Neon Nailgun Skill Icon Set_37: -1940268040322749633
+      Neon Nailgun Skill Icon Set_38: -5921444122382071360
+      Neon Nailgun Skill Icon Set_39: 5834320650688213579
+      Neon Nailgun Skill Icon Set_4: -8387262032617812202
+      Neon Nailgun Skill Icon Set_40: -2511128490937403114
+      Neon Nailgun Skill Icon Set_42: 7837498222594233487
+      Neon Nailgun Skill Icon Set_43: 3827505418042638836
+      Neon Nailgun Skill Icon Set_44: -5279665962405458681
+      Neon Nailgun Skill Icon Set_45: 7405186952948852637
+      Neon Nailgun Skill Icon Set_46: -9026161642225867996
+      Neon Nailgun Skill Icon Set_48: -5624664866856722262
+      Neon Nailgun Skill Icon Set_49: -2385646534700248323
+      Neon Nailgun Skill Icon Set_5: 4732819216778888072
+      Neon Nailgun Skill Icon Set_50: -6710423848490446078
+      Neon Nailgun Skill Icon Set_51: 8620499209992989258
+      Neon Nailgun Skill Icon Set_52: 4241138936626295634
+      Neon Nailgun Skill Icon Set_53: 7101933521917138891
+      Neon Nailgun Skill Icon Set_54: 6057088598477287777
+      Neon Nailgun Skill Icon Set_55: 1901147762628167587
+      Neon Nailgun Skill Icon Set_56: -4107485640321488106
+      Neon Nailgun Skill Icon Set_57: 2827276341994021487
+      Neon Nailgun Skill Icon Set_58: 6920181483112089763
+      Neon Nailgun Skill Icon Set_59: -4807042829830140456
+      Neon Nailgun Skill Icon Set_6: -18459555514826850
+      Neon Nailgun Skill Icon Set_60: -7414211917167771981
+      Neon Nailgun Skill Icon Set_61: -3755712516179862579
+      Neon Nailgun Skill Icon Set_62: 2822197715729716335
+      Neon Nailgun Skill Icon Set_63: -2043494612268495588
+      Neon Nailgun Skill Icon Set_64: 5319738854520150996
+      Neon Nailgun Skill Icon Set_65: 5762597684687660386
+      Neon Nailgun Skill Icon Set_66: -6653662190194591623
+      Neon Nailgun Skill Icon Set_67: 8819775464405432013
+      Neon Nailgun Skill Icon Set_68: -1849099369364640683
+      Neon Nailgun Skill Icon Set_69: 9190335697545031977
+      Neon Nailgun Skill Icon Set_70: 6927429887109081893
+      Neon Nailgun Skill Icon Set_71: 6007323796431850072
+      Neon Nailgun Skill Icon Set_72: 3124769506137542106
+      Neon Nailgun Skill Icon Set_73: -8103093014366562745
+      Neon Nailgun Skill Icon Set_74: -3926136641253308848
+      Neon Nailgun Skill Icon Set_75: -1412865214761934583
+      Neon Nailgun Skill Icon Set_76: 833681323260592974
+      Neon Nailgun Skill Icon Set_77: -4150732371841934725
+      Neon Nailgun Skill Icon Set_78: 8763198301120007956
+      Neon Nailgun Skill Icon Set_79: 6419738616955737600
+      Neon Nailgun Skill Icon Set_8: 2830773652971891803
+      Neon Nailgun Skill Icon Set_80: -5007806758317805767
+      Neon Nailgun Skill Icon Set_81: -3542103778187800731
+      Neon Nailgun Skill Icon Set_82: 2620662735685748291
+      Neon Nailgun Skill Icon Set_83: 5953794759400334118
+      Neon Nailgun Skill Icon Set_84: -1191212393344666297
+      Neon Nailgun Skill Icon Set_85: -4183313610387385787
+      Neon Nailgun Skill Icon Set_86: -3917949774769490227
+      Neon Nailgun Skill Icon Set_87: 6900025724295777891
+      Neon Nailgun Skill Icon Set_88: -6169278308506024349
+      Neon Nailgun Skill Icon Set_89: 8341289349723614378
+      Neon Nailgun Skill Icon Set_9: -6302248741471447156
+      Neon Nailgun Skill Icon Set_90: -1456350013471703700
+      Neon Nailgun Skill Icon Set_91: -82305106700593084
+      Neon Nailgun Skill Icon Set_92: -7089623607176232510
+      Neon Nailgun Skill Icon Set_93: 5304320386954557485
+      Neon Nailgun Skill Icon Set_94: -8287441148319554029
+      Neon Nailgun Skill Icon Set_95: -8809187613541305732
+      Neon Nailgun Skill Icon Set_96: -2962949307870899707
+      Neon Nailgun Skill Icon Set_97: -2998641110651355505
+      Neon Nailgun Skill Icon Set_98: -5382982894800744627
+      Neon Nailgun Skill Icon Set_99: 517106193697894631
+      knockback: -3910610203339553991
+      magnetic nails: 5470401634089937681
+      piercing_shot: 3593010978959663065
+      wallpin: -6350149430167714826
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

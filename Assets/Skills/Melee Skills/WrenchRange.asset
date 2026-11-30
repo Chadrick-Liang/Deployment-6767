@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b18c0ffeba9f4410c920cc9933a5ff92, type: 3}
   m_Name: WrenchRange
   m_EditorClassIdentifier: Assembly-CSharp::MeleeRangeSkill
-  skillName: 
-  description: 
+  skillName: Wrrench Range
+  description: Increase wrench range by a few units
   skillIcon: {fileID: 0}
   maxLevel: 3
   playstyleSkills: []
