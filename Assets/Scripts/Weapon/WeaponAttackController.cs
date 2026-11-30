@@ -208,26 +208,26 @@ public class WeaponShoot : MonoBehaviour
         }
 
         // Melee weapons use individual clicks.
-if (currentWeapon is MeleeWeaponData)
-{
-    // Right-click activates the special attack.
-    if (Mouse.current.rightButton.wasPressedThisFrame)
-    {
-        HandleWrenchSpecialAttack();
-    }
+        if (currentWeapon is MeleeWeaponData)
+        {
+            // Right-click activates the special attack.
+            if (Mouse.current.rightButton.wasPressedThisFrame)
+            {
+                HandleWrenchSpecialAttack();
+            }
 
-    // A normal build has no wrench to attack with while it is away. Dual
-    // Wrench keeps one in hand and temporarily uses the single-wrench path.
-    if (!CanUseHeldWrench)
-        return;
+            // A normal build has no wrench to attack with while it is away. Dual
+            // Wrench keeps one in hand and temporarily uses the single-wrench path.
+            if (!CanUseHeldWrench)
+                return;
 
-    if (Mouse.current.leftButton.wasPressedThisFrame)
-    {
-        HandleMeleeInput();
-    }
+            if (Mouse.current.leftButton.wasPressedThisFrame)
+            {
+                HandleMeleeInput();
+            }
 
-    return;
-}
+            return;
+        }
 
         // Ranged weapons retain hold-to-fire behaviour.
         // Right-click activates the Nailgun special attack.
@@ -235,7 +235,7 @@ if (currentWeapon is MeleeWeaponData)
         {
             HandleNailGunSpecialAttack();
         }
-        
+
         // Normal ranged firing.
         if (Mouse.current.leftButton.isPressed &&
         Time.time >= nextAttackTime)
@@ -295,216 +295,216 @@ if (currentWeapon is MeleeWeaponData)
 
     // special melee attack method
     private void HandleWrenchSpecialAttack()
-{
-    // Prevent throwing during another attack or while wrench is away.
-    if (isWrenchAway || isMeleeAttacking)
-        return;
-
-    if (!(currentWeapon is MeleeWeaponData meleeWeapon))
-        return;
-
-    // Check required references.
-    if (wrenchSpecialData == null ||
-        wrenchProjectilePrefab == null ||
-        specialCharge == null)
     {
-        Debug.LogWarning(
-            "[Wrench Special] Missing references!"
+        // Prevent throwing during another attack or while wrench is away.
+        if (isWrenchAway || isMeleeAttacking)
+            return;
+
+        if (!(currentWeapon is MeleeWeaponData meleeWeapon))
+            return;
+
+        // Check required references.
+        if (wrenchSpecialData == null ||
+            wrenchProjectilePrefab == null ||
+            specialCharge == null)
+        {
+            Debug.LogWarning(
+                "[Wrench Special] Missing references!"
+            );
+            return;
+        }
+
+        // Check cooldown.
+        if (!specialCharge.IsReady)
+        {
+            Debug.Log(
+                $"[Wrench Special] On cooldown! " +
+                $"{specialCharge.RemainingCooldown:F1}s remaining."
+            );
+            return;
+        }
+
+        // Make sure the prefab has its projectile script.
+        if (wrenchProjectilePrefab.GetComponent<WrenchProjectile>() == null)
+        {
+            Debug.LogError(
+                "[Wrench Special] Projectile prefab is missing WrenchProjectile!"
+            );
+            return;
+        }
+
+        // Get direction towards the cursor.
+        Vector2 direction = Vector2.right;
+
+        if (weaponAim != null &&
+            weaponAim.TryGetPointerDirection(out Vector2 pointerDirection))
+        {
+            direction = pointerDirection;
+        }
+        else if (weaponPivot != null)
+        {
+            direction = weaponPivot.right;
+        }
+
+        if (direction.sqrMagnitude < 0.001f)
+            return;
+
+        direction.Normalize();
+
+        bool throwingFromDualWield = IsDualWrenchActive;
+
+        // With Dual Wrench, throw the offhand copy and keep the primary wrench.
+        Transform spawnPoint = throwingFromDualWield && secondaryWrenchRenderer != null
+            ? secondaryWrenchRenderer.transform
+            : weaponPivot != null
+                ? weaponPivot
+                : transform;
+
+        GameObject projectileObject = Instantiate(
+            wrenchProjectilePrefab,
+            spawnPoint.position,
+            Quaternion.identity
         );
-        return;
-    }
 
-    // Check cooldown.
-if (!specialCharge.IsReady)
-{
-    Debug.Log(
-        $"[Wrench Special] On cooldown! " +
-        $"{specialCharge.RemainingCooldown:F1}s remaining."
-    );
-    return;
-}
+        WrenchProjectile projectile =
+            projectileObject.GetComponent<WrenchProjectile>();
 
-    // Make sure the prefab has its projectile script.
-    if (wrenchProjectilePrefab.GetComponent<WrenchProjectile>() == null)
-    {
-        Debug.LogError(
-            "[Wrench Special] Projectile prefab is missing WrenchProjectile!"
+        // Start cooldown only after successfully creating the projectile.
+        if (!specialCharge.TryStartCooldown())
+        {
+            Destroy(projectileObject);
+            return;
+        }
+
+        // Calculate special attack damage.
+        int specialDamage = RollDamage(wrenchSpecialData.DamageMultiplier);
+
+        // Initialise the projectile.
+        projectile.Initialize(
+            direction,
+            specialDamage,
+            wrenchSpecialData.ProjectileSpeed,
+            wrenchSpecialData.MaxTravelDistance,
+            wrenchSpecialData.RotationSpeed,
+            meleeWeapon.EnemyLayers,
+            OnWrenchProjectileDestroyed
         );
-        return;
+
+        hasRemainingWrenchWhileThrown = throwingFromDualWield;
+        isWrenchAway = true;
+        wrenchReturnTime = 0f;
+
+        // A single-wrench build has thrown its only wrench. A dual-wrench build
+        // keeps the primary visible and attacks normally until the offhand returns.
+        if (weaponSprite != null)
+            weaponSprite.enabled = hasRemainingWrenchWhileThrown;
+        RefreshWrenchPresentation();
+
+        Debug.Log(
+            $"[Wrench Special] Thrown! Damage: {specialDamage}"
+        );
     }
-
-    // Get direction towards the cursor.
-    Vector2 direction = Vector2.right;
-
-    if (weaponAim != null &&
-        weaponAim.TryGetPointerDirection(out Vector2 pointerDirection))
-    {
-        direction = pointerDirection;
-    }
-    else if (weaponPivot != null)
-    {
-        direction = weaponPivot.right;
-    }
-
-    if (direction.sqrMagnitude < 0.001f)
-        return;
-
-    direction.Normalize();
-
-    bool throwingFromDualWield = IsDualWrenchActive;
-
-    // With Dual Wrench, throw the offhand copy and keep the primary wrench.
-    Transform spawnPoint = throwingFromDualWield && secondaryWrenchRenderer != null
-        ? secondaryWrenchRenderer.transform
-        : weaponPivot != null
-            ? weaponPivot
-            : transform;
-
-    GameObject projectileObject = Instantiate(
-        wrenchProjectilePrefab,
-        spawnPoint.position,
-        Quaternion.identity
-    );
-
-    WrenchProjectile projectile =
-        projectileObject.GetComponent<WrenchProjectile>();
-
-    // Start cooldown only after successfully creating the projectile.
-if (!specialCharge.TryStartCooldown())
-{
-    Destroy(projectileObject);
-    return;
-}
-
-    // Calculate special attack damage.
-    int specialDamage = RollDamage(wrenchSpecialData.DamageMultiplier);
-
-    // Initialise the projectile.
-    projectile.Initialize(
-        direction,
-        specialDamage,
-        wrenchSpecialData.ProjectileSpeed,
-        wrenchSpecialData.MaxTravelDistance,
-        wrenchSpecialData.RotationSpeed,
-        meleeWeapon.EnemyLayers,
-        OnWrenchProjectileDestroyed
-    );
-
-    hasRemainingWrenchWhileThrown = throwingFromDualWield;
-    isWrenchAway = true;
-    wrenchReturnTime = 0f;
-
-    // A single-wrench build has thrown its only wrench. A dual-wrench build
-    // keeps the primary visible and attacks normally until the offhand returns.
-    if (weaponSprite != null)
-        weaponSprite.enabled = hasRemainingWrenchWhileThrown;
-    RefreshWrenchPresentation();
-
-    Debug.Log(
-        $"[Wrench Special] Thrown! Damage: {specialDamage}"
-    );
-}
     // 2 additional methods for special attack
     private void OnWrenchProjectileDestroyed()
-{
-    Debug.Log("[Wrench Special] Projectile disappeared. Recovery started!");
+    {
+        Debug.Log("[Wrench Special] Projectile disappeared. Recovery started!");
 
-    wrenchReturnTime =
-        Time.time + wrenchSpecialData.RecoveryTime;
-}
+        wrenchReturnTime =
+            Time.time + wrenchSpecialData.RecoveryTime;
+    }
 
     private void UpdateWrenchRecovery()
     {
-    if (!isWrenchAway || wrenchReturnTime <= 0f)
-        return;
+        if (!isWrenchAway || wrenchReturnTime <= 0f)
+            return;
 
-    if (Time.time < wrenchReturnTime)
-        return;
+        if (Time.time < wrenchReturnTime)
+            return;
 
-    isWrenchAway = false;
-    hasRemainingWrenchWhileThrown = false;
-    wrenchReturnTime = 0f;
+        isWrenchAway = false;
+        hasRemainingWrenchWhileThrown = false;
+        wrenchReturnTime = 0f;
 
-    if (weaponSprite != null)
-        weaponSprite.enabled = true;
-    RefreshWrenchPresentation();
+        if (weaponSprite != null)
+            weaponSprite.enabled = true;
+        RefreshWrenchPresentation();
 
-    Debug.Log("[Wrench Special] Wrench returned!");
+        Debug.Log("[Wrench Special] Wrench returned!");
     }
 
 
     // special ranged attack method
     private void HandleNailGunSpecialAttack()
-{
-    // Only allow the special while the Nailgun is equipped.
-    if (currentWeapon != nailGunWeapon ||
-        !(currentWeapon is RangedWeaponData))
     {
-        return;
-    }
+        // Only allow the special while the Nailgun is equipped.
+        if (currentWeapon != nailGunWeapon ||
+            !(currentWeapon is RangedWeaponData))
+        {
+            return;
+        }
 
-    // Prevent activating again while already active.
-    if (isNailGunSpecialActive)
-    {
-        Debug.Log("[Nailgun Special] Already active!");
-        return;
-    }
+        // Prevent activating again while already active.
+        if (isNailGunSpecialActive)
+        {
+            Debug.Log("[Nailgun Special] Already active!");
+            return;
+        }
 
-    // Check references.
-    if (nailGunSpecialData == null ||
-        specialCharge == null)
-    {
-        Debug.LogWarning(
-            "[Nailgun Special] Missing references!"
+        // Check references.
+        if (nailGunSpecialData == null ||
+            specialCharge == null)
+        {
+            Debug.LogWarning(
+                "[Nailgun Special] Missing references!"
+            );
+            return;
+        }
+
+        // Check cooldown.
+        if (!specialCharge.IsReady)
+        {
+            Debug.Log(
+                $"[Nailgun Special] On cooldown! " +
+                $"{specialCharge.RemainingCooldown:F1}s remaining."
+            );
+            return;
+        }
+
+        // Consume 10 charge.
+        if (!specialCharge.TryStartCooldown())
+            return;
+
+        // Activate Overdrive.
+        isNailGunSpecialActive = true;
+
+        nailGunSpecialEndTime =
+            Time.time + nailGunSpecialData.Duration;
+
+        // Allow the next shot to fire immediately.
+        nextAttackTime = Time.time;
+
+        Debug.Log(
+            "[Nailgun Special] OVERDRIVE ACTIVATED! " +
+            "Attack rate x" +
+            nailGunSpecialData.AttackRateMultiplier +
+            " for " +
+            nailGunSpecialData.Duration +
+            " seconds."
         );
-        return;
     }
-
-    // Check cooldown.
-if (!specialCharge.IsReady)
-{
-    Debug.Log(
-        $"[Nailgun Special] On cooldown! " +
-        $"{specialCharge.RemainingCooldown:F1}s remaining."
-    );
-    return;
-}
-
-    // Consume 10 charge.
-    if (!specialCharge.TryStartCooldown())
-        return;
-
-    // Activate Overdrive.
-    isNailGunSpecialActive = true;
-
-    nailGunSpecialEndTime =
-        Time.time + nailGunSpecialData.Duration;
-
-    // Allow the next shot to fire immediately.
-    nextAttackTime = Time.time;
-
-    Debug.Log(
-        "[Nailgun Special] OVERDRIVE ACTIVATED! " +
-        "Attack rate x" +
-        nailGunSpecialData.AttackRateMultiplier +
-        " for " +
-        nailGunSpecialData.Duration +
-        " seconds."
-    );
-}
     // expiry method for special ranged attack
     private void UpdateNailGunSpecialAttack()
     {
-    if (!isNailGunSpecialActive)
-        return;
+        if (!isNailGunSpecialActive)
+            return;
 
-    if (Time.time < nailGunSpecialEndTime)
-        return;
+        if (Time.time < nailGunSpecialEndTime)
+            return;
 
-    isNailGunSpecialActive = false;
-    nailGunSpecialEndTime = 0f;
+        isNailGunSpecialActive = false;
+        nailGunSpecialEndTime = 0f;
 
-    Debug.Log("[Nailgun Special] OVERDRIVE ENDED!");
+        Debug.Log("[Nailgun Special] OVERDRIVE ENDED!");
     }
 
 
@@ -584,45 +584,45 @@ if (!specialCharge.IsReady)
             int bounceCount = skillManager.RicochetCount;
 
             // Wall Pin only applies to the Nailgun.
-float stunDuration = currentWeapon == nailGunWeapon
-    ? skillManager.WallPinStunDuration
-    : 0f;
+            float stunDuration = currentWeapon == nailGunWeapon
+                ? skillManager.WallPinStunDuration
+                : 0f;
 
-float stunDistance = skillManager.WallPinDistance;
+            float stunDistance = skillManager.WallPinDistance;
 
             // Magnetic Nails only applies to the Nailgun.
-float homingRadius = currentWeapon == nailGunWeapon
-    ? skillManager.MagneticHomingRadius
-    : 0f;
+            float homingRadius = currentWeapon == nailGunWeapon
+                ? skillManager.MagneticHomingRadius
+                : 0f;
 
-float homingTurnSpeed = currentWeapon == nailGunWeapon
-    ? skillManager.MagneticTurningSpeed
-    : 0f;
+            float homingTurnSpeed = currentWeapon == nailGunWeapon
+                ? skillManager.MagneticTurningSpeed
+                : 0f;
 
             // Knockback only applies to the Nailgun
-float knockbackChance = currentWeapon == nailGunWeapon
-    ? skillManager.KnockbackChance
-    : 0f;
+            float knockbackChance = currentWeapon == nailGunWeapon
+                ? skillManager.KnockbackChance
+                : 0f;
 
-float knockbackDistance = currentWeapon == nailGunWeapon
-    ? skillManager.KnockbackDistance
-    : 0f;
+            float knockbackDistance = currentWeapon == nailGunWeapon
+                ? skillManager.KnockbackDistance
+                : 0f;
 
-rangedWeapon.AttackWithBulletCount(
-    gameObject,
-    origin,
-    direction,
-    nailCount,
-    bounceCount,
-    RollDamage(),
-    skillManager.PiercingCount,
-    stunDuration,
-    stunDistance,
-    homingRadius,
-    homingTurnSpeed,knockbackChance,
-    knockbackDistance
-    
-);
+            rangedWeapon.AttackWithBulletCount(
+                gameObject,
+                origin,
+                direction,
+                nailCount,
+                bounceCount,
+                RollDamage(),
+                skillManager.PiercingCount,
+                stunDuration,
+                stunDistance,
+                homingRadius,
+                homingTurnSpeed, knockbackChance,
+                knockbackDistance
+
+            );
         }
         else if (currentWeapon is RangedWeaponData plainRanged)
         {
@@ -644,20 +644,20 @@ rangedWeapon.AttackWithBulletCount(
 
         // for special range attack
         float attackRateMultiplier = 1f;
-        
+
         // Only apply the multiplier to the Nailgun.
-if (isNailGunSpecialActive &&
-    currentWeapon == nailGunWeapon)
-{
-    attackRateMultiplier =
-        nailGunSpecialData.AttackRateMultiplier;
-}
+        if (isNailGunSpecialActive &&
+            currentWeapon == nailGunWeapon)
+        {
+            attackRateMultiplier =
+                nailGunSpecialData.AttackRateMultiplier;
+        }
 
-float effectiveAttackRate =
-    BaseAttackRate * attackRateMultiplier;
+        float effectiveAttackRate =
+            BaseAttackRate * attackRateMultiplier;
 
-nextAttackTime = Time.time +
-    1f / Mathf.Max(0.1f, effectiveAttackRate);
+        nextAttackTime = Time.time +
+            1f / Mathf.Max(0.1f, effectiveAttackRate);
 
     }
 
@@ -732,22 +732,31 @@ nextAttackTime = Time.time +
             // One swing lasts exactly one attack interval, so swings/sec = attack speed.
             weaponSwing.SetDuration(1f / Mathf.Max(0.1f, BaseAttackRate));
 
-            if (!weaponSwing.TrySwing(
-                    meleeWeapon,
-                    playerRoot.gameObject,
-                    playerRoot,
-                    currentMeleeDirection,
-                    FinishMeleeAttack,
-                    RollWrenchDamage(normalDamageMultiplier),
-                    ResolveElectricWrenchDamage,
-                    ApplyElectricWrenchHit,
-                    IsElectricWrenchActive
-                        ? electricSlashAnimatorController
-                        : null,
-                    IsDualWrenchActive))
-            {
-                return;
-            }
+            float rangeBonus = skillManager != null
+    ? skillManager.MeleeRangeBonus
+    : 0f;
+
+if (!weaponSwing.TrySwing(
+        meleeWeapon,
+        playerRoot.gameObject,
+        playerRoot,
+        currentMeleeDirection,
+        FinishMeleeAttack,
+        rangeBonus,
+        RollWrenchDamage(normalDamageMultiplier),
+        ResolveElectricWrenchDamage,
+        target =>
+        {
+            ApplyElectricWrenchHit(target);
+            PlayMeleeHitSound(meleeWeapon, false);
+        },
+        IsElectricWrenchActive
+            ? electricSlashAnimatorController
+            : null,
+        IsDualWrenchActive))
+{
+    return;
+}
 
             isMeleeAttacking = true;
             isFullSpinAttack = false;
@@ -802,18 +811,18 @@ nextAttackTime = Time.time +
         }
 
         // Normal first and second Wrench swings.
-        int hits = meleeWeapon.AttackWithRange(
-            playerRoot.gameObject,
-            playerRoot,
-            currentMeleeDirection,
-            meleeWeapon.normalAttackRange,
-            RollWrenchDamage(),
-            ResolveElectricWrenchDamage,
-            ApplyElectricWrenchHit
-        );
+        // int hits = meleeWeapon.AttackWithRange(
+        //     playerRoot.gameObject,
+        //     playerRoot,
+        //     currentMeleeDirection,
+        //     meleeWeapon.normalAttackRange + skillManager.MeleeRangeBonus,
+        //     RollWrenchDamage(),
+        //     ResolveElectricWrenchDamage,
+        //     ApplyElectricWrenchHit
+        // );
 
-        if (hits > 0)
-            PlayMeleeHitSound(meleeWeapon, false);
+        // if (hits > 0)
+        //     PlayMeleeHitSound(meleeWeapon, false);
     }
 
 

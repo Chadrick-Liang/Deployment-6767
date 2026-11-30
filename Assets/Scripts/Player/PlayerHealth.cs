@@ -371,10 +371,20 @@ private void ApplyDefense()
             !weaponShoot.CanDeflect)
             return false;
 
-        // Redirect the projectile.
-        bool deflected = bullet.Deflect(gameObject);
-        if (deflected) weaponShoot.PlayDeflectSound();
-        return deflected;
+        // Get the deflected projectile damage multiplier.
+float damageMultiplier =
+    skillManager.DeflectedProjectileDamageMultiplier;
+
+// Redirect the projectile and apply its damage bonus.
+bool deflected = bullet.Deflect(
+    gameObject,
+    damageMultiplier
+);
+
+if (deflected)
+    weaponShoot.PlayDeflectSound();
+
+return deflected;
     }
 
 

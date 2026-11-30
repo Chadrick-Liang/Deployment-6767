@@ -30,6 +30,8 @@ public class PlayerSkillManager : MonoBehaviour
     public float ElectricWrenchDamageBonus { get; private set; }
     public float ElectricWrenchStunDuration { get; private set; }
     public float ElectricWrenchRobotDamageBonus { get; private set; }
+    public float DeflectedProjectileDamageMultiplier { get; private set; } = 1f;
+    public float MeleeRangeBonus { get; private set; }
     public bool IsDualWrenchUnlocked { get; private set; }
     public float DualWrenchDamageMultiplier { get; private set; } = 1f;
 
@@ -105,6 +107,16 @@ public class PlayerSkillManager : MonoBehaviour
     public void SetDeflectUnlocked(bool unlocked)
     {
         IsDeflectUnlocked = unlocked;
+    }
+
+    public void SetDeflectedProjectileDamageMultiplier(float multiplier)
+    {
+        DeflectedProjectileDamageMultiplier = Mathf.Max(1f, multiplier);
+    }
+
+    public void SetMeleeRangeBonus(float bonus)
+    {
+    MeleeRangeBonus = Mathf.Max(0f, bonus);
     }
 
     // player skills related

@@ -22,9 +22,11 @@ public sealed class WeaponSwing : MonoBehaviour
     [Header("Arc Relative To Aim")]
     [SerializeField] private float windupAngle = 75f;
     [SerializeField] private float strikeAngle = -45f;
-    [SerializeField] private Vector2 windupHandOffset =
+    [SerializeField]
+    private Vector2 windupHandOffset =
         new Vector2(-0.08f, 0.18f);
-    [SerializeField] private Vector2 strikeHandOffset =
+    [SerializeField]
+    private Vector2 strikeHandOffset =
         new Vector2(0.12f, -0.1f);
 
     [Header("References")]
@@ -97,6 +99,7 @@ public sealed class WeaponSwing : MonoBehaviour
         Transform attackOrigin,
         Vector2 direction,
         Action onFinished,
+        float rangeBonus = 0f,
         int damageAmount = -1,
         Func<int, IDamageable, int> damageResolver = null,
         Action<IDamageable> onHit = null,
@@ -119,6 +122,7 @@ public sealed class WeaponSwing : MonoBehaviour
             attackOrigin,
             lockedDirection,
             onFinished,
+            rangeBonus,
             damageAmount,
             damageResolver,
             onHit,
@@ -150,6 +154,7 @@ public sealed class WeaponSwing : MonoBehaviour
         Transform attackOrigin,
         Vector2 lockedDirection,
         Action onFinished,
+        float rangeBonus,
         int damageAmount,
         Func<int, IDamageable, int> damageResolver,
         Action<IDamageable> onHit,
@@ -239,6 +244,7 @@ public sealed class WeaponSwing : MonoBehaviour
                     attackOrigin,
                     lockedDirection,
                     damageAmount,
+                    rangeBonus,
                     damageResolver,
                     onHit);
                 damageApplied = true;
@@ -255,6 +261,7 @@ public sealed class WeaponSwing : MonoBehaviour
                 attackOrigin,
                 lockedDirection,
                 damageAmount,
+                rangeBonus,
                 damageResolver,
                 onHit);
 
@@ -280,20 +287,40 @@ public sealed class WeaponSwing : MonoBehaviour
         Transform attackOrigin,
         Vector2 direction,
         int damageAmount,
+        float rangeBonus,
         Func<int, IDamageable, int> damageResolver,
         Action<IDamageable> onHit)
+
+
     {
+
+        float finalRange = weapon.normalAttackRange +
+        Mathf.Max(0f, rangeBonus);
+
         if (damageAmount < 0)
-            weapon.Attack(owner, attackOrigin, direction);
-        else
-            weapon.AttackWithRange(
-                owner,
-                attackOrigin,
-                direction,
-                weapon.normalAttackRange,
-                damageAmount,
-                damageResolver,
-                onHit);
+{
+    weapon.AttackWithRange(
+        owner,
+        attackOrigin,
+        direction,
+        finalRange,
+        weapon.damage,
+        damageResolver,
+        onHit
+    );
+}
+else
+{
+    weapon.AttackWithRange(
+        owner,
+        attackOrigin,
+        direction,
+        finalRange,
+        damageAmount,
+        damageResolver,
+        onHit
+    );
+}
     }
 
     private void ApplySwingPose(
