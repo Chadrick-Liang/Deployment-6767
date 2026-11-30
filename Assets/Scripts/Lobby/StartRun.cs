@@ -14,6 +14,7 @@ public class StartRun : MonoBehaviour
 
     void Start()
     {
+        CurrentRun.StartNew();   // fresh progress and loop count, same weapon
         promptText.SetActive(false);
         Transform weapon = player.transform.Find("Weapon");
         if (weapon != null)
