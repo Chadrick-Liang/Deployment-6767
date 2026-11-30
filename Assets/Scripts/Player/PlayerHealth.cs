@@ -120,7 +120,17 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         if (maxHealth <= 0)
             Debug.LogError("[PlayerHealth] Max health is 0. Add a PlayerStats component to the player.", this);
 
+        // Looped from a boss via "Next Stage": keep the HP the player left the last stage with.
+        // Done here (not Awake) so max health already includes restored stats and skills.
+        RunState progress = CurrentRun.PlayerProgress;
+        if (progress != null && progress.currentHealth > 0)
+        {
+            Current = Mathf.Clamp(progress.currentHealth, 1, maxHealth);
+            Debug.Log($"[PlayerHealth] Carried over {Current}/{maxHealth} HP from the last stage.", this);
+        }
+
         OnHealthChanged.Invoke(Current, maxHealth);
+        UpdateLowHealthLoop();
     }
 
     /// <summary>Called by anything that hurts the player.</summary>
@@ -268,10 +278,10 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     }
 
     // to set health bonus skill
-    public void SetMaxHealthBonus(float percentage)
+    public void SetMaxHealthBonus(float percentage, bool playSound = true)
     {
         maxHealthBonus = Mathf.Max(0f, percentage);
-        RecalculateMaxHealth(true);
+        RecalculateMaxHealth(playSound);
     }
 
     private void RecalculateMaxHealth(bool playSound)

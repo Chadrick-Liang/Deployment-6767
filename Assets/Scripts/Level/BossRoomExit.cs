@@ -32,6 +32,10 @@ public sealed class BossRoomExit : MonoBehaviour
     [SerializeField] private Color lobbyTint = new Color(0.4f, 0.7f, 1f);
     [SerializeField] private Color nextStageTint = new Color(1f, 0.7f, 0.3f);
 
+    [Header("Looping")]
+    [Tooltip("Each time the player takes Next Stage, mob max health is multiplied by this (compounding: 1.5 -> 1.5x, 2.25x, 3.375x...).")]
+    [SerializeField, Min(0f)] private float mobHealthMultiplierPerLoop = 1.5f;
+
     [Header("Timing")]
     [Tooltip("After the boss object has been destroyed, wait this long before the portals appear.")]
     [SerializeField] private float extraDelayAfterBossGone = 0.4f;
@@ -96,8 +100,8 @@ public sealed class BossRoomExit : MonoBehaviour
         Vector3 centre = GetPortalCentre(room);
         Vector3 offset = Vector3.right * (portalSpacing * 0.5f);
 
-        SpawnPortal(room, centre - offset, lobbySceneName, lobbyTint, lobbyLabel);
-        SpawnPortal(room, centre + offset, nextStageSceneName, nextStageTint, nextStageLabel);
+        SpawnPortal(room, centre - offset, lobbySceneName, lobbyTint, lobbyLabel, continueRun: false);
+        SpawnPortal(room, centre + offset, nextStageSceneName, nextStageTint, nextStageLabel, continueRun: true);
     }
 
     private GeneratedRoom GetBossRoom()
@@ -117,7 +121,7 @@ public sealed class BossRoomExit : MonoBehaviour
         return centre;
     }
 
-    private void SpawnPortal(GeneratedRoom room, Vector3 position, string scene, Color tint, string label)
+    private void SpawnPortal(GeneratedRoom room, Vector3 position, string scene, Color tint, string label, bool continueRun)
     {
         if (portalPrefab == null)
         {
@@ -127,7 +131,7 @@ public sealed class BossRoomExit : MonoBehaviour
 
         // Parented to the boss room so it is cleaned up if the dungeon is regenerated.
         BossExitPortal portal = Instantiate(portalPrefab, position, Quaternion.identity, room.transform);
-        portal.Init(scene, tint, label);
+        portal.Init(scene, tint, label, continueRun, mobHealthMultiplierPerLoop);
         portal.PlaySpawn();
     }
 

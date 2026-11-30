@@ -139,8 +139,8 @@ public class WeaponShoot : MonoBehaviour
     private void Start()
     {
         WeaponData selectedWeapon =
-            WeaponRunSelection.SelectedWeapon != null
-            ? WeaponRunSelection.SelectedWeapon
+            CurrentRun.Weapon != null
+            ? CurrentRun.Weapon
             : startingWeapon;
 
         SetWeapon(selectedWeapon);

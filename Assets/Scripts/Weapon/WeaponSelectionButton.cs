@@ -12,7 +12,7 @@ public class WeaponSelectionButton : MonoBehaviour
         if (weapon == null)
             return;
 
-        WeaponRunSelection.SelectWeapon(weapon);
+        CurrentRun.StartNew(weapon);
 
         SceneManager.LoadScene(gameplaySceneName);
     }

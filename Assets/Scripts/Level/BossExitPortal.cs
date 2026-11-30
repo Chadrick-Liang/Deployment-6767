@@ -61,6 +61,8 @@ public class BossExitPortal : MonoBehaviour
     [SerializeField] private UnityEvent onTeleportStarted;
 
     private string destinationScene;
+    private bool continueRun;
+    private float mobHealthMultiplierPerLoop = 1f;
     private Color baseColor = Color.white;
     private Vector3 baseScale;
 
@@ -100,10 +102,16 @@ public class BossExitPortal : MonoBehaviour
             promptObject.SetActive(false);
     }
 
-    /// <summary>Called by the spawner right after Instantiate. Empty scene name = next scene in Build Settings.</summary>
-    public void Init(string sceneName, Color tint, string label)
+    /// <summary>
+    /// Called by the spawner right after Instantiate. Empty scene name = next scene in Build Settings.
+    /// continueRun = true: loop the run (player keeps level, XP, skills and stats; mob health is
+    /// multiplied by mobHealthMultiplier). false: end the run (lobby).
+    /// </summary>
+    public void Init(string sceneName, Color tint, string label, bool continueRun = false, float mobHealthMultiplier = 1f)
     {
         destinationScene = sceneName;
+        this.continueRun = continueRun;
+        mobHealthMultiplierPerLoop = mobHealthMultiplier;
         baseColor = tint;
 
         if (portalRenderer != null)
@@ -281,6 +289,16 @@ public class BossExitPortal : MonoBehaviour
 
     private void LoadDestination()
     {
+        if (continueRun)
+        {
+            CurrentRun.CaptureFrom(playerRoot);
+            CurrentRun.AdvanceLoop(mobHealthMultiplierPerLoop);
+        }
+        else
+        {
+            CurrentRun.End();
+        }
+
         if (!string.IsNullOrEmpty(destinationScene))
         {
             SceneManager.LoadScene(destinationScene);

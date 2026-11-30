@@ -23,6 +23,15 @@ public class PlayerExperience : MonoBehaviour
     {
         Level = Mathf.Max(1, startingLevel);
         CurrentXP = 0;
+
+        // Looped from a boss via "Next Stage": keep the previous stage's level and XP.
+        RunState progress = CurrentRun.PlayerProgress;
+        if (progress != null)
+        {
+            Level = Mathf.Max(1, progress.level);
+            CurrentXP = Mathf.Max(0, progress.currentXP);
+        }
+
         XPToNextLevel = Mathf.Max(1,
             startingXPRequirement +
             (Level - 1) * xpIncreasePerLevel);

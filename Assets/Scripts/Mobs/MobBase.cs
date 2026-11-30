@@ -123,6 +123,16 @@ public abstract class MobBase : MonoBehaviour, IDamageable
 
         rb.gravityScale = 0f;
         rb.freezeRotation = true;
+
+        // Looped runs: mobs get tougher each time the player takes Next Stage.
+        if (CurrentRun.MobHealthMultiplier != 1f)
+        {
+            int baseHealth = maxHealth;
+            maxHealth = CurrentRun.ScaleMobHealth(baseHealth);
+            Debug.Log($"[MobBase] {name} HP {baseHealth} -> {maxHealth} " +
+                      $"(loop {CurrentRun.LoopCount}, x{CurrentRun.MobHealthMultiplier:0.##})", this);
+        }
+
         currentHealth = maxHealth;
 
         renderers = GetFlashRenderers();

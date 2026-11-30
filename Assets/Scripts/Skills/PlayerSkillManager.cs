@@ -16,9 +16,25 @@ public class PlayerSkillManager : MonoBehaviour
     public float FullSpinDamageMultiplier { get; private set; }
     public bool IsDeflectUnlocked { get; private set; }
 
+    // True while re-applying skills carried over from the previous stage (no sounds).
+    private bool restoring;
+
+    /// <summary>Every skill the player has, with its level.</summary>
+    public IReadOnlyDictionary<SkillData, int> SkillLevels => skillLevels;
+
     private void Awake()
 {
     playerHealth = GetComponent<PlayerHealth>();
+
+    // Looped from a boss via "Next Stage": re-apply the skills from the previous stage.
+    RunState progress = CurrentRun.PlayerProgress;
+    if (progress != null)
+    {
+        restoring = true;
+        foreach (RunSkillEntry entry in progress.skills)
+            SetSkillLevel(entry.skill, entry.level);
+        restoring = false;
+    }
 }
 
     public void SetMultiNailCount(int count)
@@ -40,7 +56,7 @@ public class PlayerSkillManager : MonoBehaviour
 
     if (playerHealth != null)
     {
-        playerHealth.SetMaxHealthBonus(HealthBonus);
+        playerHealth.SetMaxHealthBonus(HealthBonus, playSound: !restoring);
     }
 }
     public void SetFullSpinDamageMultiplier(float multiplier)

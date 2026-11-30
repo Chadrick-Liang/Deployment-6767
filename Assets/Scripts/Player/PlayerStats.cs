@@ -56,9 +56,27 @@ public class PlayerStats : MonoBehaviour
     {
         playerHealth = GetComponent<PlayerHealth>();
         playerMovement = GetComponent<PlayerMovement>();
+
+        // Looped from a boss via "Next Stage": keep the previous stage's stat levels.
+        int[] saved = CurrentRun.PlayerProgress?.statLevels;
+        if (saved != null)
+        {
+            defenseLevel = SavedLevel(saved, PlayerStatType.Defense, defenseLevel);
+            healthLevel = SavedLevel(saved, PlayerStatType.Health, healthLevel);
+            attackDamageLevel = SavedLevel(saved, PlayerStatType.AttackDamage, attackDamageLevel);
+            attackSpeedLevel = SavedLevel(saved, PlayerStatType.AttackSpeed, attackSpeedLevel);
+            movementSpeedLevel = SavedLevel(saved, PlayerStatType.MovementSpeed, movementSpeedLevel);
+        }
+
         ApplyDefense();
         ApplyHealth(playSound: false);
         ApplyMovementSpeed();
+    }
+
+    private static int SavedLevel(int[] saved, PlayerStatType stat, int fallback)
+    {
+        int i = (int)stat;
+        return i < saved.Length ? Mathf.Clamp(saved[i], MinLevel, MaxLevel) : fallback;
     }
 
     public int GetLevel(PlayerStatType stat) => stat switch
