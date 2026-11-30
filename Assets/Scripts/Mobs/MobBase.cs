@@ -80,7 +80,7 @@ public abstract class MobBase : MonoBehaviour, IDamageable, IStunnable, IRobotTa
     private bool isKnockedBack;
     private Vector2 knockbackDirection;
     private float knockbackRemaining;
-    private float knockbackSpeed;
+    private float mobknockbackSpeed;
 
     // layer mask for the wall to check for nearby walls when thrown back
     private int wallLayerMask;
@@ -281,7 +281,7 @@ if (wallLayerMask == 0)
 if (isKnockedBack)
 {
     float step = Mathf.Min(
-        knockbackSpeed * Time.fixedDeltaTime,
+        mobknockbackSpeed * Time.fixedDeltaTime,
         knockbackRemaining
     );
 
@@ -711,7 +711,7 @@ if (isKnockedBack)
     isKnockedBack = true;
     knockbackDirection = direction;
     knockbackRemaining = distance;
-    knockbackSpeed = distance / 0.2f;
+    mobknockbackSpeed = distance / 0.2f;
 
     rb.linearVelocity = Vector2.zero;
 

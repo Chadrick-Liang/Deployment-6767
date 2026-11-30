@@ -25,6 +25,10 @@ public class MeleeWeaponData : WeaponData
     [SerializeField] private float slashAngleOffset = 15f;
     [SerializeField, Min(0.01f)] private float slashScale = 1.1f;
 
+    [Header("Directional Attack")]
+    [Range(1f, 180f)]
+    public float normalAttackAngle = 90f;
+
     public RuntimeAnimatorController SlashAnimatorController =>
         slashAnimatorController;
     public float SlashStartTime => slashStartTime;
@@ -61,58 +65,90 @@ public class MeleeWeaponData : WeaponData
 }
 
     /// <returns>Number of enemies damaged.</returns>
-    public int AttackWithRange(
-        GameObject owner,
-        Transform attackOrigin,
-        Vector2 direction,
-        float range,
-        int damageAmount,
-        Func<int, IDamageable, int> damageResolver = null,
-        Action<IDamageable> onHit = null
-    )
+    /// <returns>Number of enemies damaged.</returns>
+public int AttackWithRange(
+    GameObject owner,
+    Transform attackOrigin,
+    Vector2 direction,
+    float range,
+    int damageAmount,
+    Func<int, IDamageable, int> damageResolver = null,
+    Action<IDamageable> onHit = null
+)
+{
+    if (owner == null ||
+        attackOrigin == null ||
+        direction.sqrMagnitude < 0.001f ||
+        range <= 0f)
     {
-        if (owner == null ||
-            attackOrigin == null ||
-            direction.sqrMagnitude < 0.001f)
-            return 0;
+        return 0;
+    }
 
-        Vector2 hitCenter =
-            (Vector2)attackOrigin.position +
-            direction.normalized * range;
+    Vector2 origin = attackOrigin.position;
+    Vector2 attackDirection = direction.normalized;
 
-        Collider2D[] hits = Physics2D.OverlapCircleAll(
-            hitCenter,
-            hitRadius
-            // ,EnemyLayers
+    // Find all enemy colliders within the maximum attack distance.
+    Collider2D[] hits = Physics2D.OverlapCircleAll(
+        origin,
+        range,
+        enemyLayers
+    );
+
+    HashSet<IDamageable> damaged = new HashSet<IDamageable>();
+
+    float halfAngle = normalAttackAngle * 0.5f;
+    float minimumDot = Mathf.Cos(halfAngle * Mathf.Deg2Rad);
+
+    foreach (Collider2D hit in hits)
+    {
+        if (hit.transform.root == owner.transform.root)
+            continue;
+
+        // Check the actual distance to the enemy collider.
+        Vector2 closestPoint = hit.ClosestPoint(origin);
+
+        if (Vector2.Distance(origin, closestPoint) > range)
+            continue;
+
+        // Check whether the enemy is in front of the player.
+        Vector2 targetDirection =
+            (Vector2)hit.bounds.center - origin;
+
+        if (targetDirection.sqrMagnitude < 0.001f)
+            continue;
+
+        targetDirection.Normalize();
+
+        float dot = Vector2.Dot(
+            attackDirection,
+            targetDirection
         );
 
-        HashSet<IDamageable> damaged = new HashSet<IDamageable>();
+        // Reject enemies outside the slash angle.
+        if (dot < minimumDot)
+            continue;
 
-        foreach (Collider2D hit in hits)
+        MonoBehaviour[] components =
+            hit.GetComponentsInParent<MonoBehaviour>();
+
+        foreach (MonoBehaviour component in components)
         {
-            if (hit.transform.root == owner.transform.root)
-                continue;
-
-            MonoBehaviour[] components =
-                hit.GetComponentsInParent<MonoBehaviour>();
-
-            foreach (MonoBehaviour component in components)
+            if (component is IDamageable target &&
+                damaged.Add(target))
             {
-                if (component is IDamageable target &&
-                    damaged.Add(target))
-                {
-                    int resolvedDamage = damageResolver != null
-                        ? damageResolver(damageAmount, target)
-                        : damageAmount;
-                    target.TakeDamage(resolvedDamage);
-                    onHit?.Invoke(target);
-                    break;
-                }
+                int resolvedDamage = damageResolver != null
+                    ? damageResolver(damageAmount, target)
+                    : damageAmount;
+
+                target.TakeDamage(resolvedDamage);
+                onHit?.Invoke(target);
+                break;
             }
         }
-
-        return damaged.Count;
     }
+
+    return damaged.Count;
+}
 
     // for full spin attack
     /// <returns>Number of enemies damaged.</returns>

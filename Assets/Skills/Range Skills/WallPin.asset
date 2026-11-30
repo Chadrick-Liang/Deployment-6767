@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WallPinSkill
   skillName: Wall pin
   description: Stuns enemies if they are close to a wall for a brief perido
-  skillIcon: {fileID: 0}
+  skillIcon: {fileID: -6350149430167714826, guid: e6eb06db5c82542aa80b6f7de25c6a83, type: 3}
   maxLevel: 3
   playstyleSkills: []
   stunDurationPerLevel:

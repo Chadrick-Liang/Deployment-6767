@@ -491,7 +491,7 @@ private Transform FindNearestEnemyFrom(Vector2 from)
     }
 
     // for defleting bullets using the deflect skill
-    public bool Deflect(GameObject newOwner)
+    public bool Deflect(GameObject newOwner, float damageMultiplier = 1f)
     {
     if (newOwner == null || owner == null)
         return false;
@@ -505,6 +505,13 @@ private Transform FindNearestEnemyFrom(Vector2 from)
 
     if (direction.sqrMagnitude < 0.0001f)
         return false;
+
+    // Increase projectile damage.
+    int originalDamage = damage;
+
+    damage = Mathf.RoundToInt(
+        damage * Mathf.Max(1f, damageMultiplier)
+    );
 
     // Transfer ownership to the Player.
     owner = newOwner;
@@ -530,7 +537,11 @@ private Transform FindNearestEnemyFrom(Vector2 from)
 
     transform.rotation = Quaternion.Euler(0f, 0f, angle);
 
-    Debug.Log($"[Deflect] Projectile redirected towards {originalShooter.name}");
+    Debug.Log(
+        $"[Deflect] Projectile redirected towards {originalShooter.name} | " +
+        $"Original Damage: {originalDamage} | " +
+        $"New Damage: {damage}"
+    );
 
     return true;
     }

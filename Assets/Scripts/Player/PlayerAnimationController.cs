@@ -86,14 +86,21 @@ public sealed class PlayerAnimationController : MonoBehaviour
             SetTriggerIfAvailable(HitParameter);
     }
 
-    public void PlayMelee()
+    public void PlayMelee(float playbackSpeed = 1f)
     {
+        SetAttackPlaybackSpeed(playbackSpeed);
         SetTriggerIfAvailable(MeleeParameter);
     }
 
-    public void PlayFullSpin()
+    public void PlayFullSpin(float playbackSpeed = 1f)
     {
+        SetAttackPlaybackSpeed(playbackSpeed);
         SetTriggerIfAvailable(FullSpinParameter);
+    }
+
+    public void ResetAttackPlaybackSpeed()
+    {
+        SetAttackPlaybackSpeed(1f);
     }
 
     public void PlayTeleportIn()
@@ -112,6 +119,7 @@ public sealed class PlayerAnimationController : MonoBehaviour
             return;
 
         isDead = true;
+        ResetAttackPlaybackSpeed();
         SetFloatIfAvailable(SpeedParameter, 0f);
         ResetTriggerIfAvailable(ShootParameter);
         ResetTriggerIfAvailable(HitParameter);
@@ -127,6 +135,7 @@ public sealed class PlayerAnimationController : MonoBehaviour
         if (isDead || animator == null || !availableParameters.Contains(parameter))
             return;
 
+        ResetAttackPlaybackSpeed();
         SetFloatIfAvailable(SpeedParameter, 0f);
         ResetTriggerIfAvailable(ShootParameter);
         ResetTriggerIfAvailable(HitParameter);
@@ -170,5 +179,11 @@ public sealed class PlayerAnimationController : MonoBehaviour
     {
         if (animator != null && availableParameters.Contains(parameter))
             animator.ResetTrigger(parameter);
+    }
+
+    private void SetAttackPlaybackSpeed(float playbackSpeed)
+    {
+        if (animator != null)
+            animator.speed = Mathf.Max(0.01f, playbackSpeed);
     }
 }
