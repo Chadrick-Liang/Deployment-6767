@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 2d9c0a8880a100942bac518b993861a3
+guid: 9cdcb6804c6ef6f42bfcd5a69d6faa7f
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6121998101462105259
-    second: Square Ui Reload_0
+      213: 1776943303885397695
+    second: CardHoverGlow_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -46,9 +46,9 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Square Ui Reload_0
+      name: CardHoverGlow_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 14
-        height: 14
+        x: 3
+        y: 9
+        width: 442
+        height: 627
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: bacb34966d4b5f450800000000000000
-      internalID: 6121998101462105259
+      spriteID: fbe191e2588f8a810800000000000000
+      internalID: 1776943303885397695
       vertices: []
       indices: 
       edges: []
@@ -151,7 +151,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Square Ui Reload_0: 6121998101462105259
+      CardHoverGlow_0: 1776943303885397695
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

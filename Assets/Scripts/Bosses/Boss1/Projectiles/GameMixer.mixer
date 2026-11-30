@@ -145,7 +145,7 @@ AudioMixerGroupController:
   - {fileID: -6826887764345240899}
   - {fileID: -4127746468898558887}
   m_UserColorIndex: 0
-  m_Mute: 1
+  m_Mute: 0
   m_Solo: 0
   m_BypassEffects: 0
 --- !u!244 &-3425055414633060337
@@ -310,7 +310,7 @@ AudioMixerController:
     - ce2bb480d17442e4db9b5b158914486c
     name: View
   m_CurrentViewIndex: 0
-  m_TargetSnapshot: {fileID: 24500006}
+  m_TargetSnapshot: {fileID: 563433128483776099}
 --- !u!243 &24300002
 AudioMixerGroupController:
   m_ObjectHideFlags: 0

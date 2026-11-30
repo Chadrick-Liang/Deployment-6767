@@ -15,6 +15,8 @@ public class SkillSelectionUI : MonoBehaviour
     [SerializeField] private GameObject skillSelectionPanel;
     [SerializeField] private SkillChoiceButton[] skillButtons;
     [SerializeField] private Animator levelUpAnimator;
+    [Tooltip("Shown under whichever skill card is hovered.")]
+    [SerializeField] private RectTransform playstylesPanel;
 
     [Header("Audio")]
     [Tooltip("Plays when the game freezes for a level up (with the level-up animation).")]
@@ -45,11 +47,82 @@ public class SkillSelectionUI : MonoBehaviour
 
     private Coroutine slowdownRoutine;
     private Coroutine unlockRoutine;
+    private Coroutine selectRoutine;
+
+    private PlaystylesPanel playstylesContent;
+    private SkillChoiceButton shownPlaystyleFor;
+    private SkillData shownPlaystyleSkill;
+    private bool hasPlaystyle;
 
     private void Awake()
     {
+        // Falls back to the "Playstyles" child of the panel prefab
+        if (playstylesPanel == null && skillSelectionPanel != null)
+            playstylesPanel = skillSelectionPanel.transform.Find("Playstyles") as RectTransform;
+
         if (skillSelectionPanel != null)
             skillSelectionPanel.SetActive(false);
+
+        if (playstylesPanel != null)
+        {
+            playstylesContent = playstylesPanel.GetComponent<PlaystylesPanel>();
+            playstylesPanel.gameObject.SetActive(false);
+        }
+    }
+
+    private void Update()
+    {
+        UpdatePlaystylesPanel();
+    }
+
+    // Shows the playstyles panel under the hovered card, hides it otherwise
+    private void UpdatePlaystylesPanel()
+    {
+        if (playstylesPanel == null)
+            return;
+
+        SkillChoiceButton highlighted = null;
+
+        if (selectionOpen && skillButtons != null)
+        {
+            foreach (SkillChoiceButton choice in skillButtons)
+            {
+                if (choice != null &&
+                    choice.gameObject.activeInHierarchy &&
+                    choice.IsHighlighted)
+                {
+                    highlighted = choice;
+                    break;
+                }
+            }
+        }
+
+        // Refill the squares only when the hovered card changes
+        SkillData highlightedSkill =
+            highlighted != null ? highlighted.AssignedSkill : null;
+
+        if (highlighted != shownPlaystyleFor ||
+            highlightedSkill != shownPlaystyleSkill)
+        {
+            shownPlaystyleFor = highlighted;
+            shownPlaystyleSkill = highlightedSkill;
+            hasPlaystyle = highlighted != null &&
+                (playstylesContent == null ||
+                 playstylesContent.Show(highlighted.AssignedSkill, skillManager));
+        }
+
+        bool show = highlighted != null && hasPlaystyle;
+
+        if (playstylesPanel.gameObject.activeSelf != show)
+            playstylesPanel.gameObject.SetActive(show);
+
+        if (show)
+        {
+            // Line up horizontally with the hovered card
+            Vector3 pos = playstylesPanel.position;
+            pos.x = highlighted.transform.position.x;
+            playstylesPanel.position = pos;
+        }
     }
 
     private void OnEnable()
@@ -88,6 +161,12 @@ public class SkillSelectionUI : MonoBehaviour
 
     private void OnDisable()
     {
+        if (selectRoutine != null)
+        {
+            StopCoroutine(selectRoutine);
+            selectRoutine = null;
+        }
+
         if (playerExperience != null)
         {
             playerExperience.OnLevelUp.RemoveListener(HandleLevelUp);
@@ -340,17 +419,42 @@ public class SkillSelectionUI : MonoBehaviour
         return eligible;
     }
 
-    private void SelectSkill(SkillData selectedSkill)
+    private void SelectSkill(SkillChoiceButton choice)
     {
         if (!selectionOpen ||
             !buttonsReady ||
-            selectedSkill == null)
+            choice == null ||
+            choice.AssignedSkill == null)
         {
             return;
         }
 
         // Prevent processing multiple selections
         buttonsReady = false;
+
+        // Lock the other cards while the chosen one plays its shimmer
+        foreach (SkillChoiceButton other in skillButtons)
+        {
+            if (other == null || other == choice)
+                continue;
+
+            Button otherButton = other.GetComponent<Button>();
+
+            if (otherButton != null)
+                otherButton.interactable = false;
+        }
+
+        selectRoutine = StartCoroutine(FinishSelection(choice));
+    }
+
+    private IEnumerator FinishSelection(SkillChoiceButton choice)
+    {
+        // Let the whole shimmer play before the panel closes
+        yield return choice.PlaySelectEffect();
+
+        selectRoutine = null;
+
+        SkillData selectedSkill = choice.AssignedSkill;
 
         skillManager.UpgradeSkill(selectedSkill);
         PlayUISound(skillSelectedSound);
@@ -380,6 +484,12 @@ public class SkillSelectionUI : MonoBehaviour
 
     private void CloseSelection()
     {
+        if (selectRoutine != null)
+        {
+            StopCoroutine(selectRoutine);
+            selectRoutine = null;
+        }
+
         if (unlockRoutine != null)
         {
             StopCoroutine(unlockRoutine);

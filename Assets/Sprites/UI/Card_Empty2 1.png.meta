@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: f9c762032d864bd4b8e3f44b3282f4d9
+guid: 8606ef0ba02a7644d8e3ce4094b48ca6
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 8257758646906477592
-    second: Square Ui Play_0
+      213: 4550669522893310234
+    second: Card_Empty2 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -75,7 +75,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Square Ui Play_0
+      name: Card_Empty2 1_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 14
-        height: 14
+        width: 80
+        height: 128
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 81c55c5ecb3799270800000000000000
-      internalID: 8257758646906477592
+      spriteID: a19804212d9372f30800000000000000
+      internalID: 4550669522893310234
       vertices: []
       indices: 
       edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Square Ui Play_0: 8257758646906477592
+      Card_Empty2 1_0: 4550669522893310234
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

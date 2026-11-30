@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 67340f7fb4c45f44798f9b1055b95551
+guid: e1bdbf7203ddc3145a4d5e907481683c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8987185031126015688
-    second: Square Ui Music On 1_0
+      213: 3314855513301422866
+    second: Panel D_1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -75,7 +75,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Square Ui Music On 1_0
+      name: Panel D_1_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 14
-        height: 14
+        width: 387
+        height: 147
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 831a60194da174380800000000000000
-      internalID: -8987185031126015688
+      spriteID: 2139318c68bb00e20800000000000000
+      internalID: 3314855513301422866
       vertices: []
       indices: 
       edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Square Ui Music On 1_0: -8987185031126015688
+      Panel D_1_0: 3314855513301422866
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
