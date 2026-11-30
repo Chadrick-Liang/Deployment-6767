@@ -258,6 +258,8 @@ MonoBehaviour:
   body: {fileID: 0}
   movement: {fileID: 0}
   movingThreshold: 0.05
+  teleportAudioSource: {fileID: 830555104085894393}
+  teleportAudioClip: {fileID: 8300000, guid: 1e4513372901ed443ac65246c26a28b8, type: 3}
 --- !u!114 &8198439365654908203
 MonoBehaviour:
   m_ObjectHideFlags: 0

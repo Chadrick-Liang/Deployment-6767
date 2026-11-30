@@ -18,7 +18,13 @@ public sealed class PlayerAnimationController : MonoBehaviour
     Animator.StringToHash("Melee");
 
     private static readonly int FullSpinParameter =
-    Animator.StringToHash("FullSpin");
+        Animator.StringToHash("FullSpin");
+
+    private static readonly int TeleportInParameter =
+        Animator.StringToHash("TeleportIn");
+
+    private static readonly int TeleportOutParameter =
+        Animator.StringToHash("TeleportOut");
 
     [Header("References")]
     [SerializeField] private Animator animator;
@@ -27,6 +33,10 @@ public sealed class PlayerAnimationController : MonoBehaviour
 
     [Header("Movement")]
     [SerializeField, Min(0f)] private float movingThreshold = 0.05f;
+
+    [Header("Teleport")]
+    [SerializeField] private AudioSource teleportAudioSource;
+    [SerializeField] private AudioClip teleportAudioClip;
 
     private readonly HashSet<int> availableParameters = new HashSet<int>();
     private bool isDead;
@@ -41,6 +51,9 @@ public sealed class PlayerAnimationController : MonoBehaviour
 
         if (movement == null)
             movement = GetComponent<PlayerMovement>();
+
+        if (teleportAudioSource == null)
+            teleportAudioSource = GetComponent<AudioSource>();
 
         CacheAvailableParameters();
     }
@@ -76,7 +89,17 @@ public sealed class PlayerAnimationController : MonoBehaviour
 
     public void PlayFullSpin()
     {
-    SetTriggerIfAvailable(FullSpinParameter);
+        SetTriggerIfAvailable(FullSpinParameter);
+    }
+
+    public void PlayTeleportIn()
+    {
+        PlayTeleport(TeleportInParameter);
+    }
+
+    public void PlayTeleportOut()
+    {
+        PlayTeleport(TeleportOutParameter);
     }
 
     public void PlayDeath()
@@ -90,7 +113,27 @@ public sealed class PlayerAnimationController : MonoBehaviour
         ResetTriggerIfAvailable(HitParameter);
         ResetTriggerIfAvailable(MeleeParameter);
         ResetTriggerIfAvailable(FullSpinParameter);
+        ResetTriggerIfAvailable(TeleportInParameter);
+        ResetTriggerIfAvailable(TeleportOutParameter);
         SetTriggerIfAvailable(DieParameter);
+    }
+
+    private void PlayTeleport(int parameter)
+    {
+        if (isDead || animator == null || !availableParameters.Contains(parameter))
+            return;
+
+        SetFloatIfAvailable(SpeedParameter, 0f);
+        ResetTriggerIfAvailable(ShootParameter);
+        ResetTriggerIfAvailable(HitParameter);
+        ResetTriggerIfAvailable(MeleeParameter);
+        ResetTriggerIfAvailable(FullSpinParameter);
+        ResetTriggerIfAvailable(TeleportInParameter);
+        ResetTriggerIfAvailable(TeleportOutParameter);
+        animator.SetTrigger(parameter);
+
+        if (teleportAudioSource != null && teleportAudioClip != null)
+            teleportAudioSource.PlayOneShot(teleportAudioClip);
     }
 
     private void CacheAvailableParameters()
