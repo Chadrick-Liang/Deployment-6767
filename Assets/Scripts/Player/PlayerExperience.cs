@@ -8,6 +8,8 @@ public class PlayerExperience : MonoBehaviour
     [SerializeField] private int startingLevel = 1;
     [SerializeField] private int startingXPRequirement = 5;
     [SerializeField] private int xpIncreasePerLevel = 2;
+    [SerializeField] private float percentageHealthIncreasePerLevel = 0.2f;
+
 
     [Header("Events")]
     public UnityEvent<int> OnLevelUp = new();
@@ -18,10 +20,14 @@ public class PlayerExperience : MonoBehaviour
     public int CurrentXP { get; private set; }
     public int XPToNextLevel { get; private set; }
     private PlayerSkillManager skillManager; // for XP multiplier skill
+    private PlayerHealth playerHealth;
 
 
     void Awake()
     {
+        playerHealth = GetComponent<PlayerHealth>();
+
+
         Level = Mathf.Max(1, startingLevel);
         CurrentXP = 0;
 
@@ -76,6 +82,10 @@ Debug.Log(
         {
             CurrentXP -= XPToNextLevel;
             Level++;
+
+            // level up, can insert heal here 
+            Debug.Log("Heal by " + (playerHealth.Max * percentageHealthIncreasePerLevel).ToString() + ", max health is now" + playerHealth.Max.ToString());
+            playerHealth.Heal((int)(playerHealth.Max*percentageHealthIncreasePerLevel)); //explicit casting to drop the decimal 
 
             XPToNextLevel = Mathf.Max(
                 1,
