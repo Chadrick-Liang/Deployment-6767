@@ -44,7 +44,11 @@ public sealed class PlayerAnimationController : MonoBehaviour
     private void Awake()
     {
         if (animator == null)
-            animator = GetComponentInChildren<Animator>();
+        {
+            Transform bodyTransform = transform.Find("Body");
+            if (bodyTransform != null)
+                animator = bodyTransform.GetComponent<Animator>();
+        }
 
         if (body == null)
             body = GetComponent<Rigidbody2D>();

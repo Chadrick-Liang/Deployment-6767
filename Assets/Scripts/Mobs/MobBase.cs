@@ -6,8 +6,15 @@ using UnityEngine.Playables;
 
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(BoxCollider2D))]
-public abstract class MobBase : MonoBehaviour, IDamageable
+public abstract class MobBase : MonoBehaviour, IDamageable, IStunnable, IRobotTarget
 {
+    [Header("Enemy Classification")]
+    [Tooltip("Robot targets receive the Electric Wrench level 3 damage bonus.")]
+    [SerializeField] private bool isRobot = true;
+
+    [Header("Status Effects")]
+    [SerializeField] private Color stunnedTint = new Color(0.35f, 0.85f, 1f, 1f);
+
     [Header("Stats")]
     [SerializeField] protected int maxHealth = 20;
     [SerializeField] protected float moveSpeed = 1.5f;
@@ -67,6 +74,8 @@ public abstract class MobBase : MonoBehaviour, IDamageable
     public int Current => currentHealth;
     public int Max => maxHealth;
     public bool IsDead => isDead;
+    public bool IsRobot => isRobot;
+    public bool IsStunned => Time.time < stunnedUntil;
 
     /// <summary>While true, TakeDamage is ignored.</summary>
     public bool Invulnerable { get; set; }
@@ -86,6 +95,8 @@ public abstract class MobBase : MonoBehaviour, IDamageable
     private float nextHurtSoundTime;
     private bool alerted;
     private AudioSource moveLoop;
+    private float stunnedUntil;
+    private bool stunTintActive;
 
     /// <summary>Mixer group this enemy's sounds use (attacks can borrow it).</summary>
     public UnityEngine.Audio.AudioMixerGroup AudioOutput => audioOutput;
@@ -211,7 +222,22 @@ public abstract class MobBase : MonoBehaviour, IDamageable
 
     protected virtual void FixedUpdate()
     {
-        if (isDead || player == null) return;
+        if (isDead) return;
+
+        if (IsStunned)
+        {
+            rb.linearVelocity = Vector2.zero;
+            SetMoveLoop(false);
+            return;
+        }
+
+        if (stunTintActive)
+        {
+            stunTintActive = false;
+            ClearTint();
+        }
+
+        if (player == null) return;
         if (ToggleAI){
             PlayAlertOnce();
             HandleAI();
@@ -256,6 +282,21 @@ public abstract class MobBase : MonoBehaviour, IDamageable
         }
 
         Flash();
+    }
+
+    public void Stun(float duration)
+    {
+        if (isDead || duration <= 0f)
+            return;
+
+        stunnedUntil = Mathf.Max(stunnedUntil, Time.time + duration);
+        rb.linearVelocity = Vector2.zero;
+
+        if (!stunTintActive)
+        {
+            stunTintActive = true;
+            SetTint(stunnedTint);
+        }
     }
 
     /// <summary>Plays a clip from a short-lived object, so it isn't cut off if this enemy is destroyed.</summary>
@@ -370,6 +411,8 @@ public abstract class MobBase : MonoBehaviour, IDamageable
         if (isDead) return;
 
         isDead = true;
+        stunnedUntil = 0f;
+        stunTintActive = false;
         SetMoveLoop(false);
 
         if (flashRoutine != null)
