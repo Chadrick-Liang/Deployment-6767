@@ -24,6 +24,12 @@ public class WeaponShoot : MonoBehaviour
              "part of the body artwork) shows at full brightness like the normal slash. Empty = no change.")]
     [SerializeField] private Material fullSpinBodyMaterial;
 
+    [Header("Dual Wrench Presentation")]
+    [Tooltip("Standalone wrench rendered on the player's opposite hand.")]
+    [SerializeField] private SpriteRenderer secondaryWrenchRenderer;
+    [SerializeField] private SpriteRenderer secondaryElectricWrenchOverlay;
+    [SerializeField] private Animator secondaryElectricWrenchOverlayAnimator;
+
     [Header("Electric Wrench Presentation")]
     [Tooltip("Looping electricity overlay parented to the held weapon sprite.")]
     [SerializeField] private SpriteRenderer electricWrenchOverlay;
@@ -111,6 +117,7 @@ public class WeaponShoot : MonoBehaviour
     // special attack variables
     private SpecialAttackCharge specialCharge;
     private bool isWrenchAway;
+    private bool hasRemainingWrenchWhileThrown;
     private float wrenchReturnTime;
     private bool isNailGunSpecialActive;
     private float nailGunSpecialEndTime;
@@ -159,6 +166,8 @@ public class WeaponShoot : MonoBehaviour
         if (weaponSwing == null)
             weaponSwing = gameObject.AddComponent<WeaponSwing>();
 
+        EnsureSecondaryWrenchPresentation();
+
         if (weaponSprite != null)
             rangedSpriteLocalPosition = weaponSprite.transform.localPosition;
 
@@ -173,14 +182,14 @@ public class WeaponShoot : MonoBehaviour
 
         SetWeapon(selectedWeapon);
         skillManager = GetComponentInParent<PlayerSkillManager>();
-        RefreshElectricWrenchPresentation();
+        RefreshWrenchPresentation();
     }
 
     private void Update()
     {
         UpdateWrenchRecovery();
         UpdateNailGunSpecialAttack();
-        RefreshElectricWrenchPresentation();
+        RefreshWrenchPresentation();
 
         // Flame outline while a special is active: Nailgun overdrive, or the wrench is away.
         if (outlineGlow != null)
@@ -207,8 +216,9 @@ if (currentWeapon is MeleeWeaponData)
         HandleWrenchSpecialAttack();
     }
 
-    // Cannot perform normal melee attacks while wrench is away.
-    if (isWrenchAway)
+    // A normal build has no wrench to attack with while it is away. Dual
+    // Wrench keeps one in hand and temporarily uses the single-wrench path.
+    if (!CanUseHeldWrench)
         return;
 
     if (Mouse.current.leftButton.wasPressedThisFrame)
@@ -341,10 +351,14 @@ if (!specialCharge.IsReady)
 
     direction.Normalize();
 
-    // Spawn the projectile at the weapon pivot.
-    Transform spawnPoint = weaponPivot != null
-        ? weaponPivot
-        : transform;
+    bool throwingFromDualWield = IsDualWrenchActive;
+
+    // With Dual Wrench, throw the offhand copy and keep the primary wrench.
+    Transform spawnPoint = throwingFromDualWield && secondaryWrenchRenderer != null
+        ? secondaryWrenchRenderer.transform
+        : weaponPivot != null
+            ? weaponPivot
+            : transform;
 
     GameObject projectileObject = Instantiate(
         wrenchProjectilePrefab,
@@ -376,13 +390,15 @@ if (!specialCharge.TryStartCooldown())
         OnWrenchProjectileDestroyed
     );
 
+    hasRemainingWrenchWhileThrown = throwingFromDualWield;
     isWrenchAway = true;
     wrenchReturnTime = 0f;
 
-    // Hide the wrench from the player's hand.
+    // A single-wrench build has thrown its only wrench. A dual-wrench build
+    // keeps the primary visible and attacks normally until the offhand returns.
     if (weaponSprite != null)
-        weaponSprite.enabled = false;
-    RefreshElectricWrenchPresentation();
+        weaponSprite.enabled = hasRemainingWrenchWhileThrown;
+    RefreshWrenchPresentation();
 
     Debug.Log(
         $"[Wrench Special] Thrown! Damage: {specialDamage}"
@@ -406,11 +422,12 @@ if (!specialCharge.TryStartCooldown())
         return;
 
     isWrenchAway = false;
+    hasRemainingWrenchWhileThrown = false;
     wrenchReturnTime = 0f;
 
     if (weaponSprite != null)
         weaponSprite.enabled = true;
-    RefreshElectricWrenchPresentation();
+    RefreshWrenchPresentation();
 
     Debug.Log("[Wrench Special] Wrench returned!");
     }
@@ -521,7 +538,7 @@ if (!specialCharge.IsReady)
                     : rangedSpriteLocalPosition;
         }
 
-        RefreshElectricWrenchPresentation();
+        RefreshWrenchPresentation();
 
         Debug.Log("[WeaponShoot] Weapon selected: " + currentWeapon.weaponName);
 
@@ -666,7 +683,7 @@ nextAttackTime = Time.time +
             // Hide the standalone weapon so it is not drawn twice.
             if (weaponSprite != null)
                 weaponSprite.enabled = false;
-            RefreshElectricWrenchPresentation();
+            RefreshWrenchPresentation();
 
             if (playerAnimation != null)
                 playerAnimation.PlayFullSpin();
@@ -708,6 +725,9 @@ nextAttackTime = Time.time +
 
             currentMeleeDirection = direction.normalized;
             Transform playerRoot = transform.root;
+            float normalDamageMultiplier = IsDualWrenchActive
+                ? skillManager.DualWrenchDamageMultiplier
+                : 1f;
 
             // One swing lasts exactly one attack interval, so swings/sec = attack speed.
             weaponSwing.SetDuration(1f / Mathf.Max(0.1f, BaseAttackRate));
@@ -718,12 +738,13 @@ nextAttackTime = Time.time +
                     playerRoot,
                     currentMeleeDirection,
                     FinishMeleeAttack,
-                    RollWrenchDamage(),
+                    RollWrenchDamage(normalDamageMultiplier),
                     ResolveElectricWrenchDamage,
                     ApplyElectricWrenchHit,
                     IsElectricWrenchActive
                         ? electricSlashAnimatorController
-                        : null))
+                        : null,
+                    IsDualWrenchActive))
             {
                 return;
             }
@@ -814,7 +835,7 @@ nextAttackTime = Time.time +
 
         if (weaponSprite != null)
             weaponSprite.enabled = true;
-        RefreshElectricWrenchPresentation();
+        RefreshWrenchPresentation();
 
         // Final swing completed. Reset everything.
         if (currentComboSwing >= 3)
@@ -864,12 +885,32 @@ nextAttackTime = Time.time +
     {
         SetFullSpinBodyLook(false);
         SfxPlayer.StopLoop(ref electricWrenchLoop);
+
+        if (secondaryWrenchRenderer != null)
+            secondaryWrenchRenderer.enabled = false;
+        if (secondaryElectricWrenchOverlay != null)
+            secondaryElectricWrenchOverlay.enabled = false;
+        if (secondaryElectricWrenchOverlayAnimator != null)
+            secondaryElectricWrenchOverlayAnimator.enabled = false;
     }
 
     private bool IsElectricWrenchActive =>
         skillManager != null &&
         skillManager.ElectricWrenchLevel > 0 &&
         currentWeapon == wrenchWeapon;
+
+    private bool HasDualWrenchUpgrade =>
+        skillManager != null &&
+        skillManager.IsDualWrenchUnlocked &&
+        currentWeapon == wrenchWeapon;
+
+    private bool IsDualWrenchActive =>
+        HasDualWrenchUpgrade &&
+        !isWrenchAway;
+
+    private bool CanUseHeldWrench =>
+        !isWrenchAway ||
+        hasRemainingWrenchWhileThrown;
 
     private int ResolveElectricWrenchDamage(int baseDamage, IDamageable target)
     {
@@ -901,10 +942,118 @@ nextAttackTime = Time.time +
             stunnable.Stun(skillManager.ElectricWrenchStunDuration);
     }
 
+    private void RefreshWrenchPresentation()
+    {
+        RefreshDualWrenchPresentation();
+        RefreshElectricWrenchPresentation();
+    }
+
+    private void EnsureSecondaryWrenchPresentation()
+    {
+        Transform playerRoot = transform.root;
+        Transform secondaryWrench = playerRoot.Find("Offhand Wrench");
+
+        if (secondaryWrench == null)
+        {
+            GameObject offhandObject = new GameObject("Offhand Wrench");
+            offhandObject.layer = weaponSprite != null
+                ? weaponSprite.gameObject.layer
+                : gameObject.layer;
+            secondaryWrench = offhandObject.transform;
+            secondaryWrench.SetParent(playerRoot, false);
+            secondaryWrench.localPosition = new Vector3(
+                -Mathf.Abs(transform.localPosition.x),
+                transform.localPosition.y,
+                transform.localPosition.z);
+        }
+
+        if (secondaryWrenchRenderer == null)
+        {
+            secondaryWrenchRenderer = secondaryWrench.GetComponent<SpriteRenderer>();
+            if (secondaryWrenchRenderer == null)
+                secondaryWrenchRenderer = secondaryWrench.gameObject.AddComponent<SpriteRenderer>();
+        }
+
+        if (weaponSprite != null)
+        {
+            secondaryWrenchRenderer.sharedMaterial = weaponSprite.sharedMaterial;
+            secondaryWrenchRenderer.sortingLayerID = weaponSprite.sortingLayerID;
+            secondaryWrenchRenderer.sortingOrder = weaponSprite.sortingOrder + 1;
+        }
+        secondaryWrenchRenderer.enabled = false;
+
+        Transform electricOverlay = secondaryWrench.Find("Electric Wrench Overlay");
+        if (electricOverlay == null && electricWrenchOverlay != null)
+        {
+            GameObject overlayObject = Instantiate(
+                electricWrenchOverlay.gameObject,
+                secondaryWrench,
+                false);
+            overlayObject.name = "Electric Wrench Overlay";
+            electricOverlay = overlayObject.transform;
+        }
+
+        if (electricOverlay != null)
+        {
+            secondaryElectricWrenchOverlay = electricOverlay.GetComponent<SpriteRenderer>();
+            secondaryElectricWrenchOverlayAnimator = electricOverlay.GetComponent<Animator>();
+
+            if (secondaryElectricWrenchOverlay != null)
+            {
+                secondaryElectricWrenchOverlay.sortingLayerID =
+                    secondaryWrenchRenderer.sortingLayerID;
+                secondaryElectricWrenchOverlay.sortingOrder =
+                    secondaryWrenchRenderer.sortingOrder + 1;
+                secondaryElectricWrenchOverlay.enabled = false;
+            }
+            if (secondaryElectricWrenchOverlayAnimator != null)
+                secondaryElectricWrenchOverlayAnimator.enabled = false;
+        }
+
+        weaponAim?.ConfigureSecondaryWeapon(
+            secondaryWrench,
+            secondaryWrenchRenderer);
+        weaponSwing?.ConfigureSecondaryWeapon(
+            secondaryWrench,
+            secondaryWrenchRenderer);
+    }
+
+    private void RefreshDualWrenchPresentation()
+    {
+        bool show = IsDualWrenchActive &&
+            !isWrenchAway &&
+            !isFullSpinAttack &&
+            weaponSprite != null &&
+            weaponSprite.enabled;
+
+        if (secondaryWrenchRenderer != null)
+        {
+            secondaryWrenchRenderer.enabled = show;
+            if (show)
+            {
+                secondaryWrenchRenderer.sprite = weaponSprite.sprite;
+                secondaryWrenchRenderer.sharedMaterial = weaponSprite.sharedMaterial;
+                secondaryWrenchRenderer.color = weaponSprite.color;
+            }
+        }
+
+        bool showElectric = show && IsElectricWrenchActive;
+        if (secondaryElectricWrenchOverlay != null)
+        {
+            secondaryElectricWrenchOverlay.sortingLayerID =
+                secondaryWrenchRenderer.sortingLayerID;
+            secondaryElectricWrenchOverlay.sortingOrder =
+                secondaryWrenchRenderer.sortingOrder + 1;
+            secondaryElectricWrenchOverlay.enabled = showElectric;
+        }
+        if (secondaryElectricWrenchOverlayAnimator != null)
+            secondaryElectricWrenchOverlayAnimator.enabled = showElectric;
+    }
+
     private void RefreshElectricWrenchPresentation()
     {
         bool show = IsElectricWrenchActive &&
-            !isWrenchAway &&
+            CanUseHeldWrench &&
             !isFullSpinAttack &&
             weaponSprite != null &&
             weaponSprite.enabled;

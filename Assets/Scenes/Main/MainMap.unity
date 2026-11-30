@@ -14757,6 +14757,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d295fb130e71c41008e2a531a2601a63, type: 2}
   - {fileID: 11400000, guid: 9aa208739ade148ffbfd95339f374b4a, type: 2}
   - {fileID: 11400000, guid: d39d182acdb74a34ab2a0b464fde0f72, type: 2}
+  - {fileID: 11400000, guid: f3b74aa29e2d4d768e5e5c832690f117, type: 2}
   - {fileID: 11400000, guid: 4c4d1872d3cd7438cab170c2ffbc6c29, type: 2}
   - {fileID: 11400000, guid: 578340206df7646ba8aaa96c63a6ee31, type: 2}
   - {fileID: 11400000, guid: 4489cbee00c2249de8a378211fd8d0a5, type: 2}
@@ -21945,6 +21946,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d295fb130e71c41008e2a531a2601a63, type: 2}
   - {fileID: 11400000, guid: 9aa208739ade148ffbfd95339f374b4a, type: 2}
   - {fileID: 11400000, guid: d39d182acdb74a34ab2a0b464fde0f72, type: 2}
+  - {fileID: 11400000, guid: f3b74aa29e2d4d768e5e5c832690f117, type: 2}
   slowDownDuration: 0.6
   selectionInputDelay: 0.2
 --- !u!114 &1962882686

@@ -29,8 +29,13 @@ public sealed class WeaponSwing : MonoBehaviour
 
     [Header("References")]
     [SerializeField] private WeaponAim weaponAim;
+    [Tooltip("Standalone wrench on the player's opposite hand.")]
+    [SerializeField] private Transform secondaryWeaponTransform;
+    [SerializeField] private SpriteRenderer secondaryWeaponRenderer;
     [SerializeField] private Animator slashAnimator;
     [SerializeField] private SpriteRenderer slashRenderer;
+    [SerializeField] private Animator secondarySlashAnimator;
+    [SerializeField] private SpriteRenderer secondarySlashRenderer;
 
     [Header("Slash Look")]
     [Tooltip("Material for the slash effect. Empty = the body's lit material, so the slash reacts to room light " +
@@ -38,11 +43,18 @@ public sealed class WeaponSwing : MonoBehaviour
     [SerializeField] private Material slashMaterial;
     [Tooltip("Tint for the slash effect (white = the artwork's own colours).")]
     [SerializeField] private Color slashColor = Color.white;
+    [Tooltip("Diagonal angle used by each half of the Dual Wrench X slash.")]
+    [SerializeField, Range(20f, 70f)] private float dualSlashAngle = 45f;
+    [Tooltip("Local X distance from the slash sprite pivot to the visible arc centre.")]
+    [SerializeField, Min(0f)] private float dualSlashArtworkCenterOffset = 0.82f;
 
     private Coroutine swingRoutine;
     private Vector3 restLocalPosition;
     private Quaternion restRotation;
+    private Vector3 secondaryRestLocalPosition;
+    private Quaternion secondaryRestRotation;
     private bool hasRestPose;
+    private bool hasSecondaryRestPose;
 
     public bool IsSwinging => swingRoutine != null;
     public float Duration => duration;
@@ -57,12 +69,26 @@ public sealed class WeaponSwing : MonoBehaviour
         duration = Mathf.Max(0.05f, seconds);
     }
 
+    public void ConfigureSecondaryWeapon(
+        Transform weaponTransform,
+        SpriteRenderer weaponSpriteRenderer)
+    {
+        secondaryWeaponTransform = weaponTransform;
+        secondaryWeaponRenderer = weaponSpriteRenderer;
+    }
+
     private void Awake()
     {
         if (weaponAim == null)
             weaponAim = GetComponent<WeaponAim>();
 
-        EnsureSlashVisual();
+        if (secondaryWeaponTransform == null)
+            secondaryWeaponTransform = transform.root.Find("Offhand Wrench");
+
+        if (secondaryWeaponRenderer == null && secondaryWeaponTransform != null)
+            secondaryWeaponRenderer = secondaryWeaponTransform.GetComponent<SpriteRenderer>();
+
+        EnsureSlashVisual(false);
     }
 
     public bool TrySwing(
@@ -74,7 +100,8 @@ public sealed class WeaponSwing : MonoBehaviour
         int damageAmount = -1,
         Func<int, IDamageable, int> damageResolver = null,
         Action<IDamageable> onHit = null,
-        RuntimeAnimatorController slashControllerOverride = null) // < 0 = use the weapon asset's damage
+        RuntimeAnimatorController slashControllerOverride = null,
+        bool dualWield = false) // < 0 = use the weapon asset's damage
     {
         if (IsSwinging ||
             weapon == null ||
@@ -95,7 +122,8 @@ public sealed class WeaponSwing : MonoBehaviour
             damageAmount,
             damageResolver,
             onHit,
-            slashControllerOverride));
+            slashControllerOverride,
+            dualWield));
         return true;
     }
 
@@ -125,12 +153,20 @@ public sealed class WeaponSwing : MonoBehaviour
         int damageAmount,
         Func<int, IDamageable, int> damageResolver,
         Action<IDamageable> onHit,
-        RuntimeAnimatorController slashControllerOverride)
+        RuntimeAnimatorController slashControllerOverride,
+        bool dualWield)
     {
-        EnsureSlashVisual();
+        dualWield = dualWield && secondaryWeaponTransform != null;
+        EnsureSlashVisual(dualWield);
 
         restLocalPosition = transform.localPosition;
         restRotation = transform.rotation;
+        if (dualWield)
+        {
+            secondaryRestLocalPosition = secondaryWeaponTransform.localPosition;
+            secondaryRestRotation = secondaryWeaponTransform.rotation;
+            hasSecondaryRestPose = true;
+        }
         hasRestPose = true;
 
         float aimAngle = Mathf.Atan2(
@@ -145,7 +181,25 @@ public sealed class WeaponSwing : MonoBehaviour
         float raisedAngle = aimAngle + windupAngle;
         float followThroughAngle = aimAngle + strikeAngle;
 
-        ConfigureSlashTransform(weapon, owner.transform.root, aimAngle);
+        // Mirror the offhand across the attack's vertical axis. Both
+        // wrenches therefore begin above the player, cross during the
+        // strike, and finish below on opposite sides.
+        Vector2 mirroredWindupOffset = new Vector2(
+            -windupHandOffset.x,
+            windupHandOffset.y);
+        Vector2 mirroredStrikeOffset = new Vector2(
+            -strikeHandOffset.x,
+            strikeHandOffset.y);
+        Vector3 secondaryRaisedPosition = secondaryRestLocalPosition +
+            RotateOffset(mirroredWindupOffset, aimAngle);
+        Vector3 secondaryFollowThroughPosition = secondaryRestLocalPosition +
+            RotateOffset(mirroredStrikeOffset, aimAngle);
+        float secondaryRaisedAngle =
+            aimAngle + 180f - windupAngle;
+        float secondaryFollowThroughAngle =
+            aimAngle + 180f - strikeAngle;
+
+        ConfigureSlashTransform(weapon, owner.transform.root, aimAngle, dualWield);
         StopSlashVisual();
 
         bool damageApplied = false;
@@ -160,14 +214,20 @@ public sealed class WeaponSwing : MonoBehaviour
                 restLocalPosition,
                 raisedPosition,
                 followThroughPosition,
+                secondaryRestLocalPosition,
+                secondaryRaisedPosition,
+                secondaryFollowThroughPosition,
                 aimAngle,
                 raisedAngle,
                 followThroughAngle,
-                lockedDirection);
+                secondaryRaisedAngle,
+                secondaryFollowThroughAngle,
+                lockedDirection,
+                dualWield);
 
             if (!slashStarted && normalizedTime >= weapon.SlashStartTime)
             {
-                StartSlashVisual(weapon, slashControllerOverride);
+                StartSlashVisual(weapon, slashControllerOverride, dualWield);
                 slashStarted = true;
             }
 
@@ -200,8 +260,14 @@ public sealed class WeaponSwing : MonoBehaviour
 
         transform.localPosition = restLocalPosition;
         transform.rotation = Quaternion.Euler(0f, 0f, aimAngle);
+        if (dualWield)
+        {
+            secondaryWeaponTransform.localPosition = secondaryRestLocalPosition;
+            secondaryWeaponTransform.rotation = Quaternion.Euler(0f, 0f, aimAngle);
+        }
         weaponAim?.ApplyWeaponPresentation(lockedDirection);
         hasRestPose = false;
+        hasSecondaryRestPose = false;
         StopSlashVisual();
 
         swingRoutine = null;
@@ -235,10 +301,16 @@ public sealed class WeaponSwing : MonoBehaviour
         Vector3 restPosition,
         Vector3 raisedPosition,
         Vector3 followThroughPosition,
+        Vector3 secondaryRestPosition,
+        Vector3 secondaryRaisedPosition,
+        Vector3 secondaryFollowThroughPosition,
         float restAngle,
         float raisedAngle,
         float followThroughAngle,
-        Vector2 lockedDirection)
+        float secondaryRaisedAngle,
+        float secondaryFollowThroughAngle,
+        Vector2 lockedDirection,
+        bool dualWield)
     {
         if (normalizedTime < windupEnd)
         {
@@ -249,7 +321,13 @@ public sealed class WeaponSwing : MonoBehaviour
             ApplyPose(
                 Vector3.LerpUnclamped(restPosition, raisedPosition, phase),
                 Mathf.LerpUnclamped(restAngle, raisedAngle, phase),
-                lockedDirection);
+                Vector3.LerpUnclamped(
+                    secondaryRestPosition,
+                    secondaryRaisedPosition,
+                    phase),
+                Mathf.LerpUnclamped(restAngle, secondaryRaisedAngle, phase),
+                lockedDirection,
+                dualWield);
             return;
         }
 
@@ -264,7 +342,16 @@ public sealed class WeaponSwing : MonoBehaviour
                     followThroughPosition,
                     phase),
                 Mathf.LerpUnclamped(raisedAngle, followThroughAngle, phase),
-                lockedDirection);
+                Vector3.LerpUnclamped(
+                    secondaryRaisedPosition,
+                    secondaryFollowThroughPosition,
+                    phase),
+                Mathf.LerpUnclamped(
+                    secondaryRaisedAngle,
+                    secondaryFollowThroughAngle,
+                    phase),
+                lockedDirection,
+                dualWield);
             return;
         }
 
@@ -279,109 +366,196 @@ public sealed class WeaponSwing : MonoBehaviour
                 restPosition,
                 recovery),
             Mathf.LerpUnclamped(followThroughAngle, restAngle, recovery),
-            lockedDirection);
+            Vector3.LerpUnclamped(
+                secondaryFollowThroughPosition,
+                secondaryRestPosition,
+                recovery),
+            Mathf.LerpUnclamped(
+                secondaryFollowThroughAngle,
+                restAngle + 360f,
+                recovery),
+            lockedDirection,
+            dualWield);
     }
 
     private void ApplyPose(
         Vector3 localPosition,
         float worldAngle,
-        Vector2 lockedDirection)
+        Vector3 secondaryLocalPosition,
+        float secondaryWorldAngle,
+        Vector2 lockedDirection,
+        bool dualWield)
     {
         transform.localPosition = localPosition;
         transform.rotation = Quaternion.Euler(0f, 0f, worldAngle);
+
+        if (dualWield && secondaryWeaponTransform != null)
+        {
+            secondaryWeaponTransform.localPosition = secondaryLocalPosition;
+            secondaryWeaponTransform.rotation = Quaternion.Euler(
+                0f,
+                0f,
+                secondaryWorldAngle);
+        }
+
         weaponAim?.ApplyWeaponPresentation(lockedDirection);
     }
 
     private void ConfigureSlashTransform(
         MeleeWeaponData weapon,
         Transform ownerRoot,
-        float aimAngle)
+        float aimAngle,
+        bool dualWield)
     {
-        if (slashAnimator == null || slashRenderer == null)
+        Vector2 slashOffset = weapon.SlashOffset;
+        if (dualWield)
+        {
+            // Match the visual X centre to AttackWithRange's hit centre:
+            // player position + aim direction * normal attack range.
+            slashOffset += Vector2.right * weapon.normalAttackRange;
+        }
+
+        ConfigureSlashTransform(
+            slashAnimator,
+            slashRenderer,
+            slashOffset,
+            aimAngle,
+            aimAngle + (dualWield
+                ? dualSlashAngle
+                : weapon.SlashAngleOffset),
+            weapon.SlashScale,
+            ownerRoot,
+            dualWield ? dualSlashArtworkCenterOffset : 0f);
+
+        if (!dualWield)
             return;
 
-        Vector3 rotatedOffset = RotateOffset(
-            weapon.SlashOffset,
-            aimAngle);
-        Transform slashTransform = slashAnimator.transform;
-        slashTransform.position = ownerRoot.position + rotatedOffset;
-        slashTransform.rotation = Quaternion.Euler(
-            0f,
-            0f,
-            aimAngle + weapon.SlashAngleOffset);
-        slashTransform.localScale = Vector3.one * weapon.SlashScale;
-        slashRenderer.flipX = false;
-        slashRenderer.flipY = false;
+        ConfigureSlashTransform(
+            secondarySlashAnimator,
+            secondarySlashRenderer,
+            slashOffset,
+            aimAngle,
+            aimAngle - dualSlashAngle,
+            weapon.SlashScale,
+            ownerRoot,
+            dualSlashArtworkCenterOffset);
     }
 
-    private void EnsureSlashVisual()
+    private static void ConfigureSlashTransform(
+        Animator animator,
+        SpriteRenderer renderer,
+        Vector2 offset,
+        float offsetAngle,
+        float angle,
+        float scale,
+        Transform ownerRoot,
+        float artworkCenterOffset)
     {
-        if (slashAnimator != null && slashRenderer != null)
+        if (animator == null || renderer == null)
+            return;
+
+        Transform slashTransform = animator.transform;
+        Vector3 position = ownerRoot.position + RotateOffset(offset, offsetAngle);
+        if (artworkCenterOffset > 0f)
+        {
+            // The painted arc sits to the right of the sprite's centred
+            // pivot. Pull that painted centre back to the common crossing
+            // point after applying this stroke's independent Z rotation.
+            position -= RotateOffset(
+                Vector2.right * artworkCenterOffset * scale,
+                angle);
+        }
+        slashTransform.position = position;
+        slashTransform.rotation = Quaternion.Euler(0f, 0f, angle);
+        slashTransform.localScale = Vector3.one * scale;
+        // Rotation supplies the two diagonals. Keeping both sprites
+        // unmirrored preserves their shared top-to-bottom frame direction
+        // and prevents them joining into one larger arc.
+        renderer.flipX = false;
+        renderer.flipY = false;
+    }
+
+    private void EnsureSlashVisual(bool includeSecondary)
+    {
+        EnsureSlashVisual(
+            ref slashAnimator,
+            ref slashRenderer,
+            "Melee Slash",
+            2);
+
+        if (includeSecondary)
+        {
+            EnsureSlashVisual(
+                ref secondarySlashAnimator,
+                ref secondarySlashRenderer,
+                "Melee Slash Offhand",
+                3);
+        }
+    }
+
+    private void EnsureSlashVisual(
+        ref Animator animator,
+        ref SpriteRenderer renderer,
+        string objectName,
+        int sortingOffset)
+    {
+        if (animator != null && renderer != null)
             return;
 
         Transform ownerRoot = transform.root;
-        Transform slashTransform = ownerRoot.Find("Melee Slash");
+        Transform slashTransform = ownerRoot.Find(objectName);
 
         if (slashTransform == null)
         {
-            GameObject slashObject = new GameObject("Melee Slash");
+            GameObject slashObject = new GameObject(objectName);
             slashObject.layer = gameObject.layer;
             slashTransform = slashObject.transform;
             slashTransform.SetParent(ownerRoot, false);
         }
 
-        if (slashRenderer == null)
+        if (renderer == null)
         {
-            slashRenderer = slashTransform.GetComponent<SpriteRenderer>();
-            if (slashRenderer == null)
-                slashRenderer = slashTransform.gameObject.AddComponent<SpriteRenderer>();
+            renderer = slashTransform.GetComponent<SpriteRenderer>();
+            if (renderer == null)
+                renderer = slashTransform.gameObject.AddComponent<SpriteRenderer>();
         }
 
-        if (slashAnimator == null)
+        if (animator == null)
         {
-            slashAnimator = slashTransform.GetComponent<Animator>();
-            if (slashAnimator == null)
-                slashAnimator = slashTransform.gameObject.AddComponent<Animator>();
+            animator = slashTransform.GetComponent<Animator>();
+            if (animator == null)
+                animator = slashTransform.gameObject.AddComponent<Animator>();
         }
 
         SpriteRenderer bodyRenderer =
             ownerRoot.Find("Body")?.GetComponent<SpriteRenderer>();
         if (bodyRenderer != null)
         {
-            slashRenderer.sharedMaterial = slashMaterial != null
+            renderer.sharedMaterial = slashMaterial != null
                 ? slashMaterial
                 : bodyRenderer.sharedMaterial;
-            slashRenderer.sortingLayerID = bodyRenderer.sortingLayerID;
-            slashRenderer.sortingOrder = bodyRenderer.sortingOrder + 2;
+            renderer.sortingLayerID = bodyRenderer.sortingLayerID;
+            renderer.sortingOrder = bodyRenderer.sortingOrder + sortingOffset;
         }
         else if (slashMaterial != null)
         {
-            slashRenderer.sharedMaterial = slashMaterial;
+            renderer.sharedMaterial = slashMaterial;
         }
 
-        slashRenderer.color = slashColor;
+        renderer.color = slashColor;
     }
 
     private void StartSlashVisual(
         MeleeWeaponData weapon,
-        RuntimeAnimatorController slashControllerOverride)
+        RuntimeAnimatorController slashControllerOverride,
+        bool dualWield)
     {
         RuntimeAnimatorController controller = slashControllerOverride != null
             ? slashControllerOverride
             : weapon.SlashAnimatorController;
 
-        if (slashAnimator == null ||
-            controller == null)
-        {
+        if (controller == null)
             return;
-        }
-
-        if (slashAnimator.runtimeAnimatorController !=
-            controller)
-        {
-            slashAnimator.runtimeAnimatorController =
-                controller;
-        }
 
         float targetDuration = duration * Mathf.Max(
             0.001f,
@@ -389,27 +563,62 @@ public sealed class WeaponSwing : MonoBehaviour
         float clipDuration = GetSlashClipDuration(
             controller);
 
-        slashAnimator.speed = clipDuration > 0f
+        StartSlashVisual(
+            slashAnimator,
+            controller,
+            targetDuration,
+            clipDuration);
+
+        if (dualWield)
+        {
+            StartSlashVisual(
+                secondarySlashAnimator,
+                controller,
+                targetDuration,
+                clipDuration);
+        }
+    }
+
+    private static void StartSlashVisual(
+        Animator animator,
+        RuntimeAnimatorController controller,
+        float targetDuration,
+        float clipDuration)
+    {
+        if (animator == null)
+            return;
+
+        if (animator.runtimeAnimatorController != controller)
+            animator.runtimeAnimatorController = controller;
+
+        animator.speed = clipDuration > 0f
             ? clipDuration / targetDuration
             : 1f;
-        slashAnimator.ResetTrigger(SlashTrigger);
-        slashAnimator.SetTrigger(SlashTrigger);
+        animator.ResetTrigger(SlashTrigger);
+        animator.SetTrigger(SlashTrigger);
     }
 
     private void StopSlashVisual()
     {
-        if (slashAnimator == null ||
-            slashAnimator.runtimeAnimatorController == null)
+        StopSlashVisual(slashAnimator, slashRenderer);
+        StopSlashVisual(secondarySlashAnimator, secondarySlashRenderer);
+    }
+
+    private static void StopSlashVisual(
+        Animator animator,
+        SpriteRenderer renderer)
+    {
+        if (animator == null || animator.runtimeAnimatorController == null)
         {
-            if (slashRenderer != null)
-                slashRenderer.sprite = null;
+            if (renderer != null)
+                renderer.sprite = null;
             return;
         }
 
-        slashAnimator.ResetTrigger(SlashTrigger);
-        slashAnimator.speed = 1f;
-        slashAnimator.Play(HiddenState, 0, 0f);
-        slashAnimator.Update(0f);
+        animator.ResetTrigger(SlashTrigger);
+        animator.speed = 1f;
+        animator.Play(HiddenState, 0, 0f);
+        animator.Update(0f);
     }
 
     private void RestoreRestPose()
@@ -419,7 +628,15 @@ public sealed class WeaponSwing : MonoBehaviour
 
         transform.localPosition = restLocalPosition;
         transform.rotation = restRotation;
+
+        if (hasSecondaryRestPose && secondaryWeaponTransform != null)
+        {
+            secondaryWeaponTransform.localPosition = secondaryRestLocalPosition;
+            secondaryWeaponTransform.rotation = secondaryRestRotation;
+        }
+
         hasRestPose = false;
+        hasSecondaryRestPose = false;
     }
 
     private static Vector3 RotateOffset(Vector2 offset, float angle)

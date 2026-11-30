@@ -20,16 +20,18 @@ public class PlayerSkillManager : MonoBehaviour
     public float MagneticTurningSpeed { get; private set; }
     public float KnockbackChance { get; private set; }
     public float KnockbackDistance { get; private set; }
-    
+
 
     // melee skills related
-    
+
     public float FullSpinDamageMultiplier { get; private set; }
     public bool IsDeflectUnlocked { get; private set; }
     public int ElectricWrenchLevel { get; private set; }
     public float ElectricWrenchDamageBonus { get; private set; }
     public float ElectricWrenchStunDuration { get; private set; }
     public float ElectricWrenchRobotDamageBonus { get; private set; }
+    public bool IsDualWrenchUnlocked { get; private set; }
+    public float DualWrenchDamageMultiplier { get; private set; } = 1f;
 
     // True while re-applying skills carried over from the previous stage (no sounds).
     private bool restoring;
@@ -48,20 +50,20 @@ public class PlayerSkillManager : MonoBehaviour
     public float XPMultiplier { get; private set; } = 1f;
 
     private void Awake()
-{
-    playerHealth = GetComponent<PlayerHealth>();
-
-    // Looped from a boss via "Next Stage": re-apply the skills from the previous stage.
-    RunState progress = CurrentRun.PlayerProgress;
-    if (progress != null)
     {
-        restoring = true;
-        foreach (RunSkillEntry entry in progress.skills)
-            SetSkillLevel(entry.skill, entry.level);
-        restoring = false;
+        playerHealth = GetComponent<PlayerHealth>();
+
+        // Looped from a boss via "Next Stage": re-apply the skills from the previous stage.
+        RunState progress = CurrentRun.PlayerProgress;
+        if (progress != null)
+        {
+            restoring = true;
+            foreach (RunSkillEntry entry in progress.skills)
+                SetSkillLevel(entry.skill, entry.level);
+            restoring = false;
+        }
     }
-}
-    
+
     // ranged skills related
     public void SetMultiNailCount(int count)
     {
@@ -69,32 +71,32 @@ public class PlayerSkillManager : MonoBehaviour
     }
 
     public void SetRicochetCount(int count)
-{
-    RicochetCount = Mathf.Max(0, count);
-}
-    public void SetPiercingCount(int count)
-{
-    PiercingCount = Mathf.Max(0, count);
-}
-    public void SetWallPin(float stunDuration, float wallDistance)
-{
-    WallPinStunDuration = Mathf.Max(0f, stunDuration);
-    WallPinDistance = Mathf.Max(0f, wallDistance);
-}
-    public void SetMagneticNails(float homingRadius,float turningSpeed)
     {
-    MagneticHomingRadius = Mathf.Max(0f, homingRadius);
-    MagneticTurningSpeed = Mathf.Max(0f, turningSpeed);
+        RicochetCount = Mathf.Max(0, count);
+    }
+    public void SetPiercingCount(int count)
+    {
+        PiercingCount = Mathf.Max(0, count);
+    }
+    public void SetWallPin(float stunDuration, float wallDistance)
+    {
+        WallPinStunDuration = Mathf.Max(0f, stunDuration);
+        WallPinDistance = Mathf.Max(0f, wallDistance);
+    }
+    public void SetMagneticNails(float homingRadius, float turningSpeed)
+    {
+        MagneticHomingRadius = Mathf.Max(0f, homingRadius);
+        MagneticTurningSpeed = Mathf.Max(0f, turningSpeed);
     }
 
     public void SetKnockback(float chance, float distance)
-{
-    KnockbackChance = Mathf.Clamp01(chance);
-    KnockbackDistance = Mathf.Max(0f, distance);
-}
+    {
+        KnockbackChance = Mathf.Clamp01(chance);
+        KnockbackDistance = Mathf.Max(0f, distance);
+    }
 
     // melee skills related
-    
+
     public void SetFullSpinDamageMultiplier(float multiplier)
     {
         FullSpinDamageMultiplier = Mathf.Max(0f, multiplier);
@@ -108,27 +110,27 @@ public class PlayerSkillManager : MonoBehaviour
     // player skills related
 
     public void SetDashCount(int count)
-{
-    DashCount = Mathf.Max(0, count);
-}
-    public void SetHealthBonus(float percentage)
-{
-    HealthBonus = Mathf.Max(0f, percentage);
-
-    if (playerHealth != null)
     {
-        playerHealth.SetMaxHealthBonus(HealthBonus, playSound: !restoring);
+        DashCount = Mathf.Max(0, count);
     }
-}
-    public void SetDamageDealtMultiplier(float multiplier)
-{
-    DamageDealtMultiplier = Mathf.Max(0f, multiplier);
-}
+    public void SetHealthBonus(float percentage)
+    {
+        HealthBonus = Mathf.Max(0f, percentage);
 
-public void SetDamageTakenMultiplier(float multiplier)
-{
-    DamageTakenMultiplier = Mathf.Max(0f, multiplier);
-}   
+        if (playerHealth != null)
+        {
+            playerHealth.SetMaxHealthBonus(HealthBonus, playSound: !restoring);
+        }
+    }
+    public void SetDamageDealtMultiplier(float multiplier)
+    {
+        DamageDealtMultiplier = Mathf.Max(0f, multiplier);
+    }
+
+    public void SetDamageTakenMultiplier(float multiplier)
+    {
+        DamageTakenMultiplier = Mathf.Max(0f, multiplier);
+    }
     public void SetSpecialCooldownReduction(float reduction)
     {
         SpecialCooldownReduction = Mathf.Max(0f, reduction);
@@ -151,23 +153,30 @@ public void SetDamageTakenMultiplier(float multiplier)
         ElectricWrenchRobotDamageBonus = Mathf.Max(0f, robotDamageBonus);
     }
 
+    public void SetDualWrench(bool unlocked, float damageMultiplier)
+    {
+        IsDualWrenchUnlocked = unlocked;
+        DualWrenchDamageMultiplier = unlocked
+            ? Mathf.Max(1f, damageMultiplier)
+            : 1f;
+    }
+
 
     public void SetDefenseMultiplier(float multiplier)
-{
-    DefenseMultiplier = Mathf.Max(0f, multiplier);
-
-    if (playerHealth != null)
     {
-        playerHealth.SetDefenseMultiplier(DefenseMultiplier);
+        DefenseMultiplier = Mathf.Max(0f, multiplier);
+
+        if (playerHealth != null)
+        {
+            playerHealth.SetDefenseMultiplier(DefenseMultiplier);
+        }
     }
-}   
 
     public void SetXPMultiplier(float multiplier)
-{
-    XPMultiplier = Mathf.Max(1f, multiplier);
-}
-    
-    
+    {
+        XPMultiplier = Mathf.Max(1f, multiplier);
+    }
+
     // getters and setters for skill levels
     public int GetSkillLevel(SkillData skill)
     {
