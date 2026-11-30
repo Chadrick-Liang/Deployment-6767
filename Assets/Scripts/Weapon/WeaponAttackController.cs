@@ -80,6 +80,14 @@ public class WeaponShoot : MonoBehaviour
     private float BaseAttackRate =>
         playerStats != null ? playerStats.AttackSpeed : currentWeapon.attackRate;
 
+    private float ActiveWrenchAttackSpeedMultiplier =>
+        IsDualWrenchActive && skillManager != null
+            ? skillManager.WrenchAttackSpeedMultiplier
+            : 1f;
+
+    private float EffectiveMeleeAttackRate =>
+        BaseAttackRate * ActiveWrenchAttackSpeedMultiplier;
+
     // updated based on glass cannon skill and player stats
     private int RollDamage(float multiplier = 1f)
     {
@@ -522,6 +530,7 @@ public class WeaponShoot : MonoBehaviour
         isMeleeAttacking = false;
         isFullSpinAttack = false;
         weaponSwing?.CancelSwing();
+        playerAnimation?.ResetAttackPlaybackSpeed();
         weaponGlint?.Stop();
         SetFullSpinBodyLook(false);
 
@@ -667,7 +676,7 @@ public class WeaponShoot : MonoBehaviour
             weaponGlint.Stop();
 
         nextAttackTime = Time.time +
-            1f / Mathf.Max(0.1f, BaseAttackRate);
+            1f / Mathf.Max(0.1f, EffectiveMeleeAttackRate);
 
         // Third swing + Full Spin skill unlocked.
         if (currentComboSwing == 3 &&
@@ -686,7 +695,7 @@ public class WeaponShoot : MonoBehaviour
             RefreshWrenchPresentation();
 
             if (playerAnimation != null)
-                playerAnimation.PlayFullSpin();
+                playerAnimation.PlayFullSpin(ActiveWrenchAttackSpeedMultiplier);
 
             SetFullSpinBodyLook(true);
 
@@ -730,7 +739,8 @@ public class WeaponShoot : MonoBehaviour
                 : 1f;
 
             // One swing lasts exactly one attack interval, so swings/sec = attack speed.
-            weaponSwing.SetDuration(1f / Mathf.Max(0.1f, BaseAttackRate));
+            weaponSwing.SetDuration(
+                1f / Mathf.Max(0.1f, EffectiveMeleeAttackRate));
 
             float rangeBonus = skillManager != null
     ? skillManager.MeleeRangeBonus
@@ -763,7 +773,7 @@ if (!weaponSwing.TrySwing(
 
             // Play the body's swing clip so the arm/hand animates, like Shoot does for the gun.
             if (playerAnimation != null)
-                playerAnimation.PlayMelee();
+                playerAnimation.PlayMelee(ActiveWrenchAttackSpeedMultiplier);
         }
 
         PlayAttackSound();
@@ -840,6 +850,7 @@ if (!weaponSwing.TrySwing(
         SetFullSpinBodyLook(false);
         isMeleeAttacking = false;
         isFullSpinAttack = false;
+        playerAnimation?.ResetAttackPlaybackSpeed();
         SfxPlayer.StopLoop(ref fullSpinLoop);
 
         if (weaponSprite != null)
@@ -893,6 +904,7 @@ if (!weaponSwing.TrySwing(
     private void OnDisable()
     {
         SetFullSpinBodyLook(false);
+        playerAnimation?.ResetAttackPlaybackSpeed();
         SfxPlayer.StopLoop(ref electricWrenchLoop);
 
         if (secondaryWrenchRenderer != null)
