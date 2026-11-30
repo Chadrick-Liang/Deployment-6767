@@ -560,10 +560,12 @@ public class WeaponShoot : MonoBehaviour
         if (currentWeapon == nailGunWeapon)
         {
             SetWeapon(wrenchWeapon);
+            CurrentRun.StartNew(wrenchWeapon);
         }
         else
         {
             SetWeapon(nailGunWeapon);
+            CurrentRun.StartNew(nailGunWeapon);
         }
     }
 

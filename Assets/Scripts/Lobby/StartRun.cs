@@ -51,6 +51,7 @@ public class StartRun : MonoBehaviour
         yield return new WaitForSeconds(1.1f);
 
         Debug.Log("Animation finished!");
+        CurrentRun.StartNew();   // fresh progress and loop count, same weapon
         SceneManager.LoadScene("MainMap");
     }
 
