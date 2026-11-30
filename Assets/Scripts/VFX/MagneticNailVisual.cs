@@ -2,10 +2,11 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Magnetic Nails look: while a nail is homing, its target gets a crosshair marker and a white
-/// dotted line shows the path the nail is predicted to fly. The path is re-simulated every frame
-/// with the nail's own turning rules, aimed at where the enemy is now, so it bends to follow a
-/// moving enemy as the nail chases it.
+/// Magnetic Nails look: the nail's flight is simulated every frame with its own homing rules (fly
+/// straight until an enemy is in range, then turn toward it). Only if that predicted path actually
+/// reaches an enemy does a white dotted line show the path and the enemy get a crosshair marker;
+/// a nail that would miss (or isn't magnetic) shows nothing. Enemies are assumed to stay where they
+/// are, but re-simulating every frame follows them as they move.
 /// </summary>
 [RequireComponent(typeof(Bullet))]
 public class MagneticNailVisual : MonoBehaviour
@@ -30,13 +31,13 @@ public class MagneticNailVisual : MonoBehaviour
     [SerializeField, Min(0.5f)] private float dotsPerUnit = 6f;
     [Tooltip("Stop drawing the path after this many units (in case the nail can't reach the target).")]
     [SerializeField, Min(0.5f)] private float maxPathLength = 8f;
-    [Tooltip("Distance from the enemy's centre at which the path ends (roughly where the nail hits).")]
+    [Tooltip("The path also ends (as a hit) this close to the enemy's centre, even outside its hitbox.")]
     [SerializeField, Min(0f)] private float hitDistance = 0.25f;
     [SerializeField] private int pathSortingOrderOffset = -3;
 
     private Bullet bullet;
     private SpriteRenderer nailRenderer;
-    private Transform lockedTarget;
+    private Transform lockedTarget;   // enemy currently showing the marker (predicted hit)
     private LineRenderer line;
     private readonly List<Vector3> points = new();
 
@@ -51,23 +52,27 @@ public class MagneticNailVisual : MonoBehaviour
 
     private void LateUpdate()
     {
-        Transform target = bullet.HomingTarget;
+        // Predict the flight; only a predicted hit shows the line and the marker.
+        Transform hitTarget = bullet.IsHoming ? SimulatePath() : null;
 
-        if (target != lockedTarget)
+        if (hitTarget != lockedTarget)
         {
             if (lockedTarget != null) TargetLockMarker.Release(lockedTarget);
-            lockedTarget = target;
+            lockedTarget = hitTarget;
             if (lockedTarget != null)
                 TargetLockMarker.Acquire(lockedTarget, markerSprite, markerColor, markerSizeOfEnemy,
                     material, markerSortingOrderAboveTarget);
         }
 
-        // The path shows whenever the skill is active: straight until an enemy would come into
-        // range, then turning toward it (or turning already, if the nail has locked on).
-        if (showPath && bullet.IsHoming)
-            DrawPath();
+        if (showPath && hitTarget != null && points.Count > 1)
+        {
+            DrawLine();
+            line.enabled = true;
+        }
         else if (line != null)
+        {
             line.enabled = false;
+        }
     }
 
     private void OnDestroy()
@@ -77,19 +82,16 @@ public class MagneticNailVisual : MonoBehaviour
 
     // Steps the nail forward with the same rules as Bullet's homing: fly straight until an enemy is
     // within the homing radius, then turn toward its centre by at most turnSpeed * dt per physics
-    // step. Stops at the enemy, a wall, or maxPathLength. Enemies are assumed to stay where they are.
-    private void DrawPath()
+    // step. Returns the enemy the nail would hit (and fills the line), or null if it would miss: hit
+    // a wall, run out of path, or never find a target.
+    private Transform SimulatePath()
     {
-        EnsureLine();
-
         float speed = bullet.Speed;
         float turn = bullet.HomingTurnSpeed;
         float dt = Time.fixedDeltaTime;
+        points.Clear();
         if (speed <= 0f || dt <= 0f)
-        {
-            line.enabled = false;
-            return;
-        }
+            return null;
 
         Vector2 pos = transform.position;
         Vector2 dir = bullet.Direction.sqrMagnitude > 0f ? bullet.Direction.normalized : (Vector2)transform.right;
@@ -99,8 +101,8 @@ public class MagneticNailVisual : MonoBehaviour
 
         Transform simTarget = bullet.HomingTarget;
         Vector2 aim = simTarget != null ? bullet.HomingAimPoint : Vector2.zero;
+        Collider2D[] targetColliders = simTarget != null ? simTarget.GetComponentsInChildren<Collider2D>() : null;
 
-        points.Clear();
         points.Add(pos);
 
         for (int i = 0; i < maxSteps; i++)
@@ -108,40 +110,55 @@ public class MagneticNailVisual : MonoBehaviour
             // Not locked yet: would an enemy come into range here? (checked every other step)
             if (simTarget == null && (i & 1) == 0)
             {
-                simTarget = bullet.FindHomingTargetFrom(pos);
-                if (simTarget != null) aim = Bullet.SpriteCentreOf(simTarget);
+                simTarget = bullet.FindHomingTargetFrom(pos, dir);
+                if (simTarget != null)
+                {
+                    aim = Bullet.SpriteCentreOf(simTarget);
+                    targetColliders = simTarget.GetComponentsInChildren<Collider2D>();
+                }
             }
 
             if (simTarget != null)
             {
+                // Reached the enemy (its centre, or inside its hitbox): a successful hit.
                 Vector2 toTarget = aim - pos;
                 float dist = toTarget.magnitude;
-                if (dist <= hitDistance + stepLength)
+                if (dist <= hitDistance || Touches(targetColliders, pos))
                 {
-                    points.Add(pos + toTarget.normalized * Mathf.Max(0f, dist - hitDistance));
-                    break;
+                    points.Add(pos);
+                    return simTarget;
                 }
 
-                float angle = Vector2.SignedAngle(dir, toTarget / dist);
+                float angle = Vector2.SignedAngle(dir, toTarget / Mathf.Max(0.0001f, dist));
                 float maxTurn = turn * dt;
                 dir = (Vector2)(Quaternion.Euler(0f, 0f, Mathf.Clamp(angle, -maxTurn, maxTurn)) * dir);
                 dir.Normalize();
             }
 
-            RaycastHit2D wall = Physics2D.Raycast(pos, dir, stepLength, walls);
-            if (wall.collider != null)
-            {
-                points.Add(wall.point);
-                break;
-            }
+            if (Physics2D.Raycast(pos, dir, stepLength, walls).collider != null)
+                return null; // would hit a wall first
 
             pos += dir * stepLength;
             points.Add(pos);
         }
 
-        line.enabled = points.Count > 1;
+        return null; // never reached an enemy within maxPathLength
+    }
+
+    private void DrawLine()
+    {
+        EnsureLine();
         line.positionCount = points.Count;
         line.SetPositions(points.ToArray());
+    }
+
+    private static bool Touches(Collider2D[] colliders, Vector2 point)
+    {
+        if (colliders == null) return false;
+        foreach (Collider2D c in colliders)
+            if (c != null && c.enabled && !c.isTrigger && c.OverlapPoint(point))
+                return true;
+        return false;
     }
 
     private void EnsureLine()

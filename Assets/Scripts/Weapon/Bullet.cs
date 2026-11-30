@@ -266,6 +266,16 @@ public class Bullet : MonoBehaviour
             return;
     }
 
+    // Let go if the target can no longer be reached (e.g. it moved away), so the nail flies
+    // straight instead of curving after something it will miss. Checked every 3rd physics step.
+    if (++reachCheckCounter % 3 == 0 &&
+        !CanReach(homingTarget, rb.position, currentDirection))
+    {
+        homingTarget = FindNearestEnemy(); // another reachable enemy, or none
+        if (homingTarget == null)
+            return;
+    }
+
     // Steer at the centre of the enemy's sprite, not its pivot (which is usually at its feet).
     Vector2 directionToTarget =
         AimPointOf(homingTarget) - rb.position;
@@ -326,15 +336,18 @@ private Vector2 AimPointOf(Transform target)
     return target.position;
 }
 
-private Transform FindNearestEnemy() => FindNearestEnemyFrom(rb.position);
+private Transform FindNearestEnemy() => FindNearestEnemyFrom(rb.position, currentDirection);
 
 /// <summary>
-/// The enemy this nail would lock onto if it were at 'from' (same rules as the real homing).
-/// Used by MagneticNailVisual to predict where the straight flight turns.
+/// The enemy this nail would lock onto if it were at 'from' flying 'direction' (same rules as the
+/// real homing). Used by MagneticNailVisual to predict where the straight flight turns.
 /// </summary>
-public Transform FindHomingTargetFrom(Vector2 from) => homingEnabled ? FindNearestEnemyFrom(from) : null;
+public Transform FindHomingTargetFrom(Vector2 from, Vector2 direction) =>
+    homingEnabled ? FindNearestEnemyFrom(from, direction) : null;
 
-private Transform FindNearestEnemyFrom(Vector2 from)
+// Nearest valid enemy in range that this nail can actually reach from here (see CanReach).
+// Enemies it would only curve toward and miss are ignored, so the nail keeps flying straight.
+private Transform FindNearestEnemyFrom(Vector2 from, Vector2 direction)
 {
     Collider2D[] nearby = Physics2D.OverlapCircleAll(
         from,
@@ -342,14 +355,13 @@ private Transform FindNearestEnemyFrom(Vector2 from)
         LayerMask.GetMask("Enemy")
     );
 
-    Transform nearest = null;
-    float nearestDistance = float.MaxValue;
+    List<MobBase> candidates = new List<MobBase>();
 
     foreach (Collider2D col in nearby)
     {
         MobBase mob = col.GetComponentInParent<MobBase>();
 
-        if (mob == null || mob.IsDead)
+        if (mob == null || mob.IsDead || candidates.Contains(mob))
             continue;
 
         // Only target enemies belonging to the room where this nail was fired.
@@ -364,19 +376,75 @@ private Transform FindNearestEnemyFrom(Vector2 from)
             mob.transform.root == owner.transform.root)
             continue;
 
-        float distance = Vector2.Distance(
-            from,
-            mob.transform.position
-        );
-
-        if (distance < nearestDistance)
-        {
-            nearestDistance = distance;
-            nearest = mob.transform;
-        }
+        candidates.Add(mob);
     }
 
-    return nearest;
+    // Nearest first; take the first one the nail can reach.
+    candidates.Sort((a, b) =>
+        Vector2.Distance(from, a.transform.position).CompareTo(
+        Vector2.Distance(from, b.transform.position)));
+
+    foreach (MobBase mob in candidates)
+        if (CanReach(mob.transform, from, direction))
+            return mob.transform;
+
+    return null;
+}
+
+private const float ReachCheckMaxDistance = 10f; // how far ahead a reach check looks (world units)
+private const float ReachHitDistance = 0.25f;    // this close to the enemy's centre counts as a hit
+private int reachCheckCounter;
+
+/// <summary>
+/// Would a nail at 'from' flying 'direction' hit 'target' using this nail's homing (turn toward
+/// the target's centre by at most homingTurnSpeed per physics step)? False if it would miss, run
+/// into a wall or doorway first, or not get there within ReachCheckMaxDistance.
+/// Assumes the target stays where it is.
+/// </summary>
+public bool CanReach(Transform target, Vector2 from, Vector2 direction)
+{
+    if (target == null || bulletSpeed <= 0f || homingTurnSpeed <= 0f)
+        return false;
+
+    float dt = Time.fixedDeltaTime;
+    float stepLength = bulletSpeed * dt;
+    int maxSteps = Mathf.CeilToInt(ReachCheckMaxDistance / stepLength);
+    float maxTurn = homingTurnSpeed * dt;
+    Vector2 aim = SpriteCentreOf(target);
+    Collider2D[] targetColliders = target.GetComponentsInChildren<Collider2D>();
+
+    Vector2 pos = from;
+    Vector2 dir = direction.sqrMagnitude > 0f ? direction.normalized : Vector2.right;
+
+    for (int i = 0; i < maxSteps; i++)
+    {
+        Vector2 toTarget = aim - pos;
+        float dist = toTarget.magnitude;
+        if (dist <= ReachHitDistance || TouchesAny(targetColliders, pos))
+            return true;
+
+        float angle = Vector2.SignedAngle(dir, toTarget / Mathf.Max(0.0001f, dist));
+        dir = (Vector2)(Quaternion.Euler(0f, 0f, Mathf.Clamp(angle, -maxTurn, maxTurn)) * dir);
+        dir.Normalize();
+
+        Vector2 next = pos + dir * stepLength;
+        if (Physics2D.Raycast(pos, dir, stepLength, wallLayer).collider != null ||
+            TryHitDoorway(pos, next, out _, out _, out _))
+            return false;
+
+        pos = next;
+    }
+
+    return false;
+}
+
+private static bool TouchesAny(Collider2D[] colliders, Vector2 point)
+{
+    if (colliders == null) return false;
+    foreach (Collider2D c in colliders)
+        if (c != null && c.enabled && !c.isTrigger && c.OverlapPoint(point))
+            return true;
+    return false;
 }
 
     private void Bounce(Vector2 normal, Vector2 hitPoint)
