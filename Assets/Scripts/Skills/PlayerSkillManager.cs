@@ -15,6 +15,10 @@ public class PlayerSkillManager : MonoBehaviour
     public float HealthBonus { get; private set; }
     public float FullSpinDamageMultiplier { get; private set; }
     public bool IsDeflectUnlocked { get; private set; }
+    public int ElectricWrenchLevel { get; private set; }
+    public float ElectricWrenchDamageBonus { get; private set; }
+    public float ElectricWrenchStunDuration { get; private set; }
+    public float ElectricWrenchRobotDamageBonus { get; private set; }
 
     private void Awake()
 {
@@ -51,6 +55,18 @@ public class PlayerSkillManager : MonoBehaviour
     public void SetDeflectUnlocked(bool unlocked)
     {
         IsDeflectUnlocked = unlocked;
+    }
+
+    public void SetElectricWrench(
+        int level,
+        float damageBonus,
+        float stunDuration,
+        float robotDamageBonus)
+    {
+        ElectricWrenchLevel = Mathf.Clamp(level, 0, 3);
+        ElectricWrenchDamageBonus = Mathf.Max(0f, damageBonus);
+        ElectricWrenchStunDuration = Mathf.Max(0f, stunDuration);
+        ElectricWrenchRobotDamageBonus = Mathf.Max(0f, robotDamageBonus);
     }
 
     public int GetSkillLevel(SkillData skill)
