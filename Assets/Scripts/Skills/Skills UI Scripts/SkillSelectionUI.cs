@@ -10,6 +10,7 @@ public class SkillSelectionUI : MonoBehaviour
     [Header("Player References")]
     [SerializeField] private PlayerExperience playerExperience;
     [SerializeField] private PlayerSkillManager skillManager;
+    [SerializeField] private WeaponShoot weaponShoot; // for skills selection based on weapon type
 
     [Header("UI References")]
     [SerializeField] private GameObject skillSelectionPanel;
@@ -133,6 +134,11 @@ public class SkillSelectionUI : MonoBehaviour
             playerExperience =
                 FindFirstObjectByType<PlayerExperience>();
         }
+
+        if (weaponShoot == null)
+{
+    weaponShoot = FindFirstObjectByType<WeaponShoot>();
+}
 
         if (skillManager == null)
         {
@@ -396,28 +402,49 @@ public class SkillSelectionUI : MonoBehaviour
         unlockRoutine = null;
     }
 
-    private List<SkillData> GetEligibleSkills()
+    
+    private List<SkillData> GetEligibleSkills() // new for weapon-based skill selection
+{
+    List<SkillData> eligible = new();
+    HashSet<SkillData> seen = new();
+
+    if (weaponShoot == null || weaponShoot.CurrentWeapon == null)
     {
-        List<SkillData> eligible = new();
-        HashSet<SkillData> seen = new();
-
-        foreach (SkillData skill in availableSkills)
-        {
-            if (skill == null || !seen.Add(skill))
-                continue;
-
-            int currentLevel =
-                skillManager.GetSkillLevel(skill);
-
-            // Exclude skills already at maximum level
-            if (currentLevel >= skill.maxLevel)
-                continue;
-
-            eligible.Add(skill);
-        }
-
+        Debug.LogError("[SkillSelectionUI] WeaponShoot or CurrentWeapon missing!");
         return eligible;
     }
+
+    // Determine the currently equipped weapon category.
+    SkillCategory currentCategory =
+        weaponShoot.IsRangedWeapon
+            ? SkillCategory.Nailgun
+            : SkillCategory.Wrench;
+
+    foreach (SkillData skill in availableSkills)
+    {
+        if (skill == null || !seen.Add(skill))
+            continue;
+
+        // Always allow player skills.
+        // Only allow weapon skills matching the equipped weapon.
+        if (skill.skillCategory != SkillCategory.Player &&
+            skill.skillCategory != currentCategory)
+        {
+            continue;
+        }
+
+        int currentLevel = skillManager.GetSkillLevel(skill);
+
+        // Exclude maxed-out skills.
+        if (currentLevel >= skill.maxLevel)
+            continue;
+
+        eligible.Add(skill);
+    }
+
+    return eligible;
+}
+
 
     private void SelectSkill(SkillChoiceButton choice)
     {
