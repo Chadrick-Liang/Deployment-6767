@@ -410,6 +410,12 @@ if (isKnockedBack)
         SfxPlayer.Play(clip, transform.position, audioOutput, pitchVariation);
     }
 
+    /// <summary>Like PlaySfx, but the sound is faded out and stopped after maxDuration seconds (the length of its effect).</summary>
+    public AudioSource PlaySfxFor(AudioClip clip, float maxDuration)
+    {
+        return SfxPlayer.PlayFor(clip, transform.position, audioOutput, maxDuration, pitchVariation);
+    }
+
     /// <summary>Starts a loop that follows this enemy. Keep the result and stop it with StopLoopSfx.</summary>
     public AudioSource StartLoopSfx(AudioClip clip)
     {
