@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bf42eeeb48fd53418e96738e98668af, type: 3}
+  m_Name: UpgradeTree
+  m_EditorClassIdentifier: Assembly-CSharp::LobbyUpgrades.UpgradeTreeDefinition
+  upgrades:
+  - {fileID: 11400000, guid: 1051e3c131e6b59438b74ba1dba1d6d9, type: 2}
+  - {fileID: 11400000, guid: b8a693b3b47473c4fadb93c637458e5a, type: 2}
+  - {fileID: 11400000, guid: 445aa27d3a69b7949a46413f7f28546f, type: 2}
+  - {fileID: 11400000, guid: 352e41bbc9dc2c34099d0503d7784167, type: 2}
+  - {fileID: 11400000, guid: d88e6a3cc725bf542a68b8cad8fd7600, type: 2}
+  - {fileID: 11400000, guid: a0ca48ee007953c4ba1be777904349cc, type: 2}
+  - {fileID: 11400000, guid: c73d5189f6ce88a4188685dc31863144, type: 2}
