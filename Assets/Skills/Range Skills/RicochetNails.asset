@@ -15,5 +15,7 @@ MonoBehaviour:
   skillName: RicochetNails
   description: Nails bounce between enemies, hitting additional targets.
   skillIcon: {fileID: 2424114111590857257, guid: a2a71b6f78cf62446939b3008dc7f6b7, type: 3}
+  skillCategory: 2
   maxLevel: 3
+  playstyleSkills: []
   bouncesPerLevel: 010000000200000003000000

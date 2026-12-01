@@ -1,0 +1,769 @@
+fileFormatVersion: 2
+guid: 01a77e8c35c839e44a6255c034e9a741
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7540263728420991024
+    second: WeaponDrawV3_0
+  - first:
+      213: -8730260389710451278
+    second: WeaponDrawV3_1
+  - first:
+      213: -1805136627688360322
+    second: WeaponDrawV3_2
+  - first:
+      213: -3535448238611603400
+    second: WeaponDrawV3_3
+  - first:
+      213: 7694718232846816252
+    second: WeaponDrawV3_4
+  - first:
+      213: 7968390170833730024
+    second: WeaponDrawV3_5
+  - first:
+      213: -8043025337677675254
+    second: WeaponDrawV3_6
+  - first:
+      213: -4784327163681191304
+    second: WeaponDrawV3_7
+  - first:
+      213: -2084420633103054574
+    second: WeaponDrawV3_8
+  - first:
+      213: 6210058853584530959
+    second: WeaponDrawV3_9
+  - first:
+      213: 3779063541951413448
+    second: WeaponDrawV3_10
+  - first:
+      213: -5377099113951973270
+    second: WeaponDrawV3_11
+  - first:
+      213: -7694977082254511214
+    second: WeaponDrawV3_12
+  - first:
+      213: -7013215363676139251
+    second: WeaponDrawV3_13
+  - first:
+      213: 6517594874671373278
+    second: WeaponDrawV3_14
+  - first:
+      213: -3641861752983931550
+    second: WeaponDrawV3_15
+  - first:
+      213: -2136215157170954361
+    second: WeaponDrawV3_16
+  - first:
+      213: 8869375667309057907
+    second: WeaponDrawV3_17
+  - first:
+      213: 5426104383928080004
+    second: WeaponDrawV3_18
+  - first:
+      213: 7338672435417287939
+    second: WeaponDrawV3_19
+  - first:
+      213: -5413817771723438575
+    second: WeaponDrawV3_20
+  - first:
+      213: 4133904849464508206
+    second: WeaponDrawV3_21
+  - first:
+      213: 6122284781261091312
+    second: WeaponDrawV3_22
+  - first:
+      213: -5738519639970877345
+    second: WeaponDrawV3_23
+  - first:
+      213: -6799058168893733976
+    second: WeaponDrawV3_24
+  - first:
+      213: 5493711883692978636
+    second: WeaponDrawV3_25
+  - first:
+      213: -5590739007663593426
+    second: WeaponDrawV3_26
+  - first:
+      213: -6361271806024179691
+    second: WeaponDrawV3_27
+  - first:
+      213: -4469868578565967402
+    second: WeaponDrawV3_28
+  - first:
+      213: -3323085725091640639
+    second: WeaponDrawV3_29
+  - first:
+      213: 6020968142733418021
+    second: WeaponDrawV3_30
+  - first:
+      213: 7527588377844811609
+    second: WeaponDrawV3_31
+  - first:
+      213: 1111714124447345900
+    second: WeaponDrawV3_32
+  - first:
+      213: 426588624781261660
+    second: WeaponDrawV3_33
+  - first:
+      213: 5421551289613689781
+    second: WeaponDrawV3_34
+  - first:
+      213: 2325886536180464296
+    second: WeaponDrawV3_35
+  - first:
+      213: -6783655665093390902
+    second: WeaponDrawV3_36
+  - first:
+      213: -4396759183214293567
+    second: WeaponDrawV3_37
+  - first:
+      213: 1759467720203586696
+    second: WeaponDrawV3_38
+  - first:
+      213: 4242883747782205304
+    second: WeaponDrawV3_39
+  - first:
+      213: -7405533436814233402
+    second: WeaponDrawV3_40
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WeaponDrawV3_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4705
+        width: 1672
+        height: 941
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f648b405367622428cb5f48d7cc2dbb
+      internalID: -146679009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponDrawV3_01
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 4705
+        width: 1672
+        height: 941
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a11a296b4240574c8b5b337b960b728
+      internalID: -1129062197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponDrawV3_02
+      rect:
+        serializedVersion: 2
+        x: 3344
+        y: 4705
+        width: 1672
+        height: 941
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: beb2897db55a20948ab08b1f678eadb0
+      internalID: 813073386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponDrawV3_03
+      rect:
+        serializedVersion: 2
+        x: 5016
+        y: 4705
+        width: 1672
+        height: 941
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8d07c48d36f9b24e8abf77a9f393b5d
+      internalID: -349840463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponDrawV3_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3764
+        width: 1672
+        height: 941
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec0b92fa0d66b984b9d93987a24babc6
+      internalID: -131522853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponDrawV3_05
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 3764
+        width: 1672
+        height: 941
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a331d268f8ea3944800dc276a97ad65
+      internalID: 749664993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponDrawV3_06
+      rect:
+        serializedVersion: 2
+        x: 3344
+        y: 3764
+        width: 1672
+        height: 941
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5aa4754999d43b9479bc3beecea4e3aa
+      internalID: -1300980689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponDrawV3_07
+      rect:
+        serializedVersion: 2
+        x: 5016
+        y: 3764
+        width: 1672
+        height: 941
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 159c04ce2e8be6f47b8c6fc5f5a82521
+      internalID: 442668331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponDrawV3_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2823
+        width: 1672
+        height: 941
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dec89a00b9b44f84abcaba08aaa64a58
+      internalID: 790916538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponDrawV3_09
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 2823
+        width: 1672
+        height: 941
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a7704491859b684a882b3b19fe9e1f0
+      internalID: -456985907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponDrawV3_10
+      rect:
+        serializedVersion: 2
+        x: 3344
+        y: 2823
+        width: 1672
+        height: 941
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ac282af808adc94aa7bfac94fb55dce
+      internalID: 3779063541951413448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponDrawV3_11
+      rect:
+        serializedVersion: 2
+        x: 5016
+        y: 2823
+        width: 1672
+        height: 941
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13a50bcf7fca39d469654af51987774d
+      internalID: -5377099113951973270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponDrawV3_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1882
+        width: 1672
+        height: 941
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3e2a6d7667473f4497bb8ec8e11c9d3
+      internalID: -7694977082254511214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponDrawV3_13
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 1882
+        width: 1672
+        height: 941
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee42df948a9629149b4d2dd2265b175a
+      internalID: -7013215363676139251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponDrawV3_14
+      rect:
+        serializedVersion: 2
+        x: 3344
+        y: 1882
+        width: 1672
+        height: 941
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5417292411ea2934f8e1b687573d8f8e
+      internalID: 6517594874671373278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponDrawV3_15
+      rect:
+        serializedVersion: 2
+        x: 5016
+        y: 1882
+        width: 1672
+        height: 941
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a354f24ecae8ad44881d54a813337463
+      internalID: -3641861752983931550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponDrawV3_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 941
+        width: 1672
+        height: 941
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16948500a2d8b2d41b254c731cfed0e4
+      internalID: -2136215157170954361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponDrawV3_17
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 941
+        width: 1672
+        height: 941
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b4434ee92d944c47ae4fbcfa8e7ad16
+      internalID: 8869375667309057907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponDrawV3_18
+      rect:
+        serializedVersion: 2
+        x: 3344
+        y: 941
+        width: 1672
+        height: 941
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79b9c7c4617ad784dab2df46f29b114b
+      internalID: 5426104383928080004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponDrawV3_19
+      rect:
+        serializedVersion: 2
+        x: 5016
+        y: 941
+        width: 1672
+        height: 941
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63f6bb0c55cd593468ba5aa2035c1928
+      internalID: 7338672435417287939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponDrawV3_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1672
+        height: 941
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 127db5ab759393b4d8e7096bc351f761
+      internalID: -5413817771723438575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponDrawV3_21
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 0
+        width: 1672
+        height: 941
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6086be6f247999e4fa0978041765f4bc
+      internalID: 4133904849464508206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WeaponDrawV3_22
+      rect:
+        serializedVersion: 2
+        x: 3344
+        y: 0
+        width: 1672
+        height: 941
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 666b9338f6124514295e411d466aecc1
+      internalID: 6122284781261091312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c67db4630f5de224f88fe4aa2f6e2ff5
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      WeaponDrawV3_00: -146679009
+      WeaponDrawV3_01: -1129062197
+      WeaponDrawV3_02: 813073386
+      WeaponDrawV3_03: -349840463
+      WeaponDrawV3_04: -131522853
+      WeaponDrawV3_05: 749664993
+      WeaponDrawV3_06: -1300980689
+      WeaponDrawV3_07: 442668331
+      WeaponDrawV3_08: 790916538
+      WeaponDrawV3_09: -456985907
+      WeaponDrawV3_10: 3779063541951413448
+      WeaponDrawV3_11: -5377099113951973270
+      WeaponDrawV3_12: -7694977082254511214
+      WeaponDrawV3_13: -7013215363676139251
+      WeaponDrawV3_14: 6517594874671373278
+      WeaponDrawV3_15: -3641861752983931550
+      WeaponDrawV3_16: -2136215157170954361
+      WeaponDrawV3_17: 8869375667309057907
+      WeaponDrawV3_18: 5426104383928080004
+      WeaponDrawV3_19: 7338672435417287939
+      WeaponDrawV3_20: -5413817771723438575
+      WeaponDrawV3_21: 4133904849464508206
+      WeaponDrawV3_22: 6122284781261091312
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

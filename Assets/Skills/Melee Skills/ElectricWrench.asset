@@ -16,6 +16,7 @@ MonoBehaviour:
   description: 'Imbue the wrench with electricity. Level 2: +10% damage and a 0.5s
     stun. Level 3: +20% damage against robots.'
   skillIcon: {fileID: -5757542779891192818, guid: c4035411a80204563a550fb28e155e9f, type: 3}
+  skillCategory: 1
   maxLevel: 3
   playstyleSkills: []
   damageBonusPerLevel:
