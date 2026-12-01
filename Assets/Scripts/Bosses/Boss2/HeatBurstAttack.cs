@@ -23,9 +23,7 @@ public class HeatBurstAttack : WelderAttack
     [SerializeField] private int damage = 2;
 
     [Header("Heat Burst Audio")]
-    [Tooltip("Heat building up at the start of the attack.")]
-    [SerializeField] private AudioClip chargeSound;
-    [Tooltip("The blast, at Hit Time.")]
+    [Tooltip("One clip for the whole attack, played as the heat starts building. The blast lands at Hit Time; the sound is cut when the attack ends (Hit Time + Recovery Time).")]
     [SerializeField] private AudioClip burstSound;
 
     protected override void Awake()
@@ -53,10 +51,9 @@ public class HeatBurstAttack : WelderAttack
         Boss.PlayAnim(animationTrigger);
         float start = Time.time;
         SpawnEffect(burstPrefab, feet, burstPrefabLifetime);
-        Boss.PlaySfx(chargeSound);
+        Boss.PlaySfxFor(burstSound, hitTime + recoveryTime);
 
         yield return WaitUntilElapsed(start, hitTime);
-        Boss.PlaySfx(burstSound);
         DealDamage(area, damage);
 
         yield return new WaitForSeconds(recoveryTime);

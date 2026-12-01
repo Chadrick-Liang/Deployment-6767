@@ -30,6 +30,22 @@ public static class SfxPlayer
         return src;
     }
 
+    /// <summary>
+    /// Plays a clip once, but cuts it off (with a short fade) after maxDuration seconds,
+    /// so the sound never lasts longer than the effect it belongs to. maxDuration &lt;= 0 = no limit.
+    /// </summary>
+    public static AudioSource PlayFor(AudioClip clip, Vector3 position, AudioMixerGroup output, float maxDuration,
+                                      float pitchVariation = 0f, float fadeOut = 0.15f)
+    {
+        AudioSource src = Play(clip, position, output, pitchVariation);
+        if (src == null || maxDuration <= 0f) return src;
+
+        float length = clip.length / Mathf.Max(0.05f, Mathf.Abs(src.pitch));
+        if (maxDuration < length)
+            src.gameObject.AddComponent<SfxCutoff>().Init(src, maxDuration, fadeOut);
+        return src;
+    }
+
     /// <summary>Plays a random clip from the array (empty entries are skipped).</summary>
     public static AudioSource PlayRandom(AudioClip[] clips, Vector3 position, AudioMixerGroup output,
                                          float pitchVariation = 0f)
