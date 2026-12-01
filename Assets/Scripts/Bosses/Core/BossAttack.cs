@@ -28,7 +28,7 @@ public class AttackFeedback
     [Tooltip("Seconds until the effect removes itself. 0 = it lasts until this stage ends.")]
     [Min(0f)] public float effectDuration = 0f;
 
-    [Tooltip("Sound played when this stage starts (goes through the boss' mixer group).")]
+    [Tooltip("Sound played when this stage starts (goes through the boss' mixer group). Cut off when the stage ends.")]
     public AudioClip sound;
     [Tooltip("Optional loop that plays for as long as this stage lasts (charge hum, dash whoosh, airborne wind...).")]
     public AudioClip loopSound;
@@ -40,6 +40,7 @@ public class AttackFeedback
     private GameObject instance;          // the running effect (scene object or spawned copy)
     private Coroutine removeRoutine;
     private AudioSource loop;
+    private AudioSource oneShot;
 
     /// <summary>Call once at startup: hides scene-object effects until they're needed.</summary>
     public void Initialize()
@@ -60,7 +61,7 @@ public class AttackFeedback
         if (tintBoss) boss.SetTint(tint);
         onPlay.Invoke();
 
-        boss.PlaySfx(sound);
+        oneShot = boss.PlaySfxFor(sound, 0f);
         SfxPlayer.StopLoop(ref loop);
         loop = boss.StartLoopSfx(loopSound);
 
@@ -95,6 +96,14 @@ public class AttackFeedback
     public void Stop(bool force = false)
     {
         SfxPlayer.StopLoop(ref loop);
+
+        // The stage is over: don't let its sound run on past it.
+        if (oneShot != null)
+        {
+            if (oneShot.GetComponent<SfxCutoff>() == null)
+                oneShot.gameObject.AddComponent<SfxCutoff>().Init(oneShot, 0.08f, 0.08f);
+            oneShot = null;
+        }
 
         if (tintBoss && ownerBoss != null)
             ownerBoss.ClearTint();

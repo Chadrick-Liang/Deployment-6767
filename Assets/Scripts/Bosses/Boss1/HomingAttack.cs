@@ -14,6 +14,9 @@ public class HomingAttack : BossAttack
     [Tooltip("Size of the charge-up circle around the boss.")]
     [SerializeField] private float chargeRadius = 1.5f;
     [SerializeField] private Color chargeColor = new Color(1f, 0.55f, 0.1f, 0.6f);
+    [Tooltip("Show the charge-up as a white ring that closes in (same style as the artillery strike) instead of a filling disc.")]
+    [SerializeField] private bool useRingWarning = true;
+    [SerializeField] private Color ringColor = Color.white;
 
     [Header("Projectiles")]
     [Tooltip("Optional prefab with a HomingProjectile on it. If empty, a plain orb is created in code.")]
@@ -68,9 +71,24 @@ public class HomingAttack : BossAttack
         Boss.FacePlayer();
         chargeFeedback.Play(Boss, Boss.Position, Boss.transform);
 
-        Telegraph charge = SpawnFillTelegraph(Boss.Position, chargeRadius, chargeColor, Boss.transform);
-        yield return FillTelegraph(charge, chargeTime);
-        CloseTelegraph();
+        if (useRingWarning)
+        {
+            ring = TargetReticle.Spawn(Boss.Position, chargeRadius, null, ringColor);
+            for (float t = 0f; t < chargeTime; t += Time.deltaTime)
+            {
+                ring.transform.position = Boss.Position;   // stays on the boss
+                ring.SetProgress(t / chargeTime, true);
+                yield return null;
+            }
+            Destroy(ring.gameObject);
+            ring = null;
+        }
+        else
+        {
+            Telegraph charge = SpawnFillTelegraph(Boss.Position, chargeRadius, chargeColor, Boss.transform);
+            yield return FillTelegraph(charge, chargeTime);
+            CloseTelegraph();
+        }
         chargeFeedback.Stop();
 
         // ---- 2. Fire: projectiles leave in a ring (random starting angle), then curve toward the player ----
@@ -122,6 +140,8 @@ public class HomingAttack : BossAttack
         SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
         sr.sprite = Telegraph.GetCircleSprite();
         sr.color = fallbackColor;
+        if (Telegraph.UnlitMaterial != null) sr.sharedMaterial = Telegraph.UnlitMaterial;   // stays bright in dark rooms
+        sr.sortingLayerName = "Enemies";
         sr.sortingOrder = 5;
 
         CircleCollider2D col = go.AddComponent<CircleCollider2D>();
@@ -132,9 +152,12 @@ public class HomingAttack : BossAttack
         return go;
     }
 
+    private TargetReticle ring;
+
     public override void Cancel()
     {
         base.Cancel();
+        if (ring != null) { Destroy(ring.gameObject); ring = null; }
         ForceStopFeedbacks(chargeFeedback, fireFeedback);
     }
 }

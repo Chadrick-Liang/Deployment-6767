@@ -197,11 +197,11 @@ public class BossController : MobBase
     // ---------------------------------------------------------------- main loop
     private IEnumerator BossLoop()
     {
-        // Room alarm (if any) and entrance (if any) before the fight.
+        // Entrance (if any) before the fight. With an intro, the intro decides when the room alarm starts.
         BossArenaAlarm alarm = GetComponent<BossArenaAlarm>();
-        if (alarm != null) alarm.Begin();
-
         IBossIntro intro = GetComponent<IBossIntro>();
+        if (intro == null && alarm != null) alarm.Begin();
+
         if (intro != null)
         {
             Stop();
