@@ -216,7 +216,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: c5df2b884432d474fb87edc254db49ab, type: 3}
   lowHealthLoopClip: {fileID: 0}
   lowHealthThreshold: 1
-  healAudioClip: {fileID: 8300000, guid: 900d022db666b7c469c1c3cd75781f6e, type: 3}
+  healAudioClip: {fileID: 8300000, guid: 895db296089b80f4e890fc2759d6a830, type: 3}
   maxHealthUpAudioClip: {fileID: 0}
   OnHealthChanged:
     m_PersistentCalls:
@@ -460,6 +460,8 @@ MonoBehaviour:
   lighten: 0.35
   alphaScale: 1.8
   fadeTime: 0.35
+  activateSound: {fileID: 0}
+  audioOutput: {fileID: 197411963061678019, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
 --- !u!1 &521541642301984971
 GameObject:
   m_ObjectHideFlags: 0
@@ -1189,7 +1191,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFacing
   footstepAudio: {fileID: 4866969118022445478}
   footstepClips:
-  - {fileID: 8300000, guid: 811f2ce2a0c7fd447975249ce3042125, type: 3}
+  - {fileID: 8300000, guid: 297b06364d449cc4e9287aa20438e51a, type: 3}
   footstepPitchVariation: 0.1
 --- !u!212 &9107927875269113552
 SpriteRenderer:
@@ -1623,6 +1625,11 @@ MonoBehaviour:
   gunAudioSource: {fileID: 7096424012016916167}
   deflectSound: {fileID: 8300000, guid: 1e6cc6b93b65f53419c2e3ea712e7a8e, type: 3}
   deflectAudioSource: {fileID: 3474216615429775163}
+  skillSfxOutput: {fileID: 684093375857553732, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
+  skillSfxPitchVariation: 0.05
+  electricStunSound: {fileID: 8300000, guid: 156a13aa35e08c54faf0f06855b3396d, type: 3}
+  wrenchRangeWooshSound: {fileID: 0}
+  dualWieldSwingSound: {fileID: 8300000, guid: ffc5e4e7c6d4a854290fbfbedd0d6d4e, type: 3}
   wrenchSpecialData: {fileID: 11400000, guid: c9ec86d8ef2ca49afaaf481006071705, type: 2}
   wrenchProjectilePrefab: {fileID: 388298523619389870, guid: 7b0e53cda59e047f6b28e01fd63693f1, type: 3}
   nailGunSpecialData: {fileID: 11400000, guid: 0ceec1696219b418caf22e809215e0f2, type: 2}

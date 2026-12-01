@@ -50,6 +50,18 @@ public class WeaponShoot : MonoBehaviour
     [Tooltip("AudioSource on the wrench that plays the deflect sound. Falls back to the gun audio source if empty.")]
     [SerializeField] private AudioSource deflectAudioSource;
 
+    [Header("Skill Audio")]
+    [Tooltip("Mixer group for the skill sounds below (Weapon). Empty = the gun audio source's group.")]
+    [SerializeField] private UnityEngine.Audio.AudioMixerGroup skillSfxOutput;
+    [SerializeField, Range(0f, 0.5f)] private float skillSfxPitchVariation = 0.05f;
+    [Tooltip("Electric Wrench: plays when a hit stuns an enemy (when the stun birds appear).")]
+    [SerializeField] private AudioClip electricStunSound;
+    [Tooltip("Wrench Range: extra woosh layered on normal swings while the range bonus is active.")]
+    [SerializeField] private AudioClip wrenchRangeWooshSound;
+    [Tooltip("Dual Wrench: extra swing layered on the attack sound when swinging two wrenches, so it is louder. " +
+             "Empty = the weapon's own attack sound plays a second time.")]
+    [SerializeField] private AudioClip dualWieldSwingSound;
+
     private AudioSource fullSpinLoop;
     private AudioSource electricWrenchLoop;
     private float electricRobotDamageRemainder;
@@ -792,6 +804,28 @@ if (!weaponSwing.TrySwing(
         }
 
         PlayAttackSound();
+        PlayWrenchSkillSwingSounds(normalSwing: !isFullSpinAttack);
+    }
+
+    private UnityEngine.Audio.AudioMixerGroup SkillSfxOutput =>
+        skillSfxOutput != null
+            ? skillSfxOutput
+            : (gunAudioSource != null ? gunAudioSource.outputAudioMixerGroup : null);
+
+    // Extra layers on a wrench swing: Dual Wrench (second swing) and Wrench Range (woosh).
+    private void PlayWrenchSkillSwingSounds(bool normalSwing)
+    {
+        if (!(currentWeapon is MeleeWeaponData))
+            return;
+
+        if (IsDualWrenchActive)
+        {
+            AudioClip second = dualWieldSwingSound != null ? dualWieldSwingSound : currentWeapon.attackSound;
+            SfxPlayer.Play(second, transform.position, SkillSfxOutput, skillSfxPitchVariation);
+        }
+
+        if (normalSwing && skillManager != null && skillManager.MeleeRangeBonus > 0f)
+            SfxPlayer.Play(wrenchRangeWooshSound, transform.position, SkillSfxOutput, skillSfxPitchVariation);
     }
 
     // Called by MeleeAnimationRelay at the impact frame.
@@ -974,11 +1008,22 @@ if (!weaponSwing.TrySwing(
             skillManager.ElectricWrenchStunDuration <= 0f)
             return;
 
+        // Play the stun sound only when the enemy wasn't already stunned (that's when the birds appear).
+        MobBase stunnedMob = target as MobBase;
+        bool wasStunned = stunnedMob != null && stunnedMob.IsStunned;
+
         // Same stunned look as Wall Pin (grey tint + birds) when the shared settings are assigned.
         if (target is MobBase mob && electricStunLook != null)
             electricStunLook.Apply(mob, skillManager.ElectricWrenchStunDuration);
         else if (target is IStunnable stunnable)
             stunnable.Stun(skillManager.ElectricWrenchStunDuration);
+
+        bool nowStunned = stunnedMob == null || stunnedMob.IsStunned;
+        if (!wasStunned && nowStunned)
+        {
+            Vector3 at = target is Component c ? c.transform.position : transform.position;
+            SfxPlayer.Play(electricStunSound, at, SkillSfxOutput, skillSfxPitchVariation);
+        }
     }
 
     private void RefreshWrenchPresentation()

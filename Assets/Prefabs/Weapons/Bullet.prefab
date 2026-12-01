@@ -275,6 +275,11 @@ MonoBehaviour:
   hitWallSound: {fileID: 0}
   pitchVariation: 0.08
   audioOutput: {fileID: 684093375857553732, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
+  ricochetWallSound: {fileID: 8300000, guid: 3eee9a44924de474fa388a52d9db35af, type: 3}
+  knockbackSound: {fileID: 8300000, guid: c036120174febf7468fe393a2d606a4c, type: 3}
+  magneticLockOnSound: {fileID: 8300000, guid: 15008fe46e2a8f64daf8214811e2b657, type: 3}
+  magneticCurveSound: {fileID: 8300000, guid: 3fab600f3a38bc846b687838503074b0, type: 3}
+  magneticCurveMinAngle: 8
   deflectedColor: {r: 0.75, g: 0.92, b: 1, a: 1}
   deflectedGlowColor: {r: 0.55, g: 0.85, b: 1, a: 1}
   wallImpactPrefab: {fileID: 1389583299431320365, guid: a524961fb1f933f43a95d580a5625367, type: 3}
@@ -407,3 +412,6 @@ MonoBehaviour:
   pulseScale: 2.6
   pulseDuration: 0.35
   fadeTime: 0.3
+  pulseSound: {fileID: 8300000, guid: a1358f0b5470dbe408db79f3732e0596, type: 3}
+  pulsePitchVariation: 0.05
+  audioOutput: {fileID: 684093375857553732, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}

@@ -47,6 +47,10 @@ public class PlayerHealthUI : MonoBehaviour
     [Tooltip("Seconds the new slice stays yellow before fading back to the normal empty bar.")]
     [SerializeField, Min(0f)] private float newSpaceHold = 1f;
     [SerializeField, Min(0.01f)] private float newSpaceFade = 0.6f;
+    [Tooltip("Health Boost: plays when the new space turns yellow (with the yellow glow).")]
+    [SerializeField] private AudioClip boostSound;
+    [Tooltip("Mixer group for the Health Boost sound (UI).")]
+    [SerializeField] private UnityEngine.Audio.AudioMixerGroup boostSoundOutput;
 
     private Coroutine trailRoutine;
     private Coroutine flashRoutine;
@@ -245,6 +249,7 @@ public class PlayerHealthUI : MonoBehaviour
         if (damageTrail != null) damageTrail.fillAmount = targetFill;
 
         // 3. New space turns yellow, with one yellow pop.
+        SfxPlayer.Play(boostSound, Vector3.zero, boostSoundOutput);
         if (slice != null)
         {
             slice.fillAmount = Mathf.Clamp01(gainedFraction);

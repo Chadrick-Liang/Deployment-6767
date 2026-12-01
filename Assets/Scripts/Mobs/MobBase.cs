@@ -91,6 +91,8 @@ public abstract class MobBase : MonoBehaviour, IDamageable, IStunnable, IRobotTa
     public bool IsDead => isDead;
     public bool IsRobot => isRobot;
     public bool IsStunned => stunTimer > 0f;
+    /// <summary>True while a knockback push is moving this mob.</summary>
+    public bool IsKnockedBack => isKnockedBack;
 
     // check room
     public RoomController Room { get; private set; }

@@ -36,6 +36,13 @@ public class NailWallPin : MonoBehaviour
     [Tooltip("Seconds the nail takes to fade out once the stun is over.")]
     [SerializeField, Min(0.01f)] private float fadeTime = 0.3f;
 
+    [Header("Audio")]
+    [Tooltip("Wall Pin: plays on each glow pulse while the enemy is pinned.")]
+    [SerializeField] private AudioClip pulseSound;
+    [SerializeField, Range(0f, 0.5f)] private float pulsePitchVariation = 0.05f;
+    [Tooltip("Mixer group for the pulse sound (Weapon).")]
+    [SerializeField] private UnityEngine.Audio.AudioMixerGroup audioOutput;
+
     private Bullet bullet;
     private NailGlow glow;
     private SpriteRenderer nailRenderer;
@@ -79,6 +86,7 @@ public class NailWallPin : MonoBehaviour
             if (t >= nextPulse && glow != null)
             {
                 glow.Pulse(pulseScale, pulseDuration);
+                SfxPlayer.Play(pulseSound, transform.position, audioOutput, pulsePitchVariation);
                 nextPulse += pulseEvery;
             }
 

@@ -149,6 +149,8 @@ MonoBehaviour:
   boostGlowPulseTime: 0.8
   newSpaceHold: 1
   newSpaceFade: 0.6
+  boostSound: {fileID: 8300000, guid: 895db296089b80f4e890fc2759d6a830, type: 3}
+  boostSoundOutput: {fileID: 5774585004633480283, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
 --- !u!1 &1345616290482519414
 GameObject:
   m_ObjectHideFlags: 0

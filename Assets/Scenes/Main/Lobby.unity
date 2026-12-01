@@ -1260,7 +1260,7 @@ PrefabInstance:
     - target: {fileID: 785535159356647214, guid: cc89f070a52082047bb358cbc50d3d58, type: 3}
       propertyPath: healAudioClip
       value: 
-      objectReference: {fileID: 8300000, guid: 900d022db666b7c469c1c3cd75781f6e, type: 3}
+      objectReference: {fileID: 8300000, guid: 895db296089b80f4e890fc2759d6a830, type: 3}
     - target: {fileID: 785535159356647214, guid: cc89f070a52082047bb358cbc50d3d58, type: 3}
       propertyPath: spriteRenderer
       value: 

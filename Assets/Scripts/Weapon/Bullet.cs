@@ -41,6 +41,21 @@ public class Bullet : MonoBehaviour
     [Tooltip("Mixer group (Weapon for the player's nails, Enemies for enemy bullets).")]
     [SerializeField] private UnityEngine.Audio.AudioMixerGroup audioOutput;
 
+    [Header("Skill Audio (player nails; plays through Audio Output above)")]
+    [Tooltip("Ricochet Nails: plays each time the nail bounces off a wall.")]
+    [SerializeField] private AudioClip ricochetWallSound;
+    [Tooltip("Knockback: plays when the nail knocks an enemy back.")]
+    [SerializeField] private AudioClip knockbackSound;
+    [Tooltip("Magnetic Nails: plays when the nail locks on to an enemy.")]
+    [SerializeField] private AudioClip magneticLockOnSound;
+    [Tooltip("Magnetic Nails: woosh when the nail starts curving towards its target (once per target).")]
+    [SerializeField] private AudioClip magneticCurveSound;
+    [Tooltip("Magnetic Nails: the nail must need at least this many degrees of turning to count as curving.")]
+    [SerializeField, Min(0f)] private float magneticCurveMinAngle = 8f;
+
+    private Transform lockOnSoundTarget; // target the lock-on sound last played for
+    private bool curveSoundPlayed;       // woosh already played for the current target
+
     [Header("Deflect")]
     [Tooltip("Bullet sprite colour once the player deflects it (matches the wrench slash).")]
     [SerializeField] private Color deflectedColor = new Color(0.75f, 0.92f, 1f, 1f);
@@ -167,6 +182,8 @@ public class Bullet : MonoBehaviour
     Random.value <= Mathf.Clamp01(homingChance);
 
         homingTarget = null;
+        lockOnSoundTarget = null;
+        curveSoundPlayed = false;
 
         knockbackChance = Mathf.Clamp01(bulletKnockbackChance);
         knockbackDistance = bulletKnockbackDistance;
@@ -276,6 +293,14 @@ public class Bullet : MonoBehaviour
             return;
     }
 
+    // Magnetic Nails audio: lock-on each time the nail takes a new target.
+    if (homingTarget != lockOnSoundTarget)
+    {
+        lockOnSoundTarget = homingTarget;
+        curveSoundPlayed = false;
+        PlaySound(magneticLockOnSound);
+    }
+
     // Steer at the centre of the enemy's sprite, not its pivot (which is usually at its feet).
     Vector2 directionToTarget =
         AimPointOf(homingTarget) - rb.position;
@@ -294,6 +319,13 @@ public class Bullet : MonoBehaviour
 float maxTurn = homingTurnSpeed * Time.fixedDeltaTime;
 
 float turn = Mathf.Clamp(angle, -maxTurn, maxTurn);
+
+// Magnetic Nails audio: woosh once when the nail actually starts bending towards this target.
+if (!curveSoundPlayed && Mathf.Abs(angle) >= magneticCurveMinAngle)
+{
+    curveSoundPlayed = true;
+    PlaySound(magneticCurveSound);
+}
 
 currentDirection =
     Quaternion.Euler(0f, 0f, turn) * currentDirection;
@@ -471,6 +503,7 @@ private static bool TouchesAny(Collider2D[] colliders, Vector2 point)
             Quaternion.Euler(0f, 0f, angle);
 
         BounceCount++;
+        PlaySound(ricochetWallSound);
         Bounced?.Invoke(this, BounceCount);
     }
 
@@ -710,7 +743,12 @@ if (component is MobBase hitMob &&
             }
 
             if (knockbackRolled)
+            {
+                bool wasKnockedBack = mob.IsKnockedBack;
                 mob.ApplyKnockback(currentDirection, knockbackDistance);
+                if (!wasKnockedBack && mob.IsKnockedBack)
+                    PlaySound(knockbackSound);
+            }
         }
 
         // Continue travelling if piercing is available.
