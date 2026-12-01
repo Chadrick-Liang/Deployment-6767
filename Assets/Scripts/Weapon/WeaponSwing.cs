@@ -57,6 +57,10 @@ public sealed class WeaponSwing : MonoBehaviour
              "y = sideways, negative = right of the aim), for a 1-unit hit range. The second stroke mirrors " +
              "it across the aim. Default makes the strokes sweep in to out and cross on the hit centre.")]
     [SerializeField] private Vector2 strokePivot = new Vector2(0.12f, -0.605f);
+    [Tooltip("Hit range the slash placement and size are tuned for. Longer ranges (e.g. Wrench Range) scale the " +
+             "whole slash up around the player by hitRange / this value, so the drawn arc covers the same wedge " +
+             "the hit check uses: from the player out to the full range.")]
+    [SerializeField, Min(0.01f)] private float slashReferenceRange = 1f;
     [Tooltip("Colour of the second (off-hand) Dual Wrench stroke.")]
     [SerializeField] private Color offhandSlashTint = new Color(1f, 0.35f, 0.35f, 1f);
 
@@ -445,12 +449,18 @@ else
         bool dualWield,
         float rangeBonus = 0f)
     {
+        // The hit check is a filled wedge from the player out to hitRange, so the slash is scaled
+        // about the player (position and size together) instead of being pushed forward. At the
+        // reference range this is exactly the original look; every stroke (single, Dual Wrench
+        // offhand, Electric Wrench override) shares this factor so range bonuses stack cleanly.
+        float hitRange = weapon.normalAttackRange + Mathf.Max(0f, rangeBonus);
+        float rangeScale = hitRange / Mathf.Max(0.01f, slashReferenceRange);
+        float slashScale = weapon.SlashScale * rangeScale;
+
         if (dualWield || singleMatchesDualStroke)
         {
-            // Main stroke: sweeps in to out and crosses the aim line on the hit centre. The pivot is
-            // tuned for a 1-unit hit range; extra range moves the strokes forward with the hit centre.
-            float hitRange = weapon.normalAttackRange + Mathf.Max(0f, rangeBonus);
-            Vector2 pivot = strokePivot + Vector2.right * (hitRange - 1f);
+            // Main stroke: sweeps in to out and crosses the aim line on the hit centre.
+            Vector2 pivot = strokePivot * rangeScale;
 
             ConfigureSlashTransform(
                 slashAnimator,
@@ -458,7 +468,7 @@ else
                 pivot,
                 aimAngle,
                 aimAngle + dualSlashAngle,
-                weapon.SlashScale,
+                slashScale,
                 ownerRoot,
                 0f,
                 false);
@@ -474,7 +484,7 @@ else
                 new Vector2(pivot.x, -pivot.y),
                 aimAngle,
                 aimAngle - dualSlashAngle,
-                weapon.SlashScale,
+                slashScale,
                 ownerRoot,
                 0f,
                 true);
@@ -486,10 +496,10 @@ else
         ConfigureSlashTransform(
             slashAnimator,
             slashRenderer,
-            weapon.SlashOffset,
+            weapon.SlashOffset * rangeScale,
             aimAngle,
             aimAngle + weapon.SlashAngleOffset,
-            weapon.SlashScale,
+            slashScale,
             ownerRoot,
             0f);
     }
