@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::XPBoostSkill
   skillName: XP Boost
   description: Gain more XP by a certain multiplier
-  skillIcon: {fileID: 0}
+  skillIcon: {fileID: 3441021439136511794, guid: 92b449fa1be9d43c38da682a45bd2929, type: 3}
   maxLevel: 3
+  playstyleSkills: []
   xpMultipliers:
   - 1.1
   - 1.2

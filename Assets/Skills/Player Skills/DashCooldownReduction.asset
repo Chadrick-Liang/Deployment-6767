@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DashCooldownSkill
   skillName: Dash Cooldown Reduction
   description: Allows player to reduce their dash cooldown time
-  skillIcon: {fileID: 0}
+  skillIcon: {fileID: 4779548028633938087, guid: 87de8a88118a7484aaaa902867cc3c00, type: 3}
   maxLevel: 3
+  playstyleSkills: []
   cooldownReductions:
   - 0.5
   - 1

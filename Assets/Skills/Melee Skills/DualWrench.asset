@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DualWrenchSkill
   skillName: Dual Wrench
   description: Swing two wrenches in a crossed attack that deals double damage.
-  skillIcon: {fileID: 629090364975218633, guid: a2d4fe78452f744fa8254012ec3cef82, type: 3}
+  skillIcon: {fileID: 5190508927229616629, guid: ae65568cab3664f78898435ebce375bf, type: 3}
   maxLevel: 1
   playstyleSkills: []
   damageMultiplier: 2
