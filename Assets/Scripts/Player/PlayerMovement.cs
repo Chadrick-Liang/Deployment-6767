@@ -45,6 +45,9 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
     private float dashEndTime;
     private float chainEndTime;
     private float nextDashReadyTime;
+    // Length of the dash cooldown currently running (reduction locked in when it started), so the
+    // pie fills from empty to full even if the reduction changes mid-cooldown.
+    private float activeDashCooldown;
 
     private Vector2 knockbackVelocity;
     private float knockbackDuration;
@@ -82,10 +85,10 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
 
     /// <summary>0 = cooldown just started, 1 = dash ready.</summary>
     public float DashCooldownProgress =>
-    EffectiveDashCooldown <= 0f
+    activeDashCooldown <= 0f
         ? 1f
         : Mathf.Clamp01(
-            1f - (nextDashReadyTime - Time.time) / EffectiveDashCooldown
+            1f - (nextDashReadyTime - Time.time) / activeDashCooldown
         );
 
     float IAbilityCooldown.CooldownProgress => DashCooldownProgress;
@@ -240,7 +243,8 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
         chainActive = false;
         dashesUsed = 0;
 
-        nextDashReadyTime = Time.time + EffectiveDashCooldown;
+        activeDashCooldown = EffectiveDashCooldown;
+        nextDashReadyTime = Time.time + activeDashCooldown;
     }
 
     private void CancelDash()

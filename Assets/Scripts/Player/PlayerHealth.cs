@@ -52,6 +52,11 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     [Header("Events")]
     [Tooltip("Invoked with (current health, max health) whenever health changes. Hook up your UI here.")]
     public UnityEvent<int, int> OnHealthChanged = new UnityEvent<int, int>();
+    /// <summary>
+    /// Raised (oldMax, newMax) just before OnHealthChanged when Health Boost raises max HP during play
+    /// (not on restore / initial setup). Lets the HUD play its boost effect instead of a damage effect.
+    /// </summary>
+    public event System.Action<int, int> MaxHealthBoosted;
     public UnityEvent OnDamaged = new UnityEvent();
     public UnityEvent OnHealed = new UnityEvent();
     public UnityEvent OnDied = new UnityEvent();
@@ -304,17 +309,17 @@ private void ApplyDefense()
     public void SetBaseMaxHealth(int value, bool playSound = true)
     {
         baseMaxHealth = Mathf.Max(1, value);
-        RecalculateMaxHealth(playSound);
+        RecalculateMaxHealth(playSound, raiseCurrentWithMax: true);
     }
 
-    // to set health bonus skill
+    // Health Boost skill: raises max HP only. Current HP is kept as-is (no heal).
     public void SetMaxHealthBonus(float percentage, bool playSound = true)
     {
         maxHealthBonus = Mathf.Max(0f, percentage);
-        RecalculateMaxHealth(playSound);
+        RecalculateMaxHealth(playSound, raiseCurrentWithMax: false);
     }
 
-    private void RecalculateMaxHealth(bool playSound)
+    private void RecalculateMaxHealth(bool playSound, bool raiseCurrentWithMax)
     {
         // Calculate bonus from the BASE maximum HP
         int bonus = Mathf.CeilToInt(
@@ -330,8 +335,8 @@ private void ApplyDefense()
 
         if (playSound && difference > 0) PlayClip(maxHealthUpAudioClip);
 
-        // Increase current HP when max HP increases.
-        // When max HP decreases, clamp current HP.
+        // Base max HP increases (PlayerStats) also raise current HP by the same amount;
+        // Health Boost does not. When max HP decreases, current HP is clamped.
         // Before Start (initial setup from PlayerStats), just begin at full health.
         if (!started)
         {
@@ -340,11 +345,14 @@ private void ApplyDefense()
         else if (!IsDead)
         {
             Current = Mathf.Clamp(
-                Current + Mathf.Max(0, difference),
+                Current + (raiseCurrentWithMax ? Mathf.Max(0, difference) : 0),
                 0,
                 maxHealth
             );
         }
+
+        if (!raiseCurrentWithMax && started && playSound && difference > 0)
+            MaxHealthBoosted?.Invoke(maxHealth - difference, maxHealth);
 
         // Update the health UI
         OnHealthChanged.Invoke(Current, maxHealth);

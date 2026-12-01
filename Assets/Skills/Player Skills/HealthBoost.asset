@@ -17,6 +17,6 @@ MonoBehaviour:
   skillIcon: {fileID: 6957810163071524479, guid: 7ba7ea8990710f44f8459faa056c68a8, type: 3}
   maxLevel: 3
   healthBonusPerLevel:
-  - 0.3
-  - 0.6
-  - 1
+  - 0.1
+  - 0.15
+  - 0.2

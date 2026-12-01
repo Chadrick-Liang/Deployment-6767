@@ -114,6 +114,20 @@ MonoBehaviour:
   healSpeed: 1.5
   hitFlashColor: {r: 1, g: 1, b: 1, a: 1}
   hitFlashTime: 0.08
+  barGlow: {fileID: 0}
+  barGlowSprite: {fileID: 0}
+  barGlowPadding: 42
+  barGlowPopScale: 2
+  boostStartDelay: 0.35
+  boostWarnColor: {r: 1, g: 0.22, b: 0.18, a: 0.95}
+  boostWarnPulseTime: 0.8
+  boostShrinkTime: 0.5
+  newSpaceFill: {fileID: 0}
+  newSpaceColor: {r: 1, g: 0.84, b: 0.22, a: 1}
+  boostGlowColor: {r: 1, g: 0.84, b: 0.25, a: 0.95}
+  boostGlowPulseTime: 0.8
+  newSpaceHold: 1
+  newSpaceFade: 0.6
 --- !u!1 &1345616290482519414
 GameObject:
   m_ObjectHideFlags: 0
