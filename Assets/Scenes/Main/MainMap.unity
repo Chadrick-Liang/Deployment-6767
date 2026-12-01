@@ -2748,8 +2748,8 @@ MonoBehaviour:
   nextStageSceneName: MainMap
   lobbyLabel: '[E] Return to Lobby'
   nextStageLabel: '[E] Next Stage'
-  lobbyTint: {r: 0.4, g: 0.7, b: 1, a: 1}
-  nextStageTint: {r: 1, g: 0.004697588, b: 0, a: 1}
+  lobbyTint: {r: 1, g: 0.005, b: 0, a: 1}
+  nextStageTint: {r: 0.4, g: 0.7, b: 1, a: 1}
   mobHealthMultiplierPerLoop: 1.5
   extraDelayAfterBossGone: 0.4
   maxWaitForBoss: 8
@@ -22398,7 +22398,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1977306253
 Transform:
   m_ObjectHideFlags: 0
@@ -25159,7 +25159,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1652318487796584256, guid: 7da39175dc9eb7146939deef974a8a2a, type: 3}
       propertyPath: m_ColliderPaths.Array.size
-      value: 9
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1652318487796584256, guid: 7da39175dc9eb7146939deef974a8a2a, type: 3}
       propertyPath: m_ColliderPaths.Array.data[0].m_Collider
@@ -25754,7 +25754,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4099798243510873290, guid: d3ddafe4491ad044986b449680c206c0, type: 3}
       propertyPath: m_ColliderPaths.Array.size
-      value: 9
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4099798243510873290, guid: d3ddafe4491ad044986b449680c206c0, type: 3}
       propertyPath: m_ColliderPaths.Array.data[0].m_Collider
@@ -26372,7 +26372,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7532417560702188890, guid: 33d3f7d5e515ae44088b93c60d8aa57a, type: 3}
       propertyPath: m_ColliderPaths.Array.size
-      value: 9
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7532417560702188890, guid: 33d3f7d5e515ae44088b93c60d8aa57a, type: 3}
       propertyPath: m_ColliderPaths.Array.data[0].m_Collider
@@ -26963,7 +26963,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1828826248138629173, guid: 44513af600e751241ac4b3c24a11cfec, type: 3}
       propertyPath: m_ColliderPaths.Array.size
-      value: 9
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1828826248138629173, guid: 44513af600e751241ac4b3c24a11cfec, type: 3}
       propertyPath: m_ColliderPaths.Array.data[0].m_Collider
@@ -27895,7 +27895,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8973469721164660394, guid: 2f9025f4fa3e9af419730471bc7a4bc1, type: 3}
       propertyPath: m_ColliderPaths.Array.size
-      value: 9
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8973469721164660394, guid: 2f9025f4fa3e9af419730471bc7a4bc1, type: 3}
       propertyPath: m_ColliderPaths.Array.data[0].m_Collider
@@ -28562,7 +28562,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2287387768550871839, guid: 538f914008e624c4b8eed02c6c667e8e, type: 3}
       propertyPath: m_ColliderPaths.Array.size
-      value: 9
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2287387768550871839, guid: 538f914008e624c4b8eed02c6c667e8e, type: 3}
       propertyPath: m_ColliderPaths.Array.data[0].m_Collider

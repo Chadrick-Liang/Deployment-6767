@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 
 /// <summary>
@@ -26,6 +27,8 @@ public class BossExitPortal : MonoBehaviour
     [Tooltip("Optional. Text on the prompt object; filled in by the spawner.")]
     [SerializeField] private TMP_Text promptText;
     [SerializeField] private string playerTag = "Player";
+    [Tooltip("2D point light under the portal. Takes the spawner's tint so the floor glows red/blue; the sprite itself stays untinted.")]
+    [SerializeField] private Light2D floorGlow;
 
     // ------------------------------------------------------------------ SPAWN-IN
     [Header("Spawn-in animation")]
@@ -63,6 +66,7 @@ public class BossExitPortal : MonoBehaviour
     private float mobHealthMultiplierPerLoop = 1f;
     private Color baseColor = Color.white;
     private Vector3 baseScale;
+    private float glowIntensity;
 
     private bool usesSpawnAnimation;
     private bool ready;
@@ -80,6 +84,13 @@ public class BossExitPortal : MonoBehaviour
             portalRenderer = GetComponentInChildren<SpriteRenderer>();
         if (portalAnimator == null)
             portalAnimator = GetComponentInChildren<Animator>();
+        if (floorGlow == null)
+            floorGlow = GetComponentInChildren<Light2D>(true);
+        if (floorGlow != null)
+        {
+            glowIntensity = floorGlow.intensity;
+            floorGlow.intensity = 0f;   // fades in with the spawn
+        }
 
         GetComponent<Collider2D>().isTrigger = true;
 
@@ -110,10 +121,9 @@ public class BossExitPortal : MonoBehaviour
         destinationScene = sceneName;
         this.continueRun = continueRun;
         mobHealthMultiplierPerLoop = mobHealthMultiplier;
-        baseColor = tint;
-
-        if (portalRenderer != null)
-            portalRenderer.color = tint;
+        // The sprite keeps its own colours; the tint goes into the floor glow instead.
+        if (floorGlow != null)
+            floorGlow.color = tint;
         if (promptText != null)
             promptText.text = label;
     }
@@ -136,7 +146,13 @@ public class BossExitPortal : MonoBehaviour
 
             if (TryFireTrigger(portalAnimator, spawnTrigger))
             {
-                yield return new WaitForSeconds(spawnDuration);
+                float a = 0f;
+                while (a < spawnDuration)
+                {
+                    a += Time.deltaTime;
+                    SetGlow(Mathf.Clamp01(a / spawnDuration));
+                    yield return null;
+                }
                 FinishSpawn();
                 yield break;
             }
@@ -158,6 +174,7 @@ public class BossExitPortal : MonoBehaviour
             bool flashOn = Mathf.FloorToInt(k * blinkSteps) % 2 == 0;
             if (portalRenderer != null)
                 portalRenderer.color = flashOn ? flashColor : baseColor;
+            SetGlow(flashOn ? k * 1.5f : k);   // glow blinks and builds up
 
             yield return null;
         }
@@ -165,6 +182,7 @@ public class BossExitPortal : MonoBehaviour
         transform.localScale = baseScale;
         if (portalRenderer != null)
             portalRenderer.color = baseColor;
+        SetGlow(1f);
 
         FinishSpawn();
     }
@@ -291,6 +309,7 @@ public class BossExitPortal : MonoBehaviour
 
             if (!portalAnimated && portalRenderer != null)   // placeholder: pulse
                 portalRenderer.color = Color.Lerp(baseColor, flashColor, Mathf.PingPong(t * 6f, 1f));
+            SetGlow(1f + Mathf.PingPong(t * 6f, 1f) * (1f + k));   // glow pulses brighter as the teleport charges
 
             yield return null;
         }
@@ -322,6 +341,13 @@ public class BossExitPortal : MonoBehaviour
     }
 
     // ------------------------------------------------------------ helpers
+
+    /// <summary>Sets the floor glow to a multiple of its Inspector intensity.</summary>
+    private void SetGlow(float multiplier)
+    {
+        if (floorGlow != null)
+            floorGlow.intensity = glowIntensity * multiplier;
+    }
 
     /// <summary>Fires the trigger if the Animator has a Trigger parameter with that name. Returns true if it fired.</summary>
     private bool TryFireTrigger(Animator target, string triggerName)
