@@ -23,6 +23,13 @@ public class AreaAttack : BossAttack
 
     [Header("Telegraph")]
     [SerializeField] private Color telegraphColor = new Color(1f, 0.15f, 0.15f, 0.6f);
+    [Tooltip("Show an artillery targeting reticle (and a falling shell) instead of the plain filling disc.")]
+    [SerializeField] private bool useTargetReticle = true;
+    [Tooltip("Reticle sprite (e.g. target_round_b).")]
+    [SerializeField] private Sprite reticleSprite;
+    [SerializeField] private Color reticleColor = Color.white;
+    [Tooltip("The shell is seen falling onto the target for this long before impact.")]
+    [SerializeField, Min(0f)] private float shellFallTime = 0.35f;
     [Tooltip("Colour of the simple flash used when no impact effect is assigned.")]
     [SerializeField] private Color fallbackImpactColor = new Color(1f, 0.8f, 0.3f, 0.8f);
 
@@ -45,12 +52,31 @@ public class AreaAttack : BossAttack
         Boss.FacePlayer();
         windupFeedback.Play(Boss, Boss.Position, Boss.transform);
 
-        Telegraph marker = SpawnFillTelegraph(PlayerPos, radius, telegraphColor);
-        yield return FillTelegraph(marker, windupTime, trackTime);   // follows the player, then locks
+        Vector2 impactPos;
+        if (useTargetReticle)
+        {
+            reticle = TargetReticle.Spawn(PlayerPos, radius, reticleSprite, reticleColor);
+            bool dropped = false;
+            for (float t = 0f; t < windupTime; t += Time.deltaTime)
+            {
+                if (t < trackTime) reticle.transform.position = PlayerPos;   // follows the player, then locks
+                reticle.SetProgress(t / windupTime, t >= trackTime);
+                if (!dropped && t >= windupTime - shellFallTime) { dropped = true; reticle.DropShell(shellFallTime); }
+                yield return null;
+            }
+            impactPos = reticle.transform.position;
+            Destroy(reticle.gameObject);
+            reticle = null;
+        }
+        else
+        {
+            Telegraph marker = SpawnFillTelegraph(PlayerPos, radius, telegraphColor);
+            yield return FillTelegraph(marker, windupTime, trackTime);   // follows the player, then locks
+            impactPos = marker.transform.position;
+            CloseTelegraph();
+        }
 
         // ---- 2. Impact at the locked position ----
-        Vector2 impactPos = marker.transform.position;
-        CloseTelegraph();
         windupFeedback.Stop();
 
         impactFeedback.Play(Boss, impactPos, null, true);   // true = move the effect to the impact point
@@ -64,9 +90,12 @@ public class AreaAttack : BossAttack
         impactFeedback.Stop();
     }
 
+    private TargetReticle reticle;
+
     public override void Cancel()
     {
         base.Cancel();
+        if (reticle != null) { Destroy(reticle.gameObject); reticle = null; }
         ForceStopFeedbacks(windupFeedback, impactFeedback);
     }
 

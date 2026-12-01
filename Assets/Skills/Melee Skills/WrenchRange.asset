@@ -15,6 +15,7 @@ MonoBehaviour:
   skillName: Wrrench Range
   description: Increase wrench range by a few units
   skillIcon: {fileID: 486496869025946002, guid: 7a154d184a2ea46548fcef7f7ab6a522, type: 3}
+  skillCategory: 1
   maxLevel: 3
   playstyleSkills: []
   rangeBonusPerLevel: 1

@@ -134,6 +134,8 @@ public class Telegraph : MonoBehaviour
 
         SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
         sr.sprite = sprite;
+        // Unlit: the Telegraph sorting layer has no 2D light, so the default lit material would render it black.
+        if (UnlitMaterial != null) sr.sharedMaterial = UnlitMaterial;
         sr.sortingLayerName = SortingLayerName;
         sr.sortingOrder = order;
         return sr;
@@ -164,6 +166,24 @@ public class Telegraph : MonoBehaviour
             yield return null;
         }
         Destroy(gameObject);
+    }
+
+    // ------------------------------------------------------------ shared material
+
+    private static Material unlitMaterial;
+
+    /// <summary>Unlit sprite material for markers and placeholder sprites, so they keep their colour in dark rooms.</summary>
+    public static Material UnlitMaterial
+    {
+        get
+        {
+            if (unlitMaterial == null)
+            {
+                Shader s = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default");
+                if (s != null) unlitMaterial = new Material(s) { name = "Telegraph Unlit (runtime)" };
+            }
+            return unlitMaterial;
+        }
     }
 
     // ------------------------------------------------------------ generated sprites

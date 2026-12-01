@@ -8,7 +8,7 @@ public class MeleeRangeSkill : SkillData
 {
     [Header("Melee Range Settings")]
     [Min(0f)]
-    public float rangeBonusPerLevel = 1f;
+    public float rangeBonusPerLevel = 0.3f;
 
     private void OnValidate()
     {

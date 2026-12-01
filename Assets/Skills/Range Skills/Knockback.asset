@@ -15,6 +15,7 @@ MonoBehaviour:
   skillName: KnockBack
   description: Chance of sending enemy flying in opposite direction for 2 units
   skillIcon: {fileID: -3910610203339553991, guid: e6eb06db5c82542aa80b6f7de25c6a83, type: 3}
+  skillCategory: 2
   maxLevel: 3
   playstyleSkills: []
   chances:

@@ -6,7 +6,7 @@ using UnityEngine;
 /// </summary>
 public static class ProceduralSprites
 {
-    private static Sprite softCircle, disc, ring, square;
+    private static Sprite softCircle, disc, ring, square, thinRing;
 
     /// <summary>Round blob that fades out towards the edge (shadows, scorch marks, glows).</summary>
     public static Sprite SoftCircle => softCircle != null ? softCircle : (softCircle = Make("SoftCircle", 128, d =>
@@ -25,6 +25,9 @@ public static class ProceduralSprites
         float a = Mathf.Clamp01(1f - x);
         return a * a;
     }));
+
+    /// <summary>Crisp thin outline circle (area markers, no glow).</summary>
+    public static Sprite ThinRing => thinRing != null ? thinRing : (thinRing = Make("ThinRing", 256, d => Mathf.Clamp01(1f - Mathf.Abs(d - 0.985f) / 0.012f) > 0.5f ? 1f : 0f));
 
     /// <summary>Plain white square (masks).</summary>
     public static Sprite Square => square != null ? square : (square = Make("Square", 8, d => 1f, true));
