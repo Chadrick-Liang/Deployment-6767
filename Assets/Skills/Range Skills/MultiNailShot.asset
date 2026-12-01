@@ -15,5 +15,7 @@ MonoBehaviour:
   skillName: Multi-Nail Shot
   description: Fire additional nails with every shot.
   skillIcon: {fileID: 5330787073039630821, guid: d1008aa068d8383449317715154a7830, type: 3}
+  skillCategory: 2
   maxLevel: 3
+  playstyleSkills: []
   nailsPerLevel: 020000000300000004000000

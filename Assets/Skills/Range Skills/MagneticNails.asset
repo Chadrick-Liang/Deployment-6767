@@ -15,10 +15,12 @@ MonoBehaviour:
   skillName: MagneticNails
   description: Slight homing projectiles towards robots
   skillIcon: {fileID: 5470401634089937681, guid: e6eb06db5c82542aa80b6f7de25c6a83, type: 3}
+  skillCategory: 2
   maxLevel: 3
   playstyleSkills: []
   homingRadius: 4
-  turningSpeedPerLevel:
-  - 90
-  - 150
-  - 220
+  homingTurnSpeed: 360
+  homingChancePerLevel:
+  - 30
+  - 60
+  - 100

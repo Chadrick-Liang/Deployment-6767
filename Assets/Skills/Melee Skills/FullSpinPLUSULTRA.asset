@@ -15,6 +15,7 @@ MonoBehaviour:
   skillName: Full Spin PLUS ULTRA
   description: 'Unleash a 360 degree attack with wrench '
   skillIcon: {fileID: 629090364975218633, guid: a2d4fe78452f744fa8254012ec3cef82, type: 3}
+  skillCategory: 1
   maxLevel: 1
   playstyleSkills: []
   damageMultiplier: 2
