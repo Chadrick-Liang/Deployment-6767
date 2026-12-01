@@ -320,6 +320,13 @@ public class Bullet : MonoBehaviour
             other.transform.root == owner.transform.root)
             return;
 
+        // No friendly fire: a bullet fired by an enemy passes through other enemies.
+        // A deflected bullet belongs to the player (see Deflect), so it hits enemies again.
+        if (owner != null &&
+            owner.GetComponent<MobBase>() != null &&
+            other.GetComponentInParent<MobBase>() != null)
+            return;
+
         // Ignore walls here; raycast handles them
         bool isWall =
             (wallLayer.value &

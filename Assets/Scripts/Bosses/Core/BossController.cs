@@ -44,14 +44,14 @@ public class BossPhaseChange
 public class BossController : MobBase
 {
     [Header("References")]
-    [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] protected SpriteRenderer spriteRenderer;
     [Tooltip("Triggers named in the attack scripts are fired on this Animator (missing triggers are ignored). Found automatically if left empty.")]
     [SerializeField] private Animator animator;
     [Tooltip("Tick if your sprite artwork faces right by default.")]
     [SerializeField] private bool spriteFacesRight = true;
     [Tooltip("Middle of the boss' body relative to its pivot. Leave at 0 if the pivot is already centred; " +
              "if the pivot is at the feet, set Y to about half the boss' height. Attacks aim and measure from here.")]
-    [SerializeField] private Vector2 bodyCenterOffset = Vector2.zero;
+    [SerializeField] protected Vector2 bodyCenterOffset = Vector2.zero;
     [Tooltip("Hidden until the fight starts (the boss health bar canvas). Found automatically if left empty.")]
     [SerializeField] private GameObject healthBarRoot;
 
@@ -271,8 +271,11 @@ public class BossController : MobBase
     // While no attack can reach the player, the boss ignores Idle Min Distance and closes in this far.
     private const float ChaseStopDistance = 0.1f;
 
-    /// <summary>One frame of walking toward the player (stops at idleMinDistance, or at minDistance if given).</summary>
-    private void WalkTowardPlayer(float minDistance = -1f)
+    /// <summary>
+    /// One frame of walking toward the player (stops at idleMinDistance, or at minDistance if given).
+    /// Override to change how the boss moves between attacks (e.g. the final boss' hands hover instead).
+    /// </summary>
+    protected virtual void WalkTowardPlayer(float minDistance = -1f)
     {
         if (minDistance < 0f) minDistance = idleMinDistance;
 
@@ -338,8 +341,11 @@ public class BossController : MobBase
         SetBodyColliders(false);
         deathFeedback.Play(this, Center, transform);
 
-        Destroy(gameObject, deathDestroyDelay);
+        RemoveAfterDeath();
     }
+
+    /// <summary>Removes the boss once it has died. Override to remove it some other way (e.g. the Director flying off).</summary>
+    protected virtual void RemoveAfterDeath() => Destroy(gameObject, deathDestroyDelay);
 
     // ---------------------------------------------------------------- movement helpers (used by attacks)
 
@@ -403,5 +409,12 @@ public class BossController : MobBase
     {
         if (animator == null || string.IsNullOrEmpty(trigger)) return;
         if (animParams.Contains(trigger)) animator.SetTrigger(trigger);
+    }
+
+    /// <summary>Sets an Animator bool if the Animator has it. Empty names are ignored.</summary>
+    public void SetAnimBool(string name, bool value)
+    {
+        if (animator == null || string.IsNullOrEmpty(name)) return;
+        if (animParams.Contains(name)) animator.SetBool(name, value);
     }
 }

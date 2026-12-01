@@ -1,0 +1,244 @@
+fileFormatVersion: 2
+guid: 6b378464219008d48841804871ff4c64
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 85651397985447026
+    second: Pod_Opening_01_0
+  - first:
+      213: -524196867177341441
+    second: Pod_Opening_01_1
+  - first:
+      213: 3327062628141154869
+    second: Pod_Opening_01_2
+  - first:
+      213: -6481229394548842563
+    second: Pod_Opening_01_3
+  - first:
+      213: 6209550847242744845
+    second: Pod_Opening_01_4
+  - first:
+      213: -852468509796121892
+    second: Pod_Opening_01_5
+  - first:
+      213: -7731069227434096853
+    second: Pod_Opening_01_6
+  - first:
+      213: -9093457341953203282
+    second: Pod_Opening_01_7
+  - first:
+      213: -7107543926182106219
+    second: Pod_Opening_01_8
+  - first:
+      213: -6866182814121534089
+    second: Pod_Opening_01_9
+  - first:
+      213: 1087952904773971306
+    second: Pod_Opening_01_10
+  - first:
+      213: -2995790579096614332
+    second: Pod_Opening_01_11
+  - first:
+      213: 992697110337962088
+    second: Pod_Opening_01_12
+  - first:
+      213: -7376479315020310632
+    second: Pod_Opening_01_13
+  - first:
+      213: -3379136803673752342
+    second: Pod_Opening_01_14
+  - first:
+      213: 3722125013844929510
+    second: Pod_Opening_01_15
+  - first:
+      213: 1491376015194594244
+    second: Pod_Opening_01_16
+  - first:
+      213: -7578973761284512337
+    second: Pod_Opening_01_17
+  - first:
+      213: -7615009178246069701
+    second: Pod_Opening_01_18
+  - first:
+      213: -2626560057002640659
+    second: Pod_Opening_01_19
+  - first:
+      213: -2585506748830271628
+    second: Pod_Opening_01_20
+  - first:
+      213: 3448481635507654516
+    second: Pod_Opening_01_21
+  - first:
+      213: 8925997767445601286
+    second: Pod_Opening_01_22
+  - first:
+      213: -3043747199535075454
+    second: Pod_Opening_01_23
+  - first:
+      213: -1987305761764312347
+    second: Pod_Opening_01_24
+  - first:
+      213: -3484205101148978911
+    second: Pod_Opening_01_25
+  - first:
+      213: -8817965662034376479
+    second: Pod_Opening_01_26
+  - first:
+      213: 7346013679489128625
+    second: Pod_Opening_01_27
+  - first:
+      213: 5651015463980543947
+    second: Pod_Opening_01_28
+  - first:
+      213: -1719838382430526139
+    second: Pod_Opening_01_29
+  - first:
+      213: -7520483310121620762
+    second: Pod_Opening_01_30
+  - first:
+      213: -2688147368475331700
+    second: Pod_Opening_01_31
+  - first:
+      213: -8052650110031844570
+    second: Pod_Opening_01_32
+  - first:
+      213: -2780565426475218594
+    second: Pod_Opening_01_33
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 195
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Pod_Opening_01_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27c207f1e7b403100800000000000000
+      internalID: 85651397985447026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5badf93ef9c140a458fc97c9e01ca124
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":512.0,"y":512.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Pod_Opening_01_0: 85651397985447026
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

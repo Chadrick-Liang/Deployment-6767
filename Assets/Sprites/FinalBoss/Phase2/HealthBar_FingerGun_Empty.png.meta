@@ -1,0 +1,923 @@
+fileFormatVersion: 2
+guid: 3d4addbedfd756e4c85693ae02b4677a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6761863631824851146
+    second: HealthBar_FingerGun_Empty_0
+  - first:
+      213: 1579143266690189389
+    second: HealthBar_FingerGun_Empty_1
+  - first:
+      213: 3035057365888745487
+    second: HealthBar_FingerGun_Empty_2
+  - first:
+      213: 3934504737233867274
+    second: HealthBar_FingerGun_Empty_3
+  - first:
+      213: 5665929447821040247
+    second: HealthBar_FingerGun_Empty_4
+  - first:
+      213: 2443400245394596348
+    second: HealthBar_FingerGun_Empty_5
+  - first:
+      213: 5797351586248781475
+    second: HealthBar_FingerGun_Empty_6
+  - first:
+      213: 1095974559561194415
+    second: HealthBar_FingerGun_Empty_7
+  - first:
+      213: -8044532044364286940
+    second: HealthBar_FingerGun_Empty_8
+  - first:
+      213: 8804955720305891593
+    second: HealthBar_FingerGun_Empty_9
+  - first:
+      213: -2254568487163399919
+    second: HealthBar_FingerGun_Empty_10
+  - first:
+      213: 2797935246251272088
+    second: HealthBar_FingerGun_Empty_11
+  - first:
+      213: 8392056919029442514
+    second: HealthBar_FingerGun_Empty_12
+  - first:
+      213: 2494202955159801483
+    second: HealthBar_FingerGun_Empty_13
+  - first:
+      213: 9052840412529326412
+    second: HealthBar_FingerGun_Empty_14
+  - first:
+      213: -6418591160708098700
+    second: HealthBar_FingerGun_Empty_15
+  - first:
+      213: -5372504169537914221
+    second: HealthBar_FingerGun_Empty_16
+  - first:
+      213: -1531003283415247259
+    second: HealthBar_FingerGun_Empty_17
+  - first:
+      213: -5952574822170463405
+    second: HealthBar_FingerGun_Empty_18
+  - first:
+      213: 1606370147884161318
+    second: HealthBar_FingerGun_Empty_19
+  - first:
+      213: 4418318185276585302
+    second: HealthBar_FingerGun_Empty_20
+  - first:
+      213: 7329949670829463415
+    second: HealthBar_FingerGun_Empty_21
+  - first:
+      213: -3009599398565830310
+    second: HealthBar_FingerGun_Empty_22
+  - first:
+      213: -8392525493633460920
+    second: HealthBar_FingerGun_Empty_23
+  - first:
+      213: -6558499054547733278
+    second: HealthBar_FingerGun_Empty_24
+  - first:
+      213: -6818623123337290162
+    second: HealthBar_FingerGun_Empty_25
+  - first:
+      213: 1941974124892408809
+    second: HealthBar_FingerGun_Empty_26
+  - first:
+      213: 3015157597254058400
+    second: HealthBar_FingerGun_Empty_27
+  - first:
+      213: 3154411506401662
+    second: HealthBar_FingerGun_Empty_28
+  - first:
+      213: -777228479897093216
+    second: HealthBar_FingerGun_Empty_29
+  - first:
+      213: -8108387535117560536
+    second: HealthBar_FingerGun_Empty_30
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HealthBar_FingerGun_Empty_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1536
+        height: 512
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac09d82b527f6dd50800000000000000
+      internalID: 6761863631824851146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_FingerGun_Empty_1
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 502
+        width: 19
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d48c4843f6e3ae510800000000000000
+      internalID: 1579143266690189389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_FingerGun_Empty_2
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 503
+        width: 37
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f004bb60890be1a20800000000000000
+      internalID: 3035057365888745487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_FingerGun_Empty_3
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 501
+        width: 19
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a029aed663b2a9630800000000000000
+      internalID: 3934504737233867274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_FingerGun_Empty_4
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 501
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77a5ccb30dc61ae40800000000000000
+      internalID: 5665929447821040247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_FingerGun_Empty_5
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 501
+        width: 19
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf1e8d6d393b8e120800000000000000
+      internalID: 2443400245394596348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_FingerGun_Empty_6
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 495
+        width: 43
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3aee7605d84547050800000000000000
+      internalID: 5797351586248781475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_FingerGun_Empty_7
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 487
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fab92812e0fa53f00800000000000000
+      internalID: 1095974559561194415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_FingerGun_Empty_8
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 463
+        width: 187
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4247b673ab41c5090800000000000000
+      internalID: -8044532044364286940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_FingerGun_Empty_9
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 351
+        width: 489
+        height: 161
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90950e3b39c713a70800000000000000
+      internalID: 8804955720305891593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_FingerGun_Empty_10
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 503
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 111f5d8f7e926b0e0800000000000000
+      internalID: -2254568487163399919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_FingerGun_Empty_11
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 503
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8972a59484344d620800000000000000
+      internalID: 2797935246251272088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_FingerGun_Empty_12
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 465
+        width: 221
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d7eb990e43967470800000000000000
+      internalID: 8392056919029442514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_FingerGun_Empty_13
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 495
+        width: 19
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8e87047f503d9220800000000000000
+      internalID: 2494202955159801483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_FingerGun_Empty_14
+      rect:
+        serializedVersion: 2
+        x: 1342
+        y: 439
+        width: 99
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c497c15246622ad70800000000000000
+      internalID: 9052840412529326412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_FingerGun_Empty_15
+      rect:
+        serializedVersion: 2
+        x: 1392
+        y: 493
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4751883b8559ce6a0800000000000000
+      internalID: -6418591160708098700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_FingerGun_Empty_16
+      rect:
+        serializedVersion: 2
+        x: 1434
+        y: 499
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39a336c2ce70175b0800000000000000
+      internalID: -5372504169537914221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_FingerGun_Empty_17
+      rect:
+        serializedVersion: 2
+        x: 1467
+        y: 492
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 566d31610a8c0cae0800000000000000
+      internalID: -1531003283415247259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_FingerGun_Empty_18
+      rect:
+        serializedVersion: 2
+        x: 1486
+        y: 498
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3537891ccb4346da0800000000000000
+      internalID: -5952574822170463405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_FingerGun_Empty_19
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 421
+        width: 44
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6295d6a7329fa4610800000000000000
+      internalID: 1606370147884161318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_FingerGun_Empty_20
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 479
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6553f02faf4015d30800000000000000
+      internalID: 4418318185276585302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_FingerGun_Empty_21
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 477
+        width: 6
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 777184fc36639b560800000000000000
+      internalID: 7329949670829463415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_FingerGun_Empty_22
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 479
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a512144ea41cb36d0800000000000000
+      internalID: -3009599398565830310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_FingerGun_Empty_23
+      rect:
+        serializedVersion: 2
+        x: 1278
+        y: 481
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 845519f6782c78b80800000000000000
+      internalID: -8392525493633460920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_FingerGun_Empty_24
+      rect:
+        serializedVersion: 2
+        x: 1400
+        y: 481
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e472f9bbd78bf4a0800000000000000
+      internalID: -6558499054547733278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_FingerGun_Empty_25
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 477
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4e573c55626f51a0800000000000000
+      internalID: -6818623123337290162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_FingerGun_Empty_26
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 367
+        width: 35
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9eb46357d2743fa10800000000000000
+      internalID: 1941974124892408809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_FingerGun_Empty_27
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 15
+        width: 17
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a106261cddf7d920800000000000000
+      internalID: 3015157597254058400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_FingerGun_Empty_28
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 11
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e718059abe43b0000800000000000000
+      internalID: 3154411506401662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_FingerGun_Empty_29
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 13
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0abba62c0dab635f0800000000000000
+      internalID: -777228479897093216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_FingerGun_Empty_30
+      rect:
+        serializedVersion: 2
+        x: 1126
+        y: 15
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 825dc143f78397f80800000000000000
+      internalID: -8108387535117560536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      HealthBar_FingerGun_Empty_0: 6761863631824851146
+      HealthBar_FingerGun_Empty_1: 1579143266690189389
+      HealthBar_FingerGun_Empty_10: -2254568487163399919
+      HealthBar_FingerGun_Empty_11: 2797935246251272088
+      HealthBar_FingerGun_Empty_12: 8392056919029442514
+      HealthBar_FingerGun_Empty_13: 2494202955159801483
+      HealthBar_FingerGun_Empty_14: 9052840412529326412
+      HealthBar_FingerGun_Empty_15: -6418591160708098700
+      HealthBar_FingerGun_Empty_16: -5372504169537914221
+      HealthBar_FingerGun_Empty_17: -1531003283415247259
+      HealthBar_FingerGun_Empty_18: -5952574822170463405
+      HealthBar_FingerGun_Empty_19: 1606370147884161318
+      HealthBar_FingerGun_Empty_2: 3035057365888745487
+      HealthBar_FingerGun_Empty_20: 4418318185276585302
+      HealthBar_FingerGun_Empty_21: 7329949670829463415
+      HealthBar_FingerGun_Empty_22: -3009599398565830310
+      HealthBar_FingerGun_Empty_23: -8392525493633460920
+      HealthBar_FingerGun_Empty_24: -6558499054547733278
+      HealthBar_FingerGun_Empty_25: -6818623123337290162
+      HealthBar_FingerGun_Empty_26: 1941974124892408809
+      HealthBar_FingerGun_Empty_27: 3015157597254058400
+      HealthBar_FingerGun_Empty_28: 3154411506401662
+      HealthBar_FingerGun_Empty_29: -777228479897093216
+      HealthBar_FingerGun_Empty_3: 3934504737233867274
+      HealthBar_FingerGun_Empty_30: -8108387535117560536
+      HealthBar_FingerGun_Empty_4: 5665929447821040247
+      HealthBar_FingerGun_Empty_5: 2443400245394596348
+      HealthBar_FingerGun_Empty_6: 5797351586248781475
+      HealthBar_FingerGun_Empty_7: 1095974559561194415
+      HealthBar_FingerGun_Empty_8: -8044532044364286940
+      HealthBar_FingerGun_Empty_9: 8804955720305891593
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,515 @@
+fileFormatVersion: 2
+guid: e6312eb0e82cf1b4aac91d2a6dc8bf9b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1714362337310775856
+    second: Director_MissileClosing_6Frames_0
+  - first:
+      213: -4506819411088416075
+    second: Director_MissileClosing_6Frames_1
+  - first:
+      213: -8069929583752690648
+    second: Director_MissileClosing_6Frames_2
+  - first:
+      213: 3120460226506827469
+    second: Director_MissileClosing_6Frames_3
+  - first:
+      213: 8951317335627533414
+    second: Director_MissileClosing_6Frames_4
+  - first:
+      213: 3580559614948679051
+    second: Director_MissileClosing_6Frames_5
+  - first:
+      213: 6392612817642344756
+    second: Director_MissileClosing_6Frames_6
+  - first:
+      213: -2529545388327728865
+    second: Director_MissileClosing_6Frames_7
+  - first:
+      213: -7317448343696905657
+    second: Director_MissileClosing_6Frames_8
+  - first:
+      213: 6513556177046456709
+    second: Director_MissileClosing_6Frames_9
+  - first:
+      213: 3460531098379157479
+    second: Director_MissileClosing_6Frames_10
+  - first:
+      213: 6308722720801153487
+    second: Director_MissileClosing_6Frames_11
+  - first:
+      213: 2339289096601594518
+    second: Director_MissileClosing_6Frames_12
+  - first:
+      213: -3976789053809971064
+    second: Director_MissileClosing_6Frames_13
+  - first:
+      213: -2960807819177538784
+    second: Director_MissileClosing_6Frames_14
+  - first:
+      213: -6091509684352905424
+    second: Director_MissileClosing_6Frames_15
+  - first:
+      213: -2669311748719350677
+    second: Director_MissileClosing_6Frames_16
+  - first:
+      213: 1902889818698290095
+    second: Director_MissileClosing_6Frames_17
+  - first:
+      213: -7650404828971666030
+    second: Director_MissileClosing_6Frames_18
+  - first:
+      213: -1185945523707034097
+    second: Director_MissileClosing_6Frames_19
+  - first:
+      213: 5600190751777881156
+    second: Director_MissileClosing_6Frames_20
+  - first:
+      213: -3016262010992334736
+    second: Director_MissileClosing_6Frames_21
+  - first:
+      213: 2719553094218719091
+    second: Director_MissileClosing_6Frames_22
+  - first:
+      213: 1831312062861432809
+    second: Director_MissileClosing_6Frames_23
+  - first:
+      213: -1684063177937345972
+    second: Director_MissileClosing_6Frames_24
+  - first:
+      213: 8882320327285839732
+    second: Director_MissileClosing_6Frames_25
+  - first:
+      213: -2856250759369433683
+    second: Director_MissileClosing_6Frames_26
+  - first:
+      213: -6523662865705338967
+    second: Director_MissileClosing_6Frames_27
+  - first:
+      213: 7776081889865888412
+    second: Director_MissileClosing_6Frames_28
+  - first:
+      213: 5661182026329963542
+    second: Director_MissileClosing_6Frames_29
+  - first:
+      213: -5127466267881224213
+    second: Director_MissileClosing_6Frames_30
+  - first:
+      213: -4153262075899508519
+    second: Director_MissileClosing_6Frames_31
+  - first:
+      213: -399687211842119480
+    second: Director_MissileClosing_6Frames_32
+  - first:
+      213: -8433051714924184475
+    second: Director_MissileClosing_6Frames_33
+  - first:
+      213: -6592977496372361174
+    second: Director_MissileClosing_6Frames_34
+  - first:
+      213: 5607658028187522689
+    second: Director_MissileClosing_6Frames_35
+  - first:
+      213: -8910887189337910433
+    second: Director_MissileClosing_6Frames_36
+  - first:
+      213: 5884006995784026388
+    second: Director_MissileClosing_6Frames_37
+  - first:
+      213: -5778195342112650981
+    second: Director_MissileClosing_6Frames_38
+  - first:
+      213: 3083175182802859706
+    second: Director_MissileClosing_6Frames_39
+  - first:
+      213: 7472938515481472187
+    second: Director_MissileClosing_6Frames_40
+  - first:
+      213: -7014772423538991905
+    second: Director_MissileClosing_6Frames_41
+  - first:
+      213: 7936797727170036135
+    second: Director_MissileClosing_6Frames_42
+  - first:
+      213: -6214593967236454208
+    second: Director_MissileClosing_6Frames_43
+  - first:
+      213: 1871247559502994354
+    second: Director_MissileClosing_6Frames_44
+  - first:
+      213: -2006997376908983177
+    second: Director_MissileClosing_6Frames_45
+  - first:
+      213: -634944363259882271
+    second: Director_MissileClosing_6Frames_46
+  - first:
+      213: 7663628646354392387
+    second: Director_MissileClosing_6Frames_47
+  - first:
+      213: -6537120771869104877
+    second: Director_MissileClosing_6Frames_48
+  - first:
+      213: 4686317477800940784
+    second: Director_MissileClosing_6Frames_49
+  - first:
+      213: 7558759151604404322
+    second: Director_MissileClosing_6Frames_50
+  - first:
+      213: -962621140670746165
+    second: Director_MissileClosing_6Frames_51
+  - first:
+      213: -8648043876905993412
+    second: Director_MissileClosing_6Frames_52
+  - first:
+      213: -5955449088255935114
+    second: Director_MissileClosing_6Frames_53
+  - first:
+      213: -3955200391079560146
+    second: Director_MissileClosing_6Frames_54
+  - first:
+      213: 5026333855208980484
+    second: Director_MissileClosing_6Frames_55
+  - first:
+      213: -2554943813689642909
+    second: Director_MissileClosing_6Frames_56
+  - first:
+      213: 4077215610976999839
+    second: Director_MissileClosing_6Frames_57
+  - first:
+      213: -6871728480335445263
+    second: Director_MissileClosing_6Frames_58
+  - first:
+      213: 3830140382738759489
+    second: Director_MissileClosing_6Frames_59
+  - first:
+      213: -764105739076720137
+    second: Director_MissileClosing_6Frames_60
+  - first:
+      213: -284116770200936025
+    second: Director_MissileClosing_6Frames_61
+  - first:
+      213: -9062260746529450086
+    second: Director_MissileClosing_6Frames_62
+  - first:
+      213: 1629273065738076207
+    second: Director_MissileClosing_6Frames_63
+  - first:
+      213: -3084776446970645832
+    second: Director_MissileClosing_6Frames_64
+  - first:
+      213: -4884561148468977126
+    second: Director_MissileClosing_6Frames_65
+  - first:
+      213: -5268852794057021118
+    second: Director_MissileClosing_6Frames_66
+  - first:
+      213: 7885676005563208598
+    second: Director_MissileClosing_6Frames_67
+  - first:
+      213: 4809799602626466883
+    second: Director_MissileClosing_6Frames_68
+  - first:
+      213: -5617530379133427079
+    second: Director_MissileClosing_6Frames_69
+  - first:
+      213: 9174649024038109838
+    second: Director_MissileClosing_6Frames_70
+  - first:
+      213: -7789699587091719213
+    second: Director_MissileClosing_6Frames_71
+  - first:
+      213: 947688777347120248
+    second: Director_MissileClosing_6Frames_72
+  - first:
+      213: -4521218628499021149
+    second: Director_MissileClosing_6Frames_73
+  - first:
+      213: 685130876464752940
+    second: Director_MissileClosing_6Frames_74
+  - first:
+      213: 7946508761734209728
+    second: Director_MissileClosing_6Frames_75
+  - first:
+      213: -6400082718369035068
+    second: Director_MissileClosing_6Frames_76
+  - first:
+      213: -682006633116637103
+    second: Director_MissileClosing_6Frames_77
+  - first:
+      213: 7587042819242138674
+    second: Director_MissileClosing_6Frames_78
+  - first:
+      213: 6959091893800338384
+    second: Director_MissileClosing_6Frames_79
+  - first:
+      213: -4003405209404610943
+    second: Director_MissileClosing_6Frames_80
+  - first:
+      213: 3507602589167070560
+    second: Director_MissileClosing_6Frames_81
+  - first:
+      213: -8265116125193608902
+    second: Director_MissileClosing_6Frames_82
+  - first:
+      213: 8002030240979718821
+    second: Director_MissileClosing_6Frames_83
+  - first:
+      213: 502842113132051610
+    second: Director_MissileClosing_6Frames_84
+  - first:
+      213: -6919885927946764095
+    second: Director_MissileClosing_6Frames_85
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Director_MissileClosing_6Frames_0
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 570
+        width: 413
+        height: 445
+      alignment: 9
+      pivot: {x: 0.50224376, y: 0.9698266}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03a97b37673aac710800000000000000
+      internalID: 1714362337310775856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_MissileClosing_6Frames_1
+      rect:
+        serializedVersion: 2
+        x: 572
+        y: 574
+        width: 394
+        height: 443
+      alignment: 9
+      pivot: {x: 0.49999985, y: 0.96228576}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b26d3faf9f8471c0800000000000000
+      internalID: -4506819411088416075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_MissileClosing_6Frames_2
+      rect:
+        serializedVersion: 2
+        x: 1101
+        y: 571
+        width: 357
+        height: 445
+      alignment: 9
+      pivot: {x: 0.5, y: 0.96918124}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8244106ccc9d10090800000000000000
+      internalID: -8069929583752690648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_MissileClosing_6Frames_3
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 62
+        width: 333
+        height: 440
+      alignment: 9
+      pivot: {x: 0.5, y: 0.97175604}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc6aca80b0a1e4b20800000000000000
+      internalID: 3120460226506827469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_MissileClosing_6Frames_4
+      rect:
+        serializedVersion: 2
+        x: 618
+        y: 61
+        width: 299
+        height: 443
+      alignment: 9
+      pivot: {x: 0.5, y: 0.97065306}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66c00edc0b7793c70800000000000000
+      internalID: 8951317335627533414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_MissileClosing_6Frames_5
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 63
+        width: 282
+        height: 440
+      alignment: 9
+      pivot: {x: 0.49671406, y: 0.96754384}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8d102acff3b0b130800000000000000
+      internalID: 3580559614948679051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 63e5278e5e0b066458f97a7feef133db
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":512.0,"y":512.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Director_MissileClosing_6Frames_0: 1714362337310775856
+      Director_MissileClosing_6Frames_1: -4506819411088416075
+      Director_MissileClosing_6Frames_2: -8069929583752690648
+      Director_MissileClosing_6Frames_3: 3120460226506827469
+      Director_MissileClosing_6Frames_4: 8951317335627533414
+      Director_MissileClosing_6Frames_5: 3580559614948679051
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

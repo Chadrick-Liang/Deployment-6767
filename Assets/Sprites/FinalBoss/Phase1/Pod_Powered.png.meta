@@ -1,0 +1,232 @@
+fileFormatVersion: 2
+guid: 99483a4f0c539544f9077ebeaebbd281
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3284512419043598185
+    second: Pod_Powered_0
+  - first:
+      213: -8451584627716146313
+    second: Pod_Powered_1
+  - first:
+      213: 5773442308681297011
+    second: Pod_Powered_2
+  - first:
+      213: 670865215713172193
+    second: Pod_Powered_3
+  - first:
+      213: -7290415443703915072
+    second: Pod_Powered_4
+  - first:
+      213: 65219588669668761
+    second: Pod_Powered_5
+  - first:
+      213: -2663889267801162772
+    second: Pod_Powered_6
+  - first:
+      213: 2252229854255435448
+    second: Pod_Powered_7
+  - first:
+      213: 5931383255238521017
+    second: Pod_Powered_8
+  - first:
+      213: 4182857895540794310
+    second: Pod_Powered_9
+  - first:
+      213: -2013418520648493523
+    second: Pod_Powered_10
+  - first:
+      213: 8631831804759956598
+    second: Pod_Powered_11
+  - first:
+      213: -2486310653695715787
+    second: Pod_Powered_12
+  - first:
+      213: 3291224517236060118
+    second: Pod_Powered_13
+  - first:
+      213: -627771036074367743
+    second: Pod_Powered_14
+  - first:
+      213: 9133335257502528004
+    second: Pod_Powered_15
+  - first:
+      213: 4369457036842353676
+    second: Pod_Powered_16
+  - first:
+      213: 1204890276823546329
+    second: Pod_Powered_17
+  - first:
+      213: -1898960935945674440
+    second: Pod_Powered_18
+  - first:
+      213: -1093148516749726316
+    second: Pod_Powered_19
+  - first:
+      213: -5123435359361679749
+    second: Pod_Powered_20
+  - first:
+      213: -818377870926599867
+    second: Pod_Powered_21
+  - first:
+      213: 6605213652847462061
+    second: Pod_Powered_22
+  - first:
+      213: 346923066562843234
+    second: Pod_Powered_23
+  - first:
+      213: 4193043096815117406
+    second: Pod_Powered_24
+  - first:
+      213: -8167965176231139865
+    second: Pod_Powered_25
+  - first:
+      213: -1576912213348884638
+    second: Pod_Powered_26
+  - first:
+      213: -7105960211192388997
+    second: Pod_Powered_27
+  - first:
+      213: -791303644149209823
+    second: Pod_Powered_28
+  - first:
+      213: 3505412984037537682
+    second: Pod_Powered_29
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 210
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Pod_Powered_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96fd37d94aee49d20800000000000000
+      internalID: 3284512419043598185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 745457174a33c4f4198fbe16ffea3682
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":512.0,"y":512.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Pod_Powered_0: 3284512419043598185
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

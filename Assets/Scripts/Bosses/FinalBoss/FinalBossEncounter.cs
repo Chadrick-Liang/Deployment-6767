@@ -1,0 +1,174 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Events;
+
+/// <summary>
+/// Runs the final boss fight as three phases, one after another:
+///
+///   Phase 1  every pod powers up, opens and releases one clone      -> ends when every pod has spawned and all clones are dead
+///   Phase 2  the phase 2 bosses (the two hands) are switched on     -> ends when all of them are dead
+///   Phase 3  the phase 3 boss (the Director) is switched on         -> ends when it is dead -> fight complete
+///
+/// Put it on an empty object in the FinalBoss scene. Phase 2 and 3 bosses are hidden when the scene starts
+/// and only appear when their phase begins; the Director instead stays visible, retracts when the fight starts
+/// and descends when phase 3 begins. Leave a phase's list empty to skip it while testing.
+/// </summary>
+public class FinalBossEncounter : MonoBehaviour
+{
+    [Header("Start")]
+    [Tooltip("Start the fight automatically when the scene loads. Off = call StartFight() yourself.")]
+    [SerializeField] private bool startOnSceneLoad = true;
+    [Tooltip("Pause after the scene loads before phase 1 begins.")]
+    [SerializeField, Min(0f)] private float startDelay = 1.5f;
+    [Tooltip("Pause between one phase ending and the next starting.")]
+    [SerializeField, Min(0f)] private float delayBetweenPhases = 2f;
+
+    [Header("Phase 1 - Pods")]
+    [Tooltip("Every pod in the arena. Each releases one clone (its own timing is set on the pod).")]
+    [SerializeField] private List<SpawnPod> pods = new List<SpawnPod>();
+
+    [Header("Phase 2 - Hands")]
+    [Tooltip("Bosses that fight together in phase 2 (the two hands). All must die to end the phase.")]
+    [SerializeField] private List<MobBase> phase2Bosses = new List<MobBase>();
+
+    [Header("Phase 3 - Director")]
+    [Tooltip("Boss(es) for the last phase. All must die to win.")]
+    [SerializeField] private List<MobBase> phase3Bosses = new List<MobBase>();
+
+    [Header("Events")]
+    public UnityEvent onFightStarted = new UnityEvent();
+    [Tooltip("Invoked with the phase number (1, 2, 3) when that phase begins.")]
+    public UnityEvent<int> onPhaseStarted = new UnityEvent<int>();
+    [Tooltip("Invoked with the phase number when that phase is cleared.")]
+    public UnityEvent<int> onPhaseCleared = new UnityEvent<int>();
+    [Tooltip("Invoked when the last boss dies. Hook up the exit / portal / cutscene here.")]
+    public UnityEvent onFightCompleted = new UnityEvent();
+
+    /// <summary>0 before the fight, then 1-3, then 4 once it's won.</summary>
+    public int CurrentPhase { get; private set; }
+    public bool Completed { get; private set; }
+
+    private bool started;
+
+    // ---------------------------------------------------------------- setup
+
+    private void Awake()
+    {
+        // Later bosses wait off-screen (inactive) until their phase.
+        HideBosses(phase2Bosses);
+        HideBosses(phase3Bosses);
+    }
+
+    private void Start()
+    {
+        if (startOnSceneLoad) StartFight();
+    }
+
+    /// <summary>Starts the fight (once).</summary>
+    public void StartFight()
+    {
+        if (started) return;
+        started = true;
+        StartCoroutine(RunFight());
+    }
+
+    // ---------------------------------------------------------------- the fight
+
+    private IEnumerator RunFight()
+    {
+        yield return new WaitForSeconds(startDelay);
+        onFightStarted.Invoke();
+
+        // The Director pulls up out of the way until phase 3.
+        foreach (MobBase boss in phase3Bosses)
+            if (boss is DirectorBoss director) director.Retract();
+
+        yield return RunPhase(1, Phase1Pods());
+        yield return RunPhase(2, PhaseBosses(phase2Bosses));
+        yield return RunPhase(3, PhaseBosses(phase3Bosses));
+
+        CurrentPhase = 4;
+        Completed = true;
+        Debug.Log("[FinalBoss] Fight complete.", this);
+        onFightCompleted.Invoke();
+    }
+
+    private IEnumerator RunPhase(int number, IEnumerator phase)
+    {
+        if (number > 1) yield return new WaitForSeconds(delayBetweenPhases);
+
+        CurrentPhase = number;
+        Debug.Log($"[FinalBoss] Phase {number} started.", this);
+        onPhaseStarted.Invoke(number);
+
+        yield return phase;
+
+        Debug.Log($"[FinalBoss] Phase {number} cleared.", this);
+        onPhaseCleared.Invoke(number);
+    }
+
+    // ---------------------------------------------------------------- phase 1: pods
+
+    private IEnumerator Phase1Pods()
+    {
+        foreach (SpawnPod pod in pods)
+            if (pod != null) pod.Begin();
+
+        while (!PodsCleared()) yield return null;
+    }
+
+    /// <summary>Every pod has released its clone (or can't any more) and every clone is dead.</summary>
+    private bool PodsCleared()
+    {
+        foreach (SpawnPod pod in pods)
+        {
+            if (pod == null) continue;
+            if (!pod.HasSpawned)
+            {
+                if (pod.Running) return false;   // still powering up / opening
+                continue;                        // stopped or misconfigured: don't block the fight on it
+            }
+            if (IsAlive(pod.SpawnedMob)) return false;
+        }
+        return true;
+    }
+
+    // ---------------------------------------------------------------- phases 2 and 3: bosses
+
+    /// <summary>Switches the bosses on and waits until all of them are dead. Skipped if the list is empty.</summary>
+    private IEnumerator PhaseBosses(List<MobBase> bosses)
+    {
+        foreach (MobBase boss in bosses)
+        {
+            if (boss == null) continue;
+            boss.gameObject.SetActive(true);
+            boss.ToggleAI = true;
+        }
+
+        while (AnyAlive(bosses)) yield return null;
+    }
+
+    private static void HideBosses(List<MobBase> bosses)
+    {
+        foreach (MobBase boss in bosses)
+        {
+            if (boss == null) continue;
+            boss.ToggleAI = false;
+            if (boss is DirectorBoss) continue;   // stays in the scene; it retracts and descends with its own animations
+            boss.gameObject.SetActive(false);
+        }
+    }
+
+    // ---------------------------------------------------------------- helpers
+
+    private static bool AnyAlive(List<MobBase> mobs)
+    {
+        foreach (MobBase m in mobs)
+            if (IsAlive(m)) return true;
+        return false;
+    }
+
+    // Destroyed (null) or dead both count as gone.
+    private static bool IsAlive(MobBase mob) => mob != null && !mob.IsDead;
+}

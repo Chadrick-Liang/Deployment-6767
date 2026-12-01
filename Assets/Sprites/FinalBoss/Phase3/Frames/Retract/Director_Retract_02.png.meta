@@ -1,0 +1,250 @@
+fileFormatVersion: 2
+guid: b22efeaf2fdac1146987bcbac6682be4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -482468946548797350
+    second: Director_Retract_02_0
+  - first:
+      213: 1970303201007792065
+    second: Director_Retract_02_1
+  - first:
+      213: 4056165850300291837
+    second: Director_Retract_02_2
+  - first:
+      213: -4979218869293624412
+    second: Director_Retract_02_3
+  - first:
+      213: -710534106268828263
+    second: Director_Retract_02_4
+  - first:
+      213: -1951294613422837776
+    second: Director_Retract_02_5
+  - first:
+      213: -8014806778702052059
+    second: Director_Retract_02_6
+  - first:
+      213: 2055237437435519980
+    second: Director_Retract_02_7
+  - first:
+      213: 2339714097758135563
+    second: Director_Retract_02_8
+  - first:
+      213: 4693532611886166988
+    second: Director_Retract_02_9
+  - first:
+      213: 8562086745274014254
+    second: Director_Retract_02_10
+  - first:
+      213: -2828281574851572308
+    second: Director_Retract_02_11
+  - first:
+      213: 5983118656840856728
+    second: Director_Retract_02_12
+  - first:
+      213: 6385927539126778653
+    second: Director_Retract_02_13
+  - first:
+      213: -1947260381789822696
+    second: Director_Retract_02_14
+  - first:
+      213: 7695296488789300192
+    second: Director_Retract_02_15
+  - first:
+      213: -5602047014730294958
+    second: Director_Retract_02_16
+  - first:
+      213: -1768982501423916609
+    second: Director_Retract_02_17
+  - first:
+      213: 340996034196149114
+    second: Director_Retract_02_18
+  - first:
+      213: 3829175927640918198
+    second: Director_Retract_02_19
+  - first:
+      213: 2034590020055627857
+    second: Director_Retract_02_20
+  - first:
+      213: -865396494983897140
+    second: Director_Retract_02_21
+  - first:
+      213: 5951154498607793735
+    second: Director_Retract_02_22
+  - first:
+      213: -6087769857073438012
+    second: Director_Retract_02_23
+  - first:
+      213: 7320815925273041146
+    second: Director_Retract_02_24
+  - first:
+      213: 41182860332349676
+    second: Director_Retract_02_25
+  - first:
+      213: -2899606862829699474
+    second: Director_Retract_02_26
+  - first:
+      213: 344778357081174371
+    second: Director_Retract_02_27
+  - first:
+      213: 8131478806092308717
+    second: Director_Retract_02_28
+  - first:
+      213: -2629547354490208715
+    second: Director_Retract_02_29
+  - first:
+      213: -1894038976365746061
+    second: Director_Retract_02_30
+  - first:
+      213: 199122198781025312
+    second: Director_Retract_02_31
+  - first:
+      213: -270300544693591930
+    second: Director_Retract_02_32
+  - first:
+      213: 1143768650355465962
+    second: Director_Retract_02_33
+  - first:
+      213: -2925772162211891220
+    second: Director_Retract_02_34
+  - first:
+      213: 8754024196817909302
+    second: Director_Retract_02_35
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Director_Retract_02_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 512
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a505dc1ac0ded49f0800000000000000
+      internalID: -482468946548797350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: fdc01a0b997e2424f91da31f35eddd2c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":512.0,"y":512.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Director_Retract_02_0: -482468946548797350
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

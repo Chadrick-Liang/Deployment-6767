@@ -1,0 +1,860 @@
+fileFormatVersion: 2
+guid: b0d7260cefff29d48a4927fb85b65041
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7084784945308492306
+    second: Director_Dying_12Frames_0
+  - first:
+      213: -4506690605617917124
+    second: Director_Dying_12Frames_1
+  - first:
+      213: 2284689845433308100
+    second: Director_Dying_12Frames_2
+  - first:
+      213: -8991189846158545178
+    second: Director_Dying_12Frames_3
+  - first:
+      213: 1828677604313771435
+    second: Director_Dying_12Frames_4
+  - first:
+      213: -7063666345603404620
+    second: Director_Dying_12Frames_5
+  - first:
+      213: -6096514887256121881
+    second: Director_Dying_12Frames_6
+  - first:
+      213: -4358210839039004982
+    second: Director_Dying_12Frames_7
+  - first:
+      213: 7421319535649231700
+    second: Director_Dying_12Frames_8
+  - first:
+      213: 821777422510570889
+    second: Director_Dying_12Frames_9
+  - first:
+      213: 1357987753188076494
+    second: Director_Dying_12Frames_10
+  - first:
+      213: 4105382592702994713
+    second: Director_Dying_12Frames_11
+  - first:
+      213: 8787165182708932593
+    second: Director_Dying_12Frames_12
+  - first:
+      213: 1034132576160347734
+    second: Director_Dying_12Frames_13
+  - first:
+      213: -4491254792916495345
+    second: Director_Dying_12Frames_14
+  - first:
+      213: 9223019886742519562
+    second: Director_Dying_12Frames_15
+  - first:
+      213: -5057941681259632256
+    second: Director_Dying_12Frames_16
+  - first:
+      213: 554469971511167862
+    second: Director_Dying_12Frames_17
+  - first:
+      213: 476146796464234678
+    second: Director_Dying_12Frames_18
+  - first:
+      213: 3447384071064157371
+    second: Director_Dying_12Frames_19
+  - first:
+      213: -4352230133372755036
+    second: Director_Dying_12Frames_20
+  - first:
+      213: 326873938502306023
+    second: Director_Dying_12Frames_21
+  - first:
+      213: -5847928481924490115
+    second: Director_Dying_12Frames_22
+  - first:
+      213: 2512749460350793962
+    second: Director_Dying_12Frames_23
+  - first:
+      213: 1487373725472944935
+    second: Director_Dying_12Frames_24
+  - first:
+      213: -7533210512522116317
+    second: Director_Dying_12Frames_25
+  - first:
+      213: -6247546865201735900
+    second: Director_Dying_12Frames_26
+  - first:
+      213: 4572222317219702252
+    second: Director_Dying_12Frames_27
+  - first:
+      213: 2752984403926503069
+    second: Director_Dying_12Frames_28
+  - first:
+      213: 8917523008701065966
+    second: Director_Dying_12Frames_29
+  - first:
+      213: 5708215181596696446
+    second: Director_Dying_12Frames_30
+  - first:
+      213: 9183685720566340452
+    second: Director_Dying_12Frames_31
+  - first:
+      213: -7431625551098659338
+    second: Director_Dying_12Frames_32
+  - first:
+      213: -59889910512984931
+    second: Director_Dying_12Frames_33
+  - first:
+      213: 8226225056228608898
+    second: Director_Dying_12Frames_34
+  - first:
+      213: 3004428301877882930
+    second: Director_Dying_12Frames_35
+  - first:
+      213: 5598836996636537505
+    second: Director_Dying_12Frames_36
+  - first:
+      213: -8691830030409630119
+    second: Director_Dying_12Frames_37
+  - first:
+      213: -909944811958243483
+    second: Director_Dying_12Frames_38
+  - first:
+      213: -4085133628032622750
+    second: Director_Dying_12Frames_39
+  - first:
+      213: -7603263212169926417
+    second: Director_Dying_12Frames_40
+  - first:
+      213: -9209173398272466106
+    second: Director_Dying_12Frames_41
+  - first:
+      213: -3196971569450821915
+    second: Director_Dying_12Frames_42
+  - first:
+      213: -1602943955917884404
+    second: Director_Dying_12Frames_43
+  - first:
+      213: 9052281239904861976
+    second: Director_Dying_12Frames_44
+  - first:
+      213: 7129911450475708357
+    second: Director_Dying_12Frames_45
+  - first:
+      213: 4685298453586584933
+    second: Director_Dying_12Frames_46
+  - first:
+      213: 7151599864069075675
+    second: Director_Dying_12Frames_47
+  - first:
+      213: 1974755211032028343
+    second: Director_Dying_12Frames_48
+  - first:
+      213: 5231593260462216881
+    second: Director_Dying_12Frames_49
+  - first:
+      213: -8094580341108181312
+    second: Director_Dying_12Frames_50
+  - first:
+      213: 8611263461061198830
+    second: Director_Dying_12Frames_51
+  - first:
+      213: -2600801551008933231
+    second: Director_Dying_12Frames_52
+  - first:
+      213: -6606329280967098665
+    second: Director_Dying_12Frames_53
+  - first:
+      213: -5553011318132629832
+    second: Director_Dying_12Frames_54
+  - first:
+      213: -9177975486590168278
+    second: Director_Dying_12Frames_55
+  - first:
+      213: 1356951800979572749
+    second: Director_Dying_12Frames_56
+  - first:
+      213: -6689989454969443130
+    second: Director_Dying_12Frames_57
+  - first:
+      213: -3453829462854979938
+    second: Director_Dying_12Frames_58
+  - first:
+      213: 4380819617752637100
+    second: Director_Dying_12Frames_59
+  - first:
+      213: -8926869030431574625
+    second: Director_Dying_12Frames_60
+  - first:
+      213: -5409324262769811172
+    second: Director_Dying_12Frames_61
+  - first:
+      213: 1722528655335958563
+    second: Director_Dying_12Frames_62
+  - first:
+      213: 5762620423917339619
+    second: Director_Dying_12Frames_63
+  - first:
+      213: -3065945878723956149
+    second: Director_Dying_12Frames_64
+  - first:
+      213: 1621662278914051955
+    second: Director_Dying_12Frames_65
+  - first:
+      213: -7664068114314979911
+    second: Director_Dying_12Frames_66
+  - first:
+      213: 6218161509445988411
+    second: Director_Dying_12Frames_67
+  - first:
+      213: 1679234417225844193
+    second: Director_Dying_12Frames_68
+  - first:
+      213: -7392158235602503014
+    second: Director_Dying_12Frames_69
+  - first:
+      213: 8504919952734531294
+    second: Director_Dying_12Frames_70
+  - first:
+      213: 8113503071254481076
+    second: Director_Dying_12Frames_71
+  - first:
+      213: 6111400974616354984
+    second: Director_Dying_12Frames_72
+  - first:
+      213: -658849934817413309
+    second: Director_Dying_12Frames_73
+  - first:
+      213: -179207407996778269
+    second: Director_Dying_12Frames_74
+  - first:
+      213: 4661077762087859417
+    second: Director_Dying_12Frames_75
+  - first:
+      213: 8492330477701161270
+    second: Director_Dying_12Frames_76
+  - first:
+      213: -6849960723028285277
+    second: Director_Dying_12Frames_77
+  - first:
+      213: 6022267909192920248
+    second: Director_Dying_12Frames_78
+  - first:
+      213: -1594983572495283723
+    second: Director_Dying_12Frames_79
+  - first:
+      213: 508224427970087945
+    second: Director_Dying_12Frames_80
+  - first:
+      213: -2431252117578628817
+    second: Director_Dying_12Frames_81
+  - first:
+      213: -7700921746090903460
+    second: Director_Dying_12Frames_82
+  - first:
+      213: 3736883899693817578
+    second: Director_Dying_12Frames_83
+  - first:
+      213: 139920097661103367
+    second: Director_Dying_12Frames_84
+  - first:
+      213: -123467818348916161
+    second: Director_Dying_12Frames_85
+  - first:
+      213: -8431378577514432955
+    second: Director_Dying_12Frames_86
+  - first:
+      213: 7412304087263059845
+    second: Director_Dying_12Frames_87
+  - first:
+      213: 8352394024090310306
+    second: Director_Dying_12Frames_88
+  - first:
+      213: 2951077265457060121
+    second: Director_Dying_12Frames_89
+  - first:
+      213: 7397114133086375625
+    second: Director_Dying_12Frames_90
+  - first:
+      213: -767736175319938378
+    second: Director_Dying_12Frames_91
+  - first:
+      213: 853891277818951797
+    second: Director_Dying_12Frames_92
+  - first:
+      213: 4610972736252748845
+    second: Director_Dying_12Frames_93
+  - first:
+      213: -4455420751623973746
+    second: Director_Dying_12Frames_94
+  - first:
+      213: 7881694359174380581
+    second: Director_Dying_12Frames_95
+  - first:
+      213: -2139943563032399418
+    second: Director_Dying_12Frames_96
+  - first:
+      213: -6358912822687060402
+    second: Director_Dying_12Frames_97
+  - first:
+      213: 3118124555778376796
+    second: Director_Dying_12Frames_98
+  - first:
+      213: -3260800167038028665
+    second: Director_Dying_12Frames_99
+  - first:
+      213: -3519506878231450297
+    second: Director_Dying_12Frames_100
+  - first:
+      213: 6191267400840873629
+    second: Director_Dying_12Frames_101
+  - first:
+      213: 4327965879970526351
+    second: Director_Dying_12Frames_102
+  - first:
+      213: 2713678252766586707
+    second: Director_Dying_12Frames_103
+  - first:
+      213: 4790469345161658382
+    second: Director_Dying_12Frames_104
+  - first:
+      213: -1830069190134313391
+    second: Director_Dying_12Frames_105
+  - first:
+      213: -8867582436823813514
+    second: Director_Dying_12Frames_106
+  - first:
+      213: 7151902257980580296
+    second: Director_Dying_12Frames_107
+  - first:
+      213: 4886023367839379618
+    second: Director_Dying_12Frames_108
+  - first:
+      213: 3858134823814584872
+    second: Director_Dying_12Frames_109
+  - first:
+      213: -8524466065565010039
+    second: Director_Dying_12Frames_110
+  - first:
+      213: 5684579710419475532
+    second: Director_Dying_12Frames_111
+  - first:
+      213: 2637770780121931834
+    second: Director_Dying_12Frames_112
+  - first:
+      213: 8314721744620671206
+    second: Director_Dying_12Frames_113
+  - first:
+      213: 3839717537650729950
+    second: Director_Dying_12Frames_114
+  - first:
+      213: 5083248450807458930
+    second: Director_Dying_12Frames_115
+  - first:
+      213: 7306498936777228035
+    second: Director_Dying_12Frames_116
+  - first:
+      213: -1905889853240005324
+    second: Director_Dying_12Frames_117
+  - first:
+      213: -5517738844403842222
+    second: Director_Dying_12Frames_118
+  - first:
+      213: -8451914660111616369
+    second: Director_Dying_12Frames_119
+  - first:
+      213: 6320650328382442085
+    second: Director_Dying_12Frames_120
+  - first:
+      213: -45997646972780012
+    second: Director_Dying_12Frames_121
+  - first:
+      213: -581279313709754132
+    second: Director_Dying_12Frames_122
+  - first:
+      213: 7102785846883720828
+    second: Director_Dying_12Frames_123
+  - first:
+      213: 1527495645437719783
+    second: Director_Dying_12Frames_124
+  - first:
+      213: 8346208002337690669
+    second: Director_Dying_12Frames_125
+  - first:
+      213: 8614407734707806383
+    second: Director_Dying_12Frames_126
+  - first:
+      213: -1286935105262123135
+    second: Director_Dying_12Frames_127
+  - first:
+      213: -5228326794953144351
+    second: Director_Dying_12Frames_128
+  - first:
+      213: -5968077174850994098
+    second: Director_Dying_12Frames_129
+  - first:
+      213: 3851696490293395194
+    second: Director_Dying_12Frames_130
+  - first:
+      213: 1829189210136450400
+    second: Director_Dying_12Frames_131
+  - first:
+      213: 6875101090169923197
+    second: Director_Dying_12Frames_132
+  - first:
+      213: -4640284930657427137
+    second: Director_Dying_12Frames_133
+  - first:
+      213: 1430043426469678344
+    second: Director_Dying_12Frames_134
+  - first:
+      213: -3956276855826365411
+    second: Director_Dying_12Frames_135
+  - first:
+      213: 5425931577986691294
+    second: Director_Dying_12Frames_136
+  - first:
+      213: 5155808569497843644
+    second: Director_Dying_12Frames_137
+  - first:
+      213: 5397853952544781866
+    second: Director_Dying_12Frames_138
+  - first:
+      213: -612191626181261605
+    second: Director_Dying_12Frames_139
+  - first:
+      213: 315130610947634426
+    second: Director_Dying_12Frames_140
+  - first:
+      213: 3544815481979955595
+    second: Director_Dying_12Frames_141
+  - first:
+      213: 6890264794523700893
+    second: Director_Dying_12Frames_142
+  - first:
+      213: -1971397231815968889
+    second: Director_Dying_12Frames_143
+  - first:
+      213: -3534301348164013567
+    second: Director_Dying_12Frames_144
+  - first:
+      213: 2734703193276761866
+    second: Director_Dying_12Frames_145
+  - first:
+      213: 5676126538460507350
+    second: Director_Dying_12Frames_146
+  - first:
+      213: 8801757375468842739
+    second: Director_Dying_12Frames_147
+  - first:
+      213: 1554591639387168209
+    second: Director_Dying_12Frames_148
+  - first:
+      213: -402756063848003421
+    second: Director_Dying_12Frames_149
+  - first:
+      213: -3334849944406262325
+    second: Director_Dying_12Frames_150
+  - first:
+      213: -6263156378580877483
+    second: Director_Dying_12Frames_151
+  - first:
+      213: -4064755827031706315
+    second: Director_Dying_12Frames_152
+  - first:
+      213: 2418560466763528663
+    second: Director_Dying_12Frames_153
+  - first:
+      213: 7827432326792405187
+    second: Director_Dying_12Frames_154
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Director_Dying_12Frames_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.50112325, y: 0.92130256}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eed1ad801a9cdad90800000000000000
+      internalID: -7084784945308492306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_Dying_12Frames_1
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.50132203, y: 0.9216311}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c33dd8b85c40571c0800000000000000
+      internalID: -4506690605617917124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_Dying_12Frames_2
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.50087714, y: 0.92182493}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c39ef24f49d4bf10800000000000000
+      internalID: 2284689845433308100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_Dying_12Frames_3
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5, y: 0.9225683}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6eeee97e870e83380800000000000000
+      internalID: -8991189846158545178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_Dying_12Frames_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.49999994, y: 0.9222286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bada5d5a794c06910800000000000000
+      internalID: 1828677604313771435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_Dying_12Frames_5
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5007169, y: 0.9229455}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bc6d6232e0d8fd90800000000000000
+      internalID: -7063666345603404620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_Dying_12Frames_6
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.50143385, y: 0.92222846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7edd731c204d46ba0800000000000000
+      internalID: -6096514887256121881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_Dying_12Frames_7
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5007169, y: 0.9222286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acea2da25568483c0800000000000000
+      internalID: -4358210839039004982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_Dying_12Frames_8
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.49834025, y: 0.9224036}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4531a0f3cc2ddf660800000000000000
+      internalID: 7421319535649231700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_Dying_12Frames_9
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.50165987, y: 0.9224036}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98dbd29363a876b00800000000000000
+      internalID: 821777422510570889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_Dying_12Frames_10
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.50165987, y: 0.92323345}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecb2b16aaaa88d210800000000000000
+      internalID: 1357987753188076494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_Dying_12Frames_11
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 512
+      alignment: 9
+      pivot: {x: 0.5008304, y: 0.9232335}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 919522187bf39f830800000000000000
+      internalID: 4105382592702994713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d6e7424cbcb36d043b45e2f244cb8516
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":512.0,"y":512.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Director_Dying_12Frames_0: -7084784945308492306
+      Director_Dying_12Frames_1: -4506690605617917124
+      Director_Dying_12Frames_10: 1357987753188076494
+      Director_Dying_12Frames_11: 4105382592702994713
+      Director_Dying_12Frames_2: 2284689845433308100
+      Director_Dying_12Frames_3: -8991189846158545178
+      Director_Dying_12Frames_4: 1828677604313771435
+      Director_Dying_12Frames_5: -7063666345603404620
+      Director_Dying_12Frames_6: -6096514887256121881
+      Director_Dying_12Frames_7: -4358210839039004982
+      Director_Dying_12Frames_8: 7421319535649231700
+      Director_Dying_12Frames_9: 821777422510570889
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

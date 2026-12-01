@@ -1,0 +1,1417 @@
+fileFormatVersion: 2
+guid: 79ffcdc282e210e46a7f29e20db8e1b6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3928363773123516548
+    second: HealthBar_Fire_Empty_0
+  - first:
+      213: 5375039122611009353
+    second: HealthBar_Fire_Empty_1
+  - first:
+      213: -4510046439423899858
+    second: HealthBar_Fire_Empty_2
+  - first:
+      213: -8303208038759208902
+    second: HealthBar_Fire_Empty_3
+  - first:
+      213: 679491411851076830
+    second: HealthBar_Fire_Empty_4
+  - first:
+      213: 7404692358111950267
+    second: HealthBar_Fire_Empty_5
+  - first:
+      213: 6449557911149774786
+    second: HealthBar_Fire_Empty_6
+  - first:
+      213: 6818543520870730650
+    second: HealthBar_Fire_Empty_7
+  - first:
+      213: 4616693844718041056
+    second: HealthBar_Fire_Empty_8
+  - first:
+      213: -4490675364109063248
+    second: HealthBar_Fire_Empty_9
+  - first:
+      213: -5411522659260850793
+    second: HealthBar_Fire_Empty_10
+  - first:
+      213: 4642947123573048559
+    second: HealthBar_Fire_Empty_11
+  - first:
+      213: -6807989548592410990
+    second: HealthBar_Fire_Empty_12
+  - first:
+      213: -5488561618318664525
+    second: HealthBar_Fire_Empty_13
+  - first:
+      213: -1228935179778208280
+    second: HealthBar_Fire_Empty_14
+  - first:
+      213: -7874884426186887107
+    second: HealthBar_Fire_Empty_15
+  - first:
+      213: -1094770691123997469
+    second: HealthBar_Fire_Empty_16
+  - first:
+      213: -2519211569117346825
+    second: HealthBar_Fire_Empty_17
+  - first:
+      213: -5038348351769387513
+    second: HealthBar_Fire_Empty_18
+  - first:
+      213: -2645697076502523565
+    second: HealthBar_Fire_Empty_19
+  - first:
+      213: -7962564769551430521
+    second: HealthBar_Fire_Empty_20
+  - first:
+      213: -7037592018180093225
+    second: HealthBar_Fire_Empty_21
+  - first:
+      213: 6237726737410511395
+    second: HealthBar_Fire_Empty_22
+  - first:
+      213: -2917154708533428471
+    second: HealthBar_Fire_Empty_23
+  - first:
+      213: -2014560143427950232
+    second: HealthBar_Fire_Empty_24
+  - first:
+      213: 7175050221659909137
+    second: HealthBar_Fire_Empty_25
+  - first:
+      213: -2222310770988304264
+    second: HealthBar_Fire_Empty_26
+  - first:
+      213: 2778200498241039580
+    second: HealthBar_Fire_Empty_27
+  - first:
+      213: 8113998903315619530
+    second: HealthBar_Fire_Empty_28
+  - first:
+      213: -2034921959421951376
+    second: HealthBar_Fire_Empty_29
+  - first:
+      213: 1309617736666517499
+    second: HealthBar_Fire_Empty_30
+  - first:
+      213: -117467286377479479
+    second: HealthBar_Fire_Empty_31
+  - first:
+      213: 4883409159863763893
+    second: HealthBar_Fire_Empty_32
+  - first:
+      213: -5767696716477347954
+    second: HealthBar_Fire_Empty_33
+  - first:
+      213: 4370561124414479097
+    second: HealthBar_Fire_Empty_34
+  - first:
+      213: -6663329660094635642
+    second: HealthBar_Fire_Empty_35
+  - first:
+      213: 4271644306074860401
+    second: HealthBar_Fire_Empty_36
+  - first:
+      213: -4134731615693251396
+    second: HealthBar_Fire_Empty_37
+  - first:
+      213: 1503460288119090185
+    second: HealthBar_Fire_Empty_38
+  - first:
+      213: -3967505749022323042
+    second: HealthBar_Fire_Empty_39
+  - first:
+      213: -342310838165892664
+    second: HealthBar_Fire_Empty_40
+  - first:
+      213: -7479788111624646226
+    second: HealthBar_Fire_Empty_41
+  - first:
+      213: -7867231861838772292
+    second: HealthBar_Fire_Empty_42
+  - first:
+      213: 7194225107572462728
+    second: HealthBar_Fire_Empty_43
+  - first:
+      213: 3667357460580585630
+    second: HealthBar_Fire_Empty_44
+  - first:
+      213: 1612634239684727441
+    second: HealthBar_Fire_Empty_45
+  - first:
+      213: 8051618573836290320
+    second: HealthBar_Fire_Empty_46
+  - first:
+      213: 3917258379675042742
+    second: HealthBar_Fire_Empty_47
+  - first:
+      213: -6416993134331863724
+    second: HealthBar_Fire_Empty_48
+  - first:
+      213: -35073476585324655
+    second: HealthBar_Fire_Empty_49
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1536
+        height: 512
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4885a8dc90a548630800000000000000
+      internalID: 3928363773123516548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 349
+        width: 36
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9477e059a99f79a40800000000000000
+      internalID: 5375039122611009353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_2
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 311
+        width: 66
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e278f9998a81961c0800000000000000
+      internalID: -4510046439423899858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_3
+      rect:
+        serializedVersion: 2
+        x: 1518
+        y: 295
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a38e691f74415cc80800000000000000
+      internalID: -8303208038759208902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_4
+      rect:
+        serializedVersion: 2
+        x: 1514
+        y: 215
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed4ef47c6d90e6900800000000000000
+      internalID: 679491411851076830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_5
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 78
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb5ff4cc770c2c660800000000000000
+      internalID: 7404692358111950267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_6
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 63
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c7846cbfbe618950800000000000000
+      internalID: 6449557911149774786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_7
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 27
+        width: 33
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9b8a0fb43550ae50800000000000000
+      internalID: 6818543520870730650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_8
+      rect:
+        serializedVersion: 2
+        x: 1510
+        y: 48
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e7b62b679ac11040800000000000000
+      internalID: 4616693844718041056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_9
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 17
+        width: 33
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bb6ea88c8aeda1c0800000000000000
+      internalID: -4490675364109063248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_10
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 19
+        width: 17
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79d97c810d866e4b0800000000000000
+      internalID: -5411522659260850793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_11
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 31
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe44e7b3fcf0f6040800000000000000
+      internalID: 4642947123573048559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_12
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 37
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29ec39963992581a0800000000000000
+      internalID: -6807989548592410990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_13
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 31
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bcd54ca946b4d3b0800000000000000
+      internalID: -5488561618318664525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_14
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 33
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8edc65517f1f1fee0800000000000000
+      internalID: -1228935179778208280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_15
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 33
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d30ffd9565ac6b290800000000000000
+      internalID: -7874884426186887107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_16
+      rect:
+        serializedVersion: 2
+        x: 725
+        y: 33
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e49b055bd79ec0f0800000000000000
+      internalID: -1094770691123997469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_17
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 17
+        width: 7
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f3c4bcdc66f90dd0800000000000000
+      internalID: -2519211569117346825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_18
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 13
+        width: 9
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70e5c1e4ed0341ab0800000000000000
+      internalID: -5038348351769387513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_19
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 27
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35117c3c688984bd0800000000000000
+      internalID: -2645697076502523565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_20
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 29
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78cc8d197894f7190800000000000000
+      internalID: -7962564769551430521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_21
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 31
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7da4042a853755e90800000000000000
+      internalID: -7037592018180093225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_22
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 10
+        width: 17
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3225f453b6bd09650800000000000000
+      internalID: 6237726737410511395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_23
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 29
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90fb1039f3f2487d0800000000000000
+      internalID: -2917154708533428471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_24
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 33
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86921502938da04e0800000000000000
+      internalID: -2014560143427950232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_25
+      rect:
+        serializedVersion: 2
+        x: 1170
+        y: 18
+        width: 19
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11c60ab5926e29360800000000000000
+      internalID: 7175050221659909137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_26
+      rect:
+        serializedVersion: 2
+        x: 1192
+        y: 23
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 878b7bac024c821e0800000000000000
+      internalID: -2222310770988304264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_27
+      rect:
+        serializedVersion: 2
+        x: 1197
+        y: 0
+        width: 52
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdc687432a62e8620800000000000000
+      internalID: 2778200498241039580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_28
+      rect:
+        serializedVersion: 2
+        x: 1244
+        y: 23
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ace59044307ba9070800000000000000
+      internalID: 8113998903315619530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_29
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 31
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0724307624182c3e0800000000000000
+      internalID: -2034921959421951376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_30
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 30
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bff0f819462bc2210800000000000000
+      internalID: 1309617736666517499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_31
+      rect:
+        serializedVersion: 2
+        x: 1286
+        y: 29
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c2cdba102cae5ef0800000000000000
+      internalID: -117467286377479479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_32
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 17
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b3819ae1ca55c340800000000000000
+      internalID: 4883409159863763893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_33
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 15
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e874e2a156605ffa0800000000000000
+      internalID: -5767696716477347954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_34
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 15
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fa5bd9bf2a57ac30800000000000000
+      internalID: 4370561124414479097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_35
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 29
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6812cbc5af81783a0800000000000000
+      internalID: -6663329660094635642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_36
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 23
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17b796e3ddde74b30800000000000000
+      internalID: 4271644306074860401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_37
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 27
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbcd605908b7e96c0800000000000000
+      internalID: -4134731615693251396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_38
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 13
+        width: 25
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90cae379a2d5dd410800000000000000
+      internalID: 1503460288119090185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_39
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 2
+        width: 43
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9e4431ca8690f8c0800000000000000
+      internalID: -3967505749022323042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_40
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 15
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c11b583b1edf3bf0800000000000000
+      internalID: -342310838165892664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_41
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 15
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea15c639754723890800000000000000
+      internalID: -7479788111624646226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_42
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 11
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb70775dd4af1d290800000000000000
+      internalID: -7867231861838772292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_43
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 17
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8849d036e9507d360800000000000000
+      internalID: 7194225107572462728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_44
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 21
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e90d84e0e2215e230800000000000000
+      internalID: 3667357460580585630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_45
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 15
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1925a010c4a316610800000000000000
+      internalID: 1612634239684727441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_46
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 15
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01903700f681dbf60800000000000000
+      internalID: 8051618573836290320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_47
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 12
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b304f5edb5ec5630800000000000000
+      internalID: 3917258379675042742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_48
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 0
+        width: 43
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45d57063eb242f6a0800000000000000
+      internalID: -6416993134331863724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Fire_Empty_49
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 0
+        width: 25
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19ff71fdbd4638ff0800000000000000
+      internalID: -35073476585324655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      HealthBar_Fire_Empty_0: 3928363773123516548
+      HealthBar_Fire_Empty_1: 5375039122611009353
+      HealthBar_Fire_Empty_10: -5411522659260850793
+      HealthBar_Fire_Empty_11: 4642947123573048559
+      HealthBar_Fire_Empty_12: -6807989548592410990
+      HealthBar_Fire_Empty_13: -5488561618318664525
+      HealthBar_Fire_Empty_14: -1228935179778208280
+      HealthBar_Fire_Empty_15: -7874884426186887107
+      HealthBar_Fire_Empty_16: -1094770691123997469
+      HealthBar_Fire_Empty_17: -2519211569117346825
+      HealthBar_Fire_Empty_18: -5038348351769387513
+      HealthBar_Fire_Empty_19: -2645697076502523565
+      HealthBar_Fire_Empty_2: -4510046439423899858
+      HealthBar_Fire_Empty_20: -7962564769551430521
+      HealthBar_Fire_Empty_21: -7037592018180093225
+      HealthBar_Fire_Empty_22: 6237726737410511395
+      HealthBar_Fire_Empty_23: -2917154708533428471
+      HealthBar_Fire_Empty_24: -2014560143427950232
+      HealthBar_Fire_Empty_25: 7175050221659909137
+      HealthBar_Fire_Empty_26: -2222310770988304264
+      HealthBar_Fire_Empty_27: 2778200498241039580
+      HealthBar_Fire_Empty_28: 8113998903315619530
+      HealthBar_Fire_Empty_29: -2034921959421951376
+      HealthBar_Fire_Empty_3: -8303208038759208902
+      HealthBar_Fire_Empty_30: 1309617736666517499
+      HealthBar_Fire_Empty_31: -117467286377479479
+      HealthBar_Fire_Empty_32: 4883409159863763893
+      HealthBar_Fire_Empty_33: -5767696716477347954
+      HealthBar_Fire_Empty_34: 4370561124414479097
+      HealthBar_Fire_Empty_35: -6663329660094635642
+      HealthBar_Fire_Empty_36: 4271644306074860401
+      HealthBar_Fire_Empty_37: -4134731615693251396
+      HealthBar_Fire_Empty_38: 1503460288119090185
+      HealthBar_Fire_Empty_39: -3967505749022323042
+      HealthBar_Fire_Empty_4: 679491411851076830
+      HealthBar_Fire_Empty_40: -342310838165892664
+      HealthBar_Fire_Empty_41: -7479788111624646226
+      HealthBar_Fire_Empty_42: -7867231861838772292
+      HealthBar_Fire_Empty_43: 7194225107572462728
+      HealthBar_Fire_Empty_44: 3667357460580585630
+      HealthBar_Fire_Empty_45: 1612634239684727441
+      HealthBar_Fire_Empty_46: 8051618573836290320
+      HealthBar_Fire_Empty_47: 3917258379675042742
+      HealthBar_Fire_Empty_48: -6416993134331863724
+      HealthBar_Fire_Empty_49: -35073476585324655
+      HealthBar_Fire_Empty_5: 7404692358111950267
+      HealthBar_Fire_Empty_6: 6449557911149774786
+      HealthBar_Fire_Empty_7: 6818543520870730650
+      HealthBar_Fire_Empty_8: 4616693844718041056
+      HealthBar_Fire_Empty_9: -4490675364109063248
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

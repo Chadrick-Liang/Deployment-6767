@@ -1,0 +1,715 @@
+fileFormatVersion: 2
+guid: a6d43734d5195094096573027ef7de5e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7980651867531714317
+    second: Director_MissileOpening_01_0
+  - first:
+      213: -2176975761267112525
+    second: Director_MissileOpening_01_1
+  - first:
+      213: 9035951676012908632
+    second: Director_MissileOpening_01_2
+  - first:
+      213: -4091038906222272452
+    second: Director_MissileOpening_01_3
+  - first:
+      213: -1207886474143338946
+    second: Director_MissileOpening_01_4
+  - first:
+      213: -8985733595794054283
+    second: Director_MissileOpening_01_5
+  - first:
+      213: -61868623798028258
+    second: Director_MissileOpening_01_6
+  - first:
+      213: -2928986617002986675
+    second: Director_MissileOpening_01_7
+  - first:
+      213: -4897562948033643357
+    second: Director_MissileOpening_01_8
+  - first:
+      213: -7252633592966222587
+    second: Director_MissileOpening_01_9
+  - first:
+      213: 1377151507108028321
+    second: Director_MissileOpening_01_10
+  - first:
+      213: 5434564650866955635
+    second: Director_MissileOpening_01_11
+  - first:
+      213: -3282057715327097156
+    second: Director_MissileOpening_01_12
+  - first:
+      213: 222834613022143787
+    second: Director_MissileOpening_01_13
+  - first:
+      213: 6955280739745926281
+    second: Director_MissileOpening_01_14
+  - first:
+      213: -8451015894348276829
+    second: Director_MissileOpening_01_15
+  - first:
+      213: -9012018275040291999
+    second: Director_MissileOpening_01_16
+  - first:
+      213: 3416810516348041049
+    second: Director_MissileOpening_01_17
+  - first:
+      213: -2932518771059560985
+    second: Director_MissileOpening_01_18
+  - first:
+      213: -5844479105987403950
+    second: Director_MissileOpening_01_19
+  - first:
+      213: 1857838541298798133
+    second: Director_MissileOpening_01_20
+  - first:
+      213: 1071228476332728266
+    second: Director_MissileOpening_01_21
+  - first:
+      213: -7061808938971183010
+    second: Director_MissileOpening_01_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Director_MissileOpening_01_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 333
+        width: 93
+        height: 165
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f0e6b7e8670f3190800000000000000
+      internalID: -7980651867531714317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_MissileOpening_01_1
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 420
+        width: 21
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b5c9094414d9c1e0800000000000000
+      internalID: -2176975761267112525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_MissileOpening_01_2
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 0
+        width: 401
+        height: 512
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8505850cc26266d70800000000000000
+      internalID: 9035951676012908632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_MissileOpening_01_3
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 369
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c30a1504ac5b937c0800000000000000
+      internalID: -4091038906222272452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_MissileOpening_01_4
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 333
+        width: 35
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3eefa3c6a9bc3fe0800000000000000
+      internalID: -1207886474143338946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_MissileOpening_01_5
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 395
+        width: 47
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 573e66037e24c4380800000000000000
+      internalID: -8985733595794054283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_MissileOpening_01_6
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 469
+        width: 53
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e18b6cf70d2342ff0800000000000000
+      internalID: -61868623798028258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_MissileOpening_01_7
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 307
+        width: 15
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d43f9a5b0362a57d0800000000000000
+      internalID: -2928986617002986675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_MissileOpening_01_8
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 363
+        width: 11
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3acf659727c580cb0800000000000000
+      internalID: -4897562948033643357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_MissileOpening_01_9
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 304
+        width: 62
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50dee2d5c28795b90800000000000000
+      internalID: -7252633592966222587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_MissileOpening_01_10
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 321
+        width: 15
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1af511fcfff9c1310800000000000000
+      internalID: 1377151507108028321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_MissileOpening_01_11
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 391
+        width: 48
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 375d1d3a1c37b6b40800000000000000
+      internalID: 5434564650866955635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_MissileOpening_01_12
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 463
+        width: 18
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb62991a5e9c372d0800000000000000
+      internalID: -3282057715327097156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_MissileOpening_01_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 247
+        width: 93
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b25b8d066eaa71300800000000000000
+      internalID: 222834613022143787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_MissileOpening_01_14
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 163
+        width: 51
+        height: 141
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98c0cad6bfe168060800000000000000
+      internalID: 6955280739745926281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_MissileOpening_01_15
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 221
+        width: 26
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3abd03ac1d5f7ba80800000000000000
+      internalID: -8451015894348276829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_MissileOpening_01_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 209
+        width: 6
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16315e66021eee280800000000000000
+      internalID: -9012018275040291999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_MissileOpening_01_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 98
+        height: 221
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9577eb3cf03fa6f20800000000000000
+      internalID: 3416810516348041049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_MissileOpening_01_18
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 205
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ed64d107b99d47d0800000000000000
+      internalID: -2932518771059560985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_MissileOpening_01_19
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 165
+        width: 26
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25f9d6ee73d34eea0800000000000000
+      internalID: -5844479105987403950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_MissileOpening_01_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 170
+        width: 6
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53e05206f4e58c910800000000000000
+      internalID: 1857838541298798133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_MissileOpening_01_21
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 159
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acf5815af94cdde00800000000000000
+      internalID: 1071228476332728266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Director_MissileOpening_01_22
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 127
+        width: 33
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e58c1f06f2a6ffd90800000000000000
+      internalID: -7061808938971183010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Director_MissileOpening_01_0: -7980651867531714317
+      Director_MissileOpening_01_1: -2176975761267112525
+      Director_MissileOpening_01_10: 1377151507108028321
+      Director_MissileOpening_01_11: 5434564650866955635
+      Director_MissileOpening_01_12: -3282057715327097156
+      Director_MissileOpening_01_13: 222834613022143787
+      Director_MissileOpening_01_14: 6955280739745926281
+      Director_MissileOpening_01_15: -8451015894348276829
+      Director_MissileOpening_01_16: -9012018275040291999
+      Director_MissileOpening_01_17: 3416810516348041049
+      Director_MissileOpening_01_18: -2932518771059560985
+      Director_MissileOpening_01_19: -5844479105987403950
+      Director_MissileOpening_01_2: 9035951676012908632
+      Director_MissileOpening_01_20: 1857838541298798133
+      Director_MissileOpening_01_21: 1071228476332728266
+      Director_MissileOpening_01_22: -7061808938971183010
+      Director_MissileOpening_01_3: -4091038906222272452
+      Director_MissileOpening_01_4: -1207886474143338946
+      Director_MissileOpening_01_5: -8985733595794054283
+      Director_MissileOpening_01_6: -61868623798028258
+      Director_MissileOpening_01_7: -2928986617002986675
+      Director_MissileOpening_01_8: -4897562948033643357
+      Director_MissileOpening_01_9: -7252633592966222587
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,3939 @@
+fileFormatVersion: 2
+guid: 22f2dbe56ae24c84f971655e19966d5f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6627786466073032635
+    second: HealthBar_Director_Full_0
+  - first:
+      213: 8325685542926759672
+    second: HealthBar_Director_Full_1
+  - first:
+      213: -8208722031810807302
+    second: HealthBar_Director_Full_2
+  - first:
+      213: -5974598468838235885
+    second: HealthBar_Director_Full_3
+  - first:
+      213: -8113143432209038192
+    second: HealthBar_Director_Full_4
+  - first:
+      213: -6614019574016036212
+    second: HealthBar_Director_Full_5
+  - first:
+      213: -5270387070750321231
+    second: HealthBar_Director_Full_6
+  - first:
+      213: -4961863197376585773
+    second: HealthBar_Director_Full_7
+  - first:
+      213: 309266941968336610
+    second: HealthBar_Director_Full_8
+  - first:
+      213: 2154550017167940951
+    second: HealthBar_Director_Full_9
+  - first:
+      213: 2321499140679925847
+    second: HealthBar_Director_Full_10
+  - first:
+      213: 4100926758726296481
+    second: HealthBar_Director_Full_11
+  - first:
+      213: 1006342049623340021
+    second: HealthBar_Director_Full_12
+  - first:
+      213: -748577403720904328
+    second: HealthBar_Director_Full_13
+  - first:
+      213: -3125852568427077596
+    second: HealthBar_Director_Full_14
+  - first:
+      213: 6153181566654761846
+    second: HealthBar_Director_Full_15
+  - first:
+      213: 3400530950806011435
+    second: HealthBar_Director_Full_16
+  - first:
+      213: 6660425306747985359
+    second: HealthBar_Director_Full_17
+  - first:
+      213: -2994833145886360464
+    second: HealthBar_Director_Full_18
+  - first:
+      213: -7549995381025786959
+    second: HealthBar_Director_Full_19
+  - first:
+      213: 8787407541294305863
+    second: HealthBar_Director_Full_20
+  - first:
+      213: 1673398971258237643
+    second: HealthBar_Director_Full_21
+  - first:
+      213: 3947699818104593808
+    second: HealthBar_Director_Full_22
+  - first:
+      213: 1918155577311068351
+    second: HealthBar_Director_Full_23
+  - first:
+      213: 6116324782170890902
+    second: HealthBar_Director_Full_24
+  - first:
+      213: -3233922292601713949
+    second: HealthBar_Director_Full_25
+  - first:
+      213: 8808384081609148848
+    second: HealthBar_Director_Full_26
+  - first:
+      213: 8682736021060696201
+    second: HealthBar_Director_Full_27
+  - first:
+      213: -991034045358271699
+    second: HealthBar_Director_Full_28
+  - first:
+      213: 5483043511898775376
+    second: HealthBar_Director_Full_29
+  - first:
+      213: -3587490958110742167
+    second: HealthBar_Director_Full_30
+  - first:
+      213: 4001031020213379871
+    second: HealthBar_Director_Full_31
+  - first:
+      213: 8795776504472290608
+    second: HealthBar_Director_Full_32
+  - first:
+      213: 4377062403702985755
+    second: HealthBar_Director_Full_33
+  - first:
+      213: -837546278286174243
+    second: HealthBar_Director_Full_34
+  - first:
+      213: 369651725253739750
+    second: HealthBar_Director_Full_35
+  - first:
+      213: 6029852902374275864
+    second: HealthBar_Director_Full_36
+  - first:
+      213: 9162692452349393856
+    second: HealthBar_Director_Full_37
+  - first:
+      213: -6410972134485990452
+    second: HealthBar_Director_Full_38
+  - first:
+      213: 7353163166813459799
+    second: HealthBar_Director_Full_39
+  - first:
+      213: 7887232344895982247
+    second: HealthBar_Director_Full_40
+  - first:
+      213: 5847864946074517894
+    second: HealthBar_Director_Full_41
+  - first:
+      213: -6400312254499049244
+    second: HealthBar_Director_Full_42
+  - first:
+      213: 5221507766126029451
+    second: HealthBar_Director_Full_43
+  - first:
+      213: 2467883766367313623
+    second: HealthBar_Director_Full_44
+  - first:
+      213: -1675521863656708974
+    second: HealthBar_Director_Full_45
+  - first:
+      213: -83905751001658374
+    second: HealthBar_Director_Full_46
+  - first:
+      213: -6291204819988769511
+    second: HealthBar_Director_Full_47
+  - first:
+      213: -3705275141034719377
+    second: HealthBar_Director_Full_48
+  - first:
+      213: 7195970124581706050
+    second: HealthBar_Director_Full_49
+  - first:
+      213: 3169778865097959188
+    second: HealthBar_Director_Full_50
+  - first:
+      213: 6179085512640912171
+    second: HealthBar_Director_Full_51
+  - first:
+      213: -5567371283929282980
+    second: HealthBar_Director_Full_52
+  - first:
+      213: -7975755382499785254
+    second: HealthBar_Director_Full_53
+  - first:
+      213: -4425087553636143762
+    second: HealthBar_Director_Full_54
+  - first:
+      213: 5105522371515583023
+    second: HealthBar_Director_Full_55
+  - first:
+      213: 5981755777709886983
+    second: HealthBar_Director_Full_56
+  - first:
+      213: 3261166879008550593
+    second: HealthBar_Director_Full_57
+  - first:
+      213: 5268035813951757241
+    second: HealthBar_Director_Full_58
+  - first:
+      213: -773979148641998970
+    second: HealthBar_Director_Full_59
+  - first:
+      213: 7137361274630514452
+    second: HealthBar_Director_Full_60
+  - first:
+      213: 6587141621123689968
+    second: HealthBar_Director_Full_61
+  - first:
+      213: 5733205895662982688
+    second: HealthBar_Director_Full_62
+  - first:
+      213: -6609623534514699685
+    second: HealthBar_Director_Full_63
+  - first:
+      213: 7608961845393393105
+    second: HealthBar_Director_Full_64
+  - first:
+      213: 5657435085164072242
+    second: HealthBar_Director_Full_65
+  - first:
+      213: 2482018182624231605
+    second: HealthBar_Director_Full_66
+  - first:
+      213: 6893936141249196261
+    second: HealthBar_Director_Full_67
+  - first:
+      213: -7680755603096865398
+    second: HealthBar_Director_Full_68
+  - first:
+      213: 8877592062521574745
+    second: HealthBar_Director_Full_69
+  - first:
+      213: 825289105438123720
+    second: HealthBar_Director_Full_70
+  - first:
+      213: 1812612679359583374
+    second: HealthBar_Director_Full_71
+  - first:
+      213: 4323408621418844701
+    second: HealthBar_Director_Full_72
+  - first:
+      213: -7565613473232640189
+    second: HealthBar_Director_Full_73
+  - first:
+      213: -2098377041921673789
+    second: HealthBar_Director_Full_74
+  - first:
+      213: -4717918584553937632
+    second: HealthBar_Director_Full_75
+  - first:
+      213: 3950423922129486120
+    second: HealthBar_Director_Full_76
+  - first:
+      213: -844976387812440714
+    second: HealthBar_Director_Full_77
+  - first:
+      213: -5993878101850702000
+    second: HealthBar_Director_Full_78
+  - first:
+      213: 47974105718344206
+    second: HealthBar_Director_Full_79
+  - first:
+      213: -9135478549267830803
+    second: HealthBar_Director_Full_80
+  - first:
+      213: -6244672325894403153
+    second: HealthBar_Director_Full_81
+  - first:
+      213: -2373987817889955927
+    second: HealthBar_Director_Full_82
+  - first:
+      213: 8207230501061205505
+    second: HealthBar_Director_Full_83
+  - first:
+      213: 3621675475659269362
+    second: HealthBar_Director_Full_84
+  - first:
+      213: 4986907487961888737
+    second: HealthBar_Director_Full_85
+  - first:
+      213: -747743714666345576
+    second: HealthBar_Director_Full_86
+  - first:
+      213: -8826778295137639453
+    second: HealthBar_Director_Full_87
+  - first:
+      213: -447071138556867798
+    second: HealthBar_Director_Full_88
+  - first:
+      213: -6077822679284940538
+    second: HealthBar_Director_Full_89
+  - first:
+      213: 8994538797380444762
+    second: HealthBar_Director_Full_90
+  - first:
+      213: 1205196363756661800
+    second: HealthBar_Director_Full_91
+  - first:
+      213: 1236572525816569520
+    second: HealthBar_Director_Full_92
+  - first:
+      213: 8945773796316666886
+    second: HealthBar_Director_Full_93
+  - first:
+      213: 6021362962482988902
+    second: HealthBar_Director_Full_94
+  - first:
+      213: -6446935872484372161
+    second: HealthBar_Director_Full_95
+  - first:
+      213: 3649076827976567050
+    second: HealthBar_Director_Full_96
+  - first:
+      213: 1687223863718763679
+    second: HealthBar_Director_Full_97
+  - first:
+      213: -2954657294317639390
+    second: HealthBar_Director_Full_98
+  - first:
+      213: 6541270654428514101
+    second: HealthBar_Director_Full_99
+  - first:
+      213: 331430731176277116
+    second: HealthBar_Director_Full_100
+  - first:
+      213: -7083090920531907056
+    second: HealthBar_Director_Full_101
+  - first:
+      213: 1927984258293274355
+    second: HealthBar_Director_Full_102
+  - first:
+      213: -8846369641435099664
+    second: HealthBar_Director_Full_103
+  - first:
+      213: 2855912300699371281
+    second: HealthBar_Director_Full_104
+  - first:
+      213: -8341362182281340584
+    second: HealthBar_Director_Full_105
+  - first:
+      213: -3549360146306270531
+    second: HealthBar_Director_Full_106
+  - first:
+      213: -5428505908532242697
+    second: HealthBar_Director_Full_107
+  - first:
+      213: 4825553586720083278
+    second: HealthBar_Director_Full_108
+  - first:
+      213: -4007830259811726508
+    second: HealthBar_Director_Full_109
+  - first:
+      213: 7694569093043259292
+    second: HealthBar_Director_Full_110
+  - first:
+      213: -614640530252887264
+    second: HealthBar_Director_Full_111
+  - first:
+      213: -4765318655227216976
+    second: HealthBar_Director_Full_112
+  - first:
+      213: -5140873915860504319
+    second: HealthBar_Director_Full_113
+  - first:
+      213: -7765151134063824009
+    second: HealthBar_Director_Full_114
+  - first:
+      213: -2706664854263399170
+    second: HealthBar_Director_Full_115
+  - first:
+      213: -574523657763482103
+    second: HealthBar_Director_Full_116
+  - first:
+      213: -953950392001345919
+    second: HealthBar_Director_Full_117
+  - first:
+      213: -8170352679401933124
+    second: HealthBar_Director_Full_118
+  - first:
+      213: -6796456544383744645
+    second: HealthBar_Director_Full_119
+  - first:
+      213: -8123526739460410761
+    second: HealthBar_Director_Full_120
+  - first:
+      213: 7141397046117727196
+    second: HealthBar_Director_Full_121
+  - first:
+      213: 2522155122779472056
+    second: HealthBar_Director_Full_122
+  - first:
+      213: -58752651933770434
+    second: HealthBar_Director_Full_123
+  - first:
+      213: 2688405684529624233
+    second: HealthBar_Director_Full_124
+  - first:
+      213: 4598991625467084251
+    second: HealthBar_Director_Full_125
+  - first:
+      213: 230779453623128025
+    second: HealthBar_Director_Full_126
+  - first:
+      213: -2522329950394777073
+    second: HealthBar_Director_Full_127
+  - first:
+      213: -2015143006280788561
+    second: HealthBar_Director_Full_128
+  - first:
+      213: -8462531643571109710
+    second: HealthBar_Director_Full_129
+  - first:
+      213: -1957871546697742236
+    second: HealthBar_Director_Full_130
+  - first:
+      213: -8635093531910815125
+    second: HealthBar_Director_Full_131
+  - first:
+      213: -5327264344352934949
+    second: HealthBar_Director_Full_132
+  - first:
+      213: 389568046439058719
+    second: HealthBar_Director_Full_133
+  - first:
+      213: -1829476021677792542
+    second: HealthBar_Director_Full_134
+  - first:
+      213: 7860239107767680289
+    second: HealthBar_Director_Full_135
+  - first:
+      213: -1617291676633952482
+    second: HealthBar_Director_Full_136
+  - first:
+      213: -7888712833048689939
+    second: HealthBar_Director_Full_137
+  - first:
+      213: -1147302291313419146
+    second: HealthBar_Director_Full_138
+  - first:
+      213: -4161629428774001368
+    second: HealthBar_Director_Full_139
+  - first:
+      213: 9136857476289492512
+    second: HealthBar_Director_Full_140
+  - first:
+      213: 8923690487502380117
+    second: HealthBar_Director_Full_141
+  - first:
+      213: 5080327289266556997
+    second: HealthBar_Director_Full_142
+  - first:
+      213: 682112689689895507
+    second: HealthBar_Director_Full_143
+  - first:
+      213: -8630384243630020864
+    second: HealthBar_Director_Full_144
+  - first:
+      213: 7607391188091732691
+    second: HealthBar_Director_Full_145
+  - first:
+      213: -4494330686170487916
+    second: HealthBar_Director_Full_146
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 425
+        width: 149
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb7bc65eca0aafb50800000000000000
+      internalID: 6627786466073032635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_1
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 425
+        width: 101
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f631c1d3e6ca8370800000000000000
+      internalID: 8325685542926759672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_2
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 413
+        width: 53
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af97ef1cdc2c41e80800000000000000
+      internalID: -8208722031810807302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_3
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 429
+        width: 85
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 311ed4de856f51da0800000000000000
+      internalID: -5974598468838235885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_4
+      rect:
+        serializedVersion: 2
+        x: 618
+        y: 477
+        width: 23
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 094036f9803586f80800000000000000
+      internalID: -8113143432209038192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_5
+      rect:
+        serializedVersion: 2
+        x: 712
+        y: 439
+        width: 27
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c823b417d384634a0800000000000000
+      internalID: -6614019574016036212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_6
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 431
+        width: 147
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b59d1302e2dbd6b0800000000000000
+      internalID: -5270387070750321231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_7
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 425
+        width: 51
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dfd84806bbe32bb0800000000000000
+      internalID: -4961863197376585773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_8
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 399
+        width: 97
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e64bc825acba4400800000000000000
+      internalID: 309266941968336610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_9
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 431
+        width: 33
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75d5b1843df76ed10800000000000000
+      internalID: 2154550017167940951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_10
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 453
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7500a9a2b2f973020800000000000000
+      internalID: 2321499140679925847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_11
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 441
+        width: 31
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a366cfc82b69e830800000000000000
+      internalID: 4100926758726296481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_12
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 425
+        width: 41
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f3765623ce37fd00800000000000000
+      internalID: 1006342049623340021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_13
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 453
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 871d45441d48c95f0800000000000000
+      internalID: -748577403720904328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_14
+      rect:
+        serializedVersion: 2
+        x: 572
+        y: 424
+        width: 43
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42069a686adbe94d0800000000000000
+      internalID: -3125852568427077596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_15
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 426
+        width: 47
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67b40fea80e746550800000000000000
+      internalID: 6153181566654761846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_16
+      rect:
+        serializedVersion: 2
+        x: 1098
+        y: 415
+        width: 37
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2e738a02ec113f20800000000000000
+      internalID: 3400530950806011435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_17
+      rect:
+        serializedVersion: 2
+        x: 1302
+        y: 365
+        width: 123
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcd5cbd27859e6c50800000000000000
+      internalID: 6660425306747985359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1529
+        height: 430
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07cb0e10f173076d0800000000000000
+      internalID: -2994833145886360464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_19
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 430
+        width: 7
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b33e1ad337093790800000000000000
+      internalID: -7549995381025786959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_20
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 383
+        width: 35
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7429f63e99423f970800000000000000
+      internalID: 8787407541294305863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_21
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 425
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc2f9519f7b193710800000000000000
+      internalID: 1673398971258237643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_22
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 431
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09d9ff9911c09c630800000000000000
+      internalID: 3947699818104593808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_23
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 396
+        width: 17
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb08f81b558ae9a10800000000000000
+      internalID: 1918155577311068351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_24
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 409
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 692e634dbfc81e450800000000000000
+      internalID: 6116324782170890902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_25
+      rect:
+        serializedVersion: 2
+        x: 515
+        y: 425
+        width: 50
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ea02461fccce13d0800000000000000
+      internalID: -3233922292601713949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_26
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 419
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b9c48547aaad3a70800000000000000
+      internalID: 8808384081609148848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_27
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 433
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 988bfc578664f7870800000000000000
+      internalID: 8682736021060696201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_28
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 419
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d231a1659c32f32f0800000000000000
+      internalID: -991034045358271699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_29
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 414
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05f9cbe060fa71c40800000000000000
+      internalID: 5483043511898775376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_30
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 429
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96922ee1bfba63ec0800000000000000
+      internalID: -3587490958110742167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_31
+      rect:
+        serializedVersion: 2
+        x: 984
+        y: 399
+        width: 75
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f132327b384868730800000000000000
+      internalID: 4001031020213379871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_32
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 407
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0354cc8f020e01a70800000000000000
+      internalID: 8795776504472290608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_33
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 407
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b141f64c0137ebc30800000000000000
+      internalID: 4377062403702985755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_34
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 409
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd75dcfe8107064f0800000000000000
+      internalID: -837546278286174243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_35
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 416
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e40c5e1944412500800000000000000
+      internalID: 369651725253739750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_36
+      rect:
+        serializedVersion: 2
+        x: 904
+        y: 415
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81b70e564475ea350800000000000000
+      internalID: 6029852902374275864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_37
+      rect:
+        serializedVersion: 2
+        x: 1058
+        y: 397
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cb30784d3c682f70800000000000000
+      internalID: 9162692452349393856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_38
+      rect:
+        serializedVersion: 2
+        x: 1087
+        y: 415
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc3e80b7fc6a707a0800000000000000
+      internalID: -6410972134485990452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_39
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 415
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 755176501feab0660800000000000000
+      internalID: 7353163166813459799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_40
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 399
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7aa0f728704157d60800000000000000
+      internalID: 7887232344895982247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_41
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 395
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6810b356f2ac72150800000000000000
+      internalID: 5847864946074517894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_42
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 401
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e031033ae58d27a0800000000000000
+      internalID: -6400312254499049244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_43
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 399
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8aa2e706a5867840800000000000000
+      internalID: 5221507766126029451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_44
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 401
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ded649c53faf3220800000000000000
+      internalID: 2467883766367313623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_45
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 401
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29467570eb95fb8e0800000000000000
+      internalID: -1675521863656708974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_46
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 381
+        width: 25
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afb0fecf928e5def0800000000000000
+      internalID: -83905751001658374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_47
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 381
+        width: 25
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91518576c8621b8a0800000000000000
+      internalID: -6291204819988769511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_48
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 404
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f674a8ff3e7349cc0800000000000000
+      internalID: -3705275141034719377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_49
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 383
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2491402d3b83dd360800000000000000
+      internalID: 7195970124581706050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_50
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 379
+        width: 35
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41764b665115dfb20800000000000000
+      internalID: 3169778865097959188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_51
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 371
+        width: 14
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2b59b9198580c550800000000000000
+      internalID: 6179085512640912171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_52
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 383
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c564fa08059bcb2b0800000000000000
+      internalID: -5567371283929282980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_53
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 383
+        width: 28
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad5c0baacbc605190800000000000000
+      internalID: -7975755382499785254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_54
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 381
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6de389a05ee692c0800000000000000
+      internalID: -4425087553636143762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_55
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 375
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2a0ff2fb857ad640800000000000000
+      internalID: 5105522371515583023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_56
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 363
+        width: 21
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70ec987ef27730350800000000000000
+      internalID: 5981755777709886983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_57
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 379
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cee2908ffdf14d20800000000000000
+      internalID: 3261166879008550593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_58
+      rect:
+        serializedVersion: 2
+        x: 902
+        y: 363
+        width: 11
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bb51aa59a2db1940800000000000000
+      internalID: 5268035813951757241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_59
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 367
+        width: 21
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68762a5a0164245f0800000000000000
+      internalID: -773979148641998970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_60
+      rect:
+        serializedVersion: 2
+        x: 1102
+        y: 384
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4172bff83400d0360800000000000000
+      internalID: 7137361274630514452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_61
+      rect:
+        serializedVersion: 2
+        x: 1144
+        y: 373
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fda44c776a3a6b50800000000000000
+      internalID: 6587141621123689968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_62
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 359
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 026da23e260709f40800000000000000
+      internalID: 5733205895662982688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_63
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 358
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5280362a66e544a0800000000000000
+      internalID: -6609623534514699685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_64
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 361
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d58c200c76789960800000000000000
+      internalID: 7608961845393393105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_65
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 359
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23d490f4c3f338e40800000000000000
+      internalID: 5657435085164072242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_66
+      rect:
+        serializedVersion: 2
+        x: 1160
+        y: 361
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b0c0650366e17220800000000000000
+      internalID: 2482018182624231605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_67
+      rect:
+        serializedVersion: 2
+        x: 1208
+        y: 369
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e0b263156e2caf50800000000000000
+      internalID: 6893936141249196261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_68
+      rect:
+        serializedVersion: 2
+        x: 1216
+        y: 367
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a85f1de2979786590800000000000000
+      internalID: -7680755603096865398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_69
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 359
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9550d6302fa833b70800000000000000
+      internalID: 8877592062521574745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_70
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 343
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c6a3ae9114047b00800000000000000
+      internalID: 825289105438123720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_71
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 344
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e84d894d0a1b72910800000000000000
+      internalID: 1812612679359583374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_72
+      rect:
+        serializedVersion: 2
+        x: 1348
+        y: 337
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d12188a1c35dffb30800000000000000
+      internalID: 4323408621418844701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_73
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 69
+        width: 5
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3472f0461aa810790800000000000000
+      internalID: -7565613473232640189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_74
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 61
+        width: 31
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c57c63b23111e2e0800000000000000
+      internalID: -2098377041921673789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_75
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 77
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 025e2704b06968eb0800000000000000
+      internalID: -4717918584553937632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_76
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 81
+        width: 17
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 821cbbe70a9b2d630800000000000000
+      internalID: 3950423922129486120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_77
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 93
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 675c8d0c37a0644f0800000000000000
+      internalID: -844976387812440714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_78
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 79
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05f32309f9771dca0800000000000000
+      internalID: -5993878101850702000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_79
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 50
+        width: 43
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0a42c9e1307aa000800000000000000
+      internalID: 47974105718344206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_80
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 81
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de7a0b949a2483180800000000000000
+      internalID: -9135478549267830803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_81
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 83
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fab0a54fa977659a0800000000000000
+      internalID: -6244672325894403153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_82
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 77
+        width: 34
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9af709558a6ed0fd0800000000000000
+      internalID: -2373987817889955927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_83
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 61
+        width: 17
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10e118d28a0f5e170800000000000000
+      internalID: 8207230501061205505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_84
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 91
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f42a6a18a6c24230800000000000000
+      internalID: 3621675475659269362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_85
+      rect:
+        serializedVersion: 2
+        x: 1160
+        y: 4
+        width: 91
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e734b340fd053540800000000000000
+      internalID: 4986907487961888737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_86
+      rect:
+        serializedVersion: 2
+        x: 1438
+        y: 82
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89b0840ad0b7f95f0800000000000000
+      internalID: -747743714666345576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_87
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 41
+        width: 37
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e3613728ebf08580800000000000000
+      internalID: -8826778295137639453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_88
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 31
+        width: 49
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2b0dfc0b2fabc9f0800000000000000
+      internalID: -447071138556867798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_89
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 79
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6018861997c37aba0800000000000000
+      internalID: -6077822679284940538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_90
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 63
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a52a450916503dc70800000000000000
+      internalID: 8994538797380444762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_91
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 65
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82cee4a15b7b9b010800000000000000
+      internalID: 1205196363756661800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_92
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 47
+        width: 61
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bedd4c1920392110800000000000000
+      internalID: 1236572525816569520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_93
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 45
+        width: 27
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60cd37afed5c52c70800000000000000
+      internalID: 8945773796316666886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_94
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 69
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6670e7a36bd209350800000000000000
+      internalID: 6021362962482988902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_95
+      rect:
+        serializedVersion: 2
+        x: 1342
+        y: 60
+        width: 9
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3198d63bf1e786a0800000000000000
+      internalID: -6446935872484372161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_96
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 79
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0907a99a0024a230800000000000000
+      internalID: 3649076827976567050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_97
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 64
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9cd48d2a293a6710800000000000000
+      internalID: 1687223863718763679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_98
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 29
+        width: 36
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2292e2368d2fef6d0800000000000000
+      internalID: -2954657294317639390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_99
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 63
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53706e8c00347ca50800000000000000
+      internalID: 6541270654428514101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_100
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 65
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c74f8677e7a799400800000000000000
+      internalID: 331430731176277116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_101
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 29
+        width: 33
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01ea6e9e55ec3bd90800000000000000
+      internalID: -7083090920531907056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_102
+      rect:
+        serializedVersion: 2
+        x: 1336
+        y: 57
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f69d10d77391ca10800000000000000
+      internalID: 1927984258293274355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_103
+      rect:
+        serializedVersion: 2
+        x: 1350
+        y: 61
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fd06726ea16b3580800000000000000
+      internalID: -8846369641435099664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_104
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 63
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 117cad03b1d32a720800000000000000
+      internalID: 2855912300699371281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_105
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 63
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8595e362a478d3c80800000000000000
+      internalID: -8341362182281340584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_106
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 66
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dba7c7390c32ebec0800000000000000
+      internalID: -3549360146306270531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_107
+      rect:
+        serializedVersion: 2
+        x: 1424
+        y: 65
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f693dc33a21aa4b0800000000000000
+      internalID: -5428505908532242697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_108
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 37
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4d00159b6fc7f240800000000000000
+      internalID: 4825553586720083278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_109
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 39
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45b4cd3fc935168c0800000000000000
+      internalID: -4007830259811726508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_110
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 45
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c970b8292d998ca60800000000000000
+      internalID: 7694569093043259292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_111
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 55
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02b08b9b1bb5877f0800000000000000
+      internalID: -614640530252887264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_112
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 55
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bbb3a94eef2eddb0800000000000000
+      internalID: -4765318655227216976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_113
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 47
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 101301a3962f7a8b0800000000000000
+      internalID: -5140873915860504319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_114
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 44
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77377e26f24ac3490800000000000000
+      internalID: -7765151134063824009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_115
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 35
+        width: 9
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efc7893d7aeff6ad0800000000000000
+      internalID: -2706664854263399170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_116
+      rect:
+        serializedVersion: 2
+        x: 1270
+        y: 37
+        width: 13
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90613f7f6c1e608f0800000000000000
+      internalID: -574523657763482103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_117
+      rect:
+        serializedVersion: 2
+        x: 1332
+        y: 27
+        width: 35
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1864a673c23e2c2f0800000000000000
+      internalID: -953950392001345919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_118
+      rect:
+        serializedVersion: 2
+        x: 1448
+        y: 55
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb63696c6831d9e80800000000000000
+      internalID: -8170352679401933124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_119
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 31
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b75c0a438c22ea1a0800000000000000
+      internalID: -6796456544383744645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_120
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 29
+        width: 21
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7723313887f634f80800000000000000
+      internalID: -8123526739460410761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_121
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 39
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdbfed5d6c65b1360800000000000000
+      internalID: 7141397046117727196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_122
+      rect:
+        serializedVersion: 2
+        x: 702
+        y: 0
+        width: 33
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b0c3b1a8be700320800000000000000
+      internalID: 2522155122779472056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_123
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 30
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3d10eb36c44f2ff0800000000000000
+      internalID: -58752651933770434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_124
+      rect:
+        serializedVersion: 2
+        x: 1046
+        y: 13
+        width: 37
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a4778ee9b22f4520800000000000000
+      internalID: 2688405684529624233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_125
+      rect:
+        serializedVersion: 2
+        x: 1116
+        y: 29
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdd36f05486e2df30800000000000000
+      internalID: 4598991625467084251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_126
+      rect:
+        serializedVersion: 2
+        x: 1262
+        y: 31
+        width: 9
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9df4aaab0b4e33300800000000000000
+      internalID: 230779453623128025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_127
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 31
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0204642642eefcd0800000000000000
+      internalID: -2522329950394777073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_128
+      rect:
+        serializedVersion: 2
+        x: 1302
+        y: 13
+        width: 31
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa5550bcc16c804e0800000000000000
+      internalID: -2015143006280788561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_129
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 7
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b0017c7e4c0f8a80800000000000000
+      internalID: -8462531643571109710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_130
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 0
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4688c37933e34d4e0800000000000000
+      internalID: -1957871546697742236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_131
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 13
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b62ce24fe2cf92880800000000000000
+      internalID: -8635093531910815125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_132
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 6
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd33d3acd41c116b0800000000000000
+      internalID: -5327264344352934949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_133
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 0
+        width: 11
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1dc7dff216086500800000000000000
+      internalID: 389568046439058719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_134
+      rect:
+        serializedVersion: 2
+        x: 742
+        y: 0
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e2ecc250456c96e0800000000000000
+      internalID: -1829476021677792542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_135
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 0
+        width: 25
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12d302cb2dd251d60800000000000000
+      internalID: 7860239107767680289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_136
+      rect:
+        serializedVersion: 2
+        x: 1124
+        y: 3
+        width: 11
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1f8904f9c93e89e0800000000000000
+      internalID: -1617291676633952482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_137
+      rect:
+        serializedVersion: 2
+        x: 1154
+        y: 9
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de2411b7979a58290800000000000000
+      internalID: -7888712833048689939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_138
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 13
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67c954c05a6f310f0800000000000000
+      internalID: -1147302291313419146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_139
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 1
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8252d13751cee36c0800000000000000
+      internalID: -4161629428774001368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_140
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 0
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0267b9d2773acce70800000000000000
+      internalID: 9136857476289492512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_141
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 0
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55c9c19f73157db70800000000000000
+      internalID: 8923690487502380117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_142
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 0
+        width: 21
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 540d47bb0c2f08640800000000000000
+      internalID: 5080327289266556997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_143
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 0
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 352a0c590e9577900800000000000000
+      internalID: 682112689689895507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_144
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 0
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 007ed439147ba3880800000000000000
+      internalID: -8630384243630020864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_145
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 0
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d205a9daf1e29960800000000000000
+      internalID: 7607391188091732691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: HealthBar_Director_Full_146
+      rect:
+        serializedVersion: 2
+        x: 958
+        y: 0
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 493abab8d0ee0a1c0800000000000000
+      internalID: -4494330686170487916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      HealthBar_Director_Full_0: 6627786466073032635
+      HealthBar_Director_Full_1: 8325685542926759672
+      HealthBar_Director_Full_10: 2321499140679925847
+      HealthBar_Director_Full_100: 331430731176277116
+      HealthBar_Director_Full_101: -7083090920531907056
+      HealthBar_Director_Full_102: 1927984258293274355
+      HealthBar_Director_Full_103: -8846369641435099664
+      HealthBar_Director_Full_104: 2855912300699371281
+      HealthBar_Director_Full_105: -8341362182281340584
+      HealthBar_Director_Full_106: -3549360146306270531
+      HealthBar_Director_Full_107: -5428505908532242697
+      HealthBar_Director_Full_108: 4825553586720083278
+      HealthBar_Director_Full_109: -4007830259811726508
+      HealthBar_Director_Full_11: 4100926758726296481
+      HealthBar_Director_Full_110: 7694569093043259292
+      HealthBar_Director_Full_111: -614640530252887264
+      HealthBar_Director_Full_112: -4765318655227216976
+      HealthBar_Director_Full_113: -5140873915860504319
+      HealthBar_Director_Full_114: -7765151134063824009
+      HealthBar_Director_Full_115: -2706664854263399170
+      HealthBar_Director_Full_116: -574523657763482103
+      HealthBar_Director_Full_117: -953950392001345919
+      HealthBar_Director_Full_118: -8170352679401933124
+      HealthBar_Director_Full_119: -6796456544383744645
+      HealthBar_Director_Full_12: 1006342049623340021
+      HealthBar_Director_Full_120: -8123526739460410761
+      HealthBar_Director_Full_121: 7141397046117727196
+      HealthBar_Director_Full_122: 2522155122779472056
+      HealthBar_Director_Full_123: -58752651933770434
+      HealthBar_Director_Full_124: 2688405684529624233
+      HealthBar_Director_Full_125: 4598991625467084251
+      HealthBar_Director_Full_126: 230779453623128025
+      HealthBar_Director_Full_127: -2522329950394777073
+      HealthBar_Director_Full_128: -2015143006280788561
+      HealthBar_Director_Full_129: -8462531643571109710
+      HealthBar_Director_Full_13: -748577403720904328
+      HealthBar_Director_Full_130: -1957871546697742236
+      HealthBar_Director_Full_131: -8635093531910815125
+      HealthBar_Director_Full_132: -5327264344352934949
+      HealthBar_Director_Full_133: 389568046439058719
+      HealthBar_Director_Full_134: -1829476021677792542
+      HealthBar_Director_Full_135: 7860239107767680289
+      HealthBar_Director_Full_136: -1617291676633952482
+      HealthBar_Director_Full_137: -7888712833048689939
+      HealthBar_Director_Full_138: -1147302291313419146
+      HealthBar_Director_Full_139: -4161629428774001368
+      HealthBar_Director_Full_14: -3125852568427077596
+      HealthBar_Director_Full_140: 9136857476289492512
+      HealthBar_Director_Full_141: 8923690487502380117
+      HealthBar_Director_Full_142: 5080327289266556997
+      HealthBar_Director_Full_143: 682112689689895507
+      HealthBar_Director_Full_144: -8630384243630020864
+      HealthBar_Director_Full_145: 7607391188091732691
+      HealthBar_Director_Full_146: -4494330686170487916
+      HealthBar_Director_Full_15: 6153181566654761846
+      HealthBar_Director_Full_16: 3400530950806011435
+      HealthBar_Director_Full_17: 6660425306747985359
+      HealthBar_Director_Full_18: -2994833145886360464
+      HealthBar_Director_Full_19: -7549995381025786959
+      HealthBar_Director_Full_2: -8208722031810807302
+      HealthBar_Director_Full_20: 8787407541294305863
+      HealthBar_Director_Full_21: 1673398971258237643
+      HealthBar_Director_Full_22: 3947699818104593808
+      HealthBar_Director_Full_23: 1918155577311068351
+      HealthBar_Director_Full_24: 6116324782170890902
+      HealthBar_Director_Full_25: -3233922292601713949
+      HealthBar_Director_Full_26: 8808384081609148848
+      HealthBar_Director_Full_27: 8682736021060696201
+      HealthBar_Director_Full_28: -991034045358271699
+      HealthBar_Director_Full_29: 5483043511898775376
+      HealthBar_Director_Full_3: -5974598468838235885
+      HealthBar_Director_Full_30: -3587490958110742167
+      HealthBar_Director_Full_31: 4001031020213379871
+      HealthBar_Director_Full_32: 8795776504472290608
+      HealthBar_Director_Full_33: 4377062403702985755
+      HealthBar_Director_Full_34: -837546278286174243
+      HealthBar_Director_Full_35: 369651725253739750
+      HealthBar_Director_Full_36: 6029852902374275864
+      HealthBar_Director_Full_37: 9162692452349393856
+      HealthBar_Director_Full_38: -6410972134485990452
+      HealthBar_Director_Full_39: 7353163166813459799
+      HealthBar_Director_Full_4: -8113143432209038192
+      HealthBar_Director_Full_40: 7887232344895982247
+      HealthBar_Director_Full_41: 5847864946074517894
+      HealthBar_Director_Full_42: -6400312254499049244
+      HealthBar_Director_Full_43: 5221507766126029451
+      HealthBar_Director_Full_44: 2467883766367313623
+      HealthBar_Director_Full_45: -1675521863656708974
+      HealthBar_Director_Full_46: -83905751001658374
+      HealthBar_Director_Full_47: -6291204819988769511
+      HealthBar_Director_Full_48: -3705275141034719377
+      HealthBar_Director_Full_49: 7195970124581706050
+      HealthBar_Director_Full_5: -6614019574016036212
+      HealthBar_Director_Full_50: 3169778865097959188
+      HealthBar_Director_Full_51: 6179085512640912171
+      HealthBar_Director_Full_52: -5567371283929282980
+      HealthBar_Director_Full_53: -7975755382499785254
+      HealthBar_Director_Full_54: -4425087553636143762
+      HealthBar_Director_Full_55: 5105522371515583023
+      HealthBar_Director_Full_56: 5981755777709886983
+      HealthBar_Director_Full_57: 3261166879008550593
+      HealthBar_Director_Full_58: 5268035813951757241
+      HealthBar_Director_Full_59: -773979148641998970
+      HealthBar_Director_Full_6: -5270387070750321231
+      HealthBar_Director_Full_60: 7137361274630514452
+      HealthBar_Director_Full_61: 6587141621123689968
+      HealthBar_Director_Full_62: 5733205895662982688
+      HealthBar_Director_Full_63: -6609623534514699685
+      HealthBar_Director_Full_64: 7608961845393393105
+      HealthBar_Director_Full_65: 5657435085164072242
+      HealthBar_Director_Full_66: 2482018182624231605
+      HealthBar_Director_Full_67: 6893936141249196261
+      HealthBar_Director_Full_68: -7680755603096865398
+      HealthBar_Director_Full_69: 8877592062521574745
+      HealthBar_Director_Full_7: -4961863197376585773
+      HealthBar_Director_Full_70: 825289105438123720
+      HealthBar_Director_Full_71: 1812612679359583374
+      HealthBar_Director_Full_72: 4323408621418844701
+      HealthBar_Director_Full_73: -7565613473232640189
+      HealthBar_Director_Full_74: -2098377041921673789
+      HealthBar_Director_Full_75: -4717918584553937632
+      HealthBar_Director_Full_76: 3950423922129486120
+      HealthBar_Director_Full_77: -844976387812440714
+      HealthBar_Director_Full_78: -5993878101850702000
+      HealthBar_Director_Full_79: 47974105718344206
+      HealthBar_Director_Full_8: 309266941968336610
+      HealthBar_Director_Full_80: -9135478549267830803
+      HealthBar_Director_Full_81: -6244672325894403153
+      HealthBar_Director_Full_82: -2373987817889955927
+      HealthBar_Director_Full_83: 8207230501061205505
+      HealthBar_Director_Full_84: 3621675475659269362
+      HealthBar_Director_Full_85: 4986907487961888737
+      HealthBar_Director_Full_86: -747743714666345576
+      HealthBar_Director_Full_87: -8826778295137639453
+      HealthBar_Director_Full_88: -447071138556867798
+      HealthBar_Director_Full_89: -6077822679284940538
+      HealthBar_Director_Full_9: 2154550017167940951
+      HealthBar_Director_Full_90: 8994538797380444762
+      HealthBar_Director_Full_91: 1205196363756661800
+      HealthBar_Director_Full_92: 1236572525816569520
+      HealthBar_Director_Full_93: 8945773796316666886
+      HealthBar_Director_Full_94: 6021362962482988902
+      HealthBar_Director_Full_95: -6446935872484372161
+      HealthBar_Director_Full_96: 3649076827976567050
+      HealthBar_Director_Full_97: 1687223863718763679
+      HealthBar_Director_Full_98: -2954657294317639390
+      HealthBar_Director_Full_99: 6541270654428514101
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
