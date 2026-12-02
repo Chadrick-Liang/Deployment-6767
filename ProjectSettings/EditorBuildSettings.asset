@@ -5,6 +5,9 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/Main/Lobby.unity
+    guid: d8b730c08dc92c948ae8a44ebf86803f
   - enabled: 0
     path: Assets/Scenes/DevScenes/SampleScene.unity
     guid: a8ebd44105148d045968f10d68070fae
@@ -21,14 +24,14 @@ EditorBuildSettings:
     path: Assets/Scenes/Lobby (Temp).unity
     guid: dff033cfd6c1a35439e2c3a639ac7f08
   - enabled: 1
-    path: Assets/Scenes/Main/Lobby.unity
-    guid: d8b730c08dc92c948ae8a44ebf86803f
-  - enabled: 1
     path: Assets/Scenes/Cutscenes/ConfrontationCutscene.unity
     guid: 40098321a60353e4eb25c787019e4af1
   - enabled: 1
     path: Assets/Scenes/Cutscenes/ReleaseCutscene.unity
     guid: 2a750b394f0dbbc4c92d75929edc1f20
+  - enabled: 1
+    path: Assets/Scenes/Main/FinalBoss.unity
+    guid: e901820b85c5fa64d906b18097b1b117
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

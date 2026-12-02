@@ -186,7 +186,7 @@ MonoBehaviour:
   explosionSize: 1
   explodeWhenKilled: 0
   explosionPrefab: {fileID: 1517883655360203118, guid: bf73b855c3c83d9498840e0be9db03bc, type: 3}
-  fuseLoopSound: {fileID: 8300000, guid: d4a8c47f447860d41beb8159dcfaf9da, type: 3}
+  fuseLoopSound: {fileID: 8300000, guid: a696b09f6ec8ab54f81bda75f0bb14cd, type: 3}
   fuseEndPitch: 2
 --- !u!61 &8329852982579150504
 BoxCollider2D:

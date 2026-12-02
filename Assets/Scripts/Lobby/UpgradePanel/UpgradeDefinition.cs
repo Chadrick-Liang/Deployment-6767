@@ -26,6 +26,12 @@ namespace LobbyUpgrades
         public UpgradeGroupDefinition group;
         public UpgradeTier[] tiers = new UpgradeTier[5];
 
+        [Header("Effect")]
+        [Tooltip("Each tier bought raises this PlayerStats stat by one level (the 'x' in PlayerStats).")]
+        public PlayerStatType stat = PlayerStatType.Defense;
+        [Tooltip("Only counts while the player holds this weapon. Any = always.")]
+        public UpgradeWeapon weapon = UpgradeWeapon.Any;
+
         public string Id => string.IsNullOrWhiteSpace(id) ? name : id;
         public string TraceLabel => string.IsNullOrWhiteSpace(traceLabel) ? displayName : traceLabel;
         public int MaxTier => tiers != null ? tiers.Length : 0;

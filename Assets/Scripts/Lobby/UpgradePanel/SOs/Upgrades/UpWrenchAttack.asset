@@ -27,3 +27,5 @@ MonoBehaviour:
     ramCost: 0
   - description: 
     ramCost: 0
+  stat: 2
+  weapon: 2

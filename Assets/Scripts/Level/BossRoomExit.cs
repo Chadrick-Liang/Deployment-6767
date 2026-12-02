@@ -32,6 +32,16 @@ public sealed class BossRoomExit : MonoBehaviour
     [SerializeField] private Color lobbyTint = new Color(1f, 0.005f, 0f);
     [SerializeField] private Color nextStageTint = new Color(0.4f, 0.7f, 1f);
 
+    [Header("Final boss")]
+    [Tooltip("Every memory in the game. When the player has collected all of them, the Next Stage portal " +
+             "goes to the final boss instead. Leave empty to never send them there.")]
+    [SerializeField] private MemoryDatabase memoryDatabase;
+    [Tooltip("Memories needed to unlock the final boss. 0 = all of them.")]
+    [SerializeField, Min(0)] private int memoriesRequired = 0;
+    [SerializeField] private string finalBossSceneName = "FinalBoss";
+    [SerializeField] private string finalBossLabel = "[E] Final Stage";
+    [SerializeField] private Color finalBossTint = new Color(0.75f, 0.3f, 1f);
+
     [Header("Looping")]
     [Tooltip("Each time the player takes Next Stage, mob max health is multiplied by this (compounding: 1.5 -> 1.5x, 2.25x, 3.375x...).")]
     [SerializeField, Min(0f)] private float mobHealthMultiplierPerLoop = 1.5f;
@@ -101,7 +111,31 @@ public sealed class BossRoomExit : MonoBehaviour
         Vector3 offset = Vector3.right * (portalSpacing * 0.5f);
 
         SpawnPortal(room, centre - offset, lobbySceneName, lobbyTint, lobbyLabel, continueRun: false);
-        SpawnPortal(room, centre + offset, nextStageSceneName, nextStageTint, nextStageLabel, continueRun: true);
+
+        if (FinalBossUnlocked())
+        {
+            // All memories found: Next Stage leads to the final boss. The player keeps their progress;
+            // mob health isn't raised again (the final bosses use their own health).
+            SpawnPortal(room, centre + offset, finalBossSceneName, finalBossTint, finalBossLabel, continueRun: true,
+                        mobHealthMultiplier: 1f);
+        }
+        else
+        {
+            SpawnPortal(room, centre + offset, nextStageSceneName, nextStageTint, nextStageLabel, continueRun: true,
+                        mobHealthMultiplier: mobHealthMultiplierPerLoop);
+        }
+    }
+
+    /// <summary>True when the player has collected enough memories (all of them by default) for the final boss.</summary>
+    private bool FinalBossUnlocked()
+    {
+        if (memoryDatabase == null || memoryDatabase.Count == 0 || string.IsNullOrEmpty(finalBossSceneName))
+            return false;
+
+        int needed = memoriesRequired > 0 ? Mathf.Min(memoriesRequired, memoryDatabase.Count) : memoryDatabase.Count;
+        int have = MemoryCollection.CountCollected(memoryDatabase);
+        Debug.Log($"[BossExit] Memories {have}/{memoryDatabase.Count} (final boss needs {needed}).", this);
+        return have >= needed;
     }
 
     private GeneratedRoom GetBossRoom()
@@ -121,7 +155,8 @@ public sealed class BossRoomExit : MonoBehaviour
         return centre;
     }
 
-    private void SpawnPortal(GeneratedRoom room, Vector3 position, string scene, Color tint, string label, bool continueRun)
+    private void SpawnPortal(GeneratedRoom room, Vector3 position, string scene, Color tint, string label, bool continueRun,
+                             float mobHealthMultiplier = 1f)
     {
         if (portalPrefab == null)
         {
@@ -131,7 +166,7 @@ public sealed class BossRoomExit : MonoBehaviour
 
         // Parented to the boss room so it is cleaned up if the dungeon is regenerated.
         BossExitPortal portal = Instantiate(portalPrefab, position, Quaternion.identity, room.transform);
-        portal.Init(scene, tint, label, continueRun, mobHealthMultiplierPerLoop);
+        portal.Init(scene, tint, label, continueRun, mobHealthMultiplier);
         portal.PlaySpawn();
     }
 

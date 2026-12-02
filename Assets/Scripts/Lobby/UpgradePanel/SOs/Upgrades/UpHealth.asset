@@ -17,13 +17,15 @@ MonoBehaviour:
   traceLabel: Health
   group: {fileID: 11400000, guid: ffe709c88eb090342b5d06f2d61ebb7a, type: 2}
   tiers:
-  - description: Increases max health by 10%
+  - description: Increases starting max health
     ramCost: 3
-  - description: Increases max health by 10%
+  - description: Increases starting max health
     ramCost: 3
-  - description: Increases max health by 10%
+  - description: Increases starting max health
     ramCost: 3
-  - description: Increases max health by 10%
+  - description: Increases starting max health
     ramCost: 3
-  - description: Increases max health by 10%
+  - description: Increases starting max health
     ramCost: 3
+  stat: 1
+  weapon: 0

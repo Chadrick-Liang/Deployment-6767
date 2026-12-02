@@ -604,6 +604,7 @@ MonoBehaviour:
       m_Calls: []
   ToggleAI: 0
   playerTag: Player
+  wallPadding: 0.02
   spriteRenderer: {fileID: 0}
   animator: {fileID: 0}
   spriteFacesRight: 1
@@ -627,8 +628,6 @@ MonoBehaviour:
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
-    sound: {fileID: 0}
-    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -2890,6 +2889,7 @@ MonoBehaviour:
       m_Calls: []
   ToggleAI: 0
   playerTag: Player
+  wallPadding: 0.02
   spriteRenderer: {fileID: 0}
   animator: {fileID: 0}
   spriteFacesRight: 1
@@ -2913,8 +2913,6 @@ MonoBehaviour:
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
-    sound: {fileID: 0}
-    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -4167,6 +4165,7 @@ MonoBehaviour:
       m_Calls: []
   ToggleAI: 0
   playerTag: Player
+  wallPadding: 0.02
   spriteRenderer: {fileID: 0}
   animator: {fileID: 0}
   spriteFacesRight: 1
@@ -4190,8 +4189,6 @@ MonoBehaviour:
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
-    sound: {fileID: 0}
-    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -7312,6 +7309,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2038042818}
   - component: {fileID: 2038042817}
+  - component: {fileID: 2038042819}
   m_Layer: 0
   m_Name: FinalBossEncounter
   m_TagString: Untagged
@@ -7369,6 +7367,29 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2038042819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2038042816}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f3d5df0c1292ef478ec9861b7a09d5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VictoryScreenUI
+  encounter: {fileID: 0}
+  showDelay: 2.5
+  fadeTime: 0.6
+  freezeGame: 1
+  clearMemories: 1
+  panel: {fileID: 0}
+  title: VICTORY (temp screen)
+  subtitle: The Director has been shut down.
+  buttonText: Return to Lobby
+  lobbySceneName: Lobby
+  font: {fileID: 0}
 --- !u!114 &2039576863 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7044021449153891900, guid: 837c1d54bcb95e14eab38bb0f2dd6739, type: 3}

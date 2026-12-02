@@ -42,3 +42,5 @@ MonoBehaviour:
       can
       edit the elements to include description and ram cost'
     ramCost: 0
+  stat: 0
+  weapon: 0

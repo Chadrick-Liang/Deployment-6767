@@ -104,7 +104,7 @@ public static class CurrentRun
             Array statTypes = Enum.GetValues(typeof(PlayerStatType));
             State.statLevels = new int[statTypes.Length];
             foreach (PlayerStatType stat in statTypes)
-                State.statLevels[(int)stat] = playerStats.GetLevel(stat);
+                State.statLevels[(int)stat] = playerStats.GetBaseLevel(stat);   // lobby upgrades are re-added each stage
         }
         else
         {

@@ -43,6 +43,7 @@ public class SaveManager : MonoBehaviour
                 Data = new SaveData();
 
             Data.ram = Mathf.Max(0, Data.ram);
+            if (Data.upgrades == null) Data.upgrades = new System.Collections.Generic.List<SavedUpgrade>();
         }
         catch (Exception e)
         {
@@ -60,6 +61,33 @@ public class SaveManager : MonoBehaviour
 
         Data.ram = Mathf.Max(0, amount);
         SaveGame();
+    }
+
+    /// <summary>Replaces the saved lobby upgrades and writes the save file.</summary>
+    public void SetUpgrades(System.Collections.Generic.List<SavedUpgrade> upgrades)
+    {
+        if (Data == null)
+            Data = new SaveData();
+
+        Data.upgrades = upgrades ?? new System.Collections.Generic.List<SavedUpgrade>();
+        SaveGame();
+    }
+
+    /// <summary>
+    /// Extra stat levels from lobby upgrades: tier 1 is the starting level every player has, so each upgrade
+    /// adds (tier - 1). Weapon-specific upgrades only count for the given weapon.
+    /// </summary>
+    public int GetUpgradeLevels(PlayerStatType stat, UpgradeWeapon weapon)
+    {
+        if (Data == null || Data.upgrades == null) return 0;
+
+        int levels = 0;
+        foreach (SavedUpgrade u in Data.upgrades)
+        {
+            if (u == null || u.stat != stat || u.tier <= 1) continue;
+            if (u.weapon == UpgradeWeapon.Any || u.weapon == weapon) levels += u.tier - 1;
+        }
+        return levels;
     }
 
     public void SaveGame()

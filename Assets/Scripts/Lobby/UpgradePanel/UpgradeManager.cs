@@ -32,7 +32,37 @@ namespace LobbyUpgrades
         {
             // RAMManager may not exist yet when OnEnable runs on scene load, so try again here.
             Subscribe();
+            LoadFromSave();
             Changed?.Invoke();
+        }
+
+        // ---- Saving: owned tiers live in SaveManager's save file so they survive runs and restarts.
+
+        void LoadFromSave()
+        {
+            if (SaveManager.Instance == null || SaveManager.Instance.Data == null) return;
+
+            var saved = new Dictionary<string, int>();
+            foreach (SavedUpgrade u in SaveManager.Instance.Data.upgrades)
+                if (u != null && !string.IsNullOrEmpty(u.id)) saved[u.id] = u.tier;
+
+            ImportTiers(saved);
+            SaveToSave();   // rewrites each entry's stat / weapon in case the upgrade assets changed
+        }
+
+        void SaveToSave()
+        {
+            if (SaveManager.Instance == null || tree == null || tree.upgrades == null) return;
+
+            var list = new List<SavedUpgrade>();
+            foreach (var def in tree.upgrades)
+            {
+                if (def == null) continue;
+                int tier = GetTier(def);
+                if (tier <= 0) continue;
+                list.Add(new SavedUpgrade { id = def.Id, tier = tier, stat = def.stat, weapon = def.weapon });
+            }
+            SaveManager.Instance.SetUpgrades(list);
         }
 
         void OnDisable()
@@ -50,8 +80,14 @@ namespace LobbyUpgrades
 
         void RaiseChanged() => Changed?.Invoke();
 
+        /// <summary>
+        /// Tiers every upgrade starts with. Tier 1 = the stat's level 1, which the player always has, so it's
+        /// owned from the start; buying tier 2 gives level 2, and so on.
+        /// </summary>
+        public const int StartingTier = 1;
+
         public int GetTier(UpgradeDefinition def) =>
-            owned.TryGetValue(def.Id, out var tier) ? tier : 0;
+            owned.TryGetValue(def.Id, out var tier) ? tier : Mathf.Min(StartingTier, def.MaxTier);
 
         public int TotalPurchased
         {
@@ -98,6 +134,12 @@ namespace LobbyUpgrades
             if (cost > 0 && !RAMManager.Instance.TrySpendRAM(cost)) return false;
 
             owned[def.Id] = current + 1;
+            SaveToSave();
+
+            // The lobby's player gets the new level straight away (runs read it from the save).
+            PlayerStats stats = FindFirstObjectByType<PlayerStats>();
+            if (stats != null) stats.RefreshUpgradeLevels();
+
             Purchased?.Invoke(def, current + 1);
             Changed?.Invoke();
             return true;
@@ -113,7 +155,7 @@ namespace LobbyUpgrades
             {
                 foreach (var def in tree.upgrades)
                     if (def != null && data.TryGetValue(def.Id, out var tier))
-                        owned[def.Id] = Mathf.Clamp(tier, 0, def.MaxTier);
+                        owned[def.Id] = Mathf.Clamp(tier, Mathf.Min(StartingTier, def.MaxTier), def.MaxTier);
             }
             Changed?.Invoke();
         }
