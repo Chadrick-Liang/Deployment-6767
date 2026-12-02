@@ -38,6 +38,10 @@ public class DashAttack : BossAttack
     [Tooltip("Tick if the hitbox is authored on the RIGHT side of the boss.")]
     [SerializeField] private bool pivotAuthoredFacingRight = true;
 
+    [Header("Audio")]
+    [Tooltip("The attack's one sound (e.g. the sword swing): plays as the swing starts and is cut when the attack ends.")]
+    [SerializeField] private AudioClip attackSound;
+
     [Header("Visuals / Animation (per stage)")]
     [Tooltip("Pause before the dash (e.g. crouch animation).")]
     [SerializeField] private AttackFeedback windupFeedback = new AttackFeedback { animatorTrigger = "DashWindup" };
@@ -117,6 +121,7 @@ public class DashAttack : BossAttack
         // ---- 4. Swing: creep toward the player ----
         // The Slash animation enables the sword hitbox on the frames that should hit.
         UpdateSwordFacing();
+        PlayAttackSound(attackSound);
         swingFeedback.Play(Boss, Boss.Position, Boss.transform);
 
         float elapsed = 0f;

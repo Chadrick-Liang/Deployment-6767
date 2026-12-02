@@ -130,15 +130,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlamImpactFx
   radius: 2.5
-  groundAspect: 0.55
-  columnHeight: 2.2
-  flashColor: {r: 1, g: 0.95, b: 0.8, a: 1}
-  fireHot: {r: 1, g: 0.7, b: 0.25, a: 1}
-  fireCool: {r: 0.55, g: 0.18, b: 0.04, a: 1}
-  flashTime: 0.15
-  fireTime: 0.8
-  smokeColor: {r: 0.32, g: 0.28, b: 0.26, a: 0.85}
+  explosionSheet: {fileID: 2800000, guid: 4cb6f12ec81602047936595971985b66, type: 3}
+  columns: 4
+  rows: 4
+  pixelsPerUnit: 40
+  groundPivot: 0.2
+  sizeMultiplier: 1.15
+  fps: 20
+  smokeSheet: {fileID: 2800000, guid: bf2e4b73321e8684a99a3ea2eb4b3952, type: 3}
   smokePuffs: 28
-  secondaryBlasts: 3
+  smokeTint: {r: 0.8, g: 0.75, b: 0.72, a: 0.95}
   flashLight: {fileID: 2797396735197399878}
+  lightColor: {r: 1, g: 0.55, b: 0.15, a: 1}
   lightPeak: 9
+  lightTime: 0.6

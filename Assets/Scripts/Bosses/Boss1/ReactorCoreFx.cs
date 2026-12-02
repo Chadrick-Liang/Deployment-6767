@@ -38,7 +38,9 @@ public class ReactorCoreFx : MonoBehaviour, IPhaseAction
     };
     [SerializeField] private Vector2 steamInterval = new Vector2(0.15f, 0.45f);
     [SerializeField] private Vector2 sparkInterval = new Vector2(0.25f, 0.8f);
-    [SerializeField] private Color steamColor = new Color(0.85f, 0.85f, 0.9f, 0.35f);
+    [SerializeField] private Color steamColor = new Color(0.85f, 0.85f, 0.9f, 0.75f);
+    [Tooltip("Pixel smoke sheet for the steam (e.g. FX_Smoke, 4x4 frames). Empty = soft generated puffs.")]
+    [SerializeField] private Texture2D steamSheet;
     [SerializeField] private Color sparkHot = new Color(1f, 0.9f, 0.75f, 1f);
     [SerializeField] private Color sparkCool = new Color(1f, 0.3f, 0.1f, 1f);
 
@@ -56,11 +58,22 @@ public class ReactorCoreFx : MonoBehaviour, IPhaseAction
     public bool IsCoreRenderer(Renderer r) => r != null && (r == coreSprite || r == coreHalo);
     private bool meltdown;
     private float nextSteam, nextSpark;
+    private Sprite[] steamFrames;
+
+    // Pixel steam puff (sharp) if a sheet is set, otherwise the soft particle version.
+    private void Steam(Vector2 at, int count)
+    {
+        if (steamFrames == null || steamFrames.Length == 0) { ParticleFactory.EmitAt(steam, at, count); return; }
+        for (int i = 0; i < Mathf.Max(1, count / 3); i++)
+            SpriteAnimFx.Spawn(steamFrames, at + Random.insideUnitCircle * 0.15f, Random.Range(0.18f, 0.28f), 20f, "Enemies", 6,
+                               Telegraph.UnlitMaterial, steamColor, new Vector2(Random.Range(-0.3f, 0.3f), Random.Range(0.8f, 1.4f)), 1, 13);
+    }
 
     private void Awake()
     {
         boss = GetComponent<BossController>();
         steam = ParticleFactory.Steam(transform, steamColor, "Enemies", 6);
+        if (steamSheet != null) steamFrames = SpriteSheet.Grid(steamSheet, 4, 4, 70f, new Vector2(0.5f, 0.3f));
         sparks = ParticleFactory.Sparks(transform, sparkHot, sparkCool, "Enemies", 7);
         if (coreLight != null) coreLight.color = coreColor;
 
@@ -128,7 +141,7 @@ public class ReactorCoreFx : MonoBehaviour, IPhaseAction
         if (Time.time >= nextSteam)
         {
             nextSteam = Time.time + Random.Range(steamInterval.x, steamInterval.y);
-            ParticleFactory.EmitAt(steam, Point(joints[Random.Range(0, joints.Length)]), Random.Range(2, 5));
+            Steam(Point(joints[Random.Range(0, joints.Length)]), Random.Range(3, 6));
         }
         if (Time.time >= nextSpark)
         {
@@ -145,7 +158,7 @@ public class ReactorCoreFx : MonoBehaviour, IPhaseAction
         foreach (Vector2 j in joints)
         {
             ParticleFactory.EmitAt(sparks, Point(j), 18);
-            ParticleFactory.EmitAt(steam, Point(j), 6);
+            Steam(Point(j), 6);
         }
 
         for (float t = 0f; t < overloadTime; t += Time.deltaTime)
@@ -159,7 +172,7 @@ public class ReactorCoreFx : MonoBehaviour, IPhaseAction
                 coreLight.intensity = hotIntensity * 1.6f * flicker * (1f - 0.4f * k);
             }
             if (Random.value < 0.15f) ParticleFactory.EmitAt(sparks, Point(joints[Random.Range(0, joints.Length)]), 8);
-            if (Random.value < 0.2f) ParticleFactory.EmitAt(steam, Point(joints[Random.Range(0, joints.Length)]), 3);
+            if (Random.value < 0.2f) Steam(Point(joints[Random.Range(0, joints.Length)]), 3);
             yield return null;
         }
         meltdown = true;
