@@ -311,6 +311,7 @@ GameObject:
   - component: {fileID: 8457092592836008197}
   - component: {fileID: 7870269085658800144}
   - component: {fileID: 7128335822861695170}
+  - component: {fileID: -7625070205896454999}
   m_Layer: 9
   m_Name: Boss1
   m_TagString: Untagged
@@ -935,6 +936,21 @@ MonoBehaviour:
   glowMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   tint: {r: 1, g: 1, b: 1, a: 1}
   sortingOffset: 1
+--- !u!114 &-7625070205896454999
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4442459185634023606}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31f0dfb5afc82d64ba8703b56dfcfc85, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossRamDrop
+  ramPrefab: {fileID: 4372035021970524944, guid: 0b0db47c631be9d4c89dd12e0aba3a53, type: 3}
+  ramDropCount: 3
+  landingOffset: 1
 --- !u!1 &4579913691415121215
 GameObject:
   m_ObjectHideFlags: 0

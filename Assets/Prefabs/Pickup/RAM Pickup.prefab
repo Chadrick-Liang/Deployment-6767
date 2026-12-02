@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6330766906633225553}
   - component: {fileID: 529037974147976541}
   - component: {fileID: 371668327124133158}
+  - component: {fileID: 8753501534225811515}
   m_Layer: 0
   m_Name: RAM Pickup
   m_TagString: Untagged
@@ -158,6 +159,20 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
+--- !u!114 &8753501534225811515
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4372035021970524944}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a966bc9017976d34daec34134a794524, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RAMSpawn
+  bounceForce: 2
+  maxBounces: 2
 --- !u!1 &8050858266442559231
 GameObject:
   m_ObjectHideFlags: 0

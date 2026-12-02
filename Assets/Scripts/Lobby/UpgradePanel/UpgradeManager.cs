@@ -12,7 +12,6 @@ namespace LobbyUpgrades
     public class UpgradeManager : MonoBehaviour
     {
         [SerializeField] UpgradeTreeDefinition tree;
-        [SerializeField] RamWallet wallet;
 
         readonly Dictionary<string, int> owned = new();
 
@@ -22,17 +21,32 @@ namespace LobbyUpgrades
         public event Action<UpgradeDefinition, int> Purchased;
 
         public UpgradeTreeDefinition Tree => tree;
-        public RamWallet Wallet => wallet;
+        public int Ram => RAMManager.Instance != null ? RAMManager.Instance.CurrentRAM : 0;
 
         void OnEnable()
         {
-            if (wallet != null) wallet.Changed += RaiseChanged;
+            Subscribe();
+        }
+
+        void Start()
+        {
+            // RAMManager may not exist yet when OnEnable runs on scene load, so try again here.
+            Subscribe();
+            Changed?.Invoke();
         }
 
         void OnDisable()
         {
-            if (wallet != null) wallet.Changed -= RaiseChanged;
+            if (RAMManager.Instance != null)
+                RAMManager.Instance.OnRAMChanged -= HandleRAMChanged;
         }
+        void Subscribe()
+        {
+            if (RAMManager.Instance == null) return;
+            RAMManager.Instance.OnRAMChanged -= HandleRAMChanged; // avoid double-subscribing
+            RAMManager.Instance.OnRAMChanged += HandleRAMChanged;
+        }
+        void HandleRAMChanged(int newRam) => Changed?.Invoke();
 
         void RaiseChanged() => Changed?.Invoke();
 
@@ -68,14 +82,20 @@ namespace LobbyUpgrades
             return tier == current + 1 ? NodeState.Available : NodeState.Locked;
         }
 
-        public bool CanAfford(int cost) => wallet != null && wallet.Ram >= cost;
+        public bool CanAfford(int cost) =>
+        RAMManager.Instance != null && RAMManager.Instance.CurrentRAM >= cost;
 
         /// <summary>Buys the next tier of this upgrade, if there is one and it's affordable.</summary>
         public bool TryPurchase(UpgradeDefinition def)
         {
             int current = GetTier(def);
             if (current >= def.MaxTier) return false;
-            if (wallet == null || !wallet.TrySpend(def.tiers[current].ramCost)) return false;
+            if (RAMManager.Instance == null) return false;
+
+            int cost = def.tiers[current].ramCost;
+
+            // TrySpendRAM rejects 0, so let free tiers through without spending.
+            if (cost > 0 && !RAMManager.Instance.TrySpendRAM(cost)) return false;
 
             owned[def.Id] = current + 1;
             Purchased?.Invoke(def, current + 1);
