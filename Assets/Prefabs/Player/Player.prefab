@@ -21,6 +21,7 @@ GameObject:
   - component: {fileID: 7413905726183940512}
   - component: {fileID: 830555104085894393}
   - component: {fileID: 8443208085162267532}
+  - component: {fileID: 8275117593362970737}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -215,7 +216,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: c5df2b884432d474fb87edc254db49ab, type: 3}
   lowHealthLoopClip: {fileID: 0}
   lowHealthThreshold: 1
-  healAudioClip: {fileID: 8300000, guid: 900d022db666b7c469c1c3cd75781f6e, type: 3}
+  healAudioClip: {fileID: 8300000, guid: 895db296089b80f4e890fc2759d6a830, type: 3}
   maxHealthUpAudioClip: {fileID: 0}
   OnHealthChanged:
     m_PersistentCalls:
@@ -287,6 +288,7 @@ MonoBehaviour:
   startingLevel: 1
   startingXPRequirement: 5
   xpIncreasePerLevel: 2
+  percentageHealthIncreasePerLevel: 0.2
   OnLevelUp:
     m_PersistentCalls:
       m_Calls: []
@@ -438,6 +440,28 @@ MonoBehaviour:
   OnStatLevelChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8275117593362970737
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 306512460748927734}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce0ead55caa666f4cbd64787fda5d3e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GlassCannonFloorReticle
+  skill: {fileID: 11400000, guid: 4c4d1872d3cd7438cab170c2ffbc6c29, type: 2}
+  skillManager: {fileID: 0}
+  floorGlow: {fileID: 4640221494883032887}
+  reticle: {fileID: 5754969606204015048}
+  rotationSpeed: -40
+  lighten: 0.35
+  alphaScale: 1.8
+  fadeTime: 0.35
+  activateSound: {fileID: 0}
+  audioOutput: {fileID: 197411963061678019, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
 --- !u!1 &521541642301984971
 GameObject:
   m_ObjectHideFlags: 0
@@ -489,6 +513,97 @@ MonoBehaviour:
   duration: 0.06
   lightIntensity: 0.65
   sizeVariation: 0.2
+--- !u!1 &987512424223542029
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1423397473271706060}
+  - component: {fileID: 5754969606204015048}
+  m_Layer: 6
+  m_Name: GlassCannonReticle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1423397473271706060
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 987512424223542029}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 3.6923077, y: 3.6923077, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 843659532505977598}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &5754969606204015048
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 987512424223542029}
+  m_Enabled: 0
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 2
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 5091146171140590353, guid: f84bfb6de468abb4794b0a87bb796d8d, type: 3}
+  m_Color: {r: 0.55, g: 0.9, b: 1, a: 0.35}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 0.26, y: 0.26}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
 --- !u!1 &1105563691615651134
 GameObject:
   m_ObjectHideFlags: 0
@@ -804,7 +919,7 @@ Animator:
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
-  m_WarningMessage:
+  m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
@@ -1076,7 +1191,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerFacing
   footstepAudio: {fileID: 4866969118022445478}
   footstepClips:
-  - {fileID: 8300000, guid: 811f2ce2a0c7fd447975249ce3042125, type: 3}
+  - {fileID: 8300000, guid: 297b06364d449cc4e9287aa20438e51a, type: 3}
   footstepPitchVariation: 0.1
 --- !u!212 &9107927875269113552
 SpriteRenderer:
@@ -1472,6 +1587,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponAim
   weaponRenderer: {fileID: 0}
+  secondaryWeaponTransform: {fileID: 0}
+  secondaryWeaponRenderer: {fileID: 0}
   bodyRenderer: {fileID: 0}
   sortingDirectionThreshold: 0.05
   drawBehindWhenAimingUp: 0
@@ -1496,7 +1613,11 @@ MonoBehaviour:
   muzzleFlash: {fileID: 5705718124071429313}
   weaponSwing: {fileID: 2698473105562918734}
   weaponGlint: {fileID: 8125912680929810517}
+  electricStunLook: {fileID: 11400000, guid: 34eb2b9aefa376948b1b3aac1ec19c80, type: 2}
   fullSpinBodyMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  secondaryWrenchRenderer: {fileID: 0}
+  secondaryElectricWrenchOverlay: {fileID: 0}
+  secondaryElectricWrenchOverlayAnimator: {fileID: 0}
   electricWrenchOverlay: {fileID: 2354521761215452851}
   electricWrenchOverlayAnimator: {fileID: 5732252836067302274}
   electricSlashAnimatorController: {fileID: 9100000, guid: 509d26f7710cbb84db93d8a95280b76f, type: 2}
@@ -1504,6 +1625,11 @@ MonoBehaviour:
   gunAudioSource: {fileID: 7096424012016916167}
   deflectSound: {fileID: 8300000, guid: 1e6cc6b93b65f53419c2e3ea712e7a8e, type: 3}
   deflectAudioSource: {fileID: 3474216615429775163}
+  skillSfxOutput: {fileID: 684093375857553732, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
+  skillSfxPitchVariation: 0.05
+  electricStunSound: {fileID: 8300000, guid: 156a13aa35e08c54faf0f06855b3396d, type: 3}
+  wrenchRangeWooshSound: {fileID: 0}
+  dualWieldSwingSound: {fileID: 8300000, guid: ffc5e4e7c6d4a854290fbfbedd0d6d4e, type: 3}
   wrenchSpecialData: {fileID: 11400000, guid: c9ec86d8ef2ca49afaaf481006071705, type: 2}
   wrenchProjectilePrefab: {fileID: 388298523619389870, guid: 7b0e53cda59e047f6b28e01fd63693f1, type: 3}
   nailGunSpecialData: {fileID: 11400000, guid: 0ceec1696219b418caf22e809215e0f2, type: 2}
@@ -1531,10 +1657,20 @@ MonoBehaviour:
   windupHandOffset: {x: -0.08, y: 0.18}
   strikeHandOffset: {x: 0.12, y: -0.1}
   weaponAim: {fileID: 0}
+  secondaryWeaponTransform: {fileID: 0}
+  secondaryWeaponRenderer: {fileID: 0}
   slashAnimator: {fileID: 0}
   slashRenderer: {fileID: 0}
+  secondarySlashAnimator: {fileID: 0}
+  secondarySlashRenderer: {fileID: 0}
   slashMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   slashColor: {r: 1, g: 1, b: 1, a: 1}
+  dualSlashAngle: 45
+  dualSlashArtworkCenterOffset: 0.82
+  singleMatchesDualStroke: 1
+  strokePivot: {x: 0.12, y: -0.605}
+  slashReferenceRange: 1
+  offhandSlashTint: {r: 1, g: 0.35, b: 0.35, a: 1}
 --- !u!82 &7096424012016916167
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1661,7 +1797,8 @@ Transform:
   m_LocalPosition: {x: 0, y: -0.5, z: 0}
   m_LocalScale: {x: 1.09375, y: 0.6015625, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1423397473271706060}
   m_Father: {fileID: 115515167424082579}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &4640221494883032887

@@ -35,6 +35,10 @@ public class LeapAttack : BossAttack
     [Tooltip("Colour of the simple flash used when no landing effect is assigned.")]
     [SerializeField] private Color fallbackImpactColor = new Color(1f, 0.8f, 0.3f, 0.8f);
 
+    [Header("Audio")]
+    [Tooltip("The attack's one sound: plays as the leap starts (the boss lands after Wind-up + Rise + Shadow Grow + Fall Time, about 2.9 s) and is cut when the attack ends.")]
+    [SerializeField] private AudioClip attackSound;
+
     [Header("Visuals / Animation (per stage)")]
     [Tooltip("Crouch before jumping.")]
     [SerializeField] private AttackFeedback windupFeedback = new AttackFeedback { animatorTrigger = "LeapWindup" };
@@ -61,6 +65,7 @@ public class LeapAttack : BossAttack
         // ---- 1. Wind-up ----
         Boss.Stop();
         Boss.FacePlayer();
+        PlayAttackSound(attackSound);
         windupFeedback.Play(Boss, Boss.Position, Boss.transform);
         yield return new WaitForSeconds(windupTime);
         windupFeedback.Stop();

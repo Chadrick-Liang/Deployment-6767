@@ -45,6 +45,9 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
     private float dashEndTime;
     private float chainEndTime;
     private float nextDashReadyTime;
+    // Length of the dash cooldown currently running (reduction locked in when it started), so the
+    // pie fills from empty to full even if the reduction changes mid-cooldown.
+    private float activeDashCooldown;
 
     private Vector2 knockbackVelocity;
     private float knockbackDuration;
@@ -58,6 +61,16 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
         skillManager != null && skillManager.DashCount > 0
             ? skillManager.DashCount
             : baseDashCount;
+    
+    // Effective dash cooldown after applying the DashCooldown skill reduction
+    private float EffectiveDashCooldown =>
+    Mathf.Max(
+        0f,
+        dashCooldown -
+        (skillManager != null
+            ? skillManager.DashCooldownReduction
+            : 0f)
+    );
 
     /// <summary>The normalized movement input read during the current frame.</summary>
     public Vector2 MovementInput => movementInput;
@@ -72,9 +85,11 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
 
     /// <summary>0 = cooldown just started, 1 = dash ready.</summary>
     public float DashCooldownProgress =>
-        dashCooldown <= 0f
-            ? 1f
-            : Mathf.Clamp01(1f - (nextDashReadyTime - Time.time) / dashCooldown);
+    activeDashCooldown <= 0f
+        ? 1f
+        : Mathf.Clamp01(
+            1f - (nextDashReadyTime - Time.time) / activeDashCooldown
+        );
 
     float IAbilityCooldown.CooldownProgress => DashCooldownProgress;
     bool IAbilityCooldown.IsAbilityReady => IsDashReady;
@@ -228,7 +243,8 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
         chainActive = false;
         dashesUsed = 0;
 
-        nextDashReadyTime = Time.time + dashCooldown;
+        activeDashCooldown = EffectiveDashCooldown;
+        nextDashReadyTime = Time.time + activeDashCooldown;
     }
 
     private void CancelDash()

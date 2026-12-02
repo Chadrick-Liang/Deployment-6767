@@ -8,6 +8,8 @@ public class PlayerExperience : MonoBehaviour
     [SerializeField] private int startingLevel = 1;
     [SerializeField] private int startingXPRequirement = 5;
     [SerializeField] private int xpIncreasePerLevel = 2;
+    [SerializeField] private float percentageHealthIncreasePerLevel = 0.2f;
+
 
     [Header("Events")]
     public UnityEvent<int> OnLevelUp = new();
@@ -17,10 +19,15 @@ public class PlayerExperience : MonoBehaviour
     public int Level { get; private set; }
     public int CurrentXP { get; private set; }
     public int XPToNextLevel { get; private set; }
+    private PlayerSkillManager skillManager; // for XP multiplier skill
+    private PlayerHealth playerHealth;
 
 
     void Awake()
     {
+        playerHealth = GetComponent<PlayerHealth>();
+
+
         Level = Mathf.Max(1, startingLevel);
         CurrentXP = 0;
 
@@ -35,6 +42,8 @@ public class PlayerExperience : MonoBehaviour
         XPToNextLevel = Mathf.Max(1,
             startingXPRequirement +
             (Level - 1) * xpIncreasePerLevel);
+        
+        skillManager = GetComponent<PlayerSkillManager>();
     }
 
     void Start()
@@ -47,8 +56,21 @@ public class PlayerExperience : MonoBehaviour
         if (amount <= 0)
             return;
 
-        CurrentXP += amount;
-        OnXPGained.Invoke(amount);
+        // Apply XP multiplier from skills if available
+        float multiplier = skillManager != null
+    ? skillManager.XPMultiplier
+    : 1f;
+
+int bonusXP = Mathf.RoundToInt(amount * multiplier);
+
+CurrentXP += bonusXP;
+OnXPGained.Invoke(bonusXP);
+
+Debug.Log(
+    $"[XP Boost] Base XP: {amount} | " +
+    $"Multiplier: x{multiplier:0.##} | " +
+    $"Final XP: {bonusXP}"
+);
 
         Debug.Log(
             $"[XP] +{amount} XP | " +
@@ -60,6 +82,10 @@ public class PlayerExperience : MonoBehaviour
         {
             CurrentXP -= XPToNextLevel;
             Level++;
+
+            // level up, can insert heal here 
+            Debug.Log("Heal by " + (playerHealth.Max * percentageHealthIncreasePerLevel).ToString() + ", max health is now" + playerHealth.Max.ToString());
+            playerHealth.Heal((int)(playerHealth.Max*percentageHealthIncreasePerLevel)); //explicit casting to drop the decimal 
 
             XPToNextLevel = Mathf.Max(
                 1,

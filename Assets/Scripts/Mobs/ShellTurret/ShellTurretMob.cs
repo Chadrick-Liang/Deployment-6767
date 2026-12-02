@@ -140,7 +140,7 @@ public class ShellTurretMob : MobBase
 
     public void OnShoot()
     {
-        if (isDead || player == null) return;
+        if (isDead || IsStunned || player == null) return;
 
         if (bulletPrefab == null)
         {
@@ -178,4 +178,33 @@ public class ShellTurretMob : MobBase
         Gizmos.color = Color.cyan;
         Gizmos.DrawWireSphere(BodyCenter(), detectRange);
     }
+
+    // for getting stunned skill
+    protected override void OnStunStarted()
+{
+    SetMoveLoop(false);
+}
+
+protected override void OnStunEnded()
+{
+    // Shell state timer resumes automatically.
+}
+
+    protected override void OnKnockbackStarted()
+{
+    state = State.Hidden;
+    stateTimer = hideCooldown;
+    shotsFired = 0;
+
+    Invulnerable = true;
+
+    SetMoveLoop(false);
+
+    if (anim != null)
+    {
+        anim.ResetTrigger("Attack");
+        anim.SetBool("IsOut", false);
+    }
+}
+
 }

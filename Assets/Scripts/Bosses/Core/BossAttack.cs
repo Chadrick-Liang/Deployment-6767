@@ -28,18 +28,12 @@ public class AttackFeedback
     [Tooltip("Seconds until the effect removes itself. 0 = it lasts until this stage ends.")]
     [Min(0f)] public float effectDuration = 0f;
 
-    [Tooltip("Sound played when this stage starts (goes through the boss' mixer group).")]
-    public AudioClip sound;
-    [Tooltip("Optional loop that plays for as long as this stage lasts (charge hum, dash whoosh, airborne wind...).")]
-    public AudioClip loopSound;
-
     [Tooltip("Invoked when this stage starts (sound effects, camera shake...).")]
     public UnityEvent onPlay = new UnityEvent();
 
     private BossController ownerBoss;
     private GameObject instance;          // the running effect (scene object or spawned copy)
     private Coroutine removeRoutine;
-    private AudioSource loop;
 
     /// <summary>Call once at startup: hides scene-object effects until they're needed.</summary>
     public void Initialize()
@@ -60,9 +54,6 @@ public class AttackFeedback
         if (tintBoss) boss.SetTint(tint);
         onPlay.Invoke();
 
-        boss.PlaySfx(sound);
-        SfxPlayer.StopLoop(ref loop);
-        loop = boss.StartLoopSfx(loopSound);
 
         if (effect == null) return;
         RemoveEffect();   // restart cleanly if it's still running from before
@@ -94,7 +85,6 @@ public class AttackFeedback
     /// </summary>
     public void Stop(bool force = false)
     {
-        SfxPlayer.StopLoop(ref loop);
 
         if (tintBoss && ownerBoss != null)
             ownerBoss.ClearTint();
@@ -214,7 +204,24 @@ public abstract class BossAttack : MonoBehaviour
     public IEnumerator Run()
     {
         yield return Execute();
+        CutAttackSound();
         readyTime = Time.time + cooldown;
+    }
+
+    private AudioSource attackSoundSource;
+
+    /// <summary>Plays the attack's one sound. It is cut off (short fade) when the attack ends or is cancelled.</summary>
+    protected void PlayAttackSound(AudioClip clip)
+    {
+        CutAttackSound();
+        attackSoundSource = Boss.PlaySfxFor(clip, 0f);
+    }
+
+    private void CutAttackSound()
+    {
+        if (attackSoundSource != null && attackSoundSource.GetComponent<SfxCutoff>() == null)
+            attackSoundSource.gameObject.AddComponent<SfxCutoff>().Init(attackSoundSource, 0.1f, 0.1f);
+        attackSoundSource = null;
     }
 
     protected virtual void Awake()
@@ -233,6 +240,7 @@ public abstract class BossAttack : MonoBehaviour
     {
         StopAllCoroutines();
         CloseTelegraph();
+        CutAttackSound();
     }
 
     // ------------------------------------------------------------ helpers shared by all attacks

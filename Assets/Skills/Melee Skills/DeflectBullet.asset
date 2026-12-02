@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 664996caea95144a0af4016ef52cd3df, type: 3}
+  m_Name: DeflectBullet
+  m_EditorClassIdentifier: Assembly-CSharp::DeflectSkill
+  skillName: Deflect Bullet
+  description: Deflect enemy projectiles with melee attacks.
+  skillIcon: {fileID: -5903414960798996574, guid: a2d4fe78452f744fa8254012ec3cef82, type: 3}
+  skillCategory: 1
+  maxLevel: 1
+  playstyleSkills: []

@@ -297,7 +297,7 @@ MonoBehaviour:
   openRadius: 2
   audioSource: {fileID: 2044548630020346818}
   openSound: {fileID: 8300000, guid: cec939ca9b86f8047a7c42f2763c4d02, type: 3}
-  lockSound: {fileID: 8300000, guid: f06b286dcbda23241ab21c5cdec4f0d3, type: 3}
+  lockSound: {fileID: 8300000, guid: 27e5273b82a836349b2c437119a6502c, type: 3}
   blocker: {fileID: 4646686846679639477}
 --- !u!61 &4646686846679639477
 BoxCollider2D:

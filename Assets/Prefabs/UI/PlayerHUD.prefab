@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8213132108192647075}
   - component: {fileID: 3054065591285894054}
+  - component: {fileID: 4632475180053025145}
   m_Layer: 5
   m_Name: XPBar
   m_TagString: Untagged
@@ -30,6 +31,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3892208923359610692}
+  - {fileID: 5392225364462160988}
   m_Father: {fileID: 782067464311013482}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
@@ -55,6 +57,25 @@ MonoBehaviour:
   levelFormat: LvL {0}
   xpText: {fileID: 0}
   fillSpeed: 2
+--- !u!114 &4632475180053025145
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 135149677144394122}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4712171af221f242aff49f486600299, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CooldownReductionBadge
+  skill: {fileID: 11400000, guid: 1c7b233fd3b2f487cb0d0f719fd9cfe9, type: 2}
+  skillManager: {fileID: 0}
+  arrow: {fileID: 16020144923065035}
+  levelColors:
+  - {r: 0.3, g: 0.6, b: 1, a: 1}
+  - {r: 1, g: 0.35, b: 0.75, a: 1}
+  - {r: 0.4, g: 1, b: 0.4, a: 1}
 --- !u!1 &954998925783195364
 GameObject:
   m_ObjectHideFlags: 0
@@ -114,6 +135,22 @@ MonoBehaviour:
   healSpeed: 1.5
   hitFlashColor: {r: 1, g: 1, b: 1, a: 1}
   hitFlashTime: 0.08
+  barGlow: {fileID: 0}
+  barGlowSprite: {fileID: 0}
+  barGlowPadding: 42
+  barGlowPopScale: 2
+  boostStartDelay: 0.35
+  boostWarnColor: {r: 1, g: 0.22, b: 0.18, a: 0.95}
+  boostWarnPulseTime: 0.8
+  boostShrinkTime: 0.5
+  newSpaceFill: {fileID: 0}
+  newSpaceColor: {r: 1, g: 0.84, b: 0.22, a: 1}
+  boostGlowColor: {r: 1, g: 0.84, b: 0.25, a: 0.95}
+  boostGlowPulseTime: 0.8
+  newSpaceHold: 1
+  newSpaceFade: 0.6
+  boostSound: {fileID: 8300000, guid: 895db296089b80f4e890fc2759d6a830, type: 3}
+  boostSoundOutput: {fileID: 5774585004633480283, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
 --- !u!1 &1345616290482519414
 GameObject:
   m_ObjectHideFlags: 0
@@ -658,6 +695,113 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &5848777033367111581
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5392225364462160988}
+  - component: {fileID: 6629755609741547563}
+  - component: {fileID: 16020144923065035}
+  - component: {fileID: 8596814141619144491}
+  - component: {fileID: 3525750015805008833}
+  m_Layer: 0
+  m_Name: XPBoostArrow
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &5392225364462160988
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5848777033367111581}
+  m_LocalRotation: {x: 0, y: 0, z: 1, w: -0.00000004371139}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8213132108192647075}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 1, y: 0.5}
+  m_AnchorMax: {x: 1, y: 0.5}
+  m_AnchoredPosition: {x: 22.5, y: 0}
+  m_SizeDelta: {x: 33, y: 45}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &6629755609741547563
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5848777033367111581}
+  m_CullTransparentMesh: 1
+--- !u!114 &16020144923065035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5848777033367111581}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.3, g: 0.6, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: -8867028653104592664, guid: e4b65f31571ce0845a177bbe0230d04e, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8596814141619144491
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5848777033367111581}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.65}
+  m_EffectDistance: {x: -3, y: 3}
+  m_UseGraphicAlpha: 1
+--- !u!114 &3525750015805008833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5848777033367111581}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.8}
+  m_EffectDistance: {x: 2, y: -2}
+  m_UseGraphicAlpha: 1
 --- !u!1 &5985603476868555045
 GameObject:
   m_ObjectHideFlags: 0
@@ -667,6 +811,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 782067464311013482}
+  - component: {fileID: 325462578883212144}
   m_Layer: 5
   m_Name: PlayerHUD
   m_TagString: Untagged
@@ -696,6 +841,39 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0.000030517578}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &325462578883212144
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5985603476868555045}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f548e2fece840c4cb614ccc11c03d1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DefenseShieldHUD
+  skill: {fileID: 11400000, guid: f4fd7f2751ec942e38eead1f7f00e1f5, type: 2}
+  skillManager: {fileID: 0}
+  debugLevelOverride: -1
+  pieces:
+  - {fileID: 704379645034463628}
+  - {fileID: 8108999182381149749}
+  - {fileID: 3892208923359610692}
+  plateTint: {r: 1, g: 1, b: 1, a: 1}
+  sidePadding: 10
+  verticalPaddingPerLevel:
+  - 6
+  - 12
+  - 18
+  steelPixelSize: 2.5
+  glowColor: {r: 0.86, g: 0.9, b: 1, a: 0.75}
+  glowSize: 20
+  shineColor: {r: 1, g: 1, b: 1, a: 0.9}
+  shineWidth: 64
+  shineAngle: -22
+  shineInterval: 3.5
+  shineDuration: 0.8
 --- !u!1 &7790366827046049631
 GameObject:
   m_ObjectHideFlags: 0

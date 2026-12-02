@@ -12,6 +12,8 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     // Max health and defense are driven by PlayerStats (SetBaseMaxHealth / SetDefense).
     private int maxHealth;
     private float defense;
+    private float baseDefense;
+    private float defenseMultiplier = 1f;
 
     [Header("Invulnerability Frames")]
     [Tooltip("After being hit the player can't be hurt for this many seconds (stops multi-hits).")]
@@ -50,6 +52,11 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     [Header("Events")]
     [Tooltip("Invoked with (current health, max health) whenever health changes. Hook up your UI here.")]
     public UnityEvent<int, int> OnHealthChanged = new UnityEvent<int, int>();
+    /// <summary>
+    /// Raised (oldMax, newMax) just before OnHealthChanged when Health Boost raises max HP during play
+    /// (not on restore / initial setup). Lets the HUD play its boost effect instead of a damage effect.
+    /// </summary>
+    public event System.Action<int, int> MaxHealthBoosted;
     public UnityEvent OnDamaged = new UnityEvent();
     public UnityEvent OnHealed = new UnityEvent();
     public UnityEvent OnDied = new UnityEvent();
@@ -138,8 +145,13 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     {
         if (IsDead || IsInvulnerable || amount <= 0) return;
 
-        // Apply defense, carrying the fractional leftover into the next hit.
-        float reduced = amount * (1f - DamageReduction) + damageRemainder;
+        // Apply defense and Glass Cannon damage multiplier.
+        float damageMultiplier = skillManager != null
+        ? skillManager.DamageTakenMultiplier
+        : 1f;
+        float reduced = amount * (1f - DamageReduction)
+                * damageMultiplier
+                + damageRemainder;
         int dealt = Mathf.FloorToInt(reduced + 0.0001f); // epsilon guards float error (0.9999 -> 1)
         damageRemainder = Mathf.Max(0f, reduced - dealt);
 
@@ -257,15 +269,38 @@ public class PlayerHealth : MonoBehaviour, IDamageable
             Destroy(gameObject, destroyDelay);
     }
 
-    /// <summary>Sets the defense stat (clamped to >= 0).</summary>
-    public void SetDefense(float value)
-    {
-        defense = Mathf.Max(0f, value);
-        Debug.Log($"Defense: {defense} ({DamageReduction * 100f:0.#}% damage reduction)");
-    }
+    /// <summary>Sets the base defense stat, driven by PlayerStats.</summary>
+public void SetDefense(float value)
+{
+    baseDefense = Mathf.Max(0f, value);
+    ApplyDefense();
+}
 
-    /// <summary>Adds to (or subtracts from) the defense stat.</summary>
-    public void AddDefense(float amount) => SetDefense(defense + amount);
+/// <summary>Sets the defense multiplier from player skills.</summary>
+public void SetDefenseMultiplier(float multiplier)
+{
+    defenseMultiplier = Mathf.Max(0f, multiplier);
+    ApplyDefense();
+}
+
+/// <summary>Adds to the base defense stat.</summary>
+public void AddDefense(float amount)
+{
+    baseDefense = Mathf.Max(0f, baseDefense + amount);
+    ApplyDefense();
+}
+
+private void ApplyDefense()
+{
+    defense = baseDefense * defenseMultiplier;
+
+    Debug.Log(
+        $"[PlayerHealth] Base Defense: {baseDefense:0.##} | " +
+        $"Multiplier: x{defenseMultiplier:0.##} | " +
+        $"Effective Defense: {defense:0.##} | " +
+        $"Damage Reduction: {DamageReduction * 100f:0.#}%"
+    );
+}
 
     /// <summary>
     /// Sets the max HP before skill bonuses (driven by PlayerStats' Health level).
@@ -274,17 +309,17 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     public void SetBaseMaxHealth(int value, bool playSound = true)
     {
         baseMaxHealth = Mathf.Max(1, value);
-        RecalculateMaxHealth(playSound);
+        RecalculateMaxHealth(playSound, raiseCurrentWithMax: true);
     }
 
-    // to set health bonus skill
+    // Health Boost skill: raises max HP only. Current HP is kept as-is (no heal).
     public void SetMaxHealthBonus(float percentage, bool playSound = true)
     {
         maxHealthBonus = Mathf.Max(0f, percentage);
-        RecalculateMaxHealth(playSound);
+        RecalculateMaxHealth(playSound, raiseCurrentWithMax: false);
     }
 
-    private void RecalculateMaxHealth(bool playSound)
+    private void RecalculateMaxHealth(bool playSound, bool raiseCurrentWithMax)
     {
         // Calculate bonus from the BASE maximum HP
         int bonus = Mathf.CeilToInt(
@@ -300,8 +335,8 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
         if (playSound && difference > 0) PlayClip(maxHealthUpAudioClip);
 
-        // Increase current HP when max HP increases.
-        // When max HP decreases, clamp current HP.
+        // Base max HP increases (PlayerStats) also raise current HP by the same amount;
+        // Health Boost does not. When max HP decreases, current HP is clamped.
         // Before Start (initial setup from PlayerStats), just begin at full health.
         if (!started)
         {
@@ -310,11 +345,14 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         else if (!IsDead)
         {
             Current = Mathf.Clamp(
-                Current + Mathf.Max(0, difference),
+                Current + (raiseCurrentWithMax ? Mathf.Max(0, difference) : 0),
                 0,
                 maxHealth
             );
         }
+
+        if (!raiseCurrentWithMax && started && playSound && difference > 0)
+            MaxHealthBoosted?.Invoke(maxHealth - difference, maxHealth);
 
         // Update the health UI
         OnHealthChanged.Invoke(Current, maxHealth);
@@ -341,10 +379,20 @@ public class PlayerHealth : MonoBehaviour, IDamageable
             !weaponShoot.CanDeflect)
             return false;
 
-        // Redirect the projectile.
-        bool deflected = bullet.Deflect(gameObject);
-        if (deflected) weaponShoot.PlayDeflectSound();
-        return deflected;
+        // Get the deflected projectile damage multiplier.
+float damageMultiplier =
+    skillManager.DeflectedProjectileDamageMultiplier;
+
+// Redirect the projectile and apply its damage bonus.
+bool deflected = bullet.Deflect(
+    gameObject,
+    damageMultiplier
+);
+
+if (deflected)
+    weaponShoot.PlayDeflectSound();
+
+return deflected;
     }
 
 

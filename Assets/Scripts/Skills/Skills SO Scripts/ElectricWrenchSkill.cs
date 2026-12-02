@@ -17,6 +17,10 @@ public class ElectricWrenchSkill : SkillData
     [Tooltip("Additional damage against robot targets. 0.2 means 20% more damage.")]
     [Min(0f)] public float[] robotDamageBonusPerLevel = { 0f, 0f, 0.2f };
 
+    [Header("Dual Wrench Synergy")]
+    [Tooltip("Wrench attack-speed multiplier when Electric Wrench is at level 3 and Dual Wrench is unlocked.")]
+    [Min(1f)] public float dualWrenchAttackSpeedMultiplier = 2f;
+
     private void OnValidate()
     {
         maxLevel = 3;
@@ -26,7 +30,7 @@ public class ElectricWrenchSkill : SkillData
     {
         if (level <= 0)
         {
-            manager.SetElectricWrench(0, 0f, 0f, 0f);
+            manager.SetElectricWrench(0, 0f, 0f, 0f, 1f);
             return;
         }
 
@@ -34,7 +38,10 @@ public class ElectricWrenchSkill : SkillData
             level,
             ValueAtLevel(damageBonusPerLevel, level),
             ValueAtLevel(stunDurationPerLevel, level),
-            ValueAtLevel(robotDamageBonusPerLevel, level));
+            ValueAtLevel(robotDamageBonusPerLevel, level),
+            level >= maxLevel
+                ? Mathf.Max(1f, dualWrenchAttackSpeedMultiplier)
+                : 1f);
     }
 
     private static float ValueAtLevel(float[] values, int level)

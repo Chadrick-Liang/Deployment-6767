@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b18c0ffeba9f4410c920cc9933a5ff92, type: 3}
+  m_Name: WrenchRange
+  m_EditorClassIdentifier: Assembly-CSharp::MeleeRangeSkill
+  skillName: Wrrench Range
+  description: Increase wrench range by a few units
+  skillIcon: {fileID: 486496869025946002, guid: 7a154d184a2ea46548fcef7f7ab6a522, type: 3}
+  skillCategory: 1
+  maxLevel: 3
+  playstyleSkills: []
+  rangeBonusPerLevel: 1

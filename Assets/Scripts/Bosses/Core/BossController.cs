@@ -13,6 +13,15 @@ public interface IPhaseAction
     IEnumerator Run(int newPhase);
 }
 
+/// <summary>
+/// Put a component implementing this on a boss to play an entrance before the fight (e.g. BossIntroEmerge).
+/// It runs when the player enters the room; the boss is invulnerable and the health bar hidden until it finishes.
+/// </summary>
+public interface IBossIntro
+{
+    IEnumerator Play(BossController boss);
+}
+
 /// <summary>One phase change: when it happens and how it looks.</summary>
 [System.Serializable]
 public class BossPhaseChange
@@ -96,6 +105,8 @@ public class BossController : MobBase
     /// <summary>Middle of the boss' body (pivot + Body Center Offset).</summary>
     public Vector2 Center => rb.position + bodyCenterOffset;
     public Vector2 BodyCenterOffset => bodyCenterOffset;
+    /// <summary>The boss' main sprite.</summary>
+    public SpriteRenderer MainSprite => spriteRenderer;
 
     /// <summary>Player position; remembers the last known position if the player object disappears.</summary>
     public Vector2 PlayerPosition
@@ -180,13 +191,26 @@ public class BossController : MobBase
     {
         if (bossLoopStarted) return;
         bossLoopStarted = true;
-        if (healthBarRoot != null) healthBarRoot.SetActive(true);
         StartCoroutine(BossLoop());
     }
 
     // ---------------------------------------------------------------- main loop
     private IEnumerator BossLoop()
     {
+        // Entrance (if any) before the fight. With an intro, the intro decides when the room alarm starts.
+        BossArenaAlarm alarm = GetComponent<BossArenaAlarm>();
+        IBossIntro intro = GetComponent<IBossIntro>();
+        if (intro == null && alarm != null) alarm.Begin();
+
+        if (intro != null)
+        {
+            Stop();
+            Invulnerable = true;
+            yield return intro.Play(this);
+            Invulnerable = false;
+        }
+
+        if (healthBarRoot != null) healthBarRoot.SetActive(true);
         PlaySfx(introSound);
         yield return new WaitForSeconds(startDelay);
 
@@ -328,7 +352,7 @@ public class BossController : MobBase
     protected override void OnDeath()
     {
         BossDied?.Invoke(this);
-        
+
         StopAllCoroutines();   // stops the boss loop and any running attack coroutine
         Stop();
 
@@ -340,6 +364,9 @@ public class BossController : MobBase
 
         SetBodyColliders(false);
         deathFeedback.Play(this, Center, transform);
+        BossRamDrop ramDrop = GetComponent<BossRamDrop>();
+        if (ramDrop != null)
+            ramDrop.DropRAM(Center);
 
         RemoveAfterDeath();
     }

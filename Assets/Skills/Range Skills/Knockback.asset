@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7950dbda925645b58fb14305285c370, type: 3}
+  m_Name: Knockback
+  m_EditorClassIdentifier: Assembly-CSharp::KnockbackSkill
+  skillName: KnockBack
+  description: Chance of sending enemy flying in opposite direction for 2 units
+  skillIcon: {fileID: -3910610203339553991, guid: e6eb06db5c82542aa80b6f7de25c6a83, type: 3}
+  skillCategory: 2
+  maxLevel: 3
+  playstyleSkills: []
+  chances:
+  - 0.05
+  - 0.1
+  - 0.15
+  knockbackDistance: 2

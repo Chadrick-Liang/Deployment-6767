@@ -205,6 +205,90 @@ MonoBehaviour:
   hitMask:
     serializedVersion: 2
     m_Bits: 64
+--- !u!1 &3802852765753905792
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3100303275765750969}
+  - component: {fileID: 3507729949487344330}
+  - component: {fileID: 9170628527195889611}
+  m_Layer: 0
+  m_Name: BossName
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &3100303275765750969
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3802852765753905792}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6352852123477011665}
+  m_Father: {fileID: 4639907920144695788}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
+--- !u!223 &3507729949487344330
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3802852765753905792}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 0
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 50
+  m_TargetDisplay: 0
+--- !u!114 &9170628527195889611
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3802852765753905792}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
+  m_UiScaleMode: 1
+  m_ReferencePixelsPerUnit: 100
+  m_ScaleFactor: 1
+  m_ReferenceResolution: {x: 1920, y: 1080}
+  m_ScreenMatchMode: 0
+  m_MatchWidthOrHeight: 0.5
+  m_PhysicalUnit: 3
+  m_FallbackScreenDPI: 96
+  m_DefaultSpriteDPI: 96
+  m_DynamicPixelsPerUnit: 1
+  m_PresetInfoIsWorld: 0
 --- !u!1 &4442459185634023606
 GameObject:
   m_ObjectHideFlags: 0
@@ -223,6 +307,11 @@ GameObject:
   - component: {fileID: 6947940794318239844}
   - component: {fileID: 2068984558242487518}
   - component: {fileID: 7456084956629097168}
+  - component: {fileID: 7645547693719168856}
+  - component: {fileID: 8457092592836008197}
+  - component: {fileID: 7870269085658800144}
+  - component: {fileID: 7128335822861695170}
+  - component: {fileID: -7625070205896454999}
   m_Layer: 9
   m_Name: Boss1
   m_TagString: Untagged
@@ -245,6 +334,9 @@ Transform:
   m_Children:
   - {fileID: 812199782088973444}
   - {fileID: 8124366495920641851}
+  - {fileID: 625498335419213961}
+  - {fileID: 3100303275765750969}
+  - {fileID: 1456807505284558361}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &97548521325728232
@@ -391,6 +483,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: caa2a7898a44110439b518ec905ace2d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossController
+  isRobot: 1
+  stunnedTint: {r: 0.35, g: 0.85, b: 1, a: 1}
   maxHealth: 100
   moveSpeed: 2
   damage: 5
@@ -417,11 +511,12 @@ MonoBehaviour:
       m_Calls: []
   ToggleAI: 0
   playerTag: Player
+  wallPadding: 0.02
   spriteRenderer: {fileID: 97548521325728232}
   animator: {fileID: 7456084956629097168}
   spriteFacesRight: 1
   bodyCenterOffset: {x: 0, y: 0}
-  healthBarRoot: {fileID: 0}
+  healthBarRoot: {fileID: 4579913691415121215}
   damageLayers:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -438,12 +533,10 @@ MonoBehaviour:
       tint: {r: 1, g: 1, b: 1, a: 1}
       effect: {fileID: 0}
       effectDuration: 0
-      sound: {fileID: 0}
-      loopSound: {fileID: 0}
       onPlay:
         m_PersistentCalls:
           m_Calls: []
-    useFallbackShockwave: 1
+    useFallbackShockwave: 0
     fallbackShockwaveRadius: 3.5
     fallbackShockwaveColor: {r: 1, g: 0.8, b: 0.3, a: 0.8}
     onPhaseStart:
@@ -459,8 +552,6 @@ MonoBehaviour:
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
-    sound: {fileID: 0}
-    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -491,16 +582,20 @@ MonoBehaviour:
   windupTime: 1.3
   trackTime: 0.6
   recoveryTime: 0.8
-  telegraphColor: {r: 1, g: 0.15, b: 0.15, a: 0.6}
+  telegraphColor: {r: 1, g: 0.55, b: 0.1, a: 0.45}
+  useTargetReticle: 1
+  reticleSprite: {fileID: 5091146171140590353, guid: f84bfb6de468abb4794b0a87bb796d8d, type: 3}
+  reticleColor: {r: 1, g: 1, b: 1, a: 1}
+  smokeSheet: {fileID: 2800000, guid: bf2e4b73321e8684a99a3ea2eb4b3952, type: 3}
+  shellFallTime: 0.35
   fallbackImpactColor: {r: 1, g: 0.8, b: 0.3, a: 0.8}
+  attackSound: {fileID: 8300000, guid: a696b09f6ec8ab54f81bda75f0bb14cd, type: 3}
   windupFeedback:
     animatorTrigger: SlamWindup
     tintBoss: 0
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
-    sound: {fileID: 0}
-    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -508,10 +603,8 @@ MonoBehaviour:
     animatorTrigger: Slam
     tintBoss: 0
     tint: {r: 1, g: 1, b: 1, a: 1}
-    effect: {fileID: 0}
-    effectDuration: 0.8
-    sound: {fileID: 0}
-    loopSound: {fileID: 0}
+    effect: {fileID: 7565251892749751187, guid: 290b62a1e7a058b4aa9f38a1d72a661c, type: 3}
+    effectDuration: 1.8
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -541,6 +634,8 @@ MonoBehaviour:
   dashSpeed: 14
   dashMaxTime: 1
   dashStopDistance: 1
+  dashBurstMultiplier: 2
+  dashEndMultiplier: 0.25
   slashChargeTime: 0.6
   swingDuration: 0.45
   swingMoveSpeed: 3
@@ -549,14 +644,13 @@ MonoBehaviour:
   swordHitbox: {fileID: 5765830351706997786}
   swordPivot: {fileID: 8124366495920641851}
   pivotAuthoredFacingRight: 1
+  attackSound: {fileID: 8300000, guid: d5b11321d2df18c42b96656fa9561483, type: 3}
   windupFeedback:
     animatorTrigger: DashWindup
     tintBoss: 0
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
-    sound: {fileID: 0}
-    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -566,8 +660,6 @@ MonoBehaviour:
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
-    sound: {fileID: 0}
-    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -577,8 +669,6 @@ MonoBehaviour:
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
-    sound: {fileID: 0}
-    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -586,10 +676,8 @@ MonoBehaviour:
     animatorTrigger: Slash
     tintBoss: 0
     tint: {r: 1, g: 1, b: 1, a: 1}
-    effect: {fileID: 0}
-    effectDuration: 0
-    sound: {fileID: 0}
-    loopSound: {fileID: 0}
+    effect: {fileID: 2682934768013915845, guid: 43c82c6c55562184aa9d28be03cf86a7, type: 3}
+    effectDuration: 0.8
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -617,8 +705,10 @@ MonoBehaviour:
   hitTargetSound: {fileID: 0}
   chargeTime: 1.2
   chargeRadius: 1.5
-  chargeColor: {r: 1, g: 0.55, b: 0.1, a: 0.6}
-  projectilePrefab: {fileID: 0}
+  chargeColor: {r: 1, g: 0.55, b: 0.1, a: 0.45}
+  useRingWarning: 0
+  ringColor: {r: 1, g: 1, b: 1, a: 1}
+  projectilePrefab: {fileID: 3443028058532373506, guid: 808882486c4d5da4aaa3e8559a469ac7, type: 3}
   projectileCount: 4
   shotInterval: 0.15
   spawnOffset: 1
@@ -635,8 +725,6 @@ MonoBehaviour:
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
-    sound: {fileID: 0}
-    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -646,14 +734,10 @@ MonoBehaviour:
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
-    sound: {fileID: 0}
-    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
-  projectileLaunchSound: {fileID: 0}
-  projectileLoopSound: {fileID: 0}
-  projectileHitSound: {fileID: 0}
+  attackSound: {fileID: 8300000, guid: 1e6cc6b93b65f53419c2e3ea712e7a8e, type: 3}
 --- !u!114 &2068984558242487518
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -688,14 +772,13 @@ MonoBehaviour:
   damage: 2
   recoveryTime: 1
   fallbackImpactColor: {r: 1, g: 0.8, b: 0.3, a: 0.8}
+  attackSound: {fileID: 8300000, guid: 0961e8b3d5927e54abbe37a1c5688ba2, type: 3}
   windupFeedback:
     animatorTrigger: LeapWindup
     tintBoss: 0
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
-    sound: {fileID: 0}
-    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -705,8 +788,6 @@ MonoBehaviour:
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
-    sound: {fileID: 0}
-    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -714,10 +795,8 @@ MonoBehaviour:
     animatorTrigger: Land
     tintBoss: 0
     tint: {r: 1, g: 1, b: 1, a: 1}
-    effect: {fileID: 0}
-    effectDuration: 0.8
-    sound: {fileID: 0}
-    loopSound: {fileID: 0}
+    effect: {fileID: 2877602522357850874, guid: ae2647ed76c81424cad3bab806150c06, type: 3}
+    effectDuration: 1.5
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -743,6 +822,135 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &7645547693719168856
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4442459185634023606}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 461a163f0616df043ba198cfb1d8163f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReactorCoreFx
+  coreLight: {fileID: 432568970393561583}
+  coreOffset: {x: 0.13, y: 0.08}
+  coreColor: {r: 1, g: 0.35, b: 0.12, a: 1}
+  coreIntensity: 1.4
+  coreSpriteSize: 0.3
+  coreHaloSize: 1.1
+  meltdownPhase: 2
+  overloadTime: 1.2
+  hotColor: {r: 1, g: 0.95, b: 0.85, a: 1}
+  hotIntensity: 3.5
+  pulseRate: 1.6
+  joints:
+  - {x: -0.95, y: 0.7}
+  - {x: 0.9, y: 0.45}
+  - {x: -0.55, y: -0.25}
+  - {x: 0.55, y: -0.25}
+  - {x: -0.62, y: -0.64}
+  - {x: 0.64, y: -0.64}
+  steamInterval: {x: 0.15, y: 0.45}
+  sparkInterval: {x: 0.25, y: 0.8}
+  steamColor: {r: 0.85, g: 0.85, b: 0.9, a: 0.75}
+  steamSheet: {fileID: 2800000, guid: bf2e4b73321e8684a99a3ea2eb4b3952, type: 3}
+  sparkHot: {r: 1, g: 0.9, b: 0.75, a: 1}
+  sparkCool: {r: 1, g: 0.3, b: 0.1, a: 1}
+  overloadSound: {fileID: 8300000, guid: 7112b5ce42fa54d4f8b2bbcd44062c8d, type: 3}
+--- !u!114 &8457092592836008197
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4442459185634023606}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f8d258b559953642908553978581be5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossArenaAlarm
+  alarmColor: {r: 1, g: 0.12, b: 0.1, a: 1}
+  fadeTime: 2.8
+  strobeTime: 0
+  strobeRate: 2
+  strobeDepth: 0.75
+  ambientMultiplier: 0.75
+  tintGlowSprites: 1
+  restoreTime: 2
+  blackoutAmbient: 0
+  alarmSound: {fileID: 8300000, guid: 38d1c95288ac6a346a70dacb790a9d75, type: 3}
+--- !u!114 &7870269085658800144
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4442459185634023606}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 123c0da26c79a4b49b92cb873abaacf2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossIntroLockdown
+  blackoutHoldTime: 1
+  coreIgniteTime: 0.9
+  corePauseTime: 0.6
+  fillTime: 2.8
+  fillLight: {fileID: 491778688340759323}
+  fillRadius: 14
+  fillIntensity: 1.3
+  nameText: {fileID: 3802852765753905792}
+  nameShowTime: 3
+  fightStartDelay: 1.2
+  blockShooting: 1
+  powerDownSound: {fileID: 0}
+  coreOnSound: {fileID: 8300000, guid: 95bbf7000e81c8741a5e856ffe38e0d2, type: 3}
+--- !u!114 &7128335822861695170
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4442459185634023606}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 905c4fe6d21290242bc295c900234db1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpriteGlowOverlay
+  source: {fileID: 97548521325728232}
+  glowSprites:
+  - {fileID: -5859774302644033303, guid: 9c206d2cd3d1464582dbe2deaf601910, type: 3}
+  - {fileID: 7702649477017509183, guid: 9c206d2cd3d1464582dbe2deaf601910, type: 3}
+  - {fileID: -752628141637456093, guid: 9c206d2cd3d1464582dbe2deaf601910, type: 3}
+  - {fileID: -6835521819765195615, guid: 9c206d2cd3d1464582dbe2deaf601910, type: 3}
+  - {fileID: -7726213100669149801, guid: 9c206d2cd3d1464582dbe2deaf601910, type: 3}
+  - {fileID: -65178293070868872, guid: 9c206d2cd3d1464582dbe2deaf601910, type: 3}
+  - {fileID: -964075460047196172, guid: 9c206d2cd3d1464582dbe2deaf601910, type: 3}
+  - {fileID: 697966473663834173, guid: 9c206d2cd3d1464582dbe2deaf601910, type: 3}
+  - {fileID: -3567410654903091384, guid: 9c206d2cd3d1464582dbe2deaf601910, type: 3}
+  - {fileID: 5208971603186937091, guid: 9c206d2cd3d1464582dbe2deaf601910, type: 3}
+  - {fileID: -3885234241873860543, guid: 9c206d2cd3d1464582dbe2deaf601910, type: 3}
+  - {fileID: 1807038362020393772, guid: 9c206d2cd3d1464582dbe2deaf601910, type: 3}
+  - {fileID: -5884286104050621120, guid: 9c206d2cd3d1464582dbe2deaf601910, type: 3}
+  glowMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  tint: {r: 1, g: 1, b: 1, a: 1}
+  sortingOffset: 1
+--- !u!114 &-7625070205896454999
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4442459185634023606}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31f0dfb5afc82d64ba8703b56dfcfc85, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossRamDrop
+  ramPrefab: {fileID: 4372035021970524944, guid: 0b0db47c631be9d4c89dd12e0aba3a53, type: 3}
+  ramDropCount: 3
+  landingOffset: 1
 --- !u!1 &4579913691415121215
 GameObject:
   m_ObjectHideFlags: 0
@@ -1079,3 +1287,308 @@ Transform:
   - {fileID: 1302117383145015082}
   m_Father: {fileID: 4639907920144695788}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7578639267350252435
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 625498335419213961}
+  - component: {fileID: 432568970393561583}
+  m_Layer: 0
+  m_Name: CoreGlow
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &625498335419213961
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7578639267350252435}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4639907920144695788}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &432568970393561583
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7578639267350252435}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.Light2D
+  m_ComponentVersion: 3
+  m_LightType: 3
+  m_BlendStyleIndex: 0
+  m_FalloffIntensity: 0.6
+  m_Color: {r: 1, g: 0.35, b: 0.12, a: 1}
+  m_Intensity: 0
+  m_LightVolumeIntensity: 1
+  m_LightVolumeEnabled: 0
+  m_ApplyToSortingLayers: 00000000302b986f
+  m_LightCookieSprite: {fileID: 0}
+  m_DeprecatedPointLightCookieSprite: {fileID: 0}
+  m_LightOrder: 0
+  m_AlphaBlendOnOverlap: 0
+  m_OverlapOperation: 0
+  m_NormalMapDistance: 3
+  m_NormalMapQuality: 2
+  m_UseNormalMap: 0
+  m_ShadowsEnabled: 1
+  m_ShadowIntensity: 0.75
+  m_ShadowSoftness: 0.3
+  m_ShadowSoftnessFalloffIntensity: 0.5
+  m_ShadowVolumeIntensityEnabled: 0
+  m_ShadowVolumeIntensity: 0.75
+  m_LocalBounds:
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
+  m_PointLightInnerAngle: 360
+  m_PointLightOuterAngle: 360
+  m_PointLightInnerRadius: 0.15
+  m_PointLightOuterRadius: 2.4
+  m_ShapeLightParametricSides: 5
+  m_ShapeLightParametricAngleOffset: 0
+  m_ShapeLightParametricRadius: 1
+  m_ShapeLightFalloffSize: 0.5
+  m_ShapeLightFalloffOffset: {x: 0, y: 0}
+  m_ShapePath:
+  - {x: -0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: 0.5, z: 0}
+  - {x: -0.5, y: 0.5, z: 0}
+--- !u!1 &7912709962068301760
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6352852123477011665}
+  - component: {fileID: 7173773007784099756}
+  - component: {fileID: 4761566365928202134}
+  m_Layer: 0
+  m_Name: Text
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &6352852123477011665
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7912709962068301760}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3100303275765750969}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 70, y: 60}
+  m_SizeDelta: {x: 1000, y: 120}
+  m_Pivot: {x: 0, y: 0}
+--- !u!222 &7173773007784099756
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7912709962068301760}
+  m_CullTransparentMesh: 1
+--- !u!114 &4761566365928202134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7912709962068301760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: Iron Condor
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: ed8b5551831ddd14898aa3357a5a5b8e, type: 2}
+  m_sharedMaterial: {fileID: -3567529026569307061, guid: ed8b5551831ddd14898aa3357a5a5b8e, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: 0
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 72
+  m_fontSizeBase: 72
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 1
+  m_VerticalAlignment: 1024
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 0
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &9001306931413105311
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1456807505284558361}
+  - component: {fileID: 491778688340759323}
+  m_Layer: 0
+  m_Name: FillLight
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1456807505284558361
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9001306931413105311}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.015513193, y: 0.009546595, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4639907920144695788}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &491778688340759323
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9001306931413105311}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.2D.Runtime::UnityEngine.Rendering.Universal.Light2D
+  m_ComponentVersion: 3
+  m_LightType: 3
+  m_BlendStyleIndex: 0
+  m_FalloffIntensity: 0.5
+  m_Color: {r: 1, g: 0.35, b: 0.15, a: 1}
+  m_Intensity: 0
+  m_LightVolumeIntensity: 1
+  m_LightVolumeEnabled: 0
+  m_ApplyToSortingLayers: 00000000302b986f
+  m_LightCookieSprite: {fileID: 0}
+  m_DeprecatedPointLightCookieSprite: {fileID: 0}
+  m_LightOrder: 0
+  m_AlphaBlendOnOverlap: 0
+  m_OverlapOperation: 0
+  m_NormalMapDistance: 3
+  m_NormalMapQuality: 2
+  m_UseNormalMap: 0
+  m_ShadowsEnabled: 1
+  m_ShadowIntensity: 0.75
+  m_ShadowSoftness: 0.3
+  m_ShadowSoftnessFalloffIntensity: 0.5
+  m_ShadowVolumeIntensityEnabled: 0
+  m_ShadowVolumeIntensity: 0.75
+  m_LocalBounds:
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
+  m_PointLightInnerAngle: 360
+  m_PointLightOuterAngle: 360
+  m_PointLightInnerRadius: 0
+  m_PointLightOuterRadius: 1
+  m_ShapeLightParametricSides: 5
+  m_ShapeLightParametricAngleOffset: 0
+  m_ShapeLightParametricRadius: 1
+  m_ShapeLightFalloffSize: 0.5
+  m_ShapeLightFalloffOffset: {x: 0, y: 0}
+  m_ShapePath:
+  - {x: -0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: -0.5, z: 0}
+  - {x: 0.5, y: 0.5, z: 0}
+  - {x: -0.5, y: 0.5, z: 0}

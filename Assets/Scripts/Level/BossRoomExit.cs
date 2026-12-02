@@ -29,8 +29,8 @@ public sealed class BossRoomExit : MonoBehaviour
     [SerializeField] private string nextStageSceneName = "";
     [SerializeField] private string lobbyLabel = "[E] Return to Lobby";
     [SerializeField] private string nextStageLabel = "[E] Next Stage";
-    [SerializeField] private Color lobbyTint = new Color(0.4f, 0.7f, 1f);
-    [SerializeField] private Color nextStageTint = new Color(1f, 0.7f, 0.3f);
+    [SerializeField] private Color lobbyTint = new Color(1f, 0.005f, 0f);
+    [SerializeField] private Color nextStageTint = new Color(0.4f, 0.7f, 1f);
 
     [Header("Looping")]
     [Tooltip("Each time the player takes Next Stage, mob max health is multiplied by this (compounding: 1.5 -> 1.5x, 2.25x, 3.375x...).")]

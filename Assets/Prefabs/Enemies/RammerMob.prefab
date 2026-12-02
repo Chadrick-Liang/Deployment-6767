@@ -202,6 +202,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5c6b1d1819a7f14a93831721bf04229, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RammerMob
+  isRobot: 1
+  stunnedTint: {r: 0.35, g: 0.85, b: 1, a: 1}
   maxHealth: 15
   moveSpeed: 1.5
   damage: 10
@@ -218,7 +220,7 @@ MonoBehaviour:
   deathLayerSound: {fileID: 0}
   audioOutput: {fileID: 4512303047992968733, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
   alertSound: {fileID: 8300000, guid: 77b10d1f8b6ab9447b66882e2500c50c, type: 3}
-  moveLoopSound: {fileID: 8300000, guid: 8759492186d2c824a85f54d98d7b77b7, type: 3}
+  moveLoopSound: {fileID: 8300000, guid: d632ad918bb9edb4fb1d1c26a3cc79bf, type: 3}
   moveLoopOutput: {fileID: 5471187307535606727, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
   OnHealthChanged:
     m_PersistentCalls:
@@ -228,6 +230,7 @@ MonoBehaviour:
       m_Calls: []
   ToggleAI: 0
   playerTag: Player
+  wallPadding: 0.02
   roamRadius: 3
   roamPause: {x: 0.5, y: 1.5}
   detectRange: 6

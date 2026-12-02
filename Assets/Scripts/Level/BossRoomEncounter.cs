@@ -46,6 +46,9 @@ public sealed class BossRoomEncounter : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+
+        UpdatePlayerRoom(other);
+        
         if (started || !enabled || !EncounterRoom.IsPlayer(other))
             return;
 
@@ -68,6 +71,19 @@ public sealed class BossRoomEncounter : MonoBehaviour
         if (room != null)
             room.CompleteCombat(reopenDoorsOnBossDeath);
     }
+
+    // for assigning the room to boss
+    private void UpdatePlayerRoom(Collider2D other)
+{
+    if (!EncounterRoom.IsPlayer(other))
+        return;
+
+    PlayerRoomTracker tracker =
+        other.GetComponentInParent<PlayerRoomTracker>();
+
+    if (tracker != null)
+        tracker.SetCurrentRoom(room);
+}
 
     private void OnDestroy()
     {

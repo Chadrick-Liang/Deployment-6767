@@ -26,6 +26,10 @@ public class Telegraph : MonoBehaviour
 
     private SpriteRenderer outer;   // faint disc (or the ring, for outlines)
     private SpriteRenderer inner;   // growing disc (null for outlines)
+    private SpriteRenderer edge;    // crisp outline of the full area (filled telegraphs)
+
+    /// <summary>Colour of the thin outline drawn around filled telegraphs.</summary>
+    public static Color OutlineColor = new Color(1f, 1f, 1f, 0.85f);
     private Color baseColor;
     private Transform follow;
     private bool hasFollow;
@@ -34,10 +38,10 @@ public class Telegraph : MonoBehaviour
     // ------------------------------------------------------------ spawning
 
     /// <summary>Filled telegraph. Pass 'follow' to stick to a transform; showOuter=false hides the faint full-size disc.</summary>
-    public static Telegraph Spawn(Vector2 position, float radius, Color color, Transform follow = null, bool showOuter = true)
+    public static Telegraph Spawn(Vector2 position, float radius, Color color, Transform follow = null, bool showOuter = true, bool showOutline = true)
     {
         Telegraph t = Create("Telegraph", position, radius);
-        t.Init(color, follow, showOuter);
+        t.Init(color, follow, showOuter, showOutline);
         return t;
     }
 
@@ -52,7 +56,7 @@ public class Telegraph : MonoBehaviour
     /// <summary>Quick filled flash that fades out (use for impact moments).</summary>
     public static void Burst(Vector2 position, float radius, Color color, float duration = 0.25f)
     {
-        Telegraph t = Spawn(position, radius, color);
+        Telegraph t = Spawn(position, radius, color, null, true, false);
         t.SetProgress(1f);
         t.StartCoroutine(t.FadeAndDie(duration));
     }
@@ -88,15 +92,17 @@ public class Telegraph : MonoBehaviour
 
     // ------------------------------------------------------------ internals
 
-    private void Init(Color color, Transform followTarget, bool showOuter)
+    private void Init(Color color, Transform followTarget, bool showOuter, bool showOutline)
     {
         baseColor = color;
         follow = followTarget;
         hasFollow = followTarget != null;
 
-        outer = CreateDisc("Outer", SortingOrderOuter, GetCircleSprite());
-        inner = CreateDisc("Inner", SortingOrderInner, GetCircleSprite());
+        // Crisp, hard-edged pixel discs (match the pixel art) plus a thin white outline of the full area.
+        outer = CreateDisc("Outer", SortingOrderOuter, ProceduralSprites.PixelDisc);
+        inner = CreateDisc("Inner", SortingOrderInner, ProceduralSprites.PixelDisc);
         outer.enabled = showOuter;
+        if (showOutline) edge = CreateDisc("Outline", SortingOrderOutline, ProceduralSprites.PixelRing);
 
         SetAlpha(1f);
         SetProgress(0f);
@@ -134,6 +140,8 @@ public class Telegraph : MonoBehaviour
 
         SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
         sr.sprite = sprite;
+        // Unlit: the Telegraph sorting layer has no 2D light, so the default lit material would render it black.
+        if (UnlitMaterial != null) sr.sharedMaterial = UnlitMaterial;
         sr.sortingLayerName = SortingLayerName;
         sr.sortingOrder = order;
         return sr;
@@ -152,6 +160,7 @@ public class Telegraph : MonoBehaviour
         Color i = baseColor; i.a = baseColor.a * multiplier;
         outer.color = o;
         inner.color = i;
+        if (edge != null) { Color e = OutlineColor; e.a = OutlineColor.a * multiplier; edge.color = e; }
     }
 
     private IEnumerator FadeAndDie(float duration)
@@ -164,6 +173,24 @@ public class Telegraph : MonoBehaviour
             yield return null;
         }
         Destroy(gameObject);
+    }
+
+    // ------------------------------------------------------------ shared material
+
+    private static Material unlitMaterial;
+
+    /// <summary>Unlit sprite material for markers and placeholder sprites, so they keep their colour in dark rooms.</summary>
+    public static Material UnlitMaterial
+    {
+        get
+        {
+            if (unlitMaterial == null)
+            {
+                Shader s = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default");
+                if (s != null) unlitMaterial = new Material(s) { name = "Telegraph Unlit (runtime)" };
+            }
+            return unlitMaterial;
+        }
     }
 
     // ------------------------------------------------------------ generated sprites

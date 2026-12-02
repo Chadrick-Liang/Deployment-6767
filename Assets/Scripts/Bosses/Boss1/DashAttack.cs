@@ -16,6 +16,10 @@ public class DashAttack : BossAttack
     [SerializeField] private float dashMaxTime = 1f;
     [Tooltip("The boss stops this far from where the player was when the dash started.")]
     [SerializeField] private float dashStopDistance = 1f;
+    [Tooltip("Speed multiplier at the start of the dash: a sudden piercing lunge.")]
+    [SerializeField, Min(0.1f)] private float dashBurstMultiplier = 2f;
+    [Tooltip("Speed multiplier at the end of the dash: it brakes hard after the lunge.")]
+    [SerializeField, Min(0.05f)] private float dashEndMultiplier = 0.25f;
 
     [Header("Slash")]
     [Tooltip("Pause (SlashCharge animation) between the dash and the swing — the player's time to react.")]
@@ -33,6 +37,10 @@ public class DashAttack : BossAttack
     [SerializeField] private Transform swordPivot;
     [Tooltip("Tick if the hitbox is authored on the RIGHT side of the boss.")]
     [SerializeField] private bool pivotAuthoredFacingRight = true;
+
+    [Header("Audio")]
+    [Tooltip("The attack's one sound (e.g. the sword swing): plays as the swing starts and is cut when the attack ends.")]
+    [SerializeField] private AudioClip attackSound;
 
     [Header("Visuals / Animation (per stage)")]
     [Tooltip("Pause before the dash (e.g. crouch animation).")]
@@ -89,10 +97,14 @@ public class DashAttack : BossAttack
         dashFeedback.Play(Boss, Boss.Position, Boss.transform);
 
         float t = 0f;
+        float dashLength = Mathf.Max(0.01f, Vector2.Distance(Boss.Position, targetPos) - dashStopDistance);
         while (t < dashMaxTime && Vector2.Distance(Boss.Position, targetPos) > dashStopDistance)
         {
             Vector2 dir = (targetPos - Boss.Position).normalized;
-            Boss.SetVelocity(dir * dashSpeed);
+            // Fast-then-slow: full burst at the start, braking towards the end of the dash.
+            float progress = 1f - Mathf.Clamp01((Vector2.Distance(Boss.Position, targetPos) - dashStopDistance) / dashLength);
+            float speed = dashSpeed * Mathf.Lerp(dashBurstMultiplier, dashEndMultiplier, Mathf.Sqrt(progress));
+            Boss.SetVelocity(dir * speed);
             Boss.FaceX(dir.x);
 
             t += Time.deltaTime;
@@ -109,6 +121,7 @@ public class DashAttack : BossAttack
         // ---- 4. Swing: creep toward the player ----
         // The Slash animation enables the sword hitbox on the frames that should hit.
         UpdateSwordFacing();
+        PlayAttackSound(attackSound);
         swingFeedback.Play(Boss, Boss.Position, Boss.transform);
 
         float elapsed = 0f;

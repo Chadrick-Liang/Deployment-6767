@@ -6,6 +6,9 @@ public class WeaponAim : MonoBehaviour
 {
     [Header("Weapon Presentation")]
     [SerializeField] private SpriteRenderer weaponRenderer;
+    [Tooltip("Standalone offhand wrench used by the Dual Wrench skill.")]
+    [SerializeField] private Transform secondaryWeaponTransform;
+    [SerializeField] private SpriteRenderer secondaryWeaponRenderer;
     [SerializeField] private SpriteRenderer bodyRenderer;
     [SerializeField, Range(0f, 1f)] private float sortingDirectionThreshold = 0.05f;
 
@@ -48,6 +51,12 @@ public class WeaponAim : MonoBehaviour
                 bodyRenderer = body.GetComponent<SpriteRenderer>();
         }
 
+        if (secondaryWeaponTransform == null)
+            secondaryWeaponTransform = transform.root.Find("Offhand Wrench");
+
+        if (secondaryWeaponRenderer == null && secondaryWeaponTransform != null)
+            secondaryWeaponRenderer = secondaryWeaponTransform.GetComponent<SpriteRenderer>();
+
         if (weaponRenderer != null)
         {
             weaponSpriteOffsetY = weaponRenderer.transform.localPosition.y;
@@ -60,6 +69,12 @@ public class WeaponAim : MonoBehaviour
         {
             weaponRenderer.sortingLayerID = bodyRenderer.sortingLayerID;
             weaponRenderer.sortingOrder = bodyRenderer.sortingOrder + 1;
+
+            if (secondaryWeaponRenderer != null)
+            {
+                secondaryWeaponRenderer.sortingLayerID = bodyRenderer.sortingLayerID;
+                secondaryWeaponRenderer.sortingOrder = bodyRenderer.sortingOrder + 2;
+            }
         }
     }
 
@@ -89,6 +104,8 @@ public class WeaponAim : MonoBehaviour
             * Mathf.Rad2Deg;
 
         transform.rotation = Quaternion.Euler(0f, 0f, angle);
+
+        ApplySecondaryIdlePose(mouseWorldPosition, angle);
 
         ApplyWeaponPresentation(direction);
     }
@@ -140,6 +157,38 @@ public class WeaponAim : MonoBehaviour
         transform.localPosition = new Vector3(x, gunHandOffset.y, transform.localPosition.z);
     }
 
+    private void ApplySecondaryIdlePose(Vector3 mouseWorldPosition, float angle)
+    {
+        if (secondaryWeaponTransform == null)
+            return;
+
+        Transform facingFrom = bodyRenderer != null ? bodyRenderer.transform : transform.parent;
+        if (facingFrom == null)
+            return;
+
+        bool facingLeft = mouseWorldPosition.x < facingFrom.position.x;
+        float primaryX = facingLeft ? -gunHandOffset.x : gunHandOffset.x;
+        Vector3 position = secondaryWeaponTransform.localPosition;
+        position.x = -primaryX;
+        position.y = gunHandOffset.y;
+        secondaryWeaponTransform.localPosition = position;
+        secondaryWeaponTransform.rotation = Quaternion.Euler(0f, 0f, angle);
+    }
+
+    public void ConfigureSecondaryWeapon(
+        Transform weaponTransform,
+        SpriteRenderer weaponSpriteRenderer)
+    {
+        secondaryWeaponTransform = weaponTransform;
+        secondaryWeaponRenderer = weaponSpriteRenderer;
+
+        if (secondaryWeaponRenderer != null && bodyRenderer != null)
+        {
+            secondaryWeaponRenderer.sortingLayerID = bodyRenderer.sortingLayerID;
+            secondaryWeaponRenderer.sortingOrder = bodyRenderer.sortingOrder + 2;
+        }
+    }
+
     public void ApplyWeaponPresentation(Vector2 direction)
     {
         if (weaponRenderer == null)
@@ -149,6 +198,9 @@ public class WeaponAim : MonoBehaviour
         // weapon sprite so its grip remains below the barrel when aiming left.
         bool aimingLeft = direction.x < 0f;
         weaponRenderer.flipY = aimingLeft;
+
+        if (secondaryWeaponRenderer != null)
+            secondaryWeaponRenderer.flipY = aimingLeft;
 
         // flipY mirrors the art around the sprite's pivot, so the sprite's own
         // offset has to be mirrored too, or the nozzle drifts off the FirePoint
@@ -189,6 +241,13 @@ public class WeaponAim : MonoBehaviour
             // Keep horizontal aiming deterministic instead of retaining the
             // sorting order from the player's previous aim direction.
             weaponRenderer.sortingOrder = bodyRenderer.sortingOrder + 1;
+        }
+
+
+        if (secondaryWeaponRenderer != null)
+        {
+            secondaryWeaponRenderer.sortingLayerID = bodyRenderer.sortingLayerID;
+            secondaryWeaponRenderer.sortingOrder = bodyRenderer.sortingOrder + 2;
         }
     }
 }

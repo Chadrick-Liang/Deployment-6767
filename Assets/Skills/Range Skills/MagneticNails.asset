@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44e1b4fce66ec4722a5efb519c4c0741, type: 3}
+  m_Name: MagneticNails
+  m_EditorClassIdentifier: Assembly-CSharp::MagneticNailsSkill
+  skillName: MagneticNails
+  description: Slight homing projectiles towards robots
+  skillIcon: {fileID: 5470401634089937681, guid: e6eb06db5c82542aa80b6f7de25c6a83, type: 3}
+  skillCategory: 2
+  maxLevel: 3
+  playstyleSkills: []
+  homingRadius: 4
+  homingTurnSpeed: 360
+  homingChancePerLevel:
+  - 30
+  - 60
+  - 100

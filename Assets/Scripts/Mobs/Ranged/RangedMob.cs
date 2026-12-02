@@ -143,4 +143,38 @@ public class RangedMob : MobBase
         Gizmos.color = new Color(0f, 1f, 1f, 0.3f);
         Gizmos.DrawWireSphere(transform.position, shootRange + rangeBuffer);
     }
+
+    // for getting stunned skill
+    protected override void OnStunStarted()
+{
+    shooting = false;
+    shotTimer = 0f;
+    bulletFired = false;
+
+    SetMoveLoop(false);
+
+    if (anim != null)
+        anim.SetBool("IsMoving", false);
+}
+
+protected override void OnStunEnded()
+{
+    // AI resumes automatically through MobBase.FixedUpdate().
+}
+
+    protected override void OnKnockbackStarted()
+{
+    shooting = false;
+    shotTimer = 0f;
+    bulletFired = false;
+
+    SetMoveLoop(false);
+
+    if (anim != null)
+    {
+        anim.SetBool("IsMoving", false);
+        anim.ResetTrigger("Attack");
+    }
+}
+
 }

@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 [CreateAssetMenu(
@@ -35,7 +34,17 @@ public void AttackWithBulletCount(
     Vector2 direction,
     int requestedBulletCount,
     int ricochetCount = 0,
-    int damageAmount = -1 // < 0 = use this asset's damage
+    int damageAmount = -1, // < 0 = use this asset's damage
+    int piercingCount = 0,
+    float stunDuration = 0f,
+    float stunDistance = 3f,
+    float homingRadius = 0f,
+    float homingTurnSpeed = 0f,
+    float homingChance = 0f,
+    float knockbackChance = 0f,
+    float knockbackDistance = 0f,
+    RoomController homingRoom = null
+
 )
 {
         int bulletDamage = damageAmount >= 0 ? damageAmount : damage;
@@ -76,7 +85,16 @@ public void AttackWithBulletCount(
                     bulletSpeed,
                     bulletDamage,
                     owner,
-                    ricochetCount
+                    ricochetCount,
+                    piercingCount,
+                    stunDuration,
+                    stunDistance,
+                    homingRadius,
+                    homingTurnSpeed,
+                    homingChance,
+                    knockbackChance,
+                    knockbackDistance,
+                    homingRoom
                 );
             }
             else
