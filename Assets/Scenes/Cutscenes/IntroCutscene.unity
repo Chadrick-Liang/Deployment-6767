@@ -2513,7 +2513,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9e4055a03fadf14582ddcbcecb94c31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IntroCutsceneController
-  nextSceneName: MainMap
+  nextSceneName: Lobby
   lineGapSeconds: 0.18
   roomImage: {fileID: 1450430898}
   directorImage: {fileID: 275953684}

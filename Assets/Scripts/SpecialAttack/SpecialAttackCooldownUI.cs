@@ -26,6 +26,11 @@ public class SpecialAttackCooldownUI : MonoBehaviour
 
     private void Awake()
     {
+        // This UI lives in the GameUI prefab, which can't keep links to a scene's Player,
+        // so find them when they aren't set (otherwise the icon never shows the weapon's sprite).
+        if (weaponShoot == null) weaponShoot = FindFirstObjectByType<WeaponShoot>();
+        if (specialAttackCharge == null) specialAttackCharge = FindFirstObjectByType<SpecialAttackCharge>();
+
         if (popTarget != null)
             originalScale = popTarget.localScale;
 

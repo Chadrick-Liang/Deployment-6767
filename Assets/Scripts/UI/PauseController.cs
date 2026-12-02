@@ -89,6 +89,17 @@ public class PauseController : MonoBehaviour
         SceneManager.LoadScene("Lobby");
     }
 
+    /// <summary>Quits the game (stops Play mode in the editor). Hooked to the pause menu's Exit Game button.</summary>
+    public void QuitGame()
+    {
+        Time.timeScale = 1f;
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
+
     private void OnDestroy()
     {
         // Don't leave the game frozen if the scene unloads while paused.

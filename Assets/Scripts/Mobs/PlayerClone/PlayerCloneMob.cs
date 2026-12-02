@@ -28,6 +28,8 @@ public class PlayerCloneMob : MobBase
     [SerializeField] private Animator bodyAnimator;
     [Tooltip("The Body child's SpriteRenderer (found automatically if empty).")]
     [SerializeField] private SpriteRenderer bodyRenderer;
+    [Tooltip("Start straight in Idle instead of the player's TeleportIn animation (clones come out of pods).")]
+    [SerializeField] private bool skipTeleportIn = true;
     [Tooltip("The object rotated toward the player (the player's 'Weapon' object).")]
     [SerializeField] private Transform weaponPivot;
     [SerializeField] private SpriteRenderer weaponRenderer;
@@ -121,6 +123,7 @@ public class PlayerCloneMob : MobBase
     private static readonly int DieParam = Animator.StringToHash("Die");
     private static readonly int SlashTrigger = Animator.StringToHash("Slash");
     private static readonly int SlashHiddenState = Animator.StringToHash("Hidden");
+    private static readonly int IdleState = Animator.StringToHash("Idle");
 
     private static readonly List<PlayerCloneMob> activeClones = new List<PlayerCloneMob>();
 
@@ -173,8 +176,15 @@ public class PlayerCloneMob : MobBase
         base.Awake();   // collects the sprites for tint/flash (the slash below is created after, so it isn't tinted)
 
         if (bodyAnimator != null && bodyAnimator.runtimeAnimatorController != null)
+        {
             foreach (AnimatorControllerParameter p in bodyAnimator.parameters)
                 animParams.Add(p.nameHash);
+
+            // The clone shares Player.controller, whose first state is the player's TeleportIn.
+            // Clones come out of pods, so skip it and start in Idle.
+            if (skipTeleportIn && bodyAnimator.HasState(0, IdleState))
+                bodyAnimator.Play(IdleState, 0, 0f);
+        }
 
         if (weaponPivot != null)
             gunHandOffset = new Vector2(Mathf.Abs(weaponPivot.localPosition.x), weaponPivot.localPosition.y);

@@ -2363,7 +2363,7 @@ MonoBehaviour:
   - {fileID: 182981910}
   fill: {fileID: 1708787843}
   trail: {fileID: 0}
-  fillStart: 0.2
+  fillStart: 0.15
   fillEnd: 0.95
   trailWait: 0.4
   trailSpeed: 0.6
