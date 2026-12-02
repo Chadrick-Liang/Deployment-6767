@@ -34,11 +34,13 @@ public abstract class HandAttack : BossAttack
         if (exclusive) { HandBoss.SetBusy(Hand, true); holdingTurn = true; }
         Boss.Stop();
         Hand.StopMoving();   // only the attack moves the hand now
+        Hand.HoldRail();     // the arm stays put on its rail unless the attack backs off
 
         yield return Perform();
 
         // Done shooting: back to the fist, then recover.
         CloseShapeTelegraphs();
+        Hand.HoldRail();
         Hand.SetCharging(false);
         Hand.AimAt(null);
         Hand.SetPose(HandBoss.HandPose.Fist);
@@ -54,6 +56,7 @@ public abstract class HandAttack : BossAttack
     public override void Cancel()
     {
         base.Cancel();
+        Hand.HoldRail();
         Hand.SetCharging(false);
         CleanUp();
         CloseShapeTelegraphs();
@@ -102,6 +105,10 @@ public abstract class HandAttack : BossAttack
     {
         float now = Vector2.Distance(Hand.PalmCenter, PlayerPos);
         float wanted = Mathf.Max(minDistance, now + pullBack);
+
+        // For the rest of the attack the arm also glides along its rail away from the player to keep this much room.
+        Hand.KeepAwayFrom(wanted);
+
         if (wanted <= now + 0.05f) yield break;
         yield return MoveWrist(Hand.SpotAwayFrom(PlayerPos, wanted, Hand.Wrist), time);
     }

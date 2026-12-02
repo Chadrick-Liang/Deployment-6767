@@ -36,6 +36,14 @@ public class HandBoss : BossController
     [Tooltip("Where the hand hovers relative to the player between attacks.")]
     [SerializeField] private Vector2 hoverOffset = new Vector2(3f, 3f);
 
+    [Header("Rail (the whole arm glides sideways)")]
+    [Tooltip("Left end of the rail: how far the arm may glide left of where it's placed in the scene.")]
+    [SerializeField, Min(0f)] private float railLeft = 1.5f;
+    [Tooltip("Right end of the rail: how far the arm may glide right of where it's placed in the scene.")]
+    [SerializeField, Min(0f)] private float railRight = 1.5f;
+    [Tooltip("Gliding speed along the rail.")]
+    [SerializeField, Min(0.1f)] private float railSpeed = 3f;
+
     [Header("Arrival / Death")]
     [Tooltip("Starts this far above where it's placed and lowers in when its phase begins.")]
     [SerializeField, Min(0f)] private float hiddenHeight = 12f;
@@ -63,6 +71,12 @@ public class HandBoss : BossController
     private float baseY;
     private float lift;               // extra height while up in the ceiling
     private bool descended, descending;
+
+    // Rail: where the arm's root is along it, and what it's gliding for right now.
+    private enum RailMode { Hold, Hover, KeepAway }
+    private float homeX, rootX;
+    private RailMode railMode = RailMode.Hold;
+    private float keepAwayDistance;
 
     // Only one hand at a time runs an exclusive attack, so their big moves take turns.
     private static readonly HashSet<HandBoss> busyHands = new HashSet<HandBoss>();
@@ -175,6 +189,23 @@ public class HandBoss : BossController
     /// <summary>Where the palm is when the wrist is at 'wristPos' and the hand points 'handDir'.</summary>
     public Vector2 PalmForWrist(Vector2 wristPos, Vector2 handDir) => wristPos + HandAttack.Rotate(PalmCenter - Wrist, TurnTo(handDir));
 
+    /// <summary>
+    /// While aiming: glide the arm along its rail away from the player until the palm is at least 'distance'
+    /// from them (as far as the rail allows).
+    /// </summary>
+    public void KeepAwayFrom(float distance)
+    {
+        keepAwayDistance = Mathf.Max(0f, distance);
+        railMode = keepAwayDistance > 0f ? RailMode.KeepAway : RailMode.Hold;
+    }
+
+    /// <summary>Stop gliding along the rail (the arm stays where it is).</summary>
+    public void HoldRail()
+    {
+        keepAwayDistance = 0f;
+        railMode = RailMode.Hold;
+    }
+
     public static bool OtherHandBusy(HandBoss me)
     {
         foreach (HandBoss h in busyHands)
@@ -199,6 +230,7 @@ public class HandBoss : BossController
         base.Awake();
 
         baseY = rb.position.y;
+        homeX = rootX = rb.position.x;
         forearmLength = Vector2.Distance(elbow.position, wrist.position);
         destination = wrist.position;
         handTarget.position = wrist.position;
@@ -294,6 +326,7 @@ public class HandBoss : BossController
     // Between attacks: hover near the player.
     protected override void WalkTowardPlayer(float minDistance = -1f)
     {
+        railMode = RailMode.Hover;   // the arm glides along its rail toward the hover spot too
         MoveTo(ClampToReach(PlayerPosition + hoverOffset));
     }
 
@@ -301,6 +334,8 @@ public class HandBoss : BossController
 
     private void LateUpdate()
     {
+        UpdateRail();
+
         if (moving)
         {
             Vector2 goal = ClampToReach(destination);
@@ -327,9 +362,41 @@ public class HandBoss : BossController
         bodyCenterOffset = PalmCenter - root;
     }
 
+    // Glides the whole arm along its rail: toward the hover spot between attacks, away from the player while
+    // an aimed attack wants room, and not at all during the other attacks (slam, fire wall).
+    private void UpdateRail()
+    {
+        if (!descended || isDead || railMode == RailMode.Hold) return;
+
+        float goal = rootX;
+        Vector2 playerPos = PlayerPosition;
+
+        if (railMode == RailMode.Hover)
+        {
+            // Put the elbow above the hover spot, so the hand hangs near it.
+            float off = (playerPos.x + hoverOffset.x) - elbow.position.x;
+            if (Mathf.Abs(off) > 0.1f) goal = rootX + off;
+        }
+        else   // KeepAway
+        {
+            float need = keepAwayDistance - Vector2.Distance(PalmCenter, playerPos);
+            if (need > 0.1f)
+            {
+                float side = elbow.position.x >= playerPos.x ? 1f : -1f;   // glide to the side away from the player
+                goal = rootX + side * need;
+            }
+        }
+
+        goal = Mathf.Clamp(goal, homeX - railLeft, homeX + railRight);
+        if (Mathf.Approximately(goal, rootX)) return;
+
+        rootX = Mathf.MoveTowards(rootX, goal, railSpeed * Time.deltaTime);
+        PlaceRoot();
+    }
+
     private void PlaceRoot()
     {
-        Vector2 p = new Vector2(rb.position.x, baseY + lift);
+        Vector2 p = new Vector2(rootX, baseY + lift);
         rb.position = p;
         transform.position = new Vector3(p.x, p.y, transform.position.z);
     }
@@ -340,6 +407,7 @@ public class HandBoss : BossController
     {
         base.OnDeath();   // stops attacks, turns off hit boxes, removes the object later
         SetBusy(this, false);
+        HoldRail();
         AimAt(null);
         StopMoving();
         StartCoroutine(DeathRoutine());
@@ -396,6 +464,18 @@ public class HandBoss : BossController
         {
             Gizmos.color = Color.red;   // fire point
             Gizmos.DrawWireSphere(Fingertip, 0.15f);
+        }
+        if (elbow != null)
+        {
+            // The rail: where the arm (drawn at elbow height) can glide to.
+            float home = Application.isPlaying ? homeX : transform.position.x;
+            float dx = elbow.position.x - transform.position.x;
+            float y = elbow.position.y;
+            Gizmos.color = Color.yellow;
+            Vector3 a = new Vector3(home - railLeft + dx, y), b = new Vector3(home + railRight + dx, y);
+            Gizmos.DrawLine(a, b);
+            Gizmos.DrawLine(a + Vector3.up * 0.3f, a + Vector3.down * 0.3f);
+            Gizmos.DrawLine(b + Vector3.up * 0.3f, b + Vector3.down * 0.3f);
         }
         if (elbow != null && wrist != null)
         {

@@ -23,6 +23,8 @@ public class HandProjectileAttack : HandAttack
     [Tooltip("...and at least this much further than it was.")]
     [SerializeField, Min(0f)] private float pullBack = 1.5f;
     [SerializeField, Min(0.05f)] private float backOffTime = 0.35f;
+    [Tooltip("While aiming, how quickly the hand keeps moving away if the player comes closer. 0 = holds still.")]
+    [SerializeField, Min(0f)] private float aimRetreatSharpness = 5f;
 
     [Header("Volleys")]
     [SerializeField, Min(0f)] private float chargeTime = 0.6f;
@@ -67,6 +69,7 @@ public class HandProjectileAttack : HandAttack
         while (t < chargeTime)
         {
             t += Time.deltaTime;
+            KeepBackingOff();
             aim = RotateToward(aim, PlayerPos - Hand.Fingertip, aimTurnSpeed * 2f * Time.deltaTime);
             Hand.AimAt(aim);
             if (charge != null) charge.transform.position = Hand.Fingertip;
@@ -83,6 +86,7 @@ public class HandProjectileAttack : HandAttack
                 while (w < timeBetweenVolleys)
                 {
                     w += Time.deltaTime;
+                    KeepBackingOff();
                     aim = RotateToward(aim, PlayerPos - Hand.Fingertip, aimTurnSpeed * Time.deltaTime);
                     Hand.AimAt(aim);
                     yield return null;
@@ -90,6 +94,13 @@ public class HandProjectileAttack : HandAttack
             }
             FireVolley(Hand.HandDirection);
         }
+    }
+
+    // Keep backing away from the player while aiming (same as the beam).
+    private void KeepBackingOff()
+    {
+        if (aimRetreatSharpness > 0f)
+            GlideWrist(Hand.SpotAwayFrom(PlayerPos, backOffDistance, Hand.Wrist), aimRetreatSharpness);
     }
 
     private void FireVolley(Vector2 dir)
