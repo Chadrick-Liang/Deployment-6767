@@ -533,12 +533,10 @@ MonoBehaviour:
       tint: {r: 1, g: 1, b: 1, a: 1}
       effect: {fileID: 0}
       effectDuration: 0
-      sound: {fileID: 0}
-      loopSound: {fileID: 0}
       onPlay:
         m_PersistentCalls:
           m_Calls: []
-    useFallbackShockwave: 1
+    useFallbackShockwave: 0
     fallbackShockwaveRadius: 3.5
     fallbackShockwaveColor: {r: 1, g: 0.8, b: 0.3, a: 0.8}
     onPhaseStart:
@@ -554,8 +552,6 @@ MonoBehaviour:
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
-    sound: {fileID: 0}
-    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -586,20 +582,20 @@ MonoBehaviour:
   windupTime: 1.3
   trackTime: 0.6
   recoveryTime: 0.8
-  telegraphColor: {r: 1, g: 0.15, b: 0.15, a: 0.6}
+  telegraphColor: {r: 1, g: 0.55, b: 0.1, a: 0.45}
   useTargetReticle: 1
   reticleSprite: {fileID: 5091146171140590353, guid: f84bfb6de468abb4794b0a87bb796d8d, type: 3}
   reticleColor: {r: 1, g: 1, b: 1, a: 1}
+  smokeSheet: {fileID: 2800000, guid: bf2e4b73321e8684a99a3ea2eb4b3952, type: 3}
   shellFallTime: 0.35
   fallbackImpactColor: {r: 1, g: 0.8, b: 0.3, a: 0.8}
+  attackSound: {fileID: 8300000, guid: a696b09f6ec8ab54f81bda75f0bb14cd, type: 3}
   windupFeedback:
     animatorTrigger: SlamWindup
     tintBoss: 0
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
-    sound: {fileID: 0}
-    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -609,8 +605,6 @@ MonoBehaviour:
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 7565251892749751187, guid: 290b62a1e7a058b4aa9f38a1d72a661c, type: 3}
     effectDuration: 1.8
-    sound: {fileID: 0}
-    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -650,14 +644,13 @@ MonoBehaviour:
   swordHitbox: {fileID: 5765830351706997786}
   swordPivot: {fileID: 8124366495920641851}
   pivotAuthoredFacingRight: 1
+  attackSound: {fileID: 8300000, guid: d5b11321d2df18c42b96656fa9561483, type: 3}
   windupFeedback:
     animatorTrigger: DashWindup
     tintBoss: 0
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
-    sound: {fileID: 0}
-    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -667,8 +660,6 @@ MonoBehaviour:
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
-    sound: {fileID: 0}
-    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -678,8 +669,6 @@ MonoBehaviour:
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
-    sound: {fileID: 0}
-    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -689,8 +678,6 @@ MonoBehaviour:
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 2682934768013915845, guid: 43c82c6c55562184aa9d28be03cf86a7, type: 3}
     effectDuration: 0.8
-    sound: {fileID: 0}
-    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -718,8 +705,8 @@ MonoBehaviour:
   hitTargetSound: {fileID: 0}
   chargeTime: 1.2
   chargeRadius: 1.5
-  chargeColor: {r: 1, g: 0.55, b: 0.1, a: 0.6}
-  useRingWarning: 1
+  chargeColor: {r: 1, g: 0.55, b: 0.1, a: 0.45}
+  useRingWarning: 0
   ringColor: {r: 1, g: 1, b: 1, a: 1}
   projectilePrefab: {fileID: 3443028058532373506, guid: 808882486c4d5da4aaa3e8559a469ac7, type: 3}
   projectileCount: 4
@@ -738,8 +725,6 @@ MonoBehaviour:
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
-    sound: {fileID: 0}
-    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -749,14 +734,10 @@ MonoBehaviour:
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
-    sound: {fileID: 0}
-    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
-  projectileLaunchSound: {fileID: 0}
-  projectileLoopSound: {fileID: 0}
-  projectileHitSound: {fileID: 0}
+  attackSound: {fileID: 8300000, guid: 1e6cc6b93b65f53419c2e3ea712e7a8e, type: 3}
 --- !u!114 &2068984558242487518
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -791,14 +772,13 @@ MonoBehaviour:
   damage: 2
   recoveryTime: 1
   fallbackImpactColor: {r: 1, g: 0.8, b: 0.3, a: 0.8}
+  attackSound: {fileID: 8300000, guid: 0961e8b3d5927e54abbe37a1c5688ba2, type: 3}
   windupFeedback:
     animatorTrigger: LeapWindup
     tintBoss: 0
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
-    sound: {fileID: 0}
-    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -808,8 +788,6 @@ MonoBehaviour:
     tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
-    sound: {fileID: 0}
-    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -817,10 +795,8 @@ MonoBehaviour:
     animatorTrigger: Land
     tintBoss: 0
     tint: {r: 1, g: 1, b: 1, a: 1}
-    effect: {fileID: 0}
-    effectDuration: 0.8
-    sound: {fileID: 0}
-    loopSound: {fileID: 0}
+    effect: {fileID: 2877602522357850874, guid: ae2647ed76c81424cad3bab806150c06, type: 3}
+    effectDuration: 1.5
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -878,10 +854,11 @@ MonoBehaviour:
   - {x: 0.64, y: -0.64}
   steamInterval: {x: 0.15, y: 0.45}
   sparkInterval: {x: 0.25, y: 0.8}
-  steamColor: {r: 0.85, g: 0.85, b: 0.9, a: 0.35}
+  steamColor: {r: 0.85, g: 0.85, b: 0.9, a: 0.75}
+  steamSheet: {fileID: 2800000, guid: bf2e4b73321e8684a99a3ea2eb4b3952, type: 3}
   sparkHot: {r: 1, g: 0.9, b: 0.75, a: 1}
   sparkCool: {r: 1, g: 0.3, b: 0.1, a: 1}
-  overloadSound: {fileID: 0}
+  overloadSound: {fileID: 8300000, guid: 7112b5ce42fa54d4f8b2bbcd44062c8d, type: 3}
 --- !u!114 &8457092592836008197
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -903,7 +880,7 @@ MonoBehaviour:
   tintGlowSprites: 1
   restoreTime: 2
   blackoutAmbient: 0
-  alarmSound: {fileID: 0}
+  alarmSound: {fileID: 8300000, guid: 38d1c95288ac6a346a70dacb790a9d75, type: 3}
 --- !u!114 &7870269085658800144
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -928,7 +905,7 @@ MonoBehaviour:
   fightStartDelay: 1.2
   blockShooting: 1
   powerDownSound: {fileID: 0}
-  coreOnSound: {fileID: 0}
+  coreOnSound: {fileID: 8300000, guid: 95bbf7000e81c8741a5e856ffe38e0d2, type: 3}
 --- !u!114 &7128335822861695170
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1378,8 +1355,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0.15
@@ -1459,7 +1436,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: SENTINEL R-7
+  m_text: Iron Condor
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ed8b5551831ddd14898aa3357a5a5b8e, type: 2}
   m_sharedMaterial: {fileID: -3567529026569307061, guid: ed8b5551831ddd14898aa3357a5a5b8e, type: 2}
@@ -1599,8 +1576,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
+    m_Center: {x: 0, y: -0.00000011920929, z: 0}
+    m_Extent: {x: 0.9985302, y: 0.99853027, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0

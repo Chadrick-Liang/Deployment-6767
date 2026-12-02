@@ -6,7 +6,7 @@ using UnityEngine;
 /// </summary>
 public static class ProceduralSprites
 {
-    private static Sprite softCircle, disc, ring, square, thinRing;
+    private static Sprite softCircle, disc, ring, square, thinRing, pixelDisc, pixelRing;
 
     /// <summary>Round blob that fades out towards the edge (shadows, scorch marks, glows).</summary>
     public static Sprite SoftCircle => softCircle != null ? softCircle : (softCircle = Make("SoftCircle", 128, d =>
@@ -29,16 +29,22 @@ public static class ProceduralSprites
     /// <summary>Crisp thin outline circle (area markers, no glow).</summary>
     public static Sprite ThinRing => thinRing != null ? thinRing : (thinRing = Make("ThinRing", 256, d => Mathf.Clamp01(1f - Mathf.Abs(d - 0.985f) / 0.012f) > 0.5f ? 1f : 0f));
 
+    /// <summary>Hard-edged pixel circle (point filtered) for crisp warning fills.</summary>
+    public static Sprite PixelDisc => pixelDisc != null ? pixelDisc : (pixelDisc = Make("PixelDisc", 96, d => d <= 1f ? 1f : 0f, false, true));
+
+    /// <summary>Hard-edged pixel ring outline (point filtered), about 3% of the radius thick.</summary>
+    public static Sprite PixelRing => pixelRing != null ? pixelRing : (pixelRing = Make("PixelRing", 128, d => d <= 1f && d >= 0.955f ? 1f : 0f, false, true));
+
     /// <summary>Plain white square (masks).</summary>
     public static Sprite Square => square != null ? square : (square = Make("Square", 8, d => 1f, true));
 
-    private static Sprite Make(string name, int size, System.Func<float, float> alpha, bool square = false)
+    private static Sprite Make(string name, int size, System.Func<float, float> alpha, bool square = false, bool pixel = false)
     {
         var tex = new Texture2D(size, size, TextureFormat.RGBA32, false)
         {
             name = name,
             wrapMode = TextureWrapMode.Clamp,
-            filterMode = square ? FilterMode.Point : FilterMode.Bilinear
+            filterMode = square || pixel ? FilterMode.Point : FilterMode.Bilinear
         };
 
         var px = new Color32[size * size];

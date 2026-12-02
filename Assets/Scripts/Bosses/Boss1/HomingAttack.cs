@@ -44,13 +44,9 @@ public class HomingAttack : BossAttack
     [Tooltip("When the projectiles are released (e.g. muzzle flash / release animation).")]
     [SerializeField] private AttackFeedback fireFeedback = new AttackFeedback { animatorTrigger = "BarrageFire" };
 
-    [Header("Projectile Audio")]
-    [Tooltip("Plays as each projectile launches.")]
-    [SerializeField] private AudioClip projectileLaunchSound;
-    [Tooltip("Loop on each projectile while it flies (tracking hum).")]
-    [SerializeField] private AudioClip projectileLoopSound;
-    [Tooltip("Plays when a projectile hits the player or a wall.")]
-    [SerializeField] private AudioClip projectileHitSound;
+    [Header("Audio")]
+    [Tooltip("The attack's one sound: plays as the charge-up starts (missiles launch after Charge Time) and is cut when the attack ends.")]
+    [SerializeField] private AudioClip attackSound;
 
     protected override void Reset()
     {
@@ -69,6 +65,7 @@ public class HomingAttack : BossAttack
         // ---- 1. Charge-up: a circle around the boss fills ----
         Boss.Stop();
         Boss.FacePlayer();
+        PlayAttackSound(attackSound);
         chargeFeedback.Play(Boss, Boss.Position, Boss.transform);
 
         if (useRingWarning)
@@ -126,8 +123,6 @@ public class HomingAttack : BossAttack
 
         projectile.Launch(direction, Boss.Player, Boss.gameObject, Boss.DamageLayers,
             projectileSpeed, turnRate, projectileLifetime, damage);
-        projectile.SetAudio(projectileLoopSound, projectileHitSound, Boss.AudioOutput);
-        Boss.PlaySfx(projectileLaunchSound);
     }
 
     // Plain orb so the attack works before you have projectile art.
