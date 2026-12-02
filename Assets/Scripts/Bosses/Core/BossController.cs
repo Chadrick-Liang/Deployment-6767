@@ -349,7 +349,7 @@ public class BossController : MobBase
     protected override void OnDeath()
     {
         BossDied?.Invoke(this);
-        
+
         StopAllCoroutines();   // stops the boss loop and any running attack coroutine
         Stop();
 
@@ -361,6 +361,9 @@ public class BossController : MobBase
 
         SetBodyColliders(false);
         deathFeedback.Play(this, Center, transform);
+        BossRamDrop ramDrop = GetComponent<BossRamDrop>();
+        if (ramDrop != null)
+            ramDrop.DropRAM(Center);
 
         Destroy(gameObject, deathDestroyDelay);
     }

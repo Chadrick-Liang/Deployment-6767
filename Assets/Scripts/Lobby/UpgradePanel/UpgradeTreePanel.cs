@@ -287,8 +287,8 @@ namespace LobbyUpgrades
 
             if (coreCountLabel != null)
                 coreCountLabel.text = $"{manager.TotalPurchased}/{manager.TotalTiers}";
-            if (ramBalanceLabel != null && manager.Wallet != null)
-                ramBalanceLabel.text = $"{manager.Wallet.Ram} Ram";
+            if (ramBalanceLabel != null)
+                ramBalanceLabel.text = $"{manager.Ram} Ram";
 
             RefreshDetail();
         }
