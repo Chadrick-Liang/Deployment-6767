@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -61,6 +62,12 @@ namespace LobbyUpgrades
         /// <summary>True while open and on the frame it closed, so the same Esc press doesn't also open the pause menu.</summary>
         public static bool ConsumesEscape => IsOpen || closedFrame == Time.frameCount;
         static int closedFrame = -1;
+
+        /// <summary>A pad was clicked (its details now show in the card). Used by UpgradePanelAudio.</summary>
+        public event Action NodeSelected;
+        /// <summary>Upgrade was pressed but the selected tier can't be bought (locked, owned or not enough RAM).</summary>
+        public event Action PurchaseDenied;
+        public UpgradeManager Manager => manager;
 
         static readonly string[] Roman = { "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X" };
 
@@ -267,17 +274,28 @@ namespace LobbyUpgrades
             selectedRow = row;
             selectedTier = node.Tier;
             Refresh();
+            NodeSelected?.Invoke();
         }
 
         void OnUpgradeClicked()
         {
             if (selectedRow == null) return;
             var def = selectedRow.Definition;
-            if (manager.GetNodeState(def, selectedTier) != NodeState.Available) return;
+            if (manager.GetNodeState(def, selectedTier) != NodeState.Available)
+            {
+                PurchaseDenied?.Invoke();
+                return;
+            }
 
             // Tiers are sequential, so buying the selected available node is always "next tier".
-            if (manager.TryPurchase(def) && selectedTier < def.MaxTier)
-                selectedTier++; // advance selection to the next pad on the trace
+            if (manager.TryPurchase(def))
+            {
+                if (selectedTier < def.MaxTier) selectedTier++; // advance selection to the next pad on the trace
+            }
+            else
+            {
+                PurchaseDenied?.Invoke(); // not enough RAM
+            }
 
             Refresh();
         }

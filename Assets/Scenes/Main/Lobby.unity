@@ -697,6 +697,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 145560228767430362, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: panel
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 145560228767430362, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: picture
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 145560228767430362, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: headerText
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 145560228767430362, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: descriptionText
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 573887112566689721, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -748,6 +764,22 @@ PrefabInstance:
     - target: {fileID: 688752304993252029, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1165465525217060288, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: skillSelectionPanel
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1165465525217060288, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: 'skillButtons.Array.data[0]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1165465525217060288, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: 'skillButtons.Array.data[1]'
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1165465525217060288, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: 'skillButtons.Array.data[2]'
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 2772573770500760092, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
       propertyPath: m_Name
@@ -2117,6 +2149,7 @@ GameObject:
   - component: {fileID: 1036239760}
   - component: {fileID: 1036239761}
   - component: {fileID: 1036239763}
+  - component: {fileID: 1036239764}
   m_Layer: 5
   m_Name: UpgradePanel
   m_TagString: Untagged
@@ -2199,6 +2232,27 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1036239759}
   m_CullTransparentMesh: 1
+--- !u!114 &1036239764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1036239759}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd46fd8755645af4bb058a2b03671687, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradePanelAudio
+  output: {fileID: 5774585004633480283, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
+  panelOpenSound: {fileID: 8300000, guid: b3e3f9cf17b7e1240bb711580df042b6, type: 3}
+  panelCloseSound: {fileID: 0}
+  buttonClickSound: {fileID: 8300000, guid: 4ca570fcb4aa13c408f9617f59442aad, type: 3}
+  purchaseSound: {fileID: 8300000, guid: f72acbdd4270d8e4e870593b51a9bdb7, type: 3}
+  deniedSound: {fileID: 0}
+  openVolume: 1
+  clickVolume: 1
+  purchaseVolume: 1
 --- !u!1 &1055669336
 GameObject:
   m_ObjectHideFlags: 0
