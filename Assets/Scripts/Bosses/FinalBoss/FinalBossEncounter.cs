@@ -23,10 +23,26 @@ public class FinalBossEncounter : MonoBehaviour
     [SerializeField, Min(0f)] private float startDelay = 1.5f;
     [Tooltip("Pause between one phase ending and the next starting.")]
     [SerializeField, Min(0f)] private float delayBetweenPhases = 2f;
+    [Tooltip("Optional entrance played before phase 1 (it retracts the Director itself). Empty = no intro.")]
+    [SerializeField] private FinalBossIntro intro;
 
     [Header("Phase 1 - Pods")]
     [Tooltip("Every pod in the arena. Each releases one clone (its own timing is set on the pod).")]
     [SerializeField] private List<SpawnPod> pods = new List<SpawnPod>();
+    [Tooltip("The Director's ping (eye beam). Each pod is pinged before it powers up. Empty = pods just start.")]
+    [SerializeField] private DirectorPodPing podPing;
+    [Tooltip("Pause between waking one pod and pinging the next, so they don't open in sync.")]
+    [SerializeField, Min(0f)] private float podStagger = 1.2f;
+    [Tooltip("Pause after the last clone dies before the pods vent and power down.")]
+    [SerializeField, Min(0f)] private float ventDelay = 0.5f;
+
+    [Header("Phase 1 - Last clone")]
+    [Tooltip("When only one clone is left (and every pod has opened), it turns red and gets faster.")]
+    [SerializeField] private bool enrageLastClone = true;
+    [SerializeField] private Color lastCloneTint = new Color(1f, 0.25f, 0.25f, 1f);
+    [SerializeField, Min(0.1f)] private float lastCloneSpeed = 1.35f;
+    [Tooltip("Attack cooldown multiplier for the last clone (lower = attacks more often).")]
+    [SerializeField, Min(0.1f)] private float lastCloneCooldown = 0.7f;
 
     [Header("Phase 2 - Hands")]
     [Tooltip("Bosses that fight together in phase 2 (the two hands). All must die to end the phase.")]
@@ -50,6 +66,7 @@ public class FinalBossEncounter : MonoBehaviour
     public bool Completed { get; private set; }
 
     private bool started;
+    private bool lastCloneEnraged;
 
     // ---------------------------------------------------------------- setup
 
@@ -78,11 +95,18 @@ public class FinalBossEncounter : MonoBehaviour
     private IEnumerator RunFight()
     {
         yield return new WaitForSeconds(startDelay);
-        onFightStarted.Invoke();
 
-        // The Director pulls up out of the way until phase 3.
-        foreach (MobBase boss in phase3Bosses)
-            if (boss is DirectorBoss director) director.Retract();
+        if (intro != null && intro.isActiveAndEnabled)
+        {
+            yield return intro.Play();   // ends with the Director retracted
+        }
+        else
+        {
+            // The Director pulls up out of the way until phase 3.
+            foreach (MobBase boss in phase3Bosses)
+                if (boss is DirectorBoss director) director.Retract();
+        }
+        onFightStarted.Invoke();
 
         yield return RunPhase(1, Phase1Pods());
         yield return RunPhase(2, PhaseBosses(phase2Bosses));
@@ -96,7 +120,13 @@ public class FinalBossEncounter : MonoBehaviour
 
     private IEnumerator RunPhase(int number, IEnumerator phase)
     {
-        if (number > 1) yield return new WaitForSeconds(delayBetweenPhases);
+        if (number > 1)
+        {
+            if (intro != null && intro.isActiveAndEnabled && intro.HasTransition(number))
+                yield return intro.PhaseTransition(number);   // its own build-up replaces the plain pause
+            else
+                yield return new WaitForSeconds(delayBetweenPhases);
+        }
 
         CurrentPhase = number;
         Debug.Log($"[FinalBoss] Phase {number} started.", this);
@@ -112,10 +142,51 @@ public class FinalBossEncounter : MonoBehaviour
 
     private IEnumerator Phase1Pods()
     {
-        foreach (SpawnPod pod in pods)
-            if (pod != null) pod.Begin();
+        // The Director wakes the pods one after another.
+        for (int i = 0; i < pods.Count; i++)
+        {
+            SpawnPod pod = pods[i];
+            if (pod == null) continue;
+            if (podPing != null && podPing.isActiveAndEnabled)
+            {
+                yield return podPing.Ping(pod);
+                pod.BeginImmediately();
+            }
+            else pod.Begin();
+            if (i < pods.Count - 1 && podStagger > 0f) yield return new WaitForSeconds(podStagger);
+        }
 
-        while (!PodsCleared()) yield return null;
+        while (!PodsCleared())
+        {
+            if (enrageLastClone && !lastCloneEnraged) TryEnrageLastClone();
+            yield return null;
+        }
+
+        // Every clone is down: the pods vent and power off.
+        if (ventDelay > 0f) yield return new WaitForSeconds(ventDelay);
+        var venting = new List<Coroutine>();
+        foreach (SpawnPod pod in pods)
+            if (pod != null) venting.Add(pod.StartCoroutine(pod.VentAndPowerDown()));
+        foreach (Coroutine c in venting) yield return c;
+    }
+
+    /// <summary>Once every pod has released its clone and only one is still alive, that one enrages.</summary>
+    private void TryEnrageLastClone()
+    {
+        PlayerCloneMob last = null;
+        int alive = 0, released = 0;
+        foreach (SpawnPod pod in pods)
+        {
+            if (pod == null) continue;
+            if (!pod.HasSpawned) { if (pod.Running) return; continue; }
+            released++;
+            if (IsAlive(pod.SpawnedMob)) { alive++; last = pod.SpawnedMob as PlayerCloneMob; }
+        }
+        if (released < 2 || alive != 1 || last == null) return;
+
+        lastCloneEnraged = true;
+        last.Enrage(lastCloneTint, lastCloneSpeed, lastCloneCooldown);
+        CameraShaker.Shake(0.2f);
     }
 
     /// <summary>Every pod has released its clone (or can't any more) and every clone is dead.</summary>

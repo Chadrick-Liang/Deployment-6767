@@ -45,6 +45,16 @@ public class BossGroupHealthBar : MonoBehaviour
     [Tooltip("How long the empty bar stays on screen after the last boss dies.")]
     [SerializeField, Min(0f)] private float hideDelay = 0.8f;
 
+    [Header("Dim instead of hiding")]
+    [Tooltip("While any of these is still alive, a finished bar stays on screen dimmed (e.g. each hand's bar " +
+             "lists the other hand). Empty = hide as soon as this bar's bosses are dead.")]
+    [SerializeField] private List<MobBase> keepShownWhileAlive = new List<MobBase>();
+    [SerializeField, Range(0f, 1f)] private float dimmedAlpha = 0.4f;
+    [Tooltip("Multiplied into every image of the bar when it dims (greys it out).")]
+    [SerializeField] private Color dimmedTint = new Color(0.45f, 0.45f, 0.5f, 1f);
+    [Tooltip("The bar shakes this many pixels for a moment when its boss dies.")]
+    [SerializeField, Min(0f)] private float deathShakePixels = 14f;
+
     private CanvasGroup group;
     // Max HP remembered per boss (same order as 'bosses'), so a boss destroyed after dying still counts as 0 HP.
     private readonly List<int> cachedMax = new List<int>();
@@ -54,10 +64,16 @@ public class BossGroupHealthBar : MonoBehaviour
     private float trailFraction = 1f;   // the trail's health fraction (0..1), mapped onto the sprite like the fill
     private float trailTimer;
     private float hideTimer;
+    private bool dimmed;
+    private float shakeTimer;
+    private RectTransform rect;
+    private Vector2 restPos;
 
     private void Awake()
     {
         group = GetComponent<CanvasGroup>();
+        rect = transform as RectTransform;
+        if (rect != null) restPos = rect.anchoredPosition;
         group.alpha = 0f;
         group.interactable = false;
         group.blocksRaycasts = false;
@@ -96,10 +112,19 @@ public class BossGroupHealthBar : MonoBehaviour
         float targetAlpha = 1f;
         if (finished)
         {
+            if (!dimmed) { Dim(); dimmed = true; }
             hideTimer -= Time.deltaTime;
-            if (hideTimer <= 0f) targetAlpha = 0f;
+            if (hideTimer <= 0f) targetAlpha = AnyKeeperAlive() ? dimmedAlpha : 0f;
         }
         group.alpha = Mathf.MoveTowards(group.alpha, targetAlpha, Time.deltaTime / fadeTime);
+
+        if (rect != null && shakeTimer > 0f)
+        {
+            shakeTimer -= Time.unscaledDeltaTime;
+            float a = deathShakePixels * Mathf.Clamp01(shakeTimer / 0.35f);
+            rect.anchoredPosition = restPos + new Vector2(Random.Range(-a, a), Random.Range(-a, a) * 0.5f);
+            if (shakeTimer <= 0f) rect.anchoredPosition = restPos;
+        }
 
         if (finished && group.alpha <= 0f) enabled = false;
     }
@@ -139,6 +164,21 @@ public class BossGroupHealthBar : MonoBehaviour
     }
 
     // ---------------------------------------------------------------- visuals
+
+    // The boss died: the bar jolts and greys out (it may stay on screen, dimmed, while the other hand fights).
+    private void Dim()
+    {
+        shakeTimer = deathShakePixels > 0f ? 0.35f : 0f;
+        if (keepShownWhileAlive.Count == 0) return;
+        foreach (Image img in GetComponentsInChildren<Image>(true)) img.color *= dimmedTint;
+    }
+
+    private bool AnyKeeperAlive()
+    {
+        foreach (MobBase m in keepShownWhileAlive)
+            if (m != null && !m.IsDead) return true;
+        return false;
+    }
 
     private void UpdateTrail(float fraction)
     {

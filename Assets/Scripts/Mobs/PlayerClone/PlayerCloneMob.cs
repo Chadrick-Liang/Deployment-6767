@@ -95,6 +95,10 @@ public class PlayerCloneMob : MobBase
     [Tooltip("The clone flashes and stands still this long before dashing (the player's warning).")]
     [SerializeField, Min(0f)] private float dashWindup = 0.35f;
     [SerializeField] private Color dashTelegraphTint = new Color(1f, 0.95f, 0.5f, 1f);
+    [Tooltip("Star glint on the wrench tip before the dash (like the player's Full Spin glint). Found on the weapon sprite if empty.")]
+    [SerializeField] private WeaponGlint dashGlint;
+    [Tooltip("Also tint the whole clone with Dash Telegraph Tint during the warning (the old look). Off when a glint is used.")]
+    [SerializeField] private bool tintDashTelegraph = false;
     [Tooltip("Wrench held raised this long after the dash before it strikes (shorter than a normal swing's hold).")]
     [SerializeField, Min(0f)] private float dashSwingHold = 0.05f;
     [SerializeField] private bool invulnerableWhileDashing = false;
@@ -102,7 +106,15 @@ public class PlayerCloneMob : MobBase
     [Tooltip("Seconds between afterimages during the dash. 0 = no afterimages.")]
     [SerializeField, Min(0f)] private float afterimageInterval = 0.04f;
     [SerializeField, Min(0.05f)] private float afterimageLife = 0.2f;
-    [SerializeField] private Color afterimageColor = new Color(1f, 0.45f, 0.5f, 0.55f);
+    [SerializeField] private Color afterimageColor = new Color(1f, 0.15f, 0.18f, 0.55f);
+
+    [Header("Slash Colour")]
+    [Tooltip("Material for the wrench slash, e.g. Assets/Materials/CloneSlashRed.mat (Custom/Sprite Color Remap) to draw the " +
+             "player's blue slash in red. Slash Tint multiplies it. Empty = the player's slash look.")]
+    [SerializeField] private Material slashGlowMaterial;
+    [SerializeField] private Color slashTint = new Color(1f, 0.12f, 0.15f, 0.9f);
+    [Tooltip("A copy of the slash drawn on top in this colour so its bright core still shows. Alpha 0 = none.")]
+    [SerializeField] private Color slashCoreTint = new Color(1f, 0.7f, 0.65f, 0.55f);
 
     [Header("Swing Arc (same defaults as the player's WeaponSwing)")]
     [SerializeField, Range(0f, 1f)] private float impactTime = 0.5f;
@@ -115,6 +127,8 @@ public class PlayerCloneMob : MobBase
 
     [Header("Death")]
     [SerializeField] private float deathDestroyDelay = 0.8f;
+    [Tooltip("Optional glitch look (moving / hit / violent death). Found on this object if empty.")]
+    [SerializeField] private CloneGlitchFx glitchFx;
 
     private static readonly int SpeedParam = Animator.StringToHash("Speed");
     private static readonly int ShootParam = Animator.StringToHash("Shoot");
@@ -126,6 +140,7 @@ public class PlayerCloneMob : MobBase
     private static readonly int IdleState = Animator.StringToHash("Idle");
 
     private static readonly List<PlayerCloneMob> activeClones = new List<PlayerCloneMob>();
+    private SpriteRenderer slashCore;
 
     private readonly HashSet<int> animParams = new HashSet<int>();
     private CloneWeapon mode;
@@ -159,6 +174,8 @@ public class PlayerCloneMob : MobBase
         if (bodyRenderer == null && bodyAnimator != null) bodyRenderer = bodyAnimator.GetComponent<SpriteRenderer>();
         if (muzzleFlash == null && firePoint != null) muzzleFlash = firePoint.GetComponentInChildren<MuzzleFlash>(true);
         if (playerLayers.value == 0) playerLayers = LayerMask.GetMask("Player");
+        if (glitchFx == null) glitchFx = GetComponent<CloneGlitchFx>();
+        if (dashGlint == null && weaponRenderer != null) dashGlint = weaponRenderer.GetComponent<WeaponGlint>();
 
         meleeData = weaponData as MeleeWeaponData;
         mode = weaponData is MeleeWeaponData ? CloneWeapon.Wrench
@@ -255,6 +272,12 @@ public class PlayerCloneMob : MobBase
     // Aim every frame (not just at physics rate) so the gun tracks the player smoothly.
     private void LateUpdate()
     {
+        if (slashCore != null)
+        {
+            slashCore.sprite = slashRenderer.sprite;
+            slashCore.flipX = slashRenderer.flipX;
+            slashCore.flipY = slashRenderer.flipY;
+        }
         if (isDead || attacking || !ToggleAI || player == null || IsStunned) return;
         Aim(PlayerCenter() - PivotPosition());
     }
@@ -351,8 +374,10 @@ public class PlayerCloneMob : MobBase
         BeginAttack();
         nextDashTime = Time.time + dashCooldown;
 
-        // 1. Telegraph: flash and keep tracking the player.
-        SetTint(dashTelegraphTint);
+        // 1. Telegraph: glint on the wrench (or the old tint) and keep tracking the player.
+        bool useTint = tintDashTelegraph || dashGlint == null;
+        if (useTint) SetTint(dashTelegraphTint);
+        if (dashGlint != null) dashGlint.Play();
         float t = 0f;
         while (t < dashWindup)
         {
@@ -525,6 +550,23 @@ public class PlayerCloneMob : MobBase
             slashRenderer.sortingLayerID = bodyRenderer.sortingLayerID;
             slashRenderer.sortingOrder = bodyRenderer.sortingOrder + 2;
         }
+        if (slashGlowMaterial != null)
+        {
+            // Red silhouette of the slash, with a soft copy of the artwork on top for its bright core.
+            slashRenderer.sharedMaterial = slashGlowMaterial;
+            slashRenderer.color = slashTint;
+            if (slashCoreTint.a > 0f)
+            {
+                var core = new GameObject("Melee Slash Core");
+                core.layer = gameObject.layer;
+                core.transform.SetParent(go.transform, false);
+                slashCore = core.AddComponent<SpriteRenderer>();
+                slashCore.sharedMaterial = Telegraph.UnlitMaterial;
+                slashCore.color = slashCoreTint;
+                slashCore.sortingLayerID = slashRenderer.sortingLayerID;
+                slashCore.sortingOrder = slashRenderer.sortingOrder + 1;
+            }
+        }
         if (meleeData != null && meleeData.SlashAnimatorController != null)
             slashAnimator.runtimeAnimatorController = meleeData.SlashAnimatorController;
         StopSlash();
@@ -640,7 +682,29 @@ public class PlayerCloneMob : MobBase
         bool wasAlive = !isDead;
         int before = currentHealth;
         base.TakeDamage(amount);
-        if (wasAlive && !isDead && currentHealth < before) Trigger(HitParam);
+        if (wasAlive && !isDead && currentHealth < before)
+        {
+            Trigger(HitParam);
+            if (glitchFx != null) glitchFx.Spike();
+        }
+    }
+
+    /// <summary>
+    /// Last clone standing (final boss phase 1): new tint, faster and more aggressive, angrier glitch.
+    /// Multipliers: speed > 1 = faster, cooldown < 1 = attacks more often.
+    /// </summary>
+    public void Enrage(Color tint, float speedMultiplier, float cooldownMultiplier)
+    {
+        if (isDead) return;
+        cloneTint = tint;
+        afterimageColor = new Color(tint.r, tint.g, tint.b, afterimageColor.a);
+        RestoreTint();
+        moveSpeed *= speedMultiplier;
+        dashSpeed *= Mathf.Sqrt(speedMultiplier);
+        attackCooldown *= cooldownMultiplier;
+        dashCooldown *= cooldownMultiplier;
+        nextAttackTime = Mathf.Min(nextAttackTime, Time.time + 0.4f);
+        if (glitchFx != null) glitchFx.SetEnraged(tint);
     }
 
     // The base OnDeath looks for an Animator on the root; the clone's lives on Body.
@@ -653,7 +717,13 @@ public class PlayerCloneMob : MobBase
         rb.simulated = false;
         if (weaponRenderer != null) weaponRenderer.enabled = false;
         Trigger(DieParam);
-        Destroy(gameObject, deathDestroyDelay);
+        float delay = deathDestroyDelay;
+        if (glitchFx != null && glitchFx.isActiveAndEnabled)
+        {
+            glitchFx.PlayDeath();
+            delay = Mathf.Max(delay, glitchFx.DeathDuration + 0.05f);
+        }
+        Destroy(gameObject, delay);
     }
 
     private void OnDrawGizmosSelected()

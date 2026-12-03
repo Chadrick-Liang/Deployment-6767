@@ -52,6 +52,15 @@ public class HandBoss : BossController
     [SerializeField] private Sprite brokenSprite;
     [SerializeField, Min(0.1f)] private float deathRetractTime = 1.6f;
     [SerializeField] private float brokenFallDistance = 3f;
+    [Tooltip("Freeze-frame when the hand is destroyed (real seconds). 0 = none.")]
+    [SerializeField, Min(0f)] private float deathHitStop = 0.12f;
+    [SerializeField, Range(0f, 1f)] private float deathShake = 0.55f;
+    [SerializeField] private Color deathSparkHot = new Color(1f, 0.95f, 0.75f, 1f);
+    [SerializeField] private Color deathSparkCool = new Color(0.75f, 0.75f, 0.85f, 1f);
+    [SerializeField, Min(0)] private int deathSparks = 40;
+    [Tooltip("The broken hand stays on the floor (dimmed) instead of fading away.")]
+    [SerializeField] private bool brokenHandStays = true;
+    [SerializeField] private Color brokenTint = new Color(0.55f, 0.55f, 0.6f, 1f);
 
     private const string AimParam = "Aim";
     private const string ChargingParam = "Charging";
@@ -416,6 +425,21 @@ public class HandBoss : BossController
     // The broken hand falls and fades while the arm pulls back up into the ceiling.
     private IEnumerator DeathRoutine()
     {
+        // The blow: freeze-frame, big shake, sparks bursting from the hand.
+        HitStop.Play(deathHitStop);
+        CameraShaker.Shake(deathShake);
+        if (deathSparks > 0)
+        {
+            var root = new GameObject(name + " Death Sparks").transform;
+            root.position = handSprite.transform.position;
+            Destroy(root.gameObject, 2f);
+            ParticleSystem ps = ParticleFactory.Sparks(root, deathSparkHot, deathSparkCool, SortingLayer.IDToName(handSprite.sortingLayerID), handSprite.sortingOrder + 5);
+            var m = ps.main;
+            m.startSpeed = new ParticleSystem.MinMaxCurve(3f, 10f);
+            m.startLifetime = new ParticleSystem.MinMaxCurve(0.25f, 0.7f);
+            ParticleFactory.EmitAt(ps, handSprite.bounds.center, deathSparks);
+        }
+
         var go = new GameObject(name + " Broken Hand");
         go.transform.SetPositionAndRotation(handSprite.transform.position, handSprite.transform.rotation);
         go.transform.localScale = handSprite.transform.lossyScale;
@@ -425,7 +449,7 @@ public class HandBoss : BossController
         drop.sortingOrder = handSprite.sortingOrder;
         drop.sharedMaterial = handSprite.sharedMaterial;
         handSprite.enabled = false;
-        Destroy(go, deathRetractTime + 0.2f);
+        if (!brokenHandStays) Destroy(go, deathRetractTime + 0.2f);
 
         Vector3 dropStart = go.transform.position;
         float start = lift, t = 0f;
@@ -437,8 +461,17 @@ public class HandBoss : BossController
             PlaceRoot();
 
             drop.transform.position = dropStart + Vector3.down * brokenFallDistance * k * k;
-            Color c = drop.color; c.a = 1f - k; drop.color = c;
+            if (brokenHandStays) drop.color = Color.Lerp(Color.white, brokenTint, k);
+            else { Color c = drop.color; c.a = 1f - k; drop.color = c; }
             yield return null;
+        }
+
+        if (brokenHandStays)
+        {
+            // Lands on the floor: a thud, then it lies there under everything standing on it.
+            CameraShaker.Shake(deathShake * 0.4f);
+            drop.sortingLayerName = "Default";
+            drop.sortingOrder = 2;
         }
     }
 
