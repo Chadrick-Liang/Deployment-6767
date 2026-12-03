@@ -21,7 +21,7 @@ public class PauseController : MonoBehaviour
     public static bool IsPaused { get; private set; }
 
     /// <summary>True while paused or reading the lore panel, and after resuming until the mouse buttons are released.</summary>
-    public static bool BlockGameplayInput => IsPaused || waitForMouseRelease || LorePanelUI.IsOpen;
+    public static bool BlockGameplayInput => IsPaused || waitForMouseRelease || LorePanelUI.IsOpen || LobbyUpgrades.UpgradeTreePanel.IsOpen;
 
     private static bool waitForMouseRelease;
     private float previousTimeScale = 1f;
@@ -42,8 +42,9 @@ public class PauseController : MonoBehaviour
             waitForMouseRelease = false;
         }
 
-        // While the lore panel is open, Esc closes it instead (see LorePanelUI).
-        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame && !LorePanelUI.ConsumesEscape)
+        // While the lore panel or the lobby upgrade panel is open, Esc closes that instead.
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame &&
+            !LorePanelUI.ConsumesEscape && !LobbyUpgrades.UpgradeTreePanel.ConsumesEscape)
         {
             if (IsPaused) Resume();
             else Pause();

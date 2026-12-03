@@ -33,7 +33,8 @@ public class StartRun : MonoBehaviour
 
     void Update()
     {
-        if (playerInRange && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+        if (playerInRange && !PauseController.BlockGameplayInput &&
+            Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
         {
             Debug.Log("E was pressed");
             PlayAndWait("TeleportOut");

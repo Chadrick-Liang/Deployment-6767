@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace LobbyUpgrades
@@ -55,6 +56,12 @@ namespace LobbyUpgrades
             public readonly List<UpgradeTraceRow> rows = new();
         }
 
+        /// <summary>True while the upgrade panel is shown (gameplay input is blocked, see PauseController).</summary>
+        public static bool IsOpen { get; private set; }
+        /// <summary>True while open and on the frame it closed, so the same Esc press doesn't also open the pause menu.</summary>
+        public static bool ConsumesEscape => IsOpen || closedFrame == Time.frameCount;
+        static int closedFrame = -1;
+
         static readonly string[] Roman = { "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X" };
 
         readonly List<Section> sections = new();
@@ -65,6 +72,7 @@ namespace LobbyUpgrades
 
         void OnEnable()
         {
+            IsOpen = true;
             manager.Changed += Refresh;
             upgradeButton.onClick.AddListener(OnUpgradeClicked);
             if (built) Refresh();
@@ -72,11 +80,20 @@ namespace LobbyUpgrades
 
         void OnDisable()
         {
+            if (IsOpen) closedFrame = Time.frameCount;
+            IsOpen = false;
             manager.Changed -= Refresh;
             upgradeButton.onClick.RemoveListener(OnUpgradeClicked);
         }
 
         void Start() => Build();
+
+        void Update()
+        {
+            // Esc closes the panel instead of opening the pause menu.
+            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame && !PauseController.IsPaused)
+                ClosePanel();
+        }
 
         void LateUpdate()
         {

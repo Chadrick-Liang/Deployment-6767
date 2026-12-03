@@ -10,7 +10,6 @@ public class AccessUpgradePanel : MonoBehaviour
     public GameObject promptText;
     public GameObject player;
     public GameObject upgradePanel;
-    private Boolean upgradePanelActive = false;
 
     private bool playerInRange;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -28,18 +27,12 @@ public class AccessUpgradePanel : MonoBehaviour
 
     void Update()
     {
-        if (!upgradePanelActive && playerInRange && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
-        {
-            upgradePanel.SetActive(true);
-            upgradePanelActive = true;
-        }
-        else if (upgradePanelActive && playerInRange && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
-        {
-            upgradePanel.SetActive(false);
-            upgradePanelActive = false;
-        }
+        // No E while the pause menu or lore panel is up (Esc / Resume handles those).
+        if (PauseController.IsPaused || LorePanelUI.IsOpen) return;
+        if (!playerInRange || Keyboard.current == null || !Keyboard.current.eKey.wasPressedThisFrame) return;
 
-
+        // Read the panel's real state, so closing it with Done or Esc doesn't desync this toggle.
+        upgradePanel.SetActive(!upgradePanel.activeSelf);
     }
 
     private void OnTriggerEnter2D(Collider2D other)

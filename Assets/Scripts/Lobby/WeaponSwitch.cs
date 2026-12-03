@@ -28,7 +28,8 @@ public class WeaponSwitch : MonoBehaviour
 
     void Update()
     {
-        if (playerInRange && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+        if (playerInRange && !PauseController.BlockGameplayInput &&
+            Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
         {
             weapon.SwitchWeapon();
         }
