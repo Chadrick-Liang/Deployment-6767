@@ -5,6 +5,8 @@ using UnityEngine.InputSystem;
 
 public class AccessUpgradePanel : MonoBehaviour
 {
+    [Tooltip("'[E] to ...' prompt shown while the player is in range (like the Chest's 'Instructions'). " +
+             "If left empty, a child named 'Instructions' is used.")]
     public GameObject promptText;
     public GameObject player;
     public GameObject upgradePanel;
@@ -14,7 +16,13 @@ public class AccessUpgradePanel : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        promptText.SetActive(false);
+        if (promptText == null)
+        {
+            Transform t = transform.Find("Instructions");
+            if (t != null) promptText = t.gameObject;
+            else Debug.LogWarning($"[{GetType().Name}] No prompt assigned on '{name}'.", this);
+        }
+        if (promptText != null) promptText.SetActive(false);
         upgradePanel.SetActive(false);
     }
 
@@ -54,7 +62,7 @@ public class AccessUpgradePanel : MonoBehaviour
 
     private void RefreshPrompt()
     {
-        promptText.SetActive(playerInRange);
+        if (promptText != null) promptText.SetActive(playerInRange);
     }
     public void BuyUpgrade(int cost)
     {

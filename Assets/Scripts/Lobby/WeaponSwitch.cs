@@ -3,6 +3,8 @@ using UnityEngine.InputSystem;
 
 public class WeaponSwitch : MonoBehaviour
 {
+    [Tooltip("'[E] to ...' prompt shown while the player is in range (like the Chest's 'Instructions'). " +
+             "If left empty, a child named 'Instructions' is used.")]
     public GameObject promptText;
     public GameObject player;   
 
@@ -11,7 +13,13 @@ public class WeaponSwitch : MonoBehaviour
 
     void Start()
     {
-        promptText.SetActive(false);
+        if (promptText == null)
+        {
+            Transform t = transform.Find("Instructions");
+            if (t != null) promptText = t.gameObject;
+            else Debug.LogWarning($"[{GetType().Name}] No prompt assigned on '{name}'.", this);
+        }
+        if (promptText != null) promptText.SetActive(false);
         weapon = player.GetComponentInChildren<WeaponShoot>();
 
         if (weapon == null)
@@ -46,6 +54,6 @@ public class WeaponSwitch : MonoBehaviour
 
     private void RefreshPrompt()
     {
-        promptText.SetActive(playerInRange);
+        if (promptText != null) promptText.SetActive(playerInRange);
     }
 }
