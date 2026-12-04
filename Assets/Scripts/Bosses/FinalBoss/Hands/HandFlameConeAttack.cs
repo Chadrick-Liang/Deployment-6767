@@ -26,7 +26,7 @@ public class HandFlameConeAttack : HandAttack
     [SerializeField, Min(0f)] private float backOffDistance = 3.5f;
     [Tooltip("...and at least this much further than it was.")]
     [SerializeField, Min(0f)] private float pullBack = 1f;
-    [SerializeField, Min(0.05f)] private float backOffTime = 0.35f;
+    [SerializeField, Min(0.05f)] private float backOffTime = 0.6f;
 
     [Header("Visuals / Audio")]
     [SerializeField] private Sprite[] flameFrames;

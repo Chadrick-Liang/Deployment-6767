@@ -111,6 +111,7 @@ public class FinalBossEncounter : MonoBehaviour
         yield return RunPhase(1, Phase1Pods());
         yield return RunPhase(2, PhaseBosses(phase2Bosses));
         yield return RunPhase(3, PhaseBosses(phase3Bosses));
+        if (intro != null) intro.EndBlackout();   // the room's ambient light comes back
 
         CurrentPhase = 4;
         Completed = true;

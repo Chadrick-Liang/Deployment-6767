@@ -15,10 +15,14 @@ public class HandSlamAttack : HandAttack
     [SerializeField, Min(0f)] private float trackTime = 1.1f;
     [Tooltip("...then stays put this long before the fist comes down.")]
     [SerializeField, Min(0f)] private float lockTime = 0.4f;
-    [SerializeField, Min(0.02f)] private float slamTime = 0.12f;
+    [Tooltip("How quickly the raised fist follows the shadow (lower = calmer, lags behind more).")]
+    [SerializeField, Min(0.5f)] private float followSharpness = 4f;
+    [SerializeField, Min(0.02f)] private float slamTime = 0.2f;
     [SerializeField, Min(0.1f)] private float radius = 2f;
     [SerializeField, Min(0)] private int damage = 2;
     [SerializeField] private Color shadowColor = new Color(0f, 0f, 0f, 0.55f);
+    [Tooltip("Camera shake when the fist lands (0 = none).")]
+    [SerializeField, Range(0f, 1f)] private float impactShake = 0.15f;
 
     [Header("Visuals / Audio")]
     [SerializeField] private Sprite[] impactFrames;
@@ -52,7 +56,7 @@ public class HandSlamAttack : HandAttack
             if (t < trackTime) target = ReachableTarget(PlayerPos);
             shadow.transform.position = target;
             shadow.SetProgress(t / total);
-            GlideWrist(Hand.WristForPalm(target + Vector2.up * liftHeight, Vector2.down), 12f);
+            GlideWrist(Hand.WristForPalm(target + Vector2.up * liftHeight, Vector2.down), followSharpness);
             yield return null;
         }
 
@@ -63,6 +67,7 @@ public class HandSlamAttack : HandAttack
         // 3. Impact where the fist actually is.
         Vector2 hit = Hand.PalmCenter;
         Boss.PlaySfx(slamSound);
+        Hand.Impact(hit, impactShake);
         DealDamage(HazardArea.Circle(hit, radius), damage, new HashSet<IDamageable>());
         float size = radius * 2f * impactSizeMultiplier;
         PlayFx(impactFrames, hit, 0f, new Vector2(size, size), impactFps);

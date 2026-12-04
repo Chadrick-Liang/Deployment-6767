@@ -534,6 +534,18 @@ MonoBehaviour:
   explosionSize: 2.5
   damage: 10
   markerColor: {r: 1, g: 0.3, b: 0.1, a: 0.45}
+  eyeFlashes: 2
+  eyeFlashTime: 0.5
+  missileGlowColor: {r: 1, g: 0.6, b: 0.25, a: 0.85}
+  missileGlowSize: 1.1
+  missileLightColor: {r: 1, g: 0.62, b: 0.3, a: 1}
+  missileLightIntensity: 1.4
+  missileLightRadius: 3
+  explosionLightIntensity: 2.5
+  explosionLightRadius: 5
+  darkAfterVolleys: 2
+  lightAimInset: 0.8
+  room: {fileID: 0}
   bayOpenTime: 0.52
   smokeTime: 1
   bayCloseTime: 0.52
@@ -638,6 +650,11 @@ MonoBehaviour:
   descendTime: 0.52
   retractSound: {fileID: 0}
   descendSound: {fileID: 0}
+  eyeIdleLevel: 0.6
+  eyeBreath: 0.12
+  eyeBreathSpeed: 0.6
+  eyeFlashRingColor: {r: 1, g: 0.15, b: 0.2, a: 0.85}
+  eyeFlashSound: {fileID: 0}
   dieState: Dying
   riseSpeed: 8
   riseAccelTime: 0.5
@@ -684,6 +701,10 @@ MonoBehaviour:
   - {fileID: -4607669040229299333, guid: 58e0d12c4aa68ff4cbbf5d4485c5ae2e, type: 3}
   - {fileID: -6827840855597054853, guid: 58e0d12c4aa68ff4cbbf5d4485c5ae2e, type: 3}
   fps: 16
+  drawUnlit: 1
+  originLightIntensity: 1.5
+  originLightRadius: 3.5
+  originLightColor: {r: 1, g: 0.2, b: 0.25, a: 1}
   chargingBool: LaserCharging
   firingBool: Laser
   chargeSound: {fileID: 0}
@@ -891,10 +912,10 @@ RectTransform:
   - {fileID: 543878154}
   m_Father: {fileID: 1464175968}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -373.6, y: -334.9}
-  m_SizeDelta: {x: 100, y: 100}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: -345, y: 134}
+  m_SizeDelta: {x: 660, y: 220}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &292873156
 MonoBehaviour:
@@ -1096,6 +1117,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1695998595401593951, guid: 837c1d54bcb95e14eab38bb0f2dd6739, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4018731751869128487, guid: 837c1d54bcb95e14eab38bb0f2dd6739, type: 3}
       propertyPath: m_Name
       value: Pod (1)
@@ -1177,10 +1202,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 292873155}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 614.4, y: 204.8}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &543878155
 MonoBehaviour:
@@ -1459,10 +1484,10 @@ RectTransform:
   - {fileID: 1708787842}
   m_Father: {fileID: 1464175968}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -339.5}
-  m_SizeDelta: {x: 100, y: 100}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 0, y: 134}
+  m_SizeDelta: {x: 660, y: 220}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &783833561
 MonoBehaviour:
@@ -1978,10 +2003,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 783833560}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 768, y: 256}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1178831362
 MonoBehaviour:
@@ -2053,10 +2078,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1717686090}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 614.4, y: 204.8}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1184702193
 MonoBehaviour:
@@ -2212,13 +2237,26 @@ MonoBehaviour:
   handSprite: {fileID: 756734600}
   forearmSprite: {fileID: 0}
   forearmHitboxScale: 0.8
-  muzzleOffset: {x: -0.29, y: -0.4}
-  handSpeed: 6
-  turnSpeed: 540
+  muzzleOffset: {x: -0.22, y: -0.28}
+  handSpeed: 3.5
+  turnSpeed: 240
   hoverOffset: {x: 3, y: 3}
+  hoverDeadZone: 2
+  handSmoothTime: 0.45
+  railSmoothTime: 0.7
+  maxSway: 3
+  swayPerRailSpeed: 1.5
+  swayPerHandSpeed: 0.3
+  swayStiffness: 20
+  swayDamping: 9
+  impactJolt: 12
+  jointSparks: 1
+  sparkMinTurnSpeed: 120
+  sparksPerDegree: 0.06
+  impactSparks: 16
   railLeft: 1.5
   railRight: 1.5
-  railSpeed: 3
+  railSpeed: 1.8
   hiddenHeight: 12
   descendTime: 1.6
   descendSound: {fileID: 0}
@@ -2358,8 +2396,8 @@ MonoBehaviour:
   telegraphColor: {r: 0.55, g: 0.15, b: 0.9, a: 0.55}
   backOffDistance: 4.5
   pullBack: 1.5
-  backOffTime: 0.35
-  aimRetreatSharpness: 5
+  backOffTime: 0.6
+  aimRetreatSharpness: 2
   chargeFrames:
   - {fileID: 5263417732600201132, guid: 6beceec6ca6048d45932e43cf0aba269, type: 3}
   - {fileID: -5161618093638771426, guid: 6beceec6ca6048d45932e43cf0aba269, type: 3}
@@ -2376,6 +2414,9 @@ MonoBehaviour:
   - {fileID: -3732017177462816758, guid: a1d84b30045d6924fa41d40151896412, type: 3}
   - {fileID: 4799031198988730849, guid: a1d84b30045d6924fa41d40151896412, type: 3}
   beamArtScale: 0.7
+  beamStartInset: 0.1
+  muzzleFlareScale: 0.55
+  fireRecoil: 15
   fps: 16
   chargeSound: {fileID: 0}
   fireSound: {fileID: 0}
@@ -2411,8 +2452,8 @@ MonoBehaviour:
   damage: 1
   backOffDistance: 4
   pullBack: 1.5
-  backOffTime: 0.35
-  aimRetreatSharpness: 5
+  backOffTime: 0.6
+  aimRetreatSharpness: 2
   chargeTime: 0.6
   volleys: 3
   timeBetweenVolleys: 0.3
@@ -2465,10 +2506,12 @@ MonoBehaviour:
   liftHeight: 3
   trackTime: 1.1
   lockTime: 0.4
-  slamTime: 0.12
+  followSharpness: 4
+  slamTime: 0.2
   radius: 2
   damage: 2
   shadowColor: {r: 0.12, g: 0, b: 0.2, a: 0.6}
+  impactShake: 0.15
   impactFrames:
   - {fileID: 7545880240028900252, guid: 9cc6e58dbb796e442812fda455b1d05f, type: 3}
   - {fileID: 9026656364116836898, guid: 9cc6e58dbb796e442812fda455b1d05f, type: 3}
@@ -2614,7 +2657,7 @@ MonoBehaviour:
   - {r: 1, g: 0.45, b: 0.9, a: 1}
   outlineWorldWidth: 0.05
   outlineAlpha: 0.9
-  rainbowOutlineMaterial: {fileID: 0}
+  rainbowOutlineMaterial: {fileID: 2100000, guid: a2709a64a576479db7945b266d7219b3, type: 2}
   rimWorldWidth: 0.05
   glowWorldWidth: 0.22
   glowMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
@@ -2741,10 +2784,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1717686090}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 614.4, y: 204.8}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1415359998
 MonoBehaviour:
@@ -2958,12 +3001,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
+  m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
@@ -3158,10 +3201,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 783833560}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 768, y: 256}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1708787843
 MonoBehaviour:
@@ -3235,10 +3278,10 @@ RectTransform:
   - {fileID: 1184702192}
   m_Father: {fileID: 1464175968}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 383.7, y: -327}
-  m_SizeDelta: {x: 100, y: 100}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 345, y: 134}
+  m_SizeDelta: {x: 660, y: 220}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1717686091
 MonoBehaviour:
@@ -3421,7 +3464,7 @@ MonoBehaviour:
   telegraphColor: {r: 0.85, g: 0.92, b: 1, a: 0.45}
   backOffDistance: 3.5
   pullBack: 1
-  backOffTime: 0.35
+  backOffTime: 0.6
   flameFrames:
   - {fileID: 817372052837491995, guid: e8c463882a698144e893b8be28c8ee17, type: 3}
   - {fileID: -631032528566514751, guid: e8c463882a698144e893b8be28c8ee17, type: 3}
@@ -3467,6 +3510,9 @@ MonoBehaviour:
   damagePerTick: 1
   tickInterval: 0.4
   telegraphColor: {r: 0.85, g: 0.92, b: 1, a: 0.45}
+  drawBackSharpness: 4
+  slamTime: 0.2
+  impactShake: 0.1
   ignitionFrames:
   - {fileID: -5232258289783715773, guid: f3015c9952965644c8594ba79e5505e7, type: 3}
   - {fileID: -2510301270586613904, guid: f3015c9952965644c8594ba79e5505e7, type: 3}
@@ -3474,6 +3520,7 @@ MonoBehaviour:
   - {fileID: 2175097434510613320, guid: f3015c9952965644c8594ba79e5505e7, type: 3}
   - {fileID: -6070390437025894358, guid: f3015c9952965644c8594ba79e5505e7, type: 3}
   - {fileID: 2026225843437041597, guid: f3015c9952965644c8594ba79e5505e7, type: 3}
+  playIgnition: 0
   wallFrames:
   - {fileID: -5243646194687707183, guid: 6d245fc133c878f4d88b09898c5c6eb0, type: 3}
   - {fileID: 5090171840005129977, guid: 6d245fc133c878f4d88b09898c5c6eb0, type: 3}
@@ -3520,8 +3567,8 @@ MonoBehaviour:
   damage: 1
   backOffDistance: 4
   pullBack: 1.5
-  backOffTime: 0.35
-  aimRetreatSharpness: 5
+  backOffTime: 0.6
+  aimRetreatSharpness: 2
   chargeTime: 0.6
   volleys: 1
   timeBetweenVolleys: 0.3
@@ -3640,12 +3687,25 @@ MonoBehaviour:
   forearmSprite: {fileID: 0}
   forearmHitboxScale: 0.8
   muzzleOffset: {x: 0, y: 0}
-  handSpeed: 6
-  turnSpeed: 540
+  handSpeed: 3.5
+  turnSpeed: 240
   hoverOffset: {x: 3, y: 3}
+  hoverDeadZone: 2
+  handSmoothTime: 0.45
+  railSmoothTime: 0.7
+  maxSway: 3
+  swayPerRailSpeed: 1.5
+  swayPerHandSpeed: 0.3
+  swayStiffness: 20
+  swayDamping: 9
+  impactJolt: 12
+  jointSparks: 1
+  sparkMinTurnSpeed: 120
+  sparksPerDegree: 0.06
+  impactSparks: 16
   railLeft: 1.5
   railRight: 1.5
-  railSpeed: 3
+  railSpeed: 1.8
   hiddenHeight: 12
   descendTime: 1.6
   descendSound: {fileID: 0}
@@ -4020,10 +4080,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 292873155}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 614.4, y: 204.8}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2012914252
 MonoBehaviour:
@@ -4209,6 +4269,30 @@ MonoBehaviour:
   - {fileID: 1791169016}
   rumbleSound: {fileID: 0}
   breachSound: {fileID: 0}
+  phase3TransitionTime: 1.8
+  phase3EyeFlashes: 4
+  glitchColor: {r: 1, g: 0.1, b: 0.16, a: 0.7}
+  glitchBarsPerSecond: 22
+  glitchStatic: 0.2
+  glitchTint: 0.12
+  phase3Rumble: 0.04
+  shockwaveColor: {r: 1, g: 0.15, b: 0.2, a: 0.8}
+  shockwaveSize: 30
+  shockwaveTime: 1
+  overrideSound: {fileID: 0}
+  shockwaveSound: {fileID: 0}
+  phase3StartDarkness: 0.4
+  darkenSpeed: 0.35
+  lightHitPadding: 0.6
+  lightBreakTime: 0.7
+  sparkHot: {r: 1, g: 0.95, b: 0.75, a: 1}
+  sparkCool: {r: 1, g: 0.55, b: 0.15, a: 1}
+  breakSparks: 30
+  breakShake: 0.05
+  deadFixtureTint: {r: 0.3, g: 0.3, b: 0.35, a: 1}
+  victoryLightTime: 2.5
+  lightSparkSound: {fileID: 0}
+  lightBreakSound: {fileID: 0}
   bossName: The Director
   bossSubtitle: 
   nameHoldTime: 2.2
@@ -4784,6 +4868,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1695998595401593951, guid: 837c1d54bcb95e14eab38bb0f2dd6739, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4018731751869128487, guid: 837c1d54bcb95e14eab38bb0f2dd6739, type: 3}
       propertyPath: m_Name
       value: Pod

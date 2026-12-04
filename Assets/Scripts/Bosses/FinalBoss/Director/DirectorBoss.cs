@@ -6,6 +6,8 @@ using UnityEngine;
 /// Retracting and descending are Animator animations (triggers "Retract" and "Descend").
 /// He doesn't move; his attacks are DirectorMissileAttack and DirectorLaserAttack on this object.
 /// When defeated he plays the Die animation, then rises off the top of the screen and is removed.
+/// Phase 3 eye: from the moment he starts descending his eye glows steadily (it's one of the few things lit in the
+/// dark room). FlashEye() makes it flash red (e.g. before the missiles); it fades out when he dies.
 /// </summary>
 public class DirectorBoss : BossController
 {
@@ -16,6 +18,15 @@ public class DirectorBoss : BossController
     [SerializeField, Min(0f)] private float descendTime = 2f;
     [SerializeField] private AudioClip retractSound;
     [SerializeField] private AudioClip descendSound;
+
+    [Header("Eye (phase 3)")]
+    [Tooltip("Steady eye glow during phase 3 (0..1).")]
+    [SerializeField, Range(0f, 1f)] private float eyeIdleLevel = 0.6f;
+    [Tooltip("Slow breathing of the eye glow (0 = steady).")]
+    [SerializeField, Range(0f, 0.5f)] private float eyeBreath = 0.12f;
+    [SerializeField, Min(0.05f)] private float eyeBreathSpeed = 0.6f;
+    [SerializeField] private Color eyeFlashRingColor = new Color(1f, 0.15f, 0.2f, 0.85f);
+    [SerializeField] private AudioClip eyeFlashSound;
 
     [Header("Defeat")]
     [Tooltip("Name of the death state in the Animator; he starts rising once it finishes (however long the clip is).")]
@@ -30,9 +41,76 @@ public class DirectorBoss : BossController
 
     private bool descending;
 
+    private DirectorPodPing eye;
+    private bool eyeOn;
+    private float eyeOverride = -1f;   // >= 0: a flash / fade is driving the eye
+    private Vector2 eyeOffset;
+
+    /// <summary>
+    /// Flashes the eye red 'flashes' times over 'duration' seconds (a ring pulses out on each flash).
+    /// Yield on it to wait for the flashes to finish.
+    /// </summary>
+    public IEnumerator FlashEye(int flashes, float duration)
+    {
+        if (eye == null || IsDead) yield break;
+        eyeOn = true;
+        flashes = Mathf.Max(1, flashes);
+        float each = duration / flashes;
+        PlaySfx(eyeFlashSound);
+        for (int i = 0; i < flashes; i++)
+        {
+            DirectorFx.Ring(EyePos, eyeFlashRingColor, 0.5f, 2.4f, Mathf.Min(0.35f, each * 1.2f));
+            for (float t = 0f; t < each; t += Time.deltaTime)
+            {
+                float k = t / each;
+                eyeOverride = k < 0.3f ? 1f : Mathf.Lerp(1f, eyeIdleLevel * 0.5f, (k - 0.3f) / 0.7f);
+                yield return null;
+            }
+        }
+        eyeOverride = -1f;
+    }
+
+    private Vector2 EyePos
+    {
+        get
+        {
+            Transform e = transform.Find("LaserEye");
+            return (e != null ? (Vector2)e.position : (Vector2)transform.position) + eyeOffset;
+        }
+    }
+
+    private void LateUpdate()
+    {
+        if (!eyeOn || eye == null) return;
+        float level = eyeOverride >= 0f
+            ? eyeOverride
+            : eyeIdleLevel * (1f - eyeBreath * (0.5f + 0.5f * Mathf.Sin(Time.time * eyeBreathSpeed * Mathf.PI * 2f)));
+        eye.SetEyeLevel(level, eyeOffset);
+    }
+
+    protected override void OnDeath()
+    {
+        base.OnDeath();
+        StartCoroutine(EyeOut(0.8f));
+    }
+
+    private IEnumerator EyeOut(float time)
+    {
+        float from = eyeOverride >= 0f ? eyeOverride : eyeIdleLevel;
+        for (float t = 0f; t < time; t += Time.deltaTime)
+        {
+            eyeOverride = Mathf.Lerp(from, 0f, t / time);
+            yield return null;
+        }
+        eyeOverride = 0f;
+        if (eye != null) eye.SetEyeLevel(0f, eyeOffset);
+        eyeOn = false;
+    }
+
     protected override void Start()
     {
         base.Start();
+        eye = GetComponent<DirectorPodPing>();
         Hide();
     }
 
@@ -63,7 +141,16 @@ public class DirectorBoss : BossController
     {
         PlayAnim(descendTrigger);
         PlaySfx(descendSound);
-        yield return new WaitForSeconds(descendTime);
+
+        // The eye stays lit from the phase transition on, sliding from its retracted spot down with him.
+        eyeOn = true;
+        Vector2 from = eye != null ? eye.RetractedEyeOffset : Vector2.zero;
+        for (float t = 0f; t < descendTime; t += Time.deltaTime)
+        {
+            eyeOffset = Vector2.Lerp(from, Vector2.zero, Mathf.SmoothStep(0f, 1f, t / descendTime));
+            yield return null;
+        }
+        eyeOffset = Vector2.zero;
 
         Invulnerable = false;
         SetBodyColliders(true);

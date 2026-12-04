@@ -10,6 +10,9 @@ using UnityEngine.U2D.IK;
 /// Between attacks the hand hovers near the player. It lowers out of the ceiling when its phase starts and pulls
 /// back up when it dies, dropping its broken hand.
 /// Hand Animator parameters: Aim (Bool), Charging (Bool).
+/// Weight: the hand and the rail glide ease in and out (momentum instead of constant speed), the whole arm sways
+/// from its shoulder like a hanging weight (lagging behind rail glides, tugged by the hand, kicked by slams and
+/// recoil), and the elbow / wrist throw sparks when they turn fast.
 /// </summary>
 [DefaultExecutionOrder(-20)]   // move the HandTarget before the IK Manager (-10) solves
 public class HandBoss : BossController
@@ -30,11 +33,41 @@ public class HandBoss : BossController
     [SerializeField] private Vector2 muzzleOffset = Vector2.zero;
 
     [Header("Movement")]
-    [SerializeField, Min(0.1f)] private float handSpeed = 6f;
+    [SerializeField, Min(0.1f)] private float handSpeed = 3.5f;
     [Tooltip("Degrees per second.")]
-    [SerializeField] private float turnSpeed = 540f;
+    [SerializeField] private float turnSpeed = 240f;
     [Tooltip("Where the hand hovers relative to the player between attacks.")]
     [SerializeField] private Vector2 hoverOffset = new Vector2(3f, 3f);
+    [Tooltip("Between attacks the hand only repositions once its hover spot is this far off (so it doesn't " +
+             "shadow every step the player takes).")]
+    [SerializeField, Min(0f)] private float hoverDeadZone = 2f;
+
+    [Header("Weight")]
+    [Tooltip("How long the hand takes to ease toward where it's heading between attacks (higher = heavier).")]
+    [SerializeField, Min(0.01f)] private float handSmoothTime = 0.45f;
+    [Tooltip("How long the arm takes to ease along its rail (higher = heavier).")]
+    [SerializeField, Min(0.01f)] private float railSmoothTime = 0.7f;
+    [Tooltip("Most the whole arm swings from its shoulder, in degrees.")]
+    [SerializeField, Range(0f, 20f)] private float maxSway = 3f;
+    [Tooltip("Degrees of sway per unit/second the arm glides along its rail (it lags behind, like a hanging weight).")]
+    [SerializeField, Min(0f)] private float swayPerRailSpeed = 1.5f;
+    [Tooltip("Degrees of sway per unit/second the hand moves sideways (the hand tugs the shoulder along).")]
+    [SerializeField, Min(0f)] private float swayPerHandSpeed = 0.3f;
+    [Tooltip("How hard the sway springs back (higher = quicker).")]
+    [SerializeField, Min(1f)] private float swayStiffness = 20f;
+    [Tooltip("How fast the swing dies down. About 2 x sqrt(Stiffness) or more = settles without wobbling back and forth.")]
+    [SerializeField, Min(0f)] private float swayDamping = 9f;
+    [Tooltip("Swing kick from a slam landing (degrees per second). 0 = none.")]
+    [SerializeField, Min(0f)] private float impactJolt = 12f;
+
+    [Header("Joint Sparks (coloured like the death sparks)")]
+    [SerializeField] private bool jointSparks = true;
+    [Tooltip("The elbow / wrist throw sparks when turning faster than this (degrees per second).")]
+    [SerializeField, Min(0f)] private float sparkMinTurnSpeed = 120f;
+    [Tooltip("Sparks per degree turned above that speed.")]
+    [SerializeField, Min(0f)] private float sparksPerDegree = 0.06f;
+    [Tooltip("Sparks thrown on a slam impact (half as many at each joint).")]
+    [SerializeField, Min(0)] private int impactSparks = 16;
 
     [Header("Rail (the whole arm glides sideways)")]
     [Tooltip("Left end of the rail: how far the arm may glide left of where it's placed in the scene.")]
@@ -42,7 +75,7 @@ public class HandBoss : BossController
     [Tooltip("Right end of the rail: how far the arm may glide right of where it's placed in the scene.")]
     [SerializeField, Min(0f)] private float railRight = 1.5f;
     [Tooltip("Gliding speed along the rail.")]
-    [SerializeField, Min(0.1f)] private float railSpeed = 3f;
+    [SerializeField, Min(0.1f)] private float railSpeed = 1.8f;
 
     [Header("Arrival / Death")]
     [Tooltip("Starts this far above where it's placed and lowers in when its phase begins.")]
@@ -87,6 +120,21 @@ public class HandBoss : BossController
     private RailMode railMode = RailMode.Hold;
     private float keepAwayDistance;
 
+    // Weight: hand / rail momentum, shoulder sway, joint sparks.
+    private Vector2 handVel;          // SmoothDamp velocity of the hand target while gliding
+    private float railVel;            // SmoothDamp velocity along the rail
+    private Vector2 wristVel;         // measured (smoothed) wrist velocity
+    private Vector2 lastWrist;
+    private Transform shoulder;
+    private Quaternion shoulderRest;
+    private float sway, swayVel;
+    private ParticleSystem sparks;
+    private bool jointsTracked;
+    private float lastElbowAngle, lastWristAngle, elbowSparkDebt, wristSparkDebt;
+    private bool hoverChosen;
+    private Vector2 hoverSpot;        // where the hand is drifting to between attacks
+    private float hoverPlayerX;       // the player's x when that spot was chosen (the rail follows this, not every step)
+
     // Only one hand at a time runs an exclusive attack, so their big moves take turns.
     private static readonly HashSet<HandBoss> busyHands = new HashSet<HandBoss>();
 
@@ -111,14 +159,30 @@ public class HandBoss : BossController
     /// <summary>Glide the hand toward a point at Hand Speed.</summary>
     public void MoveTo(Vector2 worldPosition)
     {
+        if (!moving) handVel = wristVel;   // carry the momentum it already has
         destination = worldPosition;
         moving = true;
+    }
+
+    /// <summary>Kicks the arm's sway (degrees per second; positive swings the hand to the right).</summary>
+    public void Jolt(float degreesPerSecond) => swayVel += degreesPerSecond;
+
+    /// <summary>A heavy hit lands at 'point': camera shake, a rattle through the arm and sparks at the joints.</summary>
+    public void Impact(Vector2 point, float shake)
+    {
+        if (shake > 0f) CameraShaker.Shake(shake);
+        Jolt((Random.value < 0.5f ? -1f : 1f) * impactJolt);
+        EmitSparks(point, impactSparks);
+        EmitSparks(elbow.position, impactSparks / 2);
+        EmitSparks(wrist.position, impactSparks / 2);
     }
 
     public void StopMoving()
     {
         destination = handTarget.position;
         moving = false;
+        handVel = Vector2.zero;
+        hoverChosen = false;   // pick a fresh hover spot after the attack
     }
 
     /// <summary>Put the hand at a point this frame (for attacks that drive it directly).</summary>
@@ -240,6 +304,12 @@ public class HandBoss : BossController
 
         baseY = rb.position.y;
         homeX = rootX = rb.position.x;
+        if (elbow.parent != null && elbow.parent != transform)
+        {
+            shoulder = elbow.parent;   // the arm swings from here
+            shoulderRest = shoulder.localRotation;
+        }
+        lastWrist = wrist.position;
         forearmLength = Vector2.Distance(elbow.position, wrist.position);
         destination = wrist.position;
         handTarget.position = wrist.position;
@@ -330,27 +400,38 @@ public class HandBoss : BossController
         Invulnerable = false;
         descending = false;
         descended = true;
+        Jolt((rootX >= PlayerPosition.x ? -1f : 1f) * impactJolt);   // settles in with a little swing
     }
 
     // Between attacks: hover near the player.
     protected override void WalkTowardPlayer(float minDistance = -1f)
     {
         railMode = RailMode.Hover;   // the arm glides along its rail toward the hover spot too
-        MoveTo(ClampToReach(PlayerPosition + hoverOffset));
+        Vector2 wanted = ClampToReach(PlayerPosition + hoverOffset);
+        if (!hoverChosen || Vector2.Distance(wanted, hoverSpot) > hoverDeadZone)
+        {
+            hoverChosen = true;
+            hoverSpot = wanted;
+            hoverPlayerX = PlayerPosition.x;
+        }
+        MoveTo(ClampToReach(hoverSpot));
     }
 
     // ================================================================ per frame (before the IK solves)
 
     private void LateUpdate()
     {
+        TrackJoints();   // reads the pose the IK solved last frame
         UpdateRail();
+        UpdateSway();
 
         if (moving)
         {
+            // Ease toward the goal (speeds up and slows down instead of moving at a constant speed).
             Vector2 goal = ClampToReach(destination);
-            Vector2 next = Vector2.MoveTowards(handTarget.position, goal, handSpeed * Time.deltaTime);
+            Vector2 next = Vector2.SmoothDamp(handTarget.position, goal, ref handVel, handSmoothTime, handSpeed);
             handTarget.position = next;
-            if ((next - goal).sqrMagnitude < 0.0004f) moving = false;
+            if ((next - goal).sqrMagnitude < 0.0004f && handVel.sqrMagnitude < 0.01f) moving = false;
         }
         else
         {
@@ -375,7 +456,19 @@ public class HandBoss : BossController
     // an aimed attack wants room, and not at all during the other attacks (slam, fire wall).
     private void UpdateRail()
     {
-        if (!descended || isDead || railMode == RailMode.Hold) return;
+        if (!descended || isDead) { railVel = 0f; return; }
+
+        if (railMode == RailMode.Hold)
+        {
+            // Coast to a stop instead of halting dead.
+            if (Mathf.Abs(railVel) < 0.01f) { railVel = 0f; return; }
+            railVel = Mathf.MoveTowards(railVel, 0f, railSpeed * 4f * Time.deltaTime);
+            float coast = Mathf.Clamp(rootX + railVel * Time.deltaTime, homeX - railLeft, homeX + railRight);
+            if (Mathf.Approximately(coast, rootX)) railVel = 0f;
+            rootX = coast;
+            PlaceRoot();
+            return;
+        }
 
         float goal = rootX;
         Vector2 playerPos = PlayerPosition;
@@ -383,7 +476,7 @@ public class HandBoss : BossController
         if (railMode == RailMode.Hover)
         {
             // Put the elbow above the hover spot, so the hand hangs near it.
-            float off = (playerPos.x + hoverOffset.x) - elbow.position.x;
+            float off = ((hoverChosen ? hoverPlayerX : playerPos.x) + hoverOffset.x) - elbow.position.x;
             if (Mathf.Abs(off) > 0.1f) goal = rootX + off;
         }
         else   // KeepAway
@@ -397,10 +490,73 @@ public class HandBoss : BossController
         }
 
         goal = Mathf.Clamp(goal, homeX - railLeft, homeX + railRight);
-        if (Mathf.Approximately(goal, rootX)) return;
+        if (Mathf.Approximately(goal, rootX) && Mathf.Abs(railVel) < 0.01f) { railVel = 0f; return; }
 
-        rootX = Mathf.MoveTowards(rootX, goal, railSpeed * Time.deltaTime);
+        rootX = Mathf.SmoothDamp(rootX, goal, ref railVel, railSmoothTime, railSpeed);
         PlaceRoot();
+    }
+
+    // The whole arm hangs from its shoulder: it lags behind rail glides, gets tugged by the hand, and wobbles
+    // back (a spring), so moves have weight.
+    private void UpdateSway()
+    {
+        if (shoulder == null) return;
+        float dt = Time.deltaTime;
+        if (dt <= 0f) return;
+
+        float target = 0f;
+        if (descended && !isDead)
+            target = Mathf.Clamp(-railVel * swayPerRailSpeed + wristVel.x * swayPerHandSpeed, -maxSway, maxSway);
+
+        swayVel += (target - sway) * swayStiffness * dt;
+        swayVel *= Mathf.Exp(-swayDamping * dt);
+        sway = Mathf.Clamp(sway + swayVel * dt, -maxSway * 1.5f, maxSway * 1.5f);
+        shoulder.localRotation = shoulderRest * Quaternion.Euler(0f, 0f, sway);
+    }
+
+    // Measures the wrist's speed and how fast the elbow / wrist joints turn; fast turns grind out sparks.
+    private void TrackJoints()
+    {
+        float dt = Time.deltaTime;
+        if (dt <= 0f) return;
+
+        Vector2 w = wrist.position;
+        wristVel = Vector2.Lerp(wristVel, (w - lastWrist) / dt, 1f - Mathf.Exp(-20f * dt));
+        lastWrist = w;
+
+        float elbowAngle = elbow.localEulerAngles.z;   // upper arm -> forearm
+        float wristAngle = wrist.localEulerAngles.z;   // forearm -> hand
+        bool active = jointSparks && descended && !isDead && handSprite.enabled;
+        if (active && jointsTracked)
+        {
+            elbowSparkDebt = Spark(elbow.position, Mathf.DeltaAngle(lastElbowAngle, elbowAngle), dt, elbowSparkDebt);
+            wristSparkDebt = Spark(wrist.position, Mathf.DeltaAngle(lastWristAngle, wristAngle), dt, wristSparkDebt);
+        }
+        jointsTracked = active;
+        lastElbowAngle = elbowAngle;
+        lastWristAngle = wristAngle;
+    }
+
+    private float Spark(Vector2 at, float turned, float dt, float debt)
+    {
+        float speed = Mathf.Abs(turned) / dt;
+        debt = Mathf.Min(debt + Mathf.Max(0f, speed - sparkMinTurnSpeed) * dt * sparksPerDegree, 12f);
+        int n = Mathf.FloorToInt(debt);
+        if (n > 0) { EmitSparks(at, n); debt -= n; }
+        return debt;
+    }
+
+    private void EmitSparks(Vector2 at, int count)
+    {
+        if (count <= 0) return;
+        if (sparks == null)
+        {
+            sparks = ParticleFactory.Sparks(transform, deathSparkHot, deathSparkCool,
+                                            SortingLayer.IDToName(handSprite.sortingLayerID), handSprite.sortingOrder + 4);
+            var m = sparks.main;
+            m.startSpeed = new ParticleSystem.MinMaxCurve(1.5f, 5.5f);
+        }
+        ParticleFactory.EmitAt(sparks, at, count);
     }
 
     private void PlaceRoot()

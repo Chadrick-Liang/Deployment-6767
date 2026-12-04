@@ -47,7 +47,8 @@ public class HandGlowSet : MonoBehaviour
     [Range(0f, 1f)] [SerializeField] private float outlineAlpha = 0.9f;
 
     [Header("Effect outline (shader, crisp)")]
-    [Tooltip("Material using Custom/Sprite Rainbow Outline. When set, effects use it instead of the copy-based outline above.")]
+    [Tooltip("Material using Custom/Sprite Rainbow Outline (LightHand_RainbowOutline / VoidHand_GlowOutline). " +
+             "When set, effects use it instead of the copy-based outline above.")]
     [SerializeField] private Material rainbowOutlineMaterial;
     [Tooltip("Crisp rim width in world units.")]
     [SerializeField, Min(0.001f)] private float rimWorldWidth = 0.05f;
@@ -93,8 +94,20 @@ public class HandGlowSet : MonoBehaviour
         if (effectMaterial != null) fx.sharedMaterial = effectMaterial;
         if (rainbowOutlineMaterial != null)
         {
+            // Art on the effect itself, outline + glow on a copy just behind it. Every effect's outline sits under
+            // every effect's art, so overlapping pieces (the fire wall's segments, a burst over a beam) merge into
+            // one shape with a single outline instead of each piece drawing its own edge through its neighbours.
             fx.sharedMaterial = rainbowOutlineMaterial;
-            fx.gameObject.AddComponent<ShaderOutlineWidth>().Init(fx, rimWorldWidth, glowWorldWidth);
+            SetFlags(fx, showArt: true, showOutline: false);
+            if (fx.GetComponentInChildren<OutlinePass>() == null)
+            {
+                var go = new GameObject("Outline");
+                go.layer = fx.gameObject.layer;
+                go.transform.SetParent(fx.transform, false);
+                var sr = go.AddComponent<SpriteRenderer>();
+                sr.sharedMaterial = rainbowOutlineMaterial;
+                go.AddComponent<OutlinePass>().Init(fx, sr, rimWorldWidth, glowWorldWidth);
+            }
             return;
         }
         if (effectGlowTint.a > 0.001f) AddGlow(fx, effectGlowTint, -1, effectGlowScale, inFront: false);
@@ -133,30 +146,59 @@ public class HandGlowSet : MonoBehaviour
         return f;
     }
 
-    /// <summary>Feeds the rainbow-outline shader its widths in texels, so they stay constant in world units.</summary>
-    private class ShaderOutlineWidth : MonoBehaviour
+    private static readonly int ShowArtId = Shader.PropertyToID("_ShowArt");
+    private static readonly int ShowOutlineId = Shader.PropertyToID("_ShowOutline");
+
+    private static void SetFlags(SpriteRenderer sr, bool showArt, bool showOutline)
+    {
+        var block = new MaterialPropertyBlock();
+        sr.GetPropertyBlock(block);
+        block.SetFloat(ShowArtId, showArt ? 1f : 0f);
+        block.SetFloat(ShowOutlineId, showOutline ? 1f : 0f);
+        sr.SetPropertyBlock(block);
+    }
+
+    /// <summary>
+    /// The outline + glow of an effect, drawn by the rainbow-outline shader one sorting step behind its art.
+    /// Follows the effect's frame, flip, colour (fades) and sorting, and keeps the widths constant in world units
+    /// (also on stretched effects like the beam).
+    /// </summary>
+    private class OutlinePass : MonoBehaviour
     {
         private static readonly int OutlineId = Shader.PropertyToID("_OutlinePx");
         private static readonly int GlowId = Shader.PropertyToID("_GlowPx");
-        private SpriteRenderer sr;
+        private static readonly int AspectId = Shader.PropertyToID("_AspectX");
+        private SpriteRenderer source, sr;
         private float rim, glow;
         private MaterialPropertyBlock block;
 
-        public void Init(SpriteRenderer r, float rimWorld, float glowWorld)
+        public void Init(SpriteRenderer src, SpriteRenderer r, float rimWorld, float glowWorld)
         {
-            sr = r; rim = rimWorld; glow = glowWorld; block = new MaterialPropertyBlock();
+            source = src; sr = r; rim = rimWorld; glow = glowWorld; block = new MaterialPropertyBlock();
             LateUpdate();
         }
 
         private void LateUpdate()
         {
-            if (sr == null || sr.sprite == null) return;
-            Vector3 ls = transform.lossyScale;
-            float scale = Mathf.Max(0.0001f, (Mathf.Abs(ls.x) + Mathf.Abs(ls.y)) * 0.5f);
-            float perWorld = sr.sprite.pixelsPerUnit / scale;   // texels per world unit at this size
+            if (source == null) { Destroy(gameObject); return; }
+            sr.enabled = source.enabled && source.sprite != null;
+            if (!sr.enabled) return;
+            sr.sprite = source.sprite;
+            sr.flipX = source.flipX;
+            sr.flipY = source.flipY;
+            sr.color = source.color;
+            sr.sortingLayerID = source.sortingLayerID;
+            sr.sortingOrder = source.sortingOrder - 1;
+
+            Vector3 ls = source.transform.lossyScale;
+            float sx = Mathf.Max(0.0001f, Mathf.Abs(ls.x)), sy = Mathf.Max(0.0001f, Mathf.Abs(ls.y));
+            float perWorldY = sr.sprite.pixelsPerUnit / sy;   // texels per world unit along the sprite's Y
             sr.GetPropertyBlock(block);
-            block.SetFloat(OutlineId, rim * perWorld);
-            block.SetFloat(GlowId, glow * perWorld);
+            block.SetFloat(OutlineId, rim * perWorldY);
+            block.SetFloat(GlowId, glow * perWorldY);
+            block.SetFloat(AspectId, sy / sx);                 // X texels per Y texel for the same world distance
+            block.SetFloat(ShowArtId, 0f);
+            block.SetFloat(ShowOutlineId, 1f);
             sr.SetPropertyBlock(block);
         }
     }

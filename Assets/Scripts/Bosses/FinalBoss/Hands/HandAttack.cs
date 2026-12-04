@@ -163,17 +163,25 @@ public abstract class HandAttack : BossAttack
     /// <summary>Lets the effects spawned so far outlive the hand (e.g. a burning fire wall).</summary>
     protected void KeepEffectsAfterAttack() => liveEffects.Clear();
 
-    /// <summary>Plays a sprite-sheet effect just above the hand. 'size' = world size of one frame. Empty frames = nothing.</summary>
+    /// <summary>Sorting layer the warning shapes (ShapeTelegraph) are drawn on.</summary>
+    protected const string TelegraphLayer = "Telegraph";
+
+    /// <summary>
+    /// Plays a sprite-sheet effect just above the hand. 'size' = world size of one frame. Empty frames = nothing.
+    /// overTelegraphs = draw it on top of the warning shapes (e.g. a charge-up orb at the start of a warning line).
+    /// orderOffset = sorting order above the hand (5 = the usual effect level).
+    /// </summary>
     protected SpriteFx PlayFx(Sprite[] frames, Vector2 position, float angle, Vector2 size, float fps,
-                              bool loop = false, Transform parent = null)
+                              bool loop = false, Transform parent = null, bool overTelegraphs = false, int orderOffset = 5)
     {
         if (frames == null || frames.Length == 0) return null;
 
         Vector2 frame = frames[0].bounds.size;
         Vector2 scale = new Vector2(size.x / frame.x, size.y / frame.y);
         SpriteRenderer hr = Hand.HandRenderer;
-        SpriteFx fx = SpriteFx.Spawn(frames, position, angle, scale, fps, loop, 0f,
-                                     hr.sortingLayerName, hr.sortingOrder + 5, parent);
+        string layer = overTelegraphs ? TelegraphLayer : hr.sortingLayerName;
+        int order = overTelegraphs ? 20 + orderOffset : hr.sortingOrder + orderOffset;
+        SpriteFx fx = SpriteFx.Spawn(frames, position, angle, scale, fps, loop, 0f, layer, order, parent);
         if (fx != null && Glow != null) Glow.DecorateEffect(fx.Renderer);   // unlit + glow layer
         if (loop) liveEffects.Add(fx);
         return fx;

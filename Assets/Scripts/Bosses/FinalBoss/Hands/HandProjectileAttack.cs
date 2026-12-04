@@ -22,9 +22,9 @@ public class HandProjectileAttack : HandAttack
     [SerializeField, Min(0f)] private float backOffDistance = 4f;
     [Tooltip("...and at least this much further than it was.")]
     [SerializeField, Min(0f)] private float pullBack = 1.5f;
-    [SerializeField, Min(0.05f)] private float backOffTime = 0.35f;
+    [SerializeField, Min(0.05f)] private float backOffTime = 0.6f;
     [Tooltip("While aiming, how quickly the hand keeps moving away if the player comes closer. 0 = holds still.")]
-    [SerializeField, Min(0f)] private float aimRetreatSharpness = 5f;
+    [SerializeField, Min(0f)] private float aimRetreatSharpness = 2f;
 
     [Header("Volleys")]
     [SerializeField, Min(0f)] private float chargeTime = 0.6f;

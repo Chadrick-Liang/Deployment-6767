@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 /// <summary>
 /// Tracking laser (Director): a warning line follows the player while he charges, then the laser fires and keeps
@@ -32,6 +33,12 @@ public class DirectorLaserAttack : BossAttack
     [Tooltip("Laser frames (pointing right), shown at their imported size with the pivot on Laser Origin. Required.")]
     [SerializeField] private Sprite[] beamFrames;
     [SerializeField] private float fps = 16f;
+    [Tooltip("The charge and laser are drawn at full brightness (readable in the dark phase 3 room).")]
+    [SerializeField] private bool drawUnlit = true;
+    [Tooltip("Red light at the laser's origin while charging / firing (0 = none).")]
+    [SerializeField, Min(0f)] private float originLightIntensity = 1.5f;
+    [SerializeField, Min(0f)] private float originLightRadius = 3.5f;
+    [SerializeField] private Color originLightColor = new Color(1f, 0.2f, 0.25f, 1f);
 
     [Header("Animation / Audio")]
     [SerializeField] private string chargingBool = "LaserCharging";
@@ -44,6 +51,7 @@ public class DirectorLaserAttack : BossAttack
     private ShapeTelegraph line;
     private SpriteFx charge, laser;
     private AudioSource loop;
+    private Light2D originLight;
 
     private Vector2 Origin => laserOrigin != null ? (Vector2)laserOrigin.position : Boss.Center;
 
@@ -79,6 +87,7 @@ public class DirectorLaserAttack : BossAttack
             line.Place(Origin, dir);
             line.SetProgress(t / chargeTime);
             if (charge != null) charge.transform.position = Origin;
+            SetOriginLight(Mathf.Lerp(0.3f, 1f, t / chargeTime) * (0.85f + 0.15f * Random.value));
             yield return null;
         }
         StopCharge();
@@ -97,6 +106,7 @@ public class DirectorLaserAttack : BossAttack
             t += Time.deltaTime;
             dir = Follow(dir, beamTurnSpeed);
             PlaceLaser(Origin, dir);
+            SetOriginLight(0.9f + 0.2f * Random.value);
 
             tick -= Time.deltaTime;
             if (tick <= 0f)
@@ -108,6 +118,7 @@ public class DirectorLaserAttack : BossAttack
             yield return null;
         }
         StopLaser(0.15f);
+        SetOriginLight(0f);
         Boss.SetAnimBool(firingBool, false);
 
         yield return new WaitForSeconds(recoveryTime);
@@ -134,8 +145,30 @@ public class DirectorLaserAttack : BossAttack
     {
         if (frames == null || frames.Length == 0) return null;
         Vector2 frame = frames[0].bounds.size;
-        return SpriteFx.Spawn(frames, pos, angle, new Vector2(size.x / frame.x, size.y / frame.y), fps, true, 0f,
-                              bossSprite.sortingLayerName, bossSprite.sortingOrder + 5);
+        SpriteFx fx = SpriteFx.Spawn(frames, pos, angle, new Vector2(size.x / frame.x, size.y / frame.y), fps, true, 0f,
+                                     bossSprite.sortingLayerName, bossSprite.sortingOrder + 5);
+        if (fx != null && drawUnlit) DirectorFx.MakeUnlit(fx.Renderer);
+        return fx;
+    }
+
+    // 0..1 of Origin Light Intensity (0 switches it off).
+    private void SetOriginLight(float level)
+    {
+        if (originLightIntensity <= 0f) return;
+        if (originLight == null)
+        {
+            if (level <= 0f) return;
+            originLight = DirectorFx.MakeLight(null, Origin, originLightColor, 0f, originLightRadius);
+            originLight.gameObject.name = "DirectorLaserLight";
+        }
+        originLight.transform.position = Origin;
+        originLight.enabled = level > 0.001f;
+        originLight.intensity = originLightIntensity * level;
+    }
+
+    private void OnDestroy()
+    {
+        if (originLight != null) Destroy(originLight.gameObject);
     }
 
     private void StopCharge()
@@ -158,6 +191,7 @@ public class DirectorLaserAttack : BossAttack
         base.Cancel();
         StopCharge();
         StopLaser(0f);
+        SetOriginLight(0f);
         Boss.SetAnimBool(chargingBool, false);
         Boss.SetAnimBool(firingBool, false);
     }
