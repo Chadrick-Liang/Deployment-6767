@@ -1,0 +1,237 @@
+fileFormatVersion: 2
+guid: 758db6c8cf106574b80f48e180525369
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1403514129983717590
+    second: PlasmaHand_FingerGun_02_0
+  - first:
+      213: -6907574648173337062
+    second: PlasmaHand_FingerGun_02_1
+  - first:
+      213: -7798479080854339339
+    second: PlasmaHand_FingerGun_02_2
+  - first:
+      213: 9082483176734277025
+    second: PlasmaHand_FingerGun_02_3
+  - first:
+      213: -2046200032194122657
+    second: PlasmaHand_FingerGun_02_4
+  - first:
+      213: 804355184461529943
+    second: PlasmaHand_FingerGun_02_5
+  - first:
+      213: -1605271763665790019
+    second: PlasmaHand_FingerGun_02_6
+  - first:
+      213: 7948109338521072905
+    second: PlasmaHand_FingerGun_02_7
+  - first:
+      213: -1028927066164477506
+    second: PlasmaHand_FingerGun_02_8
+  - first:
+      213: 950021525201755415
+    second: PlasmaHand_FingerGun_02_9
+  - first:
+      213: 2023571107254554063
+    second: PlasmaHand_FingerGun_02_10
+  - first:
+      213: 8097386773614871525
+    second: PlasmaHand_FingerGun_02_11
+  - first:
+      213: -4882638443171011509
+    second: PlasmaHand_FingerGun_02_12
+  - first:
+      213: 2188544107999183232
+    second: PlasmaHand_FingerGun_02_13
+  - first:
+      213: -5935056635212602738
+    second: PlasmaHand_FingerGun_02_14
+  - first:
+      213: 1242570396118948106
+    second: PlasmaHand_FingerGun_02_15
+  - first:
+      213: -7416870543295932463
+    second: PlasmaHand_FingerGun_02_16
+  - first:
+      213: -2470698610394185854
+    second: PlasmaHand_FingerGun_02_17
+  - first:
+      213: -5187798651164658555
+    second: PlasmaHand_FingerGun_02_18
+  - first:
+      213: 3525166679596972484
+    second: PlasmaHand_FingerGun_02_19
+  - first:
+      213: 7413211151991928061
+    second: PlasmaHand_FingerGun_02_20
+  - first:
+      213: 6510032388721045619
+    second: PlasmaHand_FingerGun_02_21
+  - first:
+      213: 1367815605837886316
+    second: PlasmaHand_FingerGun_02_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0.5035052, y: 0.93988794}
+  spritePixelsToUnits: 135
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PlasmaHand_FingerGun_02_0
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 124
+        width: 346
+        height: 372
+      alignment: 9
+      pivot: {x: 0.5414938, y: 0.95347494}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d0cbe24aa84a7310800000000000000
+      internalID: 1403514129983717590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5166d62435cb0034387c9f2574c70061
+    internalID: -485131454
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":512.0,"y":512.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      PlasmaHand_FingerGun_02_0: 1403514129983717590
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

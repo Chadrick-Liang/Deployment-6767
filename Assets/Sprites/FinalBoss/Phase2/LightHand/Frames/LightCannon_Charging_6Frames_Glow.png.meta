@@ -1,0 +1,418 @@
+fileFormatVersion: 2
+guid: 5497c64b52460af46a917031e81e68a2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7252358171409527570
+    second: FireCannon_Charging_6Frames_0
+  - first:
+      213: 3605721433872593366
+    second: FireCannon_Charging_6Frames_1
+  - first:
+      213: -8727844252138619031
+    second: FireCannon_Charging_6Frames_2
+  - first:
+      213: -65011362398276868
+    second: FireCannon_Charging_6Frames_3
+  - first:
+      213: -6627028408809435778
+    second: FireCannon_Charging_6Frames_4
+  - first:
+      213: -8120059373489642732
+    second: FireCannon_Charging_6Frames_5
+  - first:
+      213: 4154714395366098512
+    second: FireCannon_Charging_6Frames_6
+  - first:
+      213: -2915017464123413101
+    second: FireCannon_Charging_6Frames_7
+  - first:
+      213: 1008047025515432090
+    second: FireCannon_Charging_6Frames_8
+  - first:
+      213: 7424573269172243723
+    second: FireCannon_Charging_6Frames_9
+  - first:
+      213: 4260515632761934844
+    second: FireCannon_Charging_6Frames_10
+  - first:
+      213: 2308615644194022952
+    second: FireCannon_Charging_6Frames_11
+  - first:
+      213: 5337171451041169899
+    second: FireCannon_Charging_6Frames_12
+  - first:
+      213: -8273369849779652433
+    second: FireCannon_Charging_6Frames_13
+  - first:
+      213: -3539555191210456628
+    second: FireCannon_Charging_6Frames_14
+  - first:
+      213: -4700633516907835469
+    second: FireCannon_Charging_6Frames_15
+  - first:
+      213: -1744294957311225060
+    second: FireCannon_Charging_6Frames_16
+  - first:
+      213: -2924197567212783410
+    second: FireCannon_Charging_6Frames_17
+  - first:
+      213: -6949082050929331845
+    second: FireCannon_Charging_6Frames_18
+  - first:
+      213: 2704583564031057850
+    second: FireCannon_Charging_6Frames_19
+  - first:
+      213: 5944459172112137724
+    second: FireCannon_Charging_6Frames_20
+  - first:
+      213: -7022119034952907512
+    second: FireCannon_Charging_6Frames_21
+  - first:
+      213: -3812209575961405143
+    second: FireCannon_Charging_6Frames_22
+  - first:
+      213: 8816160699409597640
+    second: FireCannon_Charging_6Frames_23
+  - first:
+      213: 3315332996905508652
+    second: FireCannon_Charging_6Frames_24
+  - first:
+      213: -7618635767550803582
+    second: FireCannon_Charging_6Frames_25
+  - first:
+      213: -3680101045084741543
+    second: FireCannon_Charging_6Frames_26
+  - first:
+      213: 6493645019220587368
+    second: FireCannon_Charging_6Frames_27
+  - first:
+      213: 6710872002961715239
+    second: FireCannon_Charging_6Frames_28
+  - first:
+      213: 9013439056010862838
+    second: FireCannon_Charging_6Frames_29
+  - first:
+      213: 6738810806064946599
+    second: FireCannon_Charging_6Frames_30
+  - first:
+      213: -1535418026268185480
+    second: FireCannon_Charging_6Frames_31
+  - first:
+      213: 5794571729740438219
+    second: FireCannon_Charging_6Frames_32
+  - first:
+      213: -666716181137968407
+    second: FireCannon_Charging_6Frames_33
+  - first:
+      213: 2625574693625611144
+    second: FireCannon_Charging_6Frames_34
+  - first:
+      213: -4781654149500954100
+    second: FireCannon_Charging_6Frames_35
+  - first:
+      213: -9219764484687361703
+    second: FireCannon_Charging_6Frames_36
+  - first:
+      213: -7696816208172454544
+    second: FireCannon_Charging_6Frames_37
+  - first:
+      213: 6895368328065848616
+    second: FireCannon_Charging_6Frames_38
+  - first:
+      213: 1030106457350455353
+    second: FireCannon_Charging_6Frames_39
+  - first:
+      213: 1008146046970585636
+    second: FireCannon_Charging_6Frames_40
+  - first:
+      213: 7333114818614628619
+    second: FireCannon_Charging_6Frames_41
+  - first:
+      213: -5522257315264912479
+    second: FireCannon_Charging_6Frames_42
+  - first:
+      213: -776252019742549630
+    second: FireCannon_Charging_6Frames_43
+  - first:
+      213: 6162054427063672198
+    second: FireCannon_Charging_6Frames_44
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 175
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FireCannon_Charging_6Frames_0
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 512
+        width: 458
+        height: 502
+      alignment: 9
+      pivot: {x: 0.5186024, y: 0.96528935}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21334ce055d85a460800000000000000
+      internalID: 7252358171409527570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireCannon_Charging_6Frames_1
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 517
+        width: 451
+        height: 494
+      alignment: 9
+      pivot: {x: 0.5172491, y: 0.9692682}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d1fcf84a881a0230800000000000000
+      internalID: 3605721433872593366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireCannon_Charging_6Frames_2
+      rect:
+        serializedVersion: 2
+        x: 1063
+        y: 520
+        width: 451
+        height: 492
+      alignment: 9
+      pivot: {x: 0.5144498, y: 0.96939236}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96fb75015e770e680800000000000000
+      internalID: -8727844252138619031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireCannon_Charging_6Frames_3
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 5
+        width: 452
+        height: 495
+      alignment: 9
+      pivot: {x: 0.509216, y: 0.96516633}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf2f2e5a288091ff0800000000000000
+      internalID: -65011362398276868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireCannon_Charging_6Frames_4
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 6
+        width: 458
+        height: 496
+      alignment: 9
+      pivot: {x: 0.5127254, y: 0.9649607}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7dcd7016c01804a0800000000000000
+      internalID: -6627028408809435778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FireCannon_Charging_6Frames_5
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 5
+        width: 456
+        height: 498
+      alignment: 9
+      pivot: {x: 0.5253106, y: 0.96213406}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 413a1109501cf4f80800000000000000
+      internalID: -8120059373489642732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8f7b806d91851c44483322496985fb1a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":512.0,"y":512.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      FireCannon_Charging_6Frames_0: 7252358171409527570
+      FireCannon_Charging_6Frames_1: 3605721433872593366
+      FireCannon_Charging_6Frames_2: -8727844252138619031
+      FireCannon_Charging_6Frames_3: -65011362398276868
+      FireCannon_Charging_6Frames_4: -6627028408809435778
+      FireCannon_Charging_6Frames_5: -8120059373489642732
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

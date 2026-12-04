@@ -1,0 +1,517 @@
+fileFormatVersion: 2
+guid: a1d84b30045d6924fa41d40151896412
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 9199120094628176417
+    second: PlasmaHand_BeamRepeat_6Frames_0
+  - first:
+      213: 2227532470160919837
+    second: PlasmaHand_BeamRepeat_6Frames_1
+  - first:
+      213: -2567333290334705986
+    second: PlasmaHand_BeamRepeat_6Frames_2
+  - first:
+      213: -6431770640636448193
+    second: PlasmaHand_BeamRepeat_6Frames_3
+  - first:
+      213: -3732017177462816758
+    second: PlasmaHand_BeamRepeat_6Frames_4
+  - first:
+      213: 4799031198988730849
+    second: PlasmaHand_BeamRepeat_6Frames_5
+  - first:
+      213: -8508418418760002667
+    second: PlasmaHand_BeamRepeat_6Frames_6
+  - first:
+      213: 6018729875772102526
+    second: PlasmaHand_BeamRepeat_6Frames_7
+  - first:
+      213: -3180363385926918615
+    second: PlasmaHand_BeamRepeat_6Frames_8
+  - first:
+      213: -4135915089775438536
+    second: PlasmaHand_BeamRepeat_6Frames_9
+  - first:
+      213: 143491418625244364
+    second: PlasmaHand_BeamRepeat_6Frames_10
+  - first:
+      213: -5835060588299248619
+    second: PlasmaHand_BeamRepeat_6Frames_11
+  - first:
+      213: 8701295991493137876
+    second: PlasmaHand_BeamRepeat_6Frames_12
+  - first:
+      213: -8882680477259870334
+    second: PlasmaHand_BeamRepeat_6Frames_13
+  - first:
+      213: -367192422459029425
+    second: PlasmaHand_BeamRepeat_6Frames_14
+  - first:
+      213: 762055254647315836
+    second: PlasmaHand_BeamRepeat_6Frames_15
+  - first:
+      213: 2531345777702548390
+    second: PlasmaHand_BeamRepeat_6Frames_16
+  - first:
+      213: 5552191506585775992
+    second: PlasmaHand_BeamRepeat_6Frames_17
+  - first:
+      213: -6639509147331392175
+    second: PlasmaHand_BeamRepeat_6Frames_18
+  - first:
+      213: 2797959609582972432
+    second: PlasmaHand_BeamRepeat_6Frames_19
+  - first:
+      213: 2863227528918152514
+    second: PlasmaHand_BeamRepeat_6Frames_20
+  - first:
+      213: 5380798679997197350
+    second: PlasmaHand_BeamRepeat_6Frames_21
+  - first:
+      213: -5089528346817305701
+    second: PlasmaHand_BeamRepeat_6Frames_22
+  - first:
+      213: 2481334024354080452
+    second: PlasmaHand_BeamRepeat_6Frames_23
+  - first:
+      213: -1199939942584548751
+    second: PlasmaHand_BeamRepeat_6Frames_24
+  - first:
+      213: 4216573805804639361
+    second: PlasmaHand_BeamRepeat_6Frames_25
+  - first:
+      213: 5412630124532582981
+    second: PlasmaHand_BeamRepeat_6Frames_26
+  - first:
+      213: -3683448781306882699
+    second: PlasmaHand_BeamRepeat_6Frames_27
+  - first:
+      213: -65975580493532254
+    second: PlasmaHand_BeamRepeat_6Frames_28
+  - first:
+      213: 8649178633245698356
+    second: PlasmaHand_BeamRepeat_6Frames_29
+  - first:
+      213: -6226581682499273285
+    second: PlasmaHand_BeamRepeat_6Frames_30
+  - first:
+      213: 1389738754902854133
+    second: PlasmaHand_BeamRepeat_6Frames_31
+  - first:
+      213: 4793080544958862673
+    second: PlasmaHand_BeamRepeat_6Frames_32
+  - first:
+      213: 597978266407224286
+    second: PlasmaHand_BeamRepeat_6Frames_33
+  - first:
+      213: -3276854350883423779
+    second: PlasmaHand_BeamRepeat_6Frames_34
+  - first:
+      213: -67655485125605153
+    second: PlasmaHand_BeamRepeat_6Frames_35
+  - first:
+      213: 5148076545384496318
+    second: PlasmaHand_BeamRepeat_6Frames_36
+  - first:
+      213: -5068638140008868491
+    second: PlasmaHand_BeamRepeat_6Frames_37
+  - first:
+      213: -7450195947498836499
+    second: PlasmaHand_BeamRepeat_6Frames_38
+  - first:
+      213: -6645678045944230573
+    second: PlasmaHand_BeamRepeat_6Frames_39
+  - first:
+      213: 1149442235367083992
+    second: PlasmaHand_BeamRepeat_6Frames_40
+  - first:
+      213: 3791672639201595663
+    second: PlasmaHand_BeamRepeat_6Frames_41
+  - first:
+      213: -1314606429722992214
+    second: PlasmaHand_BeamRepeat_6Frames_42
+  - first:
+      213: 8488213283838133990
+    second: PlasmaHand_BeamRepeat_6Frames_43
+  - first:
+      213: 6678381527484894225
+    second: PlasmaHand_BeamRepeat_6Frames_44
+  - first:
+      213: 4528900696861255192
+    second: PlasmaHand_BeamRepeat_6Frames_45
+  - first:
+      213: -4312527982452173164
+    second: PlasmaHand_BeamRepeat_6Frames_46
+  - first:
+      213: -7684239235623622875
+    second: PlasmaHand_BeamRepeat_6Frames_47
+  - first:
+      213: -1120813814894819554
+    second: PlasmaHand_BeamRepeat_6Frames_48
+  - first:
+      213: -5845985793917195331
+    second: PlasmaHand_BeamRepeat_6Frames_49
+  - first:
+      213: 6360254663627938644
+    second: PlasmaHand_BeamRepeat_6Frames_50
+  - first:
+      213: 7676935810274162940
+    second: PlasmaHand_BeamRepeat_6Frames_51
+  - first:
+      213: 2369243492842530161
+    second: PlasmaHand_BeamRepeat_6Frames_52
+  - first:
+      213: 7553532428991863107
+    second: PlasmaHand_BeamRepeat_6Frames_53
+  - first:
+      213: -4884101651453575747
+    second: PlasmaHand_BeamRepeat_6Frames_54
+  - first:
+      213: -8270799968709719979
+    second: PlasmaHand_BeamRepeat_6Frames_55
+  - first:
+      213: 4802262074456867396
+    second: PlasmaHand_BeamRepeat_6Frames_56
+  - first:
+      213: -3421181818742309283
+    second: PlasmaHand_BeamRepeat_6Frames_57
+  - first:
+      213: -5504184584741025547
+    second: PlasmaHand_BeamRepeat_6Frames_58
+  - first:
+      213: -8633296303872758349
+    second: PlasmaHand_BeamRepeat_6Frames_59
+  - first:
+      213: 4515693285451558821
+    second: PlasmaHand_BeamRepeat_6Frames_60
+  - first:
+      213: 577379851053338234
+    second: PlasmaHand_BeamRepeat_6Frames_61
+  - first:
+      213: 8259599449916585060
+    second: PlasmaHand_BeamRepeat_6Frames_62
+  - first:
+      213: -9008732059377922323
+    second: PlasmaHand_BeamRepeat_6Frames_63
+  - first:
+      213: 746287100302972634
+    second: PlasmaHand_BeamRepeat_6Frames_64
+  - first:
+      213: 2652711983287008900
+    second: PlasmaHand_BeamRepeat_6Frames_65
+  - first:
+      213: 307871420263069559
+    second: PlasmaHand_BeamRepeat_6Frames_66
+  - first:
+      213: 6000693203786801102
+    second: PlasmaHand_BeamRepeat_6Frames_67
+  - first:
+      213: -6525781385522709567
+    second: PlasmaHand_BeamRepeat_6Frames_68
+  - first:
+      213: 744767505254335914
+    second: PlasmaHand_BeamRepeat_6Frames_69
+  - first:
+      213: -8885711964243062274
+    second: PlasmaHand_BeamRepeat_6Frames_70
+  - first:
+      213: 130763885725844580
+    second: PlasmaHand_BeamRepeat_6Frames_71
+  - first:
+      213: -6392990171428001656
+    second: PlasmaHand_BeamRepeat_6Frames_72
+  - first:
+      213: -1219521568663294630
+    second: PlasmaHand_BeamRepeat_6Frames_73
+  - first:
+      213: -3627750919098498420
+    second: PlasmaHand_BeamRepeat_6Frames_74
+  - first:
+      213: 576351136546841719
+    second: PlasmaHand_BeamRepeat_6Frames_75
+  - first:
+      213: -6061082828638247546
+    second: PlasmaHand_BeamRepeat_6Frames_76
+  - first:
+      213: -740296991541142508
+    second: PlasmaHand_BeamRepeat_6Frames_77
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PlasmaHand_BeamRepeat_6Frames_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 706
+        width: 512
+        height: 122
+      alignment: 9
+      pivot: {x: 0.005783437, y: 0.48529002}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 122687eacf6d9af70800000000000000
+      internalID: 9199120094628176417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlasmaHand_BeamRepeat_6Frames_1
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 705
+        width: 512
+        height: 121
+      alignment: 9
+      pivot: {x: 0.016298532, y: 0.54449415}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1d0799caf8c9ee10800000000000000
+      internalID: 2227532470160919837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlasmaHand_BeamRepeat_6Frames_2
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 704
+        width: 512
+        height: 122
+      alignment: 9
+      pivot: {x: 0.01629877, y: 0.47058055}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb6a09989fffe5cd0800000000000000
+      internalID: -2567333290334705986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlasmaHand_BeamRepeat_6Frames_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 194
+        width: 512
+        height: 121
+      alignment: 9
+      pivot: {x: 0.00928852, y: 0.48516846}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f32f318eda2cdb6a0800000000000000
+      internalID: -6431770640636448193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlasmaHand_BeamRepeat_6Frames_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 198
+        width: 512
+        height: 117
+      alignment: 9
+      pivot: {x: 0.016298532, y: 0.4539847}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a004ca17626353cc0800000000000000
+      internalID: -3732017177462816758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlasmaHand_BeamRepeat_6Frames_5
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 192
+        width: 512
+        height: 128
+      alignment: 9
+      pivot: {x: 0.009288549, y: 0.4579389}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e18db9f275999240800000000000000
+      internalID: 4799031198988730849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 445803a167f88174eaff49e780246e57
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":512.0,"y":512.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      PlasmaHand_BeamRepeat_6Frames_0: 9199120094628176417
+      PlasmaHand_BeamRepeat_6Frames_1: 2227532470160919837
+      PlasmaHand_BeamRepeat_6Frames_2: -2567333290334705986
+      PlasmaHand_BeamRepeat_6Frames_3: -6431770640636448193
+      PlasmaHand_BeamRepeat_6Frames_4: -3732017177462816758
+      PlasmaHand_BeamRepeat_6Frames_5: 4799031198988730849
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

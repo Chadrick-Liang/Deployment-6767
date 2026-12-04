@@ -148,6 +148,18 @@ public abstract class HandAttack : BossAttack
         CloseTelegraph();
     }
 
+    private HandGlowSet glowSet;
+    private bool glowLooked;
+    /// <summary>The hand's glow set (null if it has none).</summary>
+    protected HandGlowSet Glow
+    {
+        get
+        {
+            if (!glowLooked) { glowLooked = true; glowSet = GetComponent<HandGlowSet>(); }
+            return glowSet;
+        }
+    }
+
     /// <summary>Lets the effects spawned so far outlive the hand (e.g. a burning fire wall).</summary>
     protected void KeepEffectsAfterAttack() => liveEffects.Clear();
 
@@ -162,6 +174,7 @@ public abstract class HandAttack : BossAttack
         SpriteRenderer hr = Hand.HandRenderer;
         SpriteFx fx = SpriteFx.Spawn(frames, position, angle, scale, fps, loop, 0f,
                                      hr.sortingLayerName, hr.sortingOrder + 5, parent);
+        if (fx != null && Glow != null) Glow.DecorateEffect(fx.Renderer);   // unlit + glow layer
         if (loop) liveEffects.Add(fx);
         return fx;
     }

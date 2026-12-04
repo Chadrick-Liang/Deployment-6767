@@ -1,0 +1,223 @@
+fileFormatVersion: 2
+guid: 65c5d9e86200da741896bae92ad7af75
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2327385907442338180
+    second: HealthBar_Fire_Full_0
+  - first:
+      213: -3123429249519835891
+    second: HealthBar_Fire_Full_1
+  - first:
+      213: -6297422594590351608
+    second: HealthBar_Fire_Full_2
+  - first:
+      213: -1680167240450823970
+    second: HealthBar_Fire_Full_3
+  - first:
+      213: -7800071436178094191
+    second: HealthBar_Fire_Full_4
+  - first:
+      213: -6346612849374886497
+    second: HealthBar_Fire_Full_5
+  - first:
+      213: 597536877787020471
+    second: HealthBar_Fire_Full_6
+  - first:
+      213: -8670636809027511752
+    second: HealthBar_Fire_Full_7
+  - first:
+      213: -5991838051818471524
+    second: HealthBar_Fire_Full_8
+  - first:
+      213: 7397482344158562432
+    second: HealthBar_Fire_Full_9
+  - first:
+      213: -583405375263172993
+    second: HealthBar_Fire_Full_10
+  - first:
+      213: 7501938780691951363
+    second: HealthBar_Fire_Full_11
+  - first:
+      213: 2176929262672482270
+    second: HealthBar_Fire_Full_12
+  - first:
+      213: -5339611683477876061
+    second: HealthBar_Fire_Full_13
+  - first:
+      213: -6248436601130821271
+    second: HealthBar_Fire_Full_14
+  - first:
+      213: 3934370783706457310
+    second: HealthBar_Fire_Full_15
+  - first:
+      213: -827971144902225489
+    second: HealthBar_Fire_Full_16
+  - first:
+      213: 2487423774272625727
+    second: HealthBar_Fire_Full_17
+  - first:
+      213: -1927560316681865524
+    second: HealthBar_Fire_Full_18
+  - first:
+      213: -9202635485362650035
+    second: HealthBar_Fire_Full_19
+  - first:
+      213: -3602532354393378840
+    second: HealthBar_Fire_Full_20
+  - first:
+      213: -8689900818991157706
+    second: HealthBar_Fire_Full_21
+  - first:
+      213: 2860483249642029321
+    second: HealthBar_Fire_Full_22
+  - first:
+      213: 8088228785170120053
+    second: HealthBar_Fire_Full_23
+  - first:
+      213: -2782991482419007798
+    second: HealthBar_Fire_Full_24
+  - first:
+      213: 7315472526913655672
+    second: HealthBar_Fire_Full_25
+  - first:
+      213: -7949290166894765500
+    second: HealthBar_Fire_Full_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 250
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: HealthBar_Fire_Full_0
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 24
+        width: 1467
+        height: 414
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7636a329d673bfd0800000000000000
+      internalID: -2327385907442338180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7a384ab2c220b77498f1d75cb3a7e8f4
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":1536.0,"y":512.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      HealthBar_Fire_Full_0: -2327385907442338180
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

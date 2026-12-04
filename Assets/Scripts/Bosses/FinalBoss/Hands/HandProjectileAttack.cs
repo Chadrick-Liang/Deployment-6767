@@ -117,6 +117,7 @@ public class HandProjectileAttack : HandAttack
 
             Bullet b = Instantiate(projectilePrefab, muzzle, Quaternion.Euler(0f, 0f, Angle(d)));
             if (projectileFrames.Length > 0) ApplyLook(b);   // empty = keep the prefab's own (animated) look
+            else if (Glow != null) Glow.DecorateEffect(b.GetComponent<SpriteRenderer>());
             b.Launch(d, projectileSpeed, damage, Boss.gameObject);
         }
     }
@@ -135,5 +136,6 @@ public class HandProjectileAttack : HandAttack
         sr.sharedMaterial = own.sharedMaterial;
         own.enabled = false;
         SpriteFx.Attach(sr, projectileFrames, projectileFps);
+        if (Glow != null) Glow.DecorateEffect(sr);
     }
 }
