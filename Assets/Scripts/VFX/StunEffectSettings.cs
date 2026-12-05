@@ -13,8 +13,8 @@ public class StunEffectSettings : ScriptableObject
 
     [Tooltip("Looping animation above the enemy (Stunned_Birds_Combined).")]
     public RuntimeAnimatorController animation;
-    [Tooltip("Width of the animation as a fraction of the enemy's sprite width.")]
-    [Min(0.1f)] public float widthOfEnemy = 1.1f;
+    [Tooltip("Width of the animation in world units. The same on every enemy, big or small.")]
+    [Min(0.1f)] public float iconWidth = 1.3f;
     [Tooltip("Where the drawing starts inside each animation frame, as a fraction of the frame height " +
              "from the bottom (the birds frames have empty space below the birds: 0.23).")]
     [Range(0f, 1f)] public float contentBottom = 0.23f;
@@ -27,6 +27,6 @@ public class StunEffectSettings : ScriptableObject
         if (mob == null || mob.IsDead || duration <= 0f) return;
 
         mob.Stun(duration, tint);
-        StunIndicator.Show(mob, animation, widthOfEnemy, contentBottom, heightOffset);
+        StunIndicator.Show(mob, animation, iconWidth, contentBottom, heightOffset);
     }
 }

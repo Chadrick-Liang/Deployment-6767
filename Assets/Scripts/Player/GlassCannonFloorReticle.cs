@@ -11,8 +11,6 @@ public class GlassCannonFloorReticle : MonoBehaviour
 {
     [Header("Skill")]
     [SerializeField] private SkillData skill;
-    [Tooltip("Found automatically if empty.")]
-    [SerializeField] private PlayerSkillManager skillManager;
 
     [Header("Renderers")]
     [Tooltip("The player's floor glow the reticle sits on.")]
@@ -30,16 +28,8 @@ public class GlassCannonFloorReticle : MonoBehaviour
     [Tooltip("Seconds to fade in/out when the skill is gained/lost.")]
     [SerializeField, Min(0f)] private float fadeTime = 0.35f;
 
-    [Header("Audio")]
-    [Tooltip("Glass Cannon: plays when the effect turns on (glass clink). Not on a stage load that restores the skill.")]
-    [SerializeField] private AudioClip activateSound;
-    [Tooltip("Mixer group for the activate sound (Player).")]
-    [SerializeField] private UnityEngine.Audio.AudioMixerGroup audioOutput;
-
+    private PlayerSkillManager skillManager;   // found on the player (or in the scene)
     private float visibility; // 0..1 fade
-    private bool wasSkillActive;
-    private bool checkedOnce;
-    private bool clinkPending;
 
     private void Awake()
     {
@@ -51,19 +41,6 @@ public class GlassCannonFloorReticle : MonoBehaviour
         if (reticle == null) return;
 
         bool skillActive = IsSkillActive();
-        // Clink when the skill is gained during play (the first check only records the restored state).
-        // Held while time is frozen (skill pick panel) so it plays as the reticle actually appears.
-        if (checkedOnce && skillActive && !wasSkillActive)
-            clinkPending = true;
-        if (!skillActive)
-            clinkPending = false;
-        if (clinkPending && Time.timeScale > 0f)
-        {
-            clinkPending = false;
-            SfxPlayer.Play(activateSound, transform.position, audioOutput);
-        }
-        wasSkillActive = skillActive;
-        checkedOnce = true;
 
         bool active = skillActive && (floorGlow == null || (floorGlow.enabled && floorGlow.gameObject.activeInHierarchy));
         float target = active ? 1f : 0f;

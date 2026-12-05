@@ -23,12 +23,9 @@ public class PlayerHealthUI : MonoBehaviour
     [SerializeField] private float hitFlashTime = 0.08f;
 
     [Header("Health Boost Effect")]
-    [Tooltip("Soft glow behind the bar (same falloff as the bullet glow), fitted to one section of the fill at a " +
-             "time: the current HP for the red pop, the added HP for the yellow pop. Empty = created at runtime.")]
-    [SerializeField] private Image barGlow;
-    [Tooltip("Glow sprite. Empty = a 9-sliced soft glow generated at runtime, so it stretches cleanly around the bar.")]
-    [SerializeField] private Sprite barGlowSprite;
-    [Tooltip("How far the glow reaches past the section's edges once settled (UI units).")]
+    [Tooltip("The soft glow behind the bar is created at runtime (a generated 9-sliced sprite), fitted to one section " +
+             "of the fill at a time: the current HP for the red pop, the added HP for the yellow pop. " +
+             "How far the glow reaches past the section's edges once settled (UI units).")]
     [SerializeField, Min(0f)] private float barGlowPadding = 42f;
     [Tooltip("Glow reach at the start of each pop, as a multiple of the padding; it eases back to 1 while " +
              "fading (like NailGlow.Pulse, but grown outward so a long section doesn't stretch sideways).")]
@@ -39,8 +36,7 @@ public class PlayerHealthUI : MonoBehaviour
     [SerializeField, Min(0.01f)] private float boostWarnPulseTime = 1f;
     [Tooltip("Seconds the fill takes to shrink to its new ratio after the red pop.")]
     [SerializeField, Min(0.01f)] private float boostShrinkTime = 0.9f;
-    [Tooltip("Covers the newly added slice at the right end of the bar. Empty = created at runtime from the Damage Trail.")]
-    [SerializeField] private Image newSpaceFill;
+    [Tooltip("Colour of the newly added slice at the right end of the bar (created at runtime from the Damage Trail).")]
     [SerializeField] private Color newSpaceColor = new Color(1f, 0.84f, 0.22f, 1f);
     [SerializeField] private Color boostGlowColor = new Color(1f, 0.84f, 0.25f, 0.95f);
     [SerializeField, Min(0.01f)] private float boostGlowPulseTime = 1.1f;
@@ -52,6 +48,8 @@ public class PlayerHealthUI : MonoBehaviour
     [Tooltip("Mixer group for the Health Boost sound (UI).")]
     [SerializeField] private UnityEngine.Audio.AudioMixerGroup boostSoundOutput;
 
+    private Image barGlow;       // created at runtime behind the bar
+    private Image newSpaceFill;  // created at runtime from the Damage Trail
     private Coroutine trailRoutine;
     private Coroutine flashRoutine;
     private Coroutine boostRoutine;
@@ -362,7 +360,7 @@ public class PlayerHealthUI : MonoBehaviour
 
         barGlow = go.GetComponent<Image>();
         barGlow.raycastTarget = false;
-        barGlow.sprite = barGlowSprite != null ? barGlowSprite : GetGeneratedGlowSprite();
+        barGlow.sprite = GetGeneratedGlowSprite();
         if (barGlow.sprite != null && barGlow.sprite.border.sqrMagnitude > 0f)
         {
             barGlow.type = Image.Type.Sliced;

@@ -21,6 +21,9 @@ using UnityEngine;
 /// </summary>
 public class PlayerCloneMob : MobBase
 {
+    // Final boss (every phase): immune to Knockback and Wall Pin, projectiles can't be deflected.
+    public override bool IsFinalBoss => true;
+
     public enum CloneWeapon { NailGun, Wrench }
 
     [Header("Clone Visuals")]

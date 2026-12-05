@@ -87,6 +87,11 @@ public abstract class MobBase : MonoBehaviour, IDamageable, IStunnable, IRobotTa
     public int Current => currentHealth;
     public int Max => maxHealth;
     public bool IsDead => isDead;
+    /// <summary>
+    /// Final boss enemies (every phase: clones, hands, Director). They ignore Knockback and Wall Pin,
+    /// and their projectiles can't be deflected.
+    /// </summary>
+    public virtual bool IsFinalBoss => false;
     public bool IsRobot => isRobot;
     public bool IsStunned => stunTimer > 0f;
     /// <summary>True while a knockback push is moving this mob.</summary>
@@ -633,7 +638,7 @@ if (isKnockedBack)
     float duration,
     LayerMask wallLayer)
 {
-    if (isDead || maxDistance <= 0f || duration <= 0f)
+    if (isDead || IsFinalBoss || maxDistance <= 0f || duration <= 0f)
         return false;
 
     if (body == null)
@@ -714,7 +719,7 @@ if (isKnockedBack)
     // get thrown back method
     public void ApplyKnockback(Vector2 direction, float distance)
 {
-    if (isDead || IsStunned || isKnockedBack ||
+    if (isDead || IsFinalBoss || IsStunned || isKnockedBack ||
         distance <= 0f || direction.sqrMagnitude < 0.0001f)
         return;
 

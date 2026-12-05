@@ -17,7 +17,8 @@ public class StunIndicator : MonoBehaviour
     private float lift; // centre of the frame above the point where the drawing starts
 
     /// <param name="contentBottom">Fraction of the frame height (from the bottom) where the drawing starts.</param>
-    public static StunIndicator Show(MobBase mob, RuntimeAnimatorController animation, float widthOfEnemy,
+    /// <param name="iconWidth">Width of the animation in world units (the same on every enemy).</param>
+    public static StunIndicator Show(MobBase mob, RuntimeAnimatorController animation, float iconWidth,
         float contentBottom, float heightOffset)
     {
         if (mob == null || animation == null) return null;
@@ -40,14 +41,14 @@ public class StunIndicator : MonoBehaviour
         {
             sr.sortingLayerID = s.mobRenderer.sortingLayerID;
             sr.sortingOrder = s.mobRenderer.sortingOrder + 20;
-
-            // Scale to a fraction of the enemy's width (measured once, so it doesn't jitter).
-            float frameWidth = sr.sprite != null ? sr.sprite.bounds.size.x : 1f;
-            float scale = s.mobRenderer.bounds.size.x * widthOfEnemy / Mathf.Max(0.01f, frameWidth);
-            go.transform.localScale = Vector3.one * scale;
-            float frameHeight = (sr.sprite != null ? sr.sprite.bounds.size.y : 1f) * scale;
-            s.lift = frameHeight * (0.5f - contentBottom);
         }
+
+        // Fixed world size, so the icon looks the same on a small mob and a big boss.
+        float frameWidth = sr.sprite != null ? sr.sprite.bounds.size.x : 1f;
+        float scale = iconWidth / Mathf.Max(0.01f, frameWidth);
+        go.transform.localScale = Vector3.one * scale;
+        float frameHeight = (sr.sprite != null ? sr.sprite.bounds.size.y : 1f) * scale;
+        s.lift = frameHeight * (0.5f - contentBottom);
 
         active[mob] = s;
         s.Follow();

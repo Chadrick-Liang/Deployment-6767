@@ -396,9 +396,11 @@ private Transform FindNearestEnemyFrom(Vector2 from, Vector2 direction)
         if (mob == null || mob.IsDead || candidates.Contains(mob))
             continue;
 
-        // Only target enemies belonging to the room where this nail was fired.
-        if (homingRoom == null || mob.Room != homingRoom)
-        continue;
+        // Skip enemies known to be in a different room from where this nail was fired. If either room
+        // is unknown (no PlayerRoomTracker on the player, or a boss / spawned enemy never given a room),
+        // don't filter: CanReach below already rejects anything behind a wall or doorway.
+        if (homingRoom != null && mob.Room != null && mob.Room != homingRoom)
+            continue;
         
         // Don't home towards an enemy this bullet has already hit.
         if (hitEnemies.Contains(mob.gameObject))
@@ -607,6 +609,11 @@ private static bool TouchesAny(Collider2D[] colliders, Vector2 point)
     if (newOwner == null || owner == null)
         return false;
 
+    // Final boss projectiles (clones, hands) can't be deflected.
+    MobBase shooter = owner.GetComponent<MobBase>();
+    if (shooter != null && shooter.IsFinalBoss)
+        return false;
+
     // Remember the original enemy shooter.
     Transform originalShooter = owner.transform;
 
@@ -729,7 +736,7 @@ if (component is MobBase hitMob &&
         //   pins it there (stun). A pinned nail stops here.
         // - Otherwise Knockback rolls as normal and pushes the enemy along the nail's direction,
         //   stopping at walls - so knockbacks can drive an enemy into a wall for the next nail to pin.
-        if (component is MobBase mob && !mob.IsDead)
+        if (component is MobBase mob && !mob.IsDead && !mob.IsFinalBoss)   // final boss: no Wall Pin / Knockback
         {
             bool knockbackRolled =
                 knockbackChance > 0f &&

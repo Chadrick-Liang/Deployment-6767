@@ -15,8 +15,8 @@ public class TargetLockMarker : MonoBehaviour
     private MobBase mob;
     private int refCount;
 
-    /// <param name="sizeOfEnemy">Marker size as a fraction of the enemy sprite's smaller side.</param>
-    public static void Acquire(Transform target, Sprite sprite, Color color, float sizeOfEnemy,
+    /// <param name="size">Marker size in world units (the same on every enemy).</param>
+    public static void Acquire(Transform target, Sprite sprite, Color color, float size,
         Material material, int sortingOrderAboveTarget)
     {
         if (target == null || sprite == null) return;
@@ -39,20 +39,15 @@ public class TargetLockMarker : MonoBehaviour
         sr.color = color;
         if (material != null) sr.sharedMaterial = material;
 
-        // Size: a fraction of the enemy's smaller side, measured once so it doesn't jitter with animation.
-        float scale = 1f;
         if (m.targetRenderer != null)
         {
             sr.sortingLayerID = m.targetRenderer.sortingLayerID;
             sr.sortingOrder = m.targetRenderer.sortingOrder + sortingOrderAboveTarget;
-
-            Vector3 enemySize = m.targetRenderer.bounds.size;
-            float enemySide = Mathf.Min(enemySize.x, enemySize.y);
-            float markerSide = Mathf.Max(sprite.bounds.size.x, sprite.bounds.size.y);
-            if (enemySide > 0f && markerSide > 0f)
-                scale = enemySide * sizeOfEnemy / markerSide;
         }
-        go.transform.localScale = Vector3.one * scale;
+
+        // Fixed world size, so the marker looks the same on a small mob and a big boss.
+        float markerSide = Mathf.Max(sprite.bounds.size.x, sprite.bounds.size.y);
+        go.transform.localScale = Vector3.one * (markerSide > 0f ? size / markerSide : 1f);
         go.transform.position = m.TargetCentre();
 
         active[target] = m;

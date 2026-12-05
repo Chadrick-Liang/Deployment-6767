@@ -20,10 +20,6 @@ public class SkillSelectionUI : MonoBehaviour
     [Header("Audio")]
     [Tooltip("Plays when the game freezes for a level up (with the level-up animation).")]
     [SerializeField] private AudioClip levelUpSound;
-    [Tooltip("Plays when the skill choice screen pops up.")]
-    [SerializeField] private AudioClip panelOpenSound;
-    [Tooltip("Plays when a skill is picked.")]
-    [SerializeField] private AudioClip skillSelectedSound;
     [Tooltip("Mixer group for these sounds.")]
     [SerializeField] private UnityEngine.Audio.AudioMixerGroup audioOutput;
 
@@ -242,7 +238,6 @@ public class SkillSelectionUI : MonoBehaviour
         buttonsReady = false;
 
         skillSelectionPanel.SetActive(true);
-        PlayUISound(panelOpenSound);
 
         int choiceCount = Mathf.Min(
             skillButtons.Length,
@@ -412,7 +407,6 @@ public class SkillSelectionUI : MonoBehaviour
         SkillData selectedSkill = choice.AssignedSkill;
 
         skillManager.UpgradeSkill(selectedSkill);
-        PlayUISound(skillSelectedSound);
 
         Debug.Log(
             $"[SkillSelection] Selected {selectedSkill.skillName}"

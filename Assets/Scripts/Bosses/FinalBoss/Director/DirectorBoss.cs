@@ -11,6 +11,9 @@ using UnityEngine;
 /// </summary>
 public class DirectorBoss : BossController
 {
+    // Final boss (every phase): immune to Knockback and Wall Pin, projectiles can't be deflected.
+    public override bool IsFinalBoss => true;
+
     [Header("Director")]
     [SerializeField] private string retractTrigger = "Retract";
     [SerializeField] private string descendTrigger = "Descend";

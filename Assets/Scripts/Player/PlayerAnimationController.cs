@@ -28,8 +28,6 @@ public sealed class PlayerAnimationController : MonoBehaviour
 
     [Header("References")]
     [SerializeField] private Animator animator;
-    [SerializeField] private Rigidbody2D body;
-    [SerializeField] private PlayerMovement movement;
 
     [Header("Movement")]
     [SerializeField, Min(0f)] private float movingThreshold = 0.05f;
@@ -38,6 +36,8 @@ public sealed class PlayerAnimationController : MonoBehaviour
     [SerializeField] private AudioSource teleportAudioSource;
     [SerializeField] private AudioClip teleportAudioClip;
 
+    private Rigidbody2D body;
+    private PlayerMovement movement;
     private readonly HashSet<int> availableParameters = new HashSet<int>();
     private bool isDead;
 
@@ -50,11 +50,8 @@ public sealed class PlayerAnimationController : MonoBehaviour
                 animator = bodyTransform.GetComponent<Animator>();
         }
 
-        if (body == null)
-            body = GetComponent<Rigidbody2D>();
-
-        if (movement == null)
-            movement = GetComponent<PlayerMovement>();
+        body = GetComponent<Rigidbody2D>();
+        movement = GetComponent<PlayerMovement>();
 
         if (teleportAudioSource == null)
             teleportAudioSource = GetComponent<AudioSource>();

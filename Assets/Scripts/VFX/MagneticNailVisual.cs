@@ -18,8 +18,8 @@ public class MagneticNailVisual : MonoBehaviour
     [Header("Target Marker")]
     [SerializeField] private Sprite markerSprite;
     [SerializeField] private Color markerColor = Color.white;
-    [Tooltip("Marker size as a fraction of the enemy's sprite (its smaller side), so the enemy stays visible.")]
-    [SerializeField, Range(0.1f, 1.5f)] private float markerSizeOfEnemy = 0.6f;
+    [Tooltip("Marker size in world units. The same on every enemy, big or small.")]
+    [SerializeField, Min(0.1f)] private float markerSize = 0.7f;
     [SerializeField] private int markerSortingOrderAboveTarget = 10;
 
     [Header("Predicted Path")]
@@ -60,7 +60,7 @@ public class MagneticNailVisual : MonoBehaviour
             if (lockedTarget != null) TargetLockMarker.Release(lockedTarget);
             lockedTarget = hitTarget;
             if (lockedTarget != null)
-                TargetLockMarker.Acquire(lockedTarget, markerSprite, markerColor, markerSizeOfEnemy,
+                TargetLockMarker.Acquire(lockedTarget, markerSprite, markerColor, markerSize,
                     material, markerSortingOrderAboveTarget);
         }
 

@@ -17,6 +17,9 @@ using UnityEngine.U2D.IK;
 [DefaultExecutionOrder(-20)]   // move the HandTarget before the IK Manager (-10) solves
 public class HandBoss : BossController
 {
+    // Final boss (every phase): immune to Knockback and Wall Pin, projectiles can't be deflected.
+    public override bool IsFinalBoss => true;
+
     public enum HandPose { Fist, Aim }
 
     [Header("Arm")]
