@@ -10,10 +10,6 @@ public class HandProjectileAttack : HandAttack
     [Header("Projectile")]
     [Tooltip("An enemy Bullet prefab (e.g. a RangedProjectile variant).")]
     [SerializeField] private Bullet projectilePrefab;
-    [SerializeField] private Sprite[] projectileFrames;
-    [SerializeField] private float projectileFps = 14f;
-    [Tooltip("World size of one projectile frame.")]
-    [SerializeField, Min(0.05f)] private float projectileVisualSize = 1.4f;
     [SerializeField, Min(0.1f)] private float projectileSpeed = 9f;
     [SerializeField, Min(0)] private int damage = 1;
 
@@ -115,26 +111,8 @@ public class HandProjectileAttack : HandAttack
             Vector2 d = Quaternion.Euler(0f, 0f, offset) * dir;
 
             Bullet b = Instantiate(projectilePrefab, muzzle, Quaternion.Euler(0f, 0f, Angle(d)));
-            if (projectileFrames.Length > 0) ApplyLook(b);   // empty = keep the prefab's own (animated) look
-            else if (Glow != null) Glow.DecorateEffect(b.GetComponent<SpriteRenderer>());
+            if (Glow != null) Glow.DecorateEffect(b.GetComponent<SpriteRenderer>());   // keeps the prefab's own (animated) look
             b.Launch(d, projectileSpeed, damage, Boss.gameObject);
         }
-    }
-
-    // Shows the animated frames on a child (so the bullet's collider isn't rescaled) and hides the prefab's sprite.
-    private void ApplyLook(Bullet b)
-    {
-        SpriteRenderer own = b.GetComponent<SpriteRenderer>();
-        var go = new GameObject("Look");
-        go.transform.SetParent(b.transform, false);
-        go.transform.localScale = Vector3.one * (projectileVisualSize / projectileFrames[0].bounds.size.x) / b.transform.lossyScale.x;
-
-        var sr = go.AddComponent<SpriteRenderer>();
-        sr.sortingLayerID = own.sortingLayerID;
-        sr.sortingOrder = own.sortingOrder;
-        sr.sharedMaterial = own.sharedMaterial;
-        own.enabled = false;
-        SpriteFx.Attach(sr, projectileFrames, projectileFps);
-        if (Glow != null) Glow.DecorateEffect(sr);
     }
 }

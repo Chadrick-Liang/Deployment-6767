@@ -522,9 +522,7 @@ MonoBehaviour:
   onHitTarget:
     m_PersistentCalls:
       m_Calls: []
-  hitTargetSound: {fileID: 0}
   missilePrefab: {fileID: -1183696251165651944, guid: bf576991bb33cc34dbd35d0758c2efc8, type: 3}
-  launchPoints: []
   missileCount: 12
   timeBetweenMissiles: 0.2
   flightTime: 1
@@ -545,14 +543,12 @@ MonoBehaviour:
   explosionLightRadius: 5
   darkAfterVolleys: 2
   lightAimInset: 0.8
-  room: {fileID: 0}
   bayOpenTime: 0.52
   smokeTime: 1
   bayCloseTime: 0.52
   recoveryTime: 0.5
   bayOpenBool: BayOpen
   animatorBool: Missiles
-  attackSound: {fileID: 0}
 --- !u!95 &182981909
 Animator:
   serializedVersion: 7
@@ -602,7 +598,6 @@ MonoBehaviour:
   deathSound: {fileID: 8300000, guid: 6c09d33ca354f634c85b78a06e99ee3c, type: 3}
   pitchVariation: 0.1
   minTimeBetweenHurtSounds: 0.06
-  deathLayerSound: {fileID: 0}
   audioOutput: {fileID: 4512303047992968733, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
   alertSound: {fileID: 8300000, guid: 77b10d1f8b6ab9447b66882e2500c50c, type: 3}
   moveLoopSound: {fileID: 0}
@@ -618,7 +613,6 @@ MonoBehaviour:
   wallPadding: 0.02
   spriteRenderer: {fileID: 0}
   animator: {fileID: 0}
-  spriteFacesRight: 1
   bodyCenterOffset: {x: 0, y: 0}
   healthBarRoot: {fileID: 0}
   damageLayers:
@@ -627,7 +621,6 @@ MonoBehaviour:
   startDelay: 1.5
   idleTime: 1.2
   idleMinDistance: 3
-  introSound: {fileID: 0}
   phaseChanges: []
   onPhaseStart:
     m_PersistentCalls:
@@ -635,8 +628,6 @@ MonoBehaviour:
   deathDestroyDelay: 2
   deathFeedback:
     animatorTrigger: Die
-    tintBoss: 0
-    tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
     onPlay:
@@ -645,9 +636,6 @@ MonoBehaviour:
   retractTrigger: Retract
   descendTrigger: Descend
   descendTime: 0.52
-  retractTime: 0
-  retractSound: {fileID: 0}
-  descendSound: {fileID: 0}
   eyeIdleLevel: 0.6
   eyeBreath: 0.12
   eyeBreathSpeed: 0.6
@@ -656,7 +644,6 @@ MonoBehaviour:
   dieState: Dying
   riseSpeed: 8
   riseAccelTime: 0.5
-  riseSound: {fileID: 0}
 --- !u!114 &182981911
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -678,7 +665,6 @@ MonoBehaviour:
   onHitTarget:
     m_PersistentCalls:
       m_Calls: []
-  hitTargetSound: {fileID: 0}
   laserOrigin: {fileID: 166582444}
   chargeTime: 1
   beamDuration: 2
@@ -689,8 +675,6 @@ MonoBehaviour:
   beamTurnSpeed: 25
   telegraphColor: {r: 1, g: 0.2, b: 0.2, a: 0.5}
   recoveryTime: 0.5
-  chargeFrames: []
-  chargeVisualSize: 2
   beamFrames:
   - {fileID: -4533005279804818859, guid: 58e0d12c4aa68ff4cbbf5d4485c5ae2e, type: 3}
   - {fileID: -8914850016412418224, guid: 58e0d12c4aa68ff4cbbf5d4485c5ae2e, type: 3}
@@ -699,7 +683,6 @@ MonoBehaviour:
   - {fileID: -4607669040229299333, guid: 58e0d12c4aa68ff4cbbf5d4485c5ae2e, type: 3}
   - {fileID: -6827840855597054853, guid: 58e0d12c4aa68ff4cbbf5d4485c5ae2e, type: 3}
   fps: 16
-  drawUnlit: 1
   originLightIntensity: 1.5
   originLightRadius: 3.5
   originLightColor: {r: 1, g: 0.2, b: 0.25, a: 1}
@@ -928,11 +911,8 @@ MonoBehaviour:
   bosses:
   - {fileID: 1791169013}
   fill: {fileID: 543878155}
-  trail: {fileID: 0}
   fillStart: 0.2
   fillEnd: 0.95
-  trailWait: 0.4
-  trailSpeed: 0.6
   fadeTime: 0.35
   hideDelay: 0.8
   keepShownWhileAlive:
@@ -1557,11 +1537,8 @@ MonoBehaviour:
   bosses:
   - {fileID: 182981910}
   fill: {fileID: 1708787843}
-  trail: {fileID: 0}
   fillStart: 0.15
   fillEnd: 0.95
-  trailWait: 0.4
-  trailSpeed: 0.6
   fadeTime: 0.35
   hideDelay: 0.8
   keepShownWhileAlive: []
@@ -2244,7 +2221,6 @@ MonoBehaviour:
   deathSound: {fileID: 8300000, guid: 6c09d33ca354f634c85b78a06e99ee3c, type: 3}
   pitchVariation: 0.1
   minTimeBetweenHurtSounds: 0.06
-  deathLayerSound: {fileID: 0}
   audioOutput: {fileID: 4512303047992968733, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
   alertSound: {fileID: 8300000, guid: 77b10d1f8b6ab9447b66882e2500c50c, type: 3}
   moveLoopSound: {fileID: 8300000, guid: 6025b89ba75dbeb41941da1a9a169456, type: 3}
@@ -2260,7 +2236,6 @@ MonoBehaviour:
   wallPadding: 0.02
   spriteRenderer: {fileID: 0}
   animator: {fileID: 0}
-  spriteFacesRight: 1
   bodyCenterOffset: {x: 0, y: 0}
   healthBarRoot: {fileID: 0}
   damageLayers:
@@ -2269,7 +2244,6 @@ MonoBehaviour:
   startDelay: 1.5
   idleTime: 1.2
   idleMinDistance: 3
-  introSound: {fileID: 0}
   phaseChanges: []
   onPhaseStart:
     m_PersistentCalls:
@@ -2277,8 +2251,6 @@ MonoBehaviour:
   deathDestroyDelay: 2
   deathFeedback:
     animatorTrigger: Die
-    tintBoss: 0
-    tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
     onPlay:
@@ -2288,7 +2260,6 @@ MonoBehaviour:
   wrist: {fileID: 2060468512}
   handTarget: {fileID: 405445326}
   handSprite: {fileID: 756734600}
-  forearmSprite: {fileID: 0}
   forearmHitboxScale: 0.8
   muzzleOffset: {x: -0.22, y: -0.28}
   handSpeed: 3.5
@@ -2303,7 +2274,6 @@ MonoBehaviour:
   swayStiffness: 20
   swayDamping: 9
   impactJolt: 12
-  jointSparks: 1
   sparkMinTurnSpeed: 120
   sparksPerDegree: 0.06
   impactSparks: 16
@@ -2312,7 +2282,6 @@ MonoBehaviour:
   railSpeed: 1.8
   hiddenHeight: 12
   descendTime: 1.6
-  descendSound: {fileID: 0}
   brokenSprite: {fileID: 1464284176619064767, guid: f27dd59d03cc52f4e8f9659544c0d9aa, type: 3}
   deathRetractTime: 1.6
   brokenFallDistance: 3
@@ -2321,7 +2290,6 @@ MonoBehaviour:
   deathSparkHot: {r: 0.75, g: 0.35, b: 1, a: 1}
   deathSparkCool: {r: 0.15, g: 0, b: 0.25, a: 1}
   deathSparks: 40
-  brokenHandStays: 1
   brokenTint: {r: 0.55, g: 0.55, b: 0.6, a: 1}
 --- !u!61 &1302709792
 BoxCollider2D:
@@ -2435,7 +2403,6 @@ MonoBehaviour:
   onHitTarget:
     m_PersistentCalls:
       m_Calls: []
-  hitTargetSound: {fileID: 0}
   exclusive: 1
   recoveryTime: 0.6
   chargeTime: 1.1
@@ -2493,13 +2460,9 @@ MonoBehaviour:
   onHitTarget:
     m_PersistentCalls:
       m_Calls: []
-  hitTargetSound: {fileID: 0}
   exclusive: 0
   recoveryTime: 0.4
   projectilePrefab: {fileID: 7327767592099711349, guid: 450a36e869d050f43b89fa63dbd52044, type: 3}
-  projectileFrames: []
-  projectileFps: 14
-  projectileVisualSize: 1.4
   projectileSpeed: 9
   damage: 1
   backOffDistance: 4
@@ -2551,7 +2514,6 @@ MonoBehaviour:
   onHitTarget:
     m_PersistentCalls:
       m_Calls: []
-  hitTargetSound: {fileID: 0}
   exclusive: 1
   recoveryTime: 0.6
   liftHeight: 3
@@ -3348,11 +3310,8 @@ MonoBehaviour:
   bosses:
   - {fileID: 1302709791}
   fill: {fileID: 1184702193}
-  trail: {fileID: 0}
   fillStart: 0.2
   fillEnd: 0.95
-  trailWait: 0.4
-  trailSpeed: 0.6
   fadeTime: 0.35
   hideDelay: 0.8
   keepShownWhileAlive:
@@ -3501,7 +3460,6 @@ MonoBehaviour:
   onHitTarget:
     m_PersistentCalls:
       m_Calls: []
-  hitTargetSound: {fileID: 0}
   exclusive: 1
   recoveryTime: 0.6
   windupTime: 0.8
@@ -3548,7 +3506,6 @@ MonoBehaviour:
   onHitTarget:
     m_PersistentCalls:
       m_Calls: []
-  hitTargetSound: {fileID: 0}
   exclusive: 1
   recoveryTime: 0.6
   shortWallLength: 5
@@ -3562,14 +3519,6 @@ MonoBehaviour:
   drawBackSharpness: 4
   slamTime: 0.2
   impactShake: 0.1
-  ignitionFrames:
-  - {fileID: -5232258289783715773, guid: f3015c9952965644c8594ba79e5505e7, type: 3}
-  - {fileID: -2510301270586613904, guid: f3015c9952965644c8594ba79e5505e7, type: 3}
-  - {fileID: 5057276222828674594, guid: f3015c9952965644c8594ba79e5505e7, type: 3}
-  - {fileID: 2175097434510613320, guid: f3015c9952965644c8594ba79e5505e7, type: 3}
-  - {fileID: -6070390437025894358, guid: f3015c9952965644c8594ba79e5505e7, type: 3}
-  - {fileID: 2026225843437041597, guid: f3015c9952965644c8594ba79e5505e7, type: 3}
-  playIgnition: 0
   wallFrames:
   - {fileID: -5243646194687707183, guid: 6d245fc133c878f4d88b09898c5c6eb0, type: 3}
   - {fileID: 5090171840005129977, guid: 6d245fc133c878f4d88b09898c5c6eb0, type: 3}
@@ -3604,13 +3553,9 @@ MonoBehaviour:
   onHitTarget:
     m_PersistentCalls:
       m_Calls: []
-  hitTargetSound: {fileID: 0}
   exclusive: 0
   recoveryTime: 0.4
   projectilePrefab: {fileID: 8604980803842864939, guid: 5a3dbcc90c7663042b63e1e257d60f0f, type: 3}
-  projectileFrames: []
-  projectileFps: 14
-  projectileVisualSize: 1.4
   projectileSpeed: 9
   damage: 1
   backOffDistance: 4
@@ -3687,7 +3632,6 @@ MonoBehaviour:
   deathSound: {fileID: 8300000, guid: 6c09d33ca354f634c85b78a06e99ee3c, type: 3}
   pitchVariation: 0.1
   minTimeBetweenHurtSounds: 0.06
-  deathLayerSound: {fileID: 0}
   audioOutput: {fileID: 4512303047992968733, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
   alertSound: {fileID: 8300000, guid: 77b10d1f8b6ab9447b66882e2500c50c, type: 3}
   moveLoopSound: {fileID: 8300000, guid: 6025b89ba75dbeb41941da1a9a169456, type: 3}
@@ -3703,7 +3647,6 @@ MonoBehaviour:
   wallPadding: 0.02
   spriteRenderer: {fileID: 0}
   animator: {fileID: 0}
-  spriteFacesRight: 1
   bodyCenterOffset: {x: 0, y: 0}
   healthBarRoot: {fileID: 0}
   damageLayers:
@@ -3712,7 +3655,6 @@ MonoBehaviour:
   startDelay: 1.5
   idleTime: 1.2
   idleMinDistance: 3
-  introSound: {fileID: 0}
   phaseChanges: []
   onPhaseStart:
     m_PersistentCalls:
@@ -3720,8 +3662,6 @@ MonoBehaviour:
   deathDestroyDelay: 2
   deathFeedback:
     animatorTrigger: Die
-    tintBoss: 0
-    tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
     onPlay:
@@ -3731,7 +3671,6 @@ MonoBehaviour:
   wrist: {fileID: 1111252463}
   handTarget: {fileID: 517949649}
   handSprite: {fileID: 1112607}
-  forearmSprite: {fileID: 0}
   forearmHitboxScale: 0.8
   muzzleOffset: {x: 0, y: 0}
   handSpeed: 3.5
@@ -3746,7 +3685,6 @@ MonoBehaviour:
   swayStiffness: 20
   swayDamping: 9
   impactJolt: 12
-  jointSparks: 1
   sparkMinTurnSpeed: 120
   sparksPerDegree: 0.06
   impactSparks: 16
@@ -3755,7 +3693,6 @@ MonoBehaviour:
   railSpeed: 1.8
   hiddenHeight: 12
   descendTime: 1.6
-  descendSound: {fileID: 0}
   brokenSprite: {fileID: 6262111177502476249, guid: 1bc66fa5dab9e0548b6e0c58a5418197, type: 3}
   deathRetractTime: 1.6
   brokenFallDistance: 3
@@ -3764,7 +3701,6 @@ MonoBehaviour:
   deathSparkHot: {r: 1, g: 1, b: 1, a: 1}
   deathSparkCool: {r: 0.7, g: 0.78, b: 0.9, a: 1}
   deathSparks: 40
-  brokenHandStays: 1
   brokenTint: {r: 0.55, g: 0.55, b: 0.6, a: 1}
 --- !u!61 &1791169014
 BoxCollider2D:
@@ -4213,11 +4149,9 @@ MonoBehaviour:
   podPing: {fileID: 182981914}
   podStagger: 1.2
   ventDelay: 0.5
-  enrageLastClone: 1
   lastCloneTint: {r: 1, g: 0.5, b: 0.5, a: 1}
   lastCloneSpeed: 1.35
   lastCloneCooldown: 0.7
-  lastCloneEnrageSound: {fileID: 0}
   phase2Bosses:
   - {fileID: 1302709791}
   - {fileID: 1791169013}
@@ -4296,8 +4230,6 @@ MonoBehaviour:
   lightInterval: 0.22
   lightOnTime: 0.25
   lightOnShake: 0.06
-  keepAlarm: 1
-  fadeBackTime: 2
   fightAmbient: 0.85
   ambientAlarmColor: {r: 0.9, g: 0.35, b: 0.42, a: 1}
   ambientAlarmTint: 0.55
@@ -4345,13 +4277,9 @@ MonoBehaviour:
   lightSparkSound: {fileID: 8300000, guid: 6fac918c0fefe174f8000359fd3f3267, type: 3}
   lightBreakSound: {fileID: 8300000, guid: d3b2a536a61538e48996adf28584dca5, type: 3}
   bossName: The Director
-  bossSubtitle: 
   nameHoldTime: 2.2
   fightStartDelay: 1.6
-  blockAttacks: 1
-  eyeOnSound: {fileID: 0}
   lightOnSound: {fileID: 8300000, guid: 6fac918c0fefe174f8000359fd3f3267, type: 3}
-  alarmSound: {fileID: 0}
   audioOutput: {fileID: 1602135046323858574, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
 --- !u!114 &2038042821
 MonoBehaviour:
@@ -4542,7 +4470,7 @@ PrefabInstance:
       objectReference: {fileID: 1638049386}
     - target: {fileID: 2473966325143502030, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2772573770500760092, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
       propertyPath: m_Name

@@ -8,8 +8,6 @@ public class LineBurnAttack : WelderAttack
     [Header("Prefabs")]
     [Tooltip("REQUIRED. Points right, pivot at left-centre.")]
     [SerializeField] private GameObject laserPrefab;
-    [Tooltip("Scale a 1-unit laser to the beam length.")]
-    [SerializeField] private bool stretchLaserToLength = true;
     [Tooltip("0 = prefab removes itself.")]
     [SerializeField, Min(0f)] private float laserPrefabLifetime = 1.5f;
     [Tooltip("REQUIRED. Fire patch dropped along the beam.")]
@@ -135,8 +133,7 @@ public class LineBurnAttack : WelderAttack
 
         GameObject laser = SpawnEffect(laserPrefab, eye, laserPrefabLifetime);
         Vector3 s = laser.transform.localScale;
-        float xScale = stretchLaserToLength ? length : Mathf.Abs(s.x);
-        laser.transform.localScale = new Vector3(xScale * side, s.y, s.z);
+        laser.transform.localScale = new Vector3(length * side, s.y, s.z);   // a 1-unit laser scaled to the beam length
     }
 
     private float BeamLength(Vector2 origin, Vector2 dir)

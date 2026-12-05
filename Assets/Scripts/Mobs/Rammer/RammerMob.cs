@@ -21,18 +21,6 @@ public class RammerMob : MobBase
     [SerializeField] private float knockbackSpeed = 7f;
     [SerializeField] private float knockbackDuration = 0.15f;
 
-    [Header("Rammer Audio")]
-    [Tooltip("Wind-up when it spots the player and revs up.")]
-    [SerializeField] private AudioClip chargeUpSound;
-    [Tooltip("Loop while charging.")]
-    [SerializeField] private AudioClip chargeLoopSound;
-    [Tooltip("Plays when the charge slams into a wall.")]
-    [SerializeField] private AudioClip wallCrashSound;
-    [Tooltip("Plays when the charge rams the player.")]
-    [SerializeField] private AudioClip ramHitSound;
-    [Tooltip("Plays when it stops after a charge (dazed / recovering).")]
-    [SerializeField] private AudioClip recoverSound;
-    private AudioSource chargeLoop;
 
     private Animator anim;
     private SpriteRenderer sr;
@@ -63,7 +51,6 @@ public class RammerMob : MobBase
 
     private void OnRamHit(IDamageable target)
     {
-        PlaySfx(ramHitSound);
 
         // Shove the player along the charge direction, then stop on impact.
         if (target is Component c)
@@ -146,7 +133,6 @@ public class RammerMob : MobBase
         Face(player.position.x - rb.position.x);
         SetMoving(false);
         if (anim != null) anim.SetTrigger("Alert");
-        PlaySfx(chargeUpSound);
     }
 
     private void Alert()
@@ -167,8 +153,6 @@ public class RammerMob : MobBase
 
         ramHitbox.gameObject.SetActive(true);
         if (anim != null) anim.SetBool("IsCharging", true);
-        StopLoopSfx(ref chargeLoop);
-        chargeLoop = StartLoopSfx(chargeLoopSound);
     }
 
     private void Charge()
@@ -178,7 +162,6 @@ public class RammerMob : MobBase
         // If we barely moved last step, we hit a wall: stop early.
         if (chargeTimer > 0f && (rb.position - lastPos).magnitude < step * 0.2f)
         {
-            PlaySfx(wallCrashSound);
             EndCharge();
             return;
         }
@@ -197,8 +180,6 @@ public class RammerMob : MobBase
         state = State.Recover;
         stateTimer = recoverTime;
         if (anim != null) anim.SetBool("IsCharging", false);
-        StopLoopSfx(ref chargeLoop);
-        PlaySfx(recoverSound);
     }
 
     private void Recover()
@@ -284,7 +265,6 @@ private void InterruptMovement()
             anim.SetBool("IsCharging", false);
 
         SetMoving(false);
-        StopLoopSfx(ref chargeLoop);
     }
 }
 

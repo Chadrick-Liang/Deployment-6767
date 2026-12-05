@@ -19,8 +19,7 @@ using UnityEngine.Rendering.Universal;
 public class CloneGlitchFx : MonoBehaviour
 {
     [Header("References")]
-    [Tooltip("The Body sprite. Found automatically (the SpriteRenderer next to the Animator) if empty.")]
-    [SerializeField] private SpriteRenderer body;
+    private SpriteRenderer body;   // the Body sprite: the SpriteRenderer next to the Animator
     [Tooltip("Solid-colour unlit material, the same one the player's outline uses (Assets/Materials/SpriteGlowOutline.mat).")]
     [SerializeField] private Material glowMaterial;
 
@@ -71,9 +70,6 @@ public class CloneGlitchFx : MonoBehaviour
     [SerializeField, Min(0.1f)] private float deathDuration = 0.75f;
     [SerializeField, Range(0f, 1f)] private float deathShake = 0.3f;
     [SerializeField, Min(0)] private int debrisPerColour = 14;
-    [Tooltip("Optional glitch-out sound.")]
-    [SerializeField] private AudioClip deathGlitchSound;
-    [SerializeField] private UnityEngine.Audio.AudioMixerGroup audioOutput;
 
     /// <summary>How long PlayDeath takes before the clone is fully gone.</summary>
     public float DeathDuration => deathDuration;
@@ -96,11 +92,8 @@ public class CloneGlitchFx : MonoBehaviour
 
     private void Awake()
     {
-        if (body == null)
-        {
-            Animator a = GetComponentInChildren<Animator>(true);
-            if (a != null) body = a.GetComponent<SpriteRenderer>();
-        }
+        Animator a = GetComponentInChildren<Animator>(true);
+        if (a != null) body = a.GetComponent<SpriteRenderer>();
         if (body == null) { enabled = false; return; }
 
         bodyBasePos = body.transform.localPosition;
@@ -266,7 +259,6 @@ public class CloneGlitchFx : MonoBehaviour
     {
         Vector3 center = body.bounds.center;
         CameraShaker.Shake(deathShake);
-        if (deathGlitchSound != null) SfxPlayer.PlayFor(deathGlitchSound, center, audioOutput, deathDuration, 0.08f);
 
         // Debris lives on its own object so it outlives the clone.
         var debrisRoot = new GameObject("Clone Glitch Debris").transform;

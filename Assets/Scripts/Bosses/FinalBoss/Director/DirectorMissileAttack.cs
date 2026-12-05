@@ -14,8 +14,6 @@ public class DirectorMissileAttack : BossAttack
 {
     [Header("Missiles")]
     [SerializeField] private DirectorMissile missilePrefab;
-    [Tooltip("Missiles take turns leaving these points, heading out along each point's green (Y) arrow before turning.")]
-    [SerializeField] private Transform[] launchPoints;
     [SerializeField, Min(1)] private int missileCount = 6;
     [SerializeField, Min(0f)] private float timeBetweenMissiles = 0.2f;
     [Tooltip("Seconds from launch to landing (also how long the warning circle shows).")]
@@ -51,8 +49,6 @@ public class DirectorMissileAttack : BossAttack
     [SerializeField, Min(0)] private int darkAfterVolleys = 2;
     [Tooltip("How far into the room from the light that missile lands.")]
     [SerializeField, Min(0f)] private float lightAimInset = 0.8f;
-    [Tooltip("The room (breaks the lights, darkens). Found automatically if empty.")]
-    [SerializeField] private FinalBossIntro room;
 
     [Header("Timing")]
     [Tooltip("Length of the bay opening animation; the first missile leaves after it.")]
@@ -63,18 +59,16 @@ public class DirectorMissileAttack : BossAttack
     [SerializeField, Min(0f)] private float bayCloseTime = 0.5f;
     [SerializeField, Min(0f)] private float recoveryTime = 0.5f;
 
-    [Header("Animation / Audio")]
+    [Header("Animation")]
     [Tooltip("True from the start of the attack until the last missile is out; false plays the closing animation.")]
     [SerializeField] private string bayOpenBool = "BayOpen";
     [Tooltip("True while the missiles are firing.")]
     [SerializeField] private string animatorBool = "Missiles";
-    [Tooltip("The attack's one sound: plays as the eye starts flashing (the bay opens after the flashes, missiles leave after Bay Open Time) and is cut when the attack ends.")]
-    [SerializeField] private AudioClip attackSound;
 
-    private int nextPoint;
     private int volleysFired;
     private readonly HashSet<Light2D> targetedLights = new HashSet<Light2D>();
 
+    private FinalBossIntro room;   // breaks the lights, darkens
     private FinalBossIntro Room => room != null ? room : (room = FindAnyObjectByType<FinalBossIntro>());
 
     protected override void Reset()
@@ -85,8 +79,6 @@ public class DirectorMissileAttack : BossAttack
 
     public override IEnumerator Execute()
     {
-        PlayAttackSound(attackSound);
-
         // 0. Warning: the eye flashes red.
         if (eyeFlashes > 0 && Boss is DirectorBoss director) yield return director.FlashEye(eyeFlashes, eyeFlashTime);
 
@@ -141,12 +133,6 @@ public class DirectorMissileAttack : BossAttack
     {
         Vector2 pos = Boss.Center;
         Vector2 dir = Vector2.up;
-        if (launchPoints.Length > 0)
-        {
-            Transform p = launchPoints[nextPoint++ % launchPoints.Length];
-            pos = p.position;
-            dir = p.up;
-        }
 
         DirectorMissile m = Instantiate(missilePrefab, pos, Quaternion.identity);
         m.MakeBright(missileGlowColor, missileGlowSize, missileLightColor, missileLightIntensity, missileLightRadius,

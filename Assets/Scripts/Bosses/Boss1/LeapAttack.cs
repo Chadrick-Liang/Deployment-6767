@@ -32,8 +32,6 @@ public class LeapAttack : BossAttack
     [SerializeField] private float landingRadius = 2.5f;
     [SerializeField] private int damage = 2;
     [SerializeField] private float recoveryTime = 1f;
-    [Tooltip("Colour of the simple flash used when no landing effect is assigned.")]
-    [SerializeField] private Color fallbackImpactColor = new Color(1f, 0.8f, 0.3f, 0.8f);
 
     [Header("Audio")]
     [Tooltip("The attack's one sound: plays as the leap starts (the boss lands after Wind-up + Rise + Shadow Grow + Fall Time, about 2.9 s) and is cut when the attack ends.")]
@@ -106,8 +104,6 @@ public class LeapAttack : BossAttack
         Boss.Invulnerable = false;
 
         landFeedback.Play(Boss, landPos, null, true);
-        if (landFeedback.effect == null)
-            Telegraph.Burst(landPos, landingRadius, fallbackImpactColor, 0.3f);
 
         DealAreaDamage(landPos, landingRadius, damage, new HashSet<IDamageable>());
 

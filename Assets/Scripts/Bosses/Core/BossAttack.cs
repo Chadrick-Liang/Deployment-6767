@@ -7,7 +7,6 @@ using UnityEngine.Events;
 /// <summary>
 /// One "stage" of an attack (wind-up, dash, impact, ...) that you can dress up from the Inspector:
 ///   - fire an Animator trigger on the boss
-///   - tint the boss sprite
 ///   - play an effect (a DISABLED scene object, or a prefab)
 ///   - invoke UnityEvents (sound effects, screen shake, ...)
 /// Every attack script exposes several of these, so you can change visuals without touching code.
@@ -17,10 +16,6 @@ public class AttackFeedback
 {
     [Tooltip("Animator trigger fired on the boss' Animator when this stage starts. Leave empty for none.")]
     public string animatorTrigger = "";
-
-    [Tooltip("Tint the boss sprite while this stage is playing.")]
-    public bool tintBoss = false;
-    public Color tint = Color.white;
 
     [Tooltip("Effect to play. Either a DISABLED object in the scene (re-enabled so its animation restarts) or a prefab (spawned).")]
     public GameObject effect;
@@ -51,7 +46,6 @@ public class AttackFeedback
         ownerBoss = boss;
 
         boss.PlayAnim(animatorTrigger);
-        if (tintBoss) boss.SetTint(tint);
         onPlay.Invoke();
 
 
@@ -80,15 +74,11 @@ public class AttackFeedback
     }
 
     /// <summary>
-    /// Ends the stage: removes the tint, and removes the effect if it has no timer
+    /// Ends the stage: removes the effect if it has no timer
     /// (effects with a duration remove themselves). force = remove no matter what (used when cancelling).
     /// </summary>
     public void Stop(bool force = false)
     {
-
-        if (tintBoss && ownerBoss != null)
-            ownerBoss.ClearTint();
-
         if (effectDuration <= 0f || force)
             RemoveEffect();
     }
@@ -144,18 +134,10 @@ public abstract class BossAttack : MonoBehaviour
     [Header("Events")]
     [Tooltip("Invoked each time this attack damages a target (hit sound, screen shake...). Not used by attacks that only spawn projectiles.")]
     public UnityEvent onHitTarget = new UnityEvent();
-    [Tooltip("Optional. Plays when this attack damages the player.")]
-    [SerializeField] protected AudioClip hitTargetSound;
-
-    private float nextHitSoundTime;
-
-    /// <summary>Call whenever this attack damages a target: fires onHitTarget and plays the hit sound (rate-limited).</summary>
+    /// <summary>Call whenever this attack damages a target: fires onHitTarget.</summary>
     protected void NotifyHit()
     {
         onHitTarget.Invoke();
-        if (Time.time < nextHitSoundTime) return;
-        nextHitSoundTime = Time.time + 0.25f;
-        Boss.PlaySfx(hitTargetSound);
     }
 
     /// <summary>The boss this attack belongs to.</summary>

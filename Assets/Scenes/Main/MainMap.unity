@@ -6184,6 +6184,10 @@ PrefabInstance:
       propertyPath: playerStats
       value: 
       objectReference: {fileID: 1900900049}
+    - target: {fileID: 2473966325143502030, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2772573770500760092, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
       propertyPath: m_Name
       value: GameUI

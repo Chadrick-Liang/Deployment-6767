@@ -24,17 +24,9 @@ public class PlayerCloneMob : MobBase
     public enum CloneWeapon { NailGun, Wrench }
 
     [Header("Clone Visuals")]
-    [Tooltip("The Body child's Animator (found automatically if empty).")]
-    [SerializeField] private Animator bodyAnimator;
-    [Tooltip("The Body child's SpriteRenderer (found automatically if empty).")]
-    [SerializeField] private SpriteRenderer bodyRenderer;
-    [Tooltip("Start straight in Idle instead of the player's TeleportIn animation (clones come out of pods).")]
-    [SerializeField] private bool skipTeleportIn = true;
     [Tooltip("The object rotated toward the player (the player's 'Weapon' object).")]
     [SerializeField] private Transform weaponPivot;
     [SerializeField] private SpriteRenderer weaponRenderer;
-    [Tooltip("Optional. Found under the Fire Point if empty.")]
-    [SerializeField] private MuzzleFlash muzzleFlash;
     [Tooltip("Tint so the clone reads as an enemy. White = no tint.")]
     [SerializeField] private Color cloneTint = new Color(1f, 0.55f, 0.6f, 1f);
     [Tooltip("The clone only turns around once the player is at least this far to the other side (world units). " +
@@ -81,9 +73,7 @@ public class PlayerCloneMob : MobBase
     [SerializeField] private LayerMask playerLayers;
 
     [Header("Wrench Dash")]
-    [Tooltip("Dash at the player from mid range, then swing out of the dash.")]
-    [SerializeField] private bool dashEnabled = true;
-    [Tooltip("Only dashes when the player is at least this far away (closer = a normal swing).")]
+    [Tooltip("Dashes at the player from mid range, then swings out of the dash. Only dashes when the player is at least this far away (closer = a normal swing).")]
     [SerializeField, Min(0f)] private float dashMinDistance = 1.8f;
     [Tooltip("Only dashes when the player is at most this far away (further = walks closer first).")]
     [SerializeField, Min(0f)] private float dashMaxDistance = 4.5f;
@@ -94,14 +84,12 @@ public class PlayerCloneMob : MobBase
     [SerializeField, Min(0f)] private float dashCooldown = 3f;
     [Tooltip("The clone flashes and stands still this long before dashing (the player's warning).")]
     [SerializeField, Min(0f)] private float dashWindup = 0.35f;
+    [Tooltip("Whole-clone tint during the dash warning, used only when there is no Dash Glint.")]
     [SerializeField] private Color dashTelegraphTint = new Color(1f, 0.95f, 0.5f, 1f);
     [Tooltip("Star glint on the wrench tip before the dash (like the player's Full Spin glint). Found on the weapon sprite if empty.")]
     [SerializeField] private WeaponGlint dashGlint;
-    [Tooltip("Also tint the whole clone with Dash Telegraph Tint during the warning (the old look). Off when a glint is used.")]
-    [SerializeField] private bool tintDashTelegraph = false;
     [Tooltip("Wrench held raised this long after the dash before it strikes (shorter than a normal swing's hold).")]
     [SerializeField, Min(0f)] private float dashSwingHold = 0.05f;
-    [SerializeField] private bool invulnerableWhileDashing = false;
     [SerializeField] private AudioClip dashSound;
     [Tooltip("Seconds between afterimages during the dash. 0 = no afterimages.")]
     [SerializeField, Min(0f)] private float afterimageInterval = 0.04f;
@@ -147,6 +135,9 @@ public class PlayerCloneMob : MobBase
     private SpriteRenderer slashCore;
 
     private readonly HashSet<int> animParams = new HashSet<int>();
+    private Animator bodyAnimator;        // the Body child's Animator
+    private SpriteRenderer bodyRenderer;  // the Body child's SpriteRenderer
+    private MuzzleFlash muzzleFlash;      // under the Fire Point
     private CloneWeapon mode;
     private MeleeWeaponData meleeData;
 
@@ -174,9 +165,9 @@ public class PlayerCloneMob : MobBase
 
     protected override void Awake()
     {
-        if (bodyAnimator == null) bodyAnimator = GetComponentInChildren<Animator>();
-        if (bodyRenderer == null && bodyAnimator != null) bodyRenderer = bodyAnimator.GetComponent<SpriteRenderer>();
-        if (muzzleFlash == null && firePoint != null) muzzleFlash = firePoint.GetComponentInChildren<MuzzleFlash>(true);
+        bodyAnimator = GetComponentInChildren<Animator>();
+        bodyRenderer = bodyAnimator != null ? bodyAnimator.GetComponent<SpriteRenderer>() : null;
+        muzzleFlash = firePoint != null ? firePoint.GetComponentInChildren<MuzzleFlash>(true) : null;
         if (playerLayers.value == 0) playerLayers = LayerMask.GetMask("Player");
         if (glitchFx == null) glitchFx = GetComponent<CloneGlitchFx>();
         if (dashGlint == null && weaponRenderer != null) dashGlint = weaponRenderer.GetComponent<WeaponGlint>();
@@ -203,7 +194,7 @@ public class PlayerCloneMob : MobBase
 
             // The clone shares Player.controller, whose first state is the player's TeleportIn.
             // Clones come out of pods, so skip it and start in Idle.
-            if (skipTeleportIn && bodyAnimator.HasState(0, IdleState))
+            if (bodyAnimator.HasState(0, IdleState))
                 bodyAnimator.Play(IdleState, 0, 0f);
         }
 
@@ -256,7 +247,7 @@ public class PlayerCloneMob : MobBase
         }
         else
         {
-            bool dashReady = dashEnabled && canAttack && Time.time >= nextDashTime;
+            bool dashReady = canAttack && Time.time >= nextDashTime;
             if (dashReady && distance >= dashMinDistance && distance <= dashMaxDistance)
             { StartCoroutine(DashSwingRoutine()); return; }
 
@@ -379,7 +370,7 @@ public class PlayerCloneMob : MobBase
         nextDashTime = Time.time + dashCooldown;
 
         // 1. Telegraph: glint on the wrench (or the old tint) and keep tracking the player.
-        bool useTint = tintDashTelegraph || dashGlint == null;
+        bool useTint = dashGlint == null;
         if (useTint) SetTint(dashTelegraphTint);
         if (dashGlint != null) dashGlint.Play();
         float t = 0f;
@@ -396,7 +387,6 @@ public class PlayerCloneMob : MobBase
         Vector2 dir = PlayerCenter() - BodyCenter();
         dir = dir.sqrMagnitude > 0.0001f ? dir.normalized : aimDir;
         AudioSource dashSrc = PlaySfxFor(dashSound, dashDuration);
-        if (invulnerableWhileDashing) Invulnerable = true;
 
         float elapsed = 0f, nextGhost = 0f;
         while (elapsed < dashDuration && !IsStunned)
@@ -409,7 +399,6 @@ public class PlayerCloneMob : MobBase
         }
         rb.linearVelocity = Vector2.zero;
         SfxPlayer.Cut(dashSrc, 0.08f);   // the dash can end early (close enough / stunned)
-        if (invulnerableWhileDashing) Invulnerable = false;
         if (IsStunned) { attacking = false; yield break; }
 
         // 3. Swing out of the dash (short hold: the dash itself was the warning).

@@ -50,9 +50,6 @@ public class FinalBossIntro : MonoBehaviour
     [Tooltip("How long each light takes to stutter on.")]
     [SerializeField, Min(0.01f)] private float lightOnTime = 0.25f;
     [SerializeField, Range(0f, 1f)] private float lightOnShake = 0.06f;
-    [Tooltip("Keep the wall lights in the alarm colour for the whole fight. Off = fade back to their own colours.")]
-    [SerializeField] private bool keepAlarm = true;
-    [SerializeField, Min(0.1f)] private float fadeBackTime = 2f;
     [Tooltip("Multiplier for the floor's global light during the fight (lower = darker room, stronger red).")]
     [Range(0f, 1f)] [SerializeField] private float fightAmbient = 0.85f;
     [Tooltip("The floor's global light is tinted toward this during the alarm (red light barely shows on the blue floor otherwise).")]
@@ -130,20 +127,13 @@ public class FinalBossIntro : MonoBehaviour
 
     [Header("Name")]
     [SerializeField] private string bossName = "The Director";
-    [SerializeField] private string bossSubtitle = "";
     [SerializeField, Min(0.1f)] private float nameHoldTime = 2.2f;
     [Tooltip("The fight starts this long after the Director starts retracting.")]
     [SerializeField, Min(0f)] private float fightStartDelay = 1.6f;
 
-    [Header("Player")]
-    [Tooltip("The player can move during the intro, but can't attack until the fight starts.")]
-    [SerializeField] private bool blockAttacks = true;
-
     [Header("Audio")]
-    [SerializeField] private AudioClip eyeOnSound;
     [Tooltip("Played as each wall light comes on.")]
     [SerializeField] private AudioClip lightOnSound;
-    [SerializeField] private AudioClip alarmSound;
     [SerializeField] private UnityEngine.Audio.AudioMixerGroup audioOutput;
 
     private class LightState { public Light2D light; public Color color; public float level; public bool broken, dead; }
@@ -172,7 +162,7 @@ public class FinalBossIntro : MonoBehaviour
         {
             BlackoutNow();
             HideDirector();
-            if (blockAttacks) BlockAttacks();
+            BlockAttacks();   // the player can move during the intro, but can't attack until the fight starts
         }
     }
 
@@ -182,7 +172,7 @@ public class FinalBossIntro : MonoBehaviour
     public IEnumerator Play()
     {
         played = true;
-        if (blockAttacks) BlockAttacks();
+        BlockAttacks();
         BlackoutNow();
         HideDirector();
 
@@ -190,7 +180,6 @@ public class FinalBossIntro : MonoBehaviour
         yield return new WaitForSeconds(darkHold);
 
         // 2. The eye sputters on.
-        PlayFor(eyeOnSound, EyeWorldPos(), eyeIgniteTime + eyeHold, 0.03f);   // until the lights start
         for (float t = 0f; t < eyeIgniteTime; t += Time.deltaTime)
         {
             float k = t / eyeIgniteTime;
@@ -204,7 +193,6 @@ public class FinalBossIntro : MonoBehaviour
         yield return new WaitForSeconds(eyeHold);
 
         // 3. Wall lights come on one by one in the alarm colour, nearest to the Director first.
-        PlayFor(alarmSound, transform.position, lights.Count * lightInterval + lightOnTime, 0f);   // until every light is on
         alarm = 1f;
         Vector3 from = EyeWorldPos();
         lights.Sort((a, b) => Dist(a, from).CompareTo(Dist(b, from)));
@@ -221,12 +209,11 @@ public class FinalBossIntro : MonoBehaviour
         // 4. The Director retracts, the eye fades, the name appears.
         if (director != null) director.Retract();
         StartCoroutine(FadeEye(0.5f));
-        BossNameCard.Show(bossName, bossSubtitle ?? "", nameHoldTime, alarmColor);
+        BossNameCard.Show(bossName, "", nameHoldTime, alarmColor);
         yield return new WaitForSeconds(fightStartDelay);
 
         // 5. Fight.
         UnblockAttacks();
-        if (!keepAlarm) StartCoroutine(FadeAlarmBack());
     }
 
     // ---------------------------------------------------------------- phase transitions
@@ -617,17 +604,6 @@ public class FinalBossIntro : MonoBehaviour
             yield return null;
         }
         ambient = to;
-    }
-
-    private IEnumerator FadeAlarmBack()
-    {
-        for (float t = 0f; t < fadeBackTime; t += Time.deltaTime)
-        {
-            alarm = 1f - t / fadeBackTime;
-            yield return null;
-        }
-        alarm = 0f;
-        foreach (LightState s in lights) if (s.light != null) SwapFixture(s.light.transform.position, false);
     }
 
     // Lights are driven every frame (LateUpdate, after LightFlicker) by colour only.

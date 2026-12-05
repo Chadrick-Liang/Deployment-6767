@@ -25,8 +25,6 @@ public class BossGroupHealthBar : MonoBehaviour
     [Header("Images")]
     [Tooltip("Image with the FULL bar sprite. Set its Image Type to Filled (Horizontal).")]
     [SerializeField] private Image fill;
-    [Tooltip("Optional. Second Filled image behind 'fill' that drains slowly after a hit.")]
-    [SerializeField] private Image trail;
 
     [Header("Bar area inside the sprite (0 = left edge, 1 = right edge)")]
     [Tooltip("Where the bar starts, i.e. just right of the icon. 0 HP fills up to here, so the icon stays visible. " +
@@ -34,11 +32,6 @@ public class BossGroupHealthBar : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float fillStart = 0f;
     [Tooltip("Where the bar ends (lower it if the sprite has an end cap or frame on the right).")]
     [SerializeField, Range(0f, 1f)] private float fillEnd = 1f;
-
-    [Header("Trail")]
-    [SerializeField, Min(0f)] private float trailWait = 0.4f;
-    [Tooltip("Bar fractions per second.")]
-    [SerializeField, Min(0f)] private float trailSpeed = 0.6f;
 
     [Header("Show / hide")]
     [SerializeField, Min(0.01f)] private float fadeTime = 0.35f;
@@ -61,8 +54,6 @@ public class BossGroupHealthBar : MonoBehaviour
     private bool shown;
     private bool finished;
     private float lastFraction = -1f;
-    private float trailFraction = 1f;   // the trail's health fraction (0..1), mapped onto the sprite like the fill
-    private float trailTimer;
     private float hideTimer;
     private bool dimmed;
     private float shakeTimer;
@@ -79,9 +70,7 @@ public class BossGroupHealthBar : MonoBehaviour
         group.blocksRaycasts = false;
 
         foreach (MobBase _ in bosses) cachedMax.Add(0);
-        trailFraction = 1f;
         if (fill != null) fill.fillAmount = ToFillAmount(1f);
-        if (trail != null) trail.fillAmount = ToFillAmount(1f);
     }
 
     private void Update()
@@ -96,12 +85,9 @@ public class BossGroupHealthBar : MonoBehaviour
         float fraction = ReadFraction();
         if (!Mathf.Approximately(fraction, lastFraction))
         {
-            if (fraction < lastFraction) trailTimer = trailWait;   // took damage: hold the trail briefly
             lastFraction = fraction;
             if (fill != null) fill.fillAmount = ToFillAmount(fraction);
         }
-
-        UpdateTrail(fraction);
 
         if (!finished && AllBossesDead())
         {
@@ -180,26 +166,6 @@ public class BossGroupHealthBar : MonoBehaviour
         return false;
     }
 
-    private void UpdateTrail(float fraction)
-    {
-        if (trail == null) return;
-
-        if (trailFraction < fraction)                    // healed: no trail
-        {
-            trailFraction = fraction;
-        }
-        else if (trailTimer > 0f)
-        {
-            trailTimer -= Time.deltaTime;
-        }
-        else
-        {
-            trailFraction = Mathf.MoveTowards(trailFraction, fraction, trailSpeed * Time.deltaTime);
-        }
-
-        trail.fillAmount = ToFillAmount(trailFraction);
-    }
-
     /// <summary>Maps health (0..1) onto the bar area of the sprite, skipping the icon on the left.</summary>
     private float ToFillAmount(float healthFraction) =>
         Mathf.Lerp(fillStart, Mathf.Max(fillStart, fillEnd), healthFraction);
@@ -208,7 +174,5 @@ public class BossGroupHealthBar : MonoBehaviour
     {
         if (fill != null && fill.type != Image.Type.Filled)
             Debug.LogWarning("BossGroupHealthBar: set the Fill image's Image Type to 'Filled' or it won't drain.", this);
-        if (trail != null && trail.type != Image.Type.Filled)
-            Debug.LogWarning("BossGroupHealthBar: set the Trail image's Image Type to 'Filled'.", this);
     }
 }

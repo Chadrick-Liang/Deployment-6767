@@ -25,8 +25,6 @@ public class HandBoss : BossController
     [Tooltip("Moved by this script; the IK pulls the wrist onto it. Must not be inside the arm.")]
     [SerializeField] private Transform handTarget;
     [SerializeField] private SpriteRenderer handSprite;
-    [Tooltip("Found automatically if empty (the sprite under the Elbow that isn't the wrist or hand).")]
-    [SerializeField] private SpriteRenderer forearmSprite;
     [Tooltip("Forearm hit box size compared to its sprite.")]
     [SerializeField, Range(0.3f, 1f)] private float forearmHitboxScale = 0.8f;
     [Tooltip("Moves where shots come out, in the hand sprite's space (X = sideways, Y = along the hand).")]
@@ -61,7 +59,6 @@ public class HandBoss : BossController
     [SerializeField, Min(0f)] private float impactJolt = 12f;
 
     [Header("Joint Sparks (coloured like the death sparks)")]
-    [SerializeField] private bool jointSparks = true;
     [Tooltip("The elbow / wrist throw sparks when turning faster than this (degrees per second).")]
     [SerializeField, Min(0f)] private float sparkMinTurnSpeed = 120f;
     [Tooltip("Sparks per degree turned above that speed.")]
@@ -81,7 +78,6 @@ public class HandBoss : BossController
     [Tooltip("Starts this far above where it's placed and lowers in when its phase begins.")]
     [SerializeField, Min(0f)] private float hiddenHeight = 12f;
     [SerializeField, Min(0f)] private float descendTime = 1.6f;
-    [SerializeField] private AudioClip descendSound;
     [SerializeField] private Sprite brokenSprite;
     [SerializeField, Min(0.1f)] private float deathRetractTime = 1.6f;
     [SerializeField] private float brokenFallDistance = 3f;
@@ -91,8 +87,7 @@ public class HandBoss : BossController
     [SerializeField] private Color deathSparkHot = new Color(1f, 0.95f, 0.75f, 1f);
     [SerializeField] private Color deathSparkCool = new Color(0.75f, 0.75f, 0.85f, 1f);
     [SerializeField, Min(0)] private int deathSparks = 40;
-    [Tooltip("The broken hand stays on the floor (dimmed) instead of fading away.")]
-    [SerializeField] private bool brokenHandStays = true;
+    [Tooltip("The broken hand stays on the floor, dimmed to this colour.")]
     [SerializeField] private Color brokenTint = new Color(0.55f, 0.55f, 0.6f, 1f);
 
     private const string AimParam = "Aim";
@@ -346,9 +341,11 @@ public class HandBoss : BossController
     // The forearm can be hit too: a box fitted to its sprite, on the enemy's layer.
     private void AddForearmHitbox()
     {
-        if (forearmSprite == null)
-            foreach (SpriteRenderer sr in elbow.GetComponentsInChildren<SpriteRenderer>(true))
-                if (sr.transform != elbow && !sr.transform.IsChildOf(wrist)) { forearmSprite = sr; break; }
+        // The forearm sprite: the one under the Elbow that isn't the wrist or hand.
+        SpriteRenderer forearmSprite = null;
+        foreach (SpriteRenderer sr in elbow.GetComponentsInChildren<SpriteRenderer>(true))
+            if (sr.transform != elbow && !sr.transform.IsChildOf(wrist)) { forearmSprite = sr; break; }
+        if (forearmSprite == null) return;
 
         forearmSprite.gameObject.layer = gameObject.layer;
         Bounds b = forearmSprite.sprite.bounds;
@@ -389,7 +386,6 @@ public class HandBoss : BossController
     {
         descending = true;
         Invulnerable = true;
-        PlaySfxFor(descendSound, descendTime);
 
         float start = lift, t = 0f;
         while (t < descendTime)
@@ -532,7 +528,7 @@ public class HandBoss : BossController
 
         float elbowAngle = elbow.localEulerAngles.z;   // upper arm -> forearm
         float wristAngle = wrist.localEulerAngles.z;   // forearm -> hand
-        bool active = jointSparks && descended && !isDead && handSprite.enabled;
+        bool active = descended && !isDead && handSprite.enabled;
         if (active && jointsTracked)
         {
             elbowSparkDebt = Spark(elbow.position, Mathf.DeltaAngle(lastElbowAngle, elbowAngle), dt, elbowSparkDebt);
@@ -611,7 +607,6 @@ public class HandBoss : BossController
         drop.sortingOrder = handSprite.sortingOrder;
         drop.sharedMaterial = handSprite.sharedMaterial;
         handSprite.enabled = false;
-        if (!brokenHandStays) Destroy(go, deathRetractTime + 0.2f);
 
         Vector3 dropStart = go.transform.position;
         float start = lift, t = 0f;
@@ -623,18 +618,14 @@ public class HandBoss : BossController
             PlaceRoot();
 
             drop.transform.position = dropStart + Vector3.down * brokenFallDistance * k * k;
-            if (brokenHandStays) drop.color = Color.Lerp(Color.white, brokenTint, k);
-            else { Color c = drop.color; c.a = 1f - k; drop.color = c; }
+            drop.color = Color.Lerp(Color.white, brokenTint, k);
             yield return null;
         }
 
-        if (brokenHandStays)
-        {
-            // Lands on the floor: a thud, then it lies there under everything standing on it.
-            CameraShaker.Shake(deathShake * 0.4f);
-            drop.sortingLayerName = "Default";
-            drop.sortingOrder = 2;
-        }
+        // Lands on the floor: a thud, then it lies there under everything standing on it.
+        CameraShaker.Shake(deathShake * 0.4f);
+        drop.sortingLayerName = "Default";
+        drop.sortingOrder = 2;
     }
 
     // ================================================================ helpers

@@ -33,10 +33,8 @@ public class DashAttack : BossAttack
     [Header("Sword Hitbox")]
     [Tooltip("Arm/sword hitbox under the boss. The Slash animation turns its GameObject on/off (like the melee mob's Arm).")]
     [SerializeField] private MeleeHitbox swordHitbox;
-    [Tooltip("Parent of the hitbox. Its X scale is flipped to -1 when the boss faces left.")]
+    [Tooltip("Parent of the hitbox (authored on the boss' RIGHT side). Its X scale is flipped to -1 when the boss faces left.")]
     [SerializeField] private Transform swordPivot;
-    [Tooltip("Tick if the hitbox is authored on the RIGHT side of the boss.")]
-    [SerializeField] private bool pivotAuthoredFacingRight = true;
 
     [Header("Audio")]
     [Tooltip("The attack's one sound (e.g. the sword swing): plays as the swing starts and is cut when the attack ends.")]
@@ -72,7 +70,7 @@ public class DashAttack : BossAttack
     // Mirrors the hitbox to the side the boss is facing.
     private void UpdateSwordFacing()
     {
-        bool flip = Boss.FacingRight != pivotAuthoredFacingRight;
+        bool flip = !Boss.FacingRight;   // the hitbox is authored on the boss' right side
         Vector3 s = swordPivot.localScale;
         s.x = Mathf.Abs(s.x) * (flip ? -1f : 1f);
         swordPivot.localScale = s;

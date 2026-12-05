@@ -16,10 +16,6 @@ public class DirectorBoss : BossController
     [SerializeField] private string descendTrigger = "Descend";
     [Tooltip("Length of the Descend animation. He can't be hurt and doesn't attack until it ends.")]
     [SerializeField, Min(0f)] private float descendTime = 2f;
-    [Tooltip("Length of the Retract animation (its sound is cut after it). 0 = the length of the 'Retract' clip.")]
-    [SerializeField, Min(0f)] private float retractTime = 0f;
-    [SerializeField] private AudioClip retractSound;
-    [SerializeField] private AudioClip descendSound;
 
     [Header("Eye (phase 3)")]
     [Tooltip("Steady eye glow during phase 3 (0..1).")]
@@ -37,7 +33,6 @@ public class DirectorBoss : BossController
     [SerializeField, Min(0.1f)] private float riseSpeed = 8f;
     [Tooltip("Seconds to reach top speed.")]
     [SerializeField, Min(0f)] private float riseAccelTime = 0.5f;
-    [SerializeField] private AudioClip riseSound;
 
     public bool Descended { get; private set; }
 
@@ -121,7 +116,6 @@ public class DirectorBoss : BossController
     {
         Hide();
         PlayAnim(retractTrigger);
-        PlaySfxFor(retractSound, retractTime > 0f ? retractTime : ClipLength("Retract", 0.5f));
     }
 
     private void Hide()
@@ -142,7 +136,6 @@ public class DirectorBoss : BossController
     private IEnumerator Descend()
     {
         PlayAnim(descendTrigger);
-        PlaySfxFor(descendSound, descendTime);
 
         // The eye stays lit from the phase transition on, sliding from its retracted spot down with him.
         eyeOn = true;
@@ -170,7 +163,6 @@ public class DirectorBoss : BossController
         yield return WaitForDieAnimation();
 
         Body.simulated = false;   // moved by hand from here
-        AudioSource riseSrc = PlaySfxFor(riseSound, 0f);   // cut once he is off the screen
         Camera cam = Camera.main;
         float t = 0f;
         while (cam != null && spriteRenderer.bounds.min.y < cam.transform.position.y + cam.orthographicSize)
@@ -180,18 +172,7 @@ public class DirectorBoss : BossController
             transform.position += Vector3.up * speed * Time.deltaTime;
             yield return null;
         }
-        SfxPlayer.Cut(riseSrc, 0.3f);
         Destroy(gameObject);
-    }
-
-    // Length of an Animator clip by name (fallback if there is none).
-    private float ClipLength(string clipName, float fallback)
-    {
-        Animator anim = GetComponentInChildren<Animator>();
-        if (anim != null && anim.runtimeAnimatorController != null)
-            foreach (AnimationClip c in anim.runtimeAnimatorController.animationClips)
-                if (c != null && c.name == clipName) return c.length;
-        return fallback;
     }
 
     // Waits for the Animator to enter the death state, then for it to play to the end.

@@ -19,18 +19,8 @@ public class HomingProjectile : MonoBehaviour
     [SerializeField] private int damage = 1;
 
     [Header("Visuals")]
-    [Tooltip("Rotate the object so its +X (right) axis faces the travel direction.")]
-    [SerializeField] private bool rotateToVelocity = true;
     [Tooltip("Sprites fade out over this many seconds at the end of the lifetime. 0 = no fade.")]
     [SerializeField, Min(0f)] private float fadeOutDuration = 0.4f;
-
-    [Header("Effects (optional prefabs)")]
-    [Tooltip("Spawned where the projectile hits something.")]
-    [SerializeField] private GameObject hitEffectPrefab;
-    [Tooltip("Spawned where the projectile runs out of time.")]
-    [SerializeField] private GameObject expireEffectPrefab;
-    [Tooltip("Spawned effects are destroyed after this many seconds.")]
-    [SerializeField] private float effectLifetime = 1f;
 
     [Header("Events")]
     public UnityEvent onHit = new UnityEvent();
@@ -97,7 +87,7 @@ public class HomingProjectile : MonoBehaviour
 
         launched = true;
         rb.linearVelocity = direction * speed;
-        if (rotateToVelocity) transform.right = direction;
+        transform.right = direction;   // +X faces the travel direction
     }
 
     void FixedUpdate()
@@ -127,7 +117,7 @@ public class HomingProjectile : MonoBehaviour
         }
 
         rb.linearVelocity = direction * speed;
-        if (rotateToVelocity) transform.right = direction;
+        transform.right = direction;   // +X faces the travel direction
     }
 
     // Fade the sprites out during the last 'fadeOutDuration' seconds.
@@ -176,7 +166,6 @@ public class HomingProjectile : MonoBehaviour
         finished = true;
         onHit.Invoke();
         SfxPlayer.Play(hitSound, transform.position, audioOutput, 0.08f);
-        SpawnEffect(hitEffectPrefab);
         Destroy(gameObject);
     }
 
@@ -184,14 +173,6 @@ public class HomingProjectile : MonoBehaviour
     {
         finished = true;
         onExpire.Invoke();
-        SpawnEffect(expireEffectPrefab);
         Destroy(gameObject);
-    }
-
-    private void SpawnEffect(GameObject prefab)
-    {
-        if (prefab == null) return;
-        GameObject fx = Instantiate(prefab, transform.position, Quaternion.identity);
-        if (effectLifetime > 0f) Destroy(fx, effectLifetime);
     }
 }

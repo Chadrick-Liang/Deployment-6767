@@ -41,14 +41,11 @@ public class FinalBossEncounter : MonoBehaviour
     [SerializeField, Min(0f)] private float ventDelay = 0.5f;
 
     [Header("Phase 1 - Last clone")]
-    [Tooltip("When only one clone is left (and every pod has opened), it turns red and gets faster.")]
-    [SerializeField] private bool enrageLastClone = true;
+    [Tooltip("When only one clone is left (and every pod has opened), it turns this colour and gets faster.")]
     [SerializeField] private Color lastCloneTint = new Color(1f, 0.25f, 0.25f, 1f);
     [SerializeField, Min(0.1f)] private float lastCloneSpeed = 1.35f;
     [Tooltip("Attack cooldown multiplier for the last clone (lower = attacks more often).")]
     [SerializeField, Min(0.1f)] private float lastCloneCooldown = 0.7f;
-    [Tooltip("Plays when the last clone enrages (through that clone's Enemies group).")]
-    [SerializeField] private AudioClip lastCloneEnrageSound;
 
     [Header("Phase 2 - Hands")]
     [Tooltip("Bosses that fight together in phase 2 (the two hands). All must die to end the phase.")]
@@ -167,7 +164,7 @@ public class FinalBossEncounter : MonoBehaviour
 
         while (!PodsCleared())
         {
-            if (enrageLastClone && !lastCloneEnraged) TryEnrageLastClone();
+            if (!lastCloneEnraged) TryEnrageLastClone();
             yield return null;
         }
 
@@ -195,7 +192,6 @@ public class FinalBossEncounter : MonoBehaviour
 
         lastCloneEnraged = true;
         last.Enrage(lastCloneTint, lastCloneSpeed, lastCloneCooldown);
-        last.PlaySfx(lastCloneEnrageSound);
         CameraShaker.Shake(0.2f);
     }
 

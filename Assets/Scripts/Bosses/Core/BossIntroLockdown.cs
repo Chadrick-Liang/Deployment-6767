@@ -40,13 +40,7 @@ public class BossIntroLockdown : MonoBehaviour, IBossIntro
     [Tooltip("The fight starts this long after the room is fully lit.")]
     [SerializeField, Min(0f)] private float fightStartDelay = 0.8f;
 
-    [Header("Player")]
-    [Tooltip("The player can still move, but can't shoot until the fight starts.")]
-    [SerializeField] private bool blockShooting = true;
-
     [Header("Intro Audio")]
-    [Tooltip("The power cutting out. Cut when the core starts.")]
-    [SerializeField] private AudioClip powerDownSound;
     [Tooltip("The reactor core igniting. Cut when the light starts filling the room. (The lights-on sound is the Alarm Sound on BossArenaAlarm.)")]
     [SerializeField] private AudioClip coreOnSound;
 
@@ -83,13 +77,12 @@ public class BossIntroLockdown : MonoBehaviour, IBossIntro
         boss = b;
         Hide();
         boss.FacePlayer();
-        if (blockShooting) BlockShooting();
+        BlockShooting();   // the player can still move, but can't shoot until the fight starts
 
         // 1. Darkness, instantly.
         BossArenaAlarm alarm = GetComponent<BossArenaAlarm>();
         if (alarm != null) alarm.BlackoutNow();
         DarkenDoorLights();
-        boss.PlaySfxFor(powerDownSound, blackoutHoldTime);
 
         // 2. Hold in the dark.
         yield return new WaitForSeconds(blackoutHoldTime);

@@ -46,8 +46,6 @@ public abstract class MobBase : MonoBehaviour, IDamageable, IStunnable, IRobotTa
     [SerializeField, Range(0f, 0.5f)] protected float pitchVariation = 0.1f;
     [Tooltip("Hurt sounds closer together than this (seconds) are skipped, e.g. multi-shot volleys.")]
     [SerializeField, Min(0f)] protected float minTimeBetweenHurtSounds = 0.06f;
-    [Tooltip("Optional. Extra layer on death (e.g. gore splat), played on top of Death Sound.")]
-    [SerializeField] protected AudioClip deathLayerSound;
     [Tooltip("Mixer group every sound from this enemy goes through (Enemies).")]
     [SerializeField] protected UnityEngine.Audio.AudioMixerGroup audioOutput;
 
@@ -65,8 +63,8 @@ public abstract class MobBase : MonoBehaviour, IDamageable, IStunnable, IRobotTa
     [Tooltip("Invoked once when the mob dies.")]
     public UnityEvent OnDied = new UnityEvent();
 
-    [Header("Toggle AI")]
-    public bool ToggleAI;
+    // Switched on at runtime by RoomEncounter / SpawnPod / FinalBossEncounter when this enemy should start fighting.
+    [HideInInspector] public bool ToggleAI;
 
     [Tooltip("Tag of the object this mob targets. If the tag is on a child of the player, the object with the player's Rigidbody2D is used.")]
     [SerializeField] protected string playerTag = "Player";
@@ -371,7 +369,6 @@ if (isKnockedBack)
         if (currentHealth <= 0)
         {
             PlayHitAudio(deathSound != null ? deathSound : hurtSound);
-            PlayHitAudio(deathLayerSound);
             Die();
             return;
         }

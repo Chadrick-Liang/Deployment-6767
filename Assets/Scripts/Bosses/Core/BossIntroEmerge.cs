@@ -29,8 +29,6 @@ public class BossIntroEmerge : MonoBehaviour, IBossIntro
     [SerializeField, Min(0f)] private float ringHoldTime = 0.4f;
 
     [Header("Hole")]
-    [Tooltip("Emerge in the middle of the room (centre of its RoomEncounter area). Off = at the boss' spawn point.")]
-    [SerializeField] private bool emergeAtRoomCentre = true;
     [SerializeField] private float holeRadius = 1.8f;
     [Tooltip("Height / width of the hole, for the top-down view (the teleporter platform is about 0.43).")]
     [Range(0.2f, 1f)] [SerializeField] private float holeAspect = 0.45f;
@@ -65,19 +63,11 @@ public class BossIntroEmerge : MonoBehaviour, IBossIntro
     [Tooltip("The fight starts this long after the name appears.")]
     [SerializeField, Min(0f)] private float fightStartDelay = 1.2f;
 
-    [Header("Player")]
-    [Tooltip("The player can still move, but can't shoot until the fight starts.")]
-    [SerializeField] private bool blockShooting = true;
-
     [Header("Intro Audio")]
     [Tooltip("Heavy footsteps from below while the boss is hidden (plays every stomp, cut at the next one).")]
     [SerializeField] private AudioClip stompSound;
     [Tooltip("Welding the ring into the floor, played once as the cut starts and cut when the ring is complete (2 x Arc Draw Time).")]
     [SerializeField] private AudioClip cutSound;
-    [Tooltip("Metal floor plate breaking away (cut after Hole Open Time).")]
-    [SerializeField] private AudioClip holeOpenSound;
-    [Tooltip("The boss climbing out, played as it starts rising and cut when it lands (Rise Time). The boss' Intro Sound roar plays as the fight starts.")]
-    [SerializeField] private AudioClip emergeSound;
 
     private BossController boss;
     private readonly List<Renderer> hiddenRenderers = new List<Renderer>();
@@ -133,7 +123,7 @@ public class BossIntroEmerge : MonoBehaviour, IBossIntro
         Transform room = transform.parent;
         float lip = holeRadius * holeAspect * lipFraction;
         Vector2 centre = boss.Position + new Vector2(0f, lip);
-        if (emergeAtRoomCentre && room != null)
+        if (room != null)   // emerge in the middle of the room (centre of its RoomEncounter area)
         {
             RoomEncounter encounter = room.GetComponentInChildren<RoomEncounter>(true);
             BoxCollider2D area = encounter != null ? encounter.GetComponent<BoxCollider2D>() : null;
@@ -144,7 +134,7 @@ public class BossIntroEmerge : MonoBehaviour, IBossIntro
 
         BossArenaAlarm alarm = GetComponent<BossArenaAlarm>();
         if (alarm != null) alarm.Begin();
-        if (blockShooting) BlockShooting();
+        BlockShooting();   // the player can still move, but can't shoot until the fight starts
 
         // 1. Build-up: stomps from below.
         for (float t = 0f; t < buildUpTime; t += stompInterval)
@@ -162,7 +152,6 @@ public class BossIntroEmerge : MonoBehaviour, IBossIntro
         yield return new WaitForSeconds(ringHoldTime);
 
         // 3. The floor plate drops away.
-        boss.PlaySfxFor(holeOpenSound, holeOpenTime);
         CameraShaker.Shake(0.4f);
         GameObject holeRoot = Track(new GameObject("BossHole"));
         holeRoot.transform.SetParent(room, true);
@@ -205,7 +194,6 @@ public class BossIntroEmerge : MonoBehaviour, IBossIntro
             if (r is SpriteRenderer sr) { sr.maskInteraction = SpriteMaskInteraction.VisibleInsideMask; masked.Add(sr); }
         Show();
 
-        boss.PlaySfxFor(emergeSound, riseTime);
         float nextShake = 0f;
         for (float t = 0f; t < riseTime; t += Time.deltaTime)
         {

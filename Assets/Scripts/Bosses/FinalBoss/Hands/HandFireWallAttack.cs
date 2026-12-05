@@ -26,10 +26,6 @@ public class HandFireWallAttack : HandAttack
     [SerializeField, Range(0f, 1f)] private float impactShake = 0.1f;
 
     [Header("Visuals / Audio")]
-    [Tooltip("Played once on each piece as it lights (only if Play Ignition is on).")]
-    [SerializeField] private Sprite[] ignitionFrames;
-    [Tooltip("Off: the flames rise straight from the line, without the round ignition burst on the floor.")]
-    [SerializeField] private bool playIgnition = false;
     [Tooltip("Looped on each piece while it burns.")]
     [SerializeField] private Sprite[] wallFrames;
     [SerializeField] private float fps = 12f;
@@ -90,7 +86,6 @@ public class HandFireWallAttack : HandAttack
             FireZone zone = FireZone.Spawn(area, damagePerTick, tickInterval, burnTime, Boss.DamageLayers, null,
                                            NotifyHit, tickImmediately: true);
             Vector2 mid = area.origin + area.direction * (area.length * 0.5f);
-            if (playIgnition) PlayFx(ignitionFrames, mid, 0f, Vector2.one * piece * 1.5f, fps * 1.5f);
 
             // Flames standing up on the line, removed with the fire zone.
             SpriteFx wall = PlayFx(wallFrames, mid, 0f, Vector2.one, fps, loop: true, parent: zone.transform);

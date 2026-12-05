@@ -22,8 +22,6 @@ public class BossArenaAlarm : MonoBehaviour
     [Range(0f, 1f)] [SerializeField] private float strobeDepth = 0.75f;
     [Tooltip("Multiplier for the map's floor light while the fight lasts (lower = darker room, stronger alarm colour).")]
     [Range(0f, 1f)] [SerializeField] private float ambientMultiplier = 0.7f;
-    [Tooltip("Also tint the glow sprites driven by LightFlicker (lamp halos).")]
-    [SerializeField] private bool tintGlowSprites = true;
     [SerializeField, Min(0.01f)] private float restoreTime = 2f;
 
     [Header("Power down (used by intros)")]
@@ -121,8 +119,8 @@ public class BossArenaAlarm : MonoBehaviour
         // Power down sweeps across the room from left to right.
         lights.Sort((a, b) => a.light.transform.position.x.CompareTo(b.light.transform.position.x));
 
-        if (tintGlowSprites)
-            foreach (LightFlicker f in room.GetComponentsInChildren<LightFlicker>(true))
+        // Also tint the glow sprites driven by LightFlicker (lamp halos).
+        foreach (LightFlicker f in room.GetComponentsInChildren<LightFlicker>(true))
                 if (f.glows != null)
                     foreach (SpriteRenderer sr in f.glows)
                         if (sr != null) glows.Add(new GlowState { sr = sr, color = sr.color });

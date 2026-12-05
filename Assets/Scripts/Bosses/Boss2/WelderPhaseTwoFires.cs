@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 // Phase 2 start: the boss spews fireballs that land as fire patches lasting until it dies.
 [RequireComponent(typeof(BossController))]
@@ -17,9 +18,9 @@ public class WelderPhaseTwoFires : MonoBehaviour, IPhaseAction
     [SerializeField, Min(0f)] private float spewDuration = 1.5f;
 
     [Header("Arena")]
-    [Tooltip("Landing area (boss room trigger). Empty = fallback box.")]
-    [SerializeField] private Collider2D arena;
-    [SerializeField] private Vector2 fallbackArenaSize = new Vector2(16f, 10f);
+    [Tooltip("Size of the landing box, centred on the boss' start position.")]
+    [FormerlySerializedAs("fallbackArenaSize")]
+    [SerializeField] private Vector2 arenaSize = new Vector2(16f, 10f);
     [SerializeField] private float edgeMargin = 1f;
     [Tooltip("Layers to avoid landing on (walls).")]
     [SerializeField] private LayerMask blockingLayers = 0;
@@ -27,8 +28,6 @@ public class WelderPhaseTwoFires : MonoBehaviour, IPhaseAction
     [Header("Prefabs")]
     [Tooltip("REQUIRED. Fire patch left on landing.")]
     [SerializeField] private GameObject firePrefab;
-    [Tooltip("Optional flying visual. Empty = uses Fire Prefab.")]
-    [SerializeField] private GameObject fireballPrefab;
 
     [Header("Fireballs")]
     [SerializeField, Min(1)] private int fireCount = 8;
@@ -40,9 +39,6 @@ public class WelderPhaseTwoFires : MonoBehaviour, IPhaseAction
     [SerializeField, Min(0.1f)] private float fireballSpeed = 4f;
     [SerializeField, Min(0.05f)] private float minTravelTime = 0.5f;
     [SerializeField, Min(0f)] private float arcHeight = 1.5f;
-    [SerializeField] private bool damageInFlight = false;
-    [SerializeField] private int flightDamage = 1;
-    [SerializeField] private float flightRadius = 0.3f;
 
     [Header("Landing Spots")]
     [SerializeField] private float minDistanceFromBoss = 2f;
@@ -72,9 +68,6 @@ public class WelderPhaseTwoFires : MonoBehaviour, IPhaseAction
 
         if (firePrefab == null)
             Debug.LogError($"WelderPhaseTwoFires on '{name}': 'Fire Prefab' is not assigned. No phase 2 fires will spawn.", this);
-        if (arena == null)
-            Debug.LogWarning($"WelderPhaseTwoFires on '{name}': 'Arena' is empty, so fires only land in a {fallbackArenaSize.x}x{fallbackArenaSize.y} " +
-                             "box around the boss' start. Drag in the BossRoomEncounter trigger to use the whole room.", this);
     }
 
     void OnEnable()  { boss.OnDied.AddListener(ClearAll); }
@@ -164,7 +157,7 @@ public class WelderPhaseTwoFires : MonoBehaviour, IPhaseAction
 
     private Rect PlayableArea()
     {
-        Bounds b = arena != null ? arena.bounds : new Bounds(startPosition, fallbackArenaSize);
+        Bounds b = new Bounds(startPosition, arenaSize);
         Vector2 min = (Vector2)b.min + Vector2.one * edgeMargin;
         Vector2 max = (Vector2)b.max - Vector2.one * edgeMargin;
         return Rect.MinMaxRect(min.x, min.y, Mathf.Max(min.x, max.x), Mathf.Max(min.y, max.y));
@@ -182,9 +175,8 @@ public class WelderPhaseTwoFires : MonoBehaviour, IPhaseAction
     /// <summary>Lobs a fireball, then leaves a fire patch.</summary>
     private IEnumerator Fly(Vector2 from, Vector2 to)
     {
-        GameObject ball = Instantiate(fireballPrefab != null ? fireballPrefab : firePrefab, from, Quaternion.identity);
+        GameObject ball = Instantiate(firePrefab, from, Quaternion.identity);   // the fire prefab doubles as the flying visual
         Track(ball);
-        var hit = new HashSet<IDamageable>();
         float travelTime = Mathf.Max(minTravelTime, Vector2.Distance(from, to) / fireballSpeed);
 
         for (float t = 0f; t < travelTime; t += Time.deltaTime)
@@ -192,10 +184,6 @@ public class WelderPhaseTwoFires : MonoBehaviour, IPhaseAction
             float u = t / travelTime;
             Vector2 pos = Vector2.Lerp(from, to, u) + Vector2.up * (arcHeight * 4f * u * (1f - u));
             if (ball != null) ball.transform.position = pos;
-
-            if (damageInFlight)
-                HazardArea.Circle(pos, flightRadius).DealDamage(boss.DamageLayers, flightDamage, hit);
-
             yield return null;
         }
 
@@ -226,8 +214,7 @@ public class WelderPhaseTwoFires : MonoBehaviour, IPhaseAction
         BossController b0 = GetComponent<BossController>();
         Vector3 center = transform.position + (Vector3)(b0 != null ? b0.BodyCenterOffset : Vector2.zero);
 
-        Bounds b = arena != null ? arena.bounds
-                 : new Bounds(Application.isPlaying ? (Vector3)startPosition : center, fallbackArenaSize);
+        Bounds b = new Bounds(Application.isPlaying ? (Vector3)startPosition : center, arenaSize);
         Gizmos.color = new Color(1f, 0.5f, 0f, 0.8f);
         Gizmos.DrawWireCube(b.center, b.size);
         Gizmos.DrawWireCube(b.center, b.size - Vector3.one * edgeMargin * 2f);

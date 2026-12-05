@@ -27,14 +27,9 @@ public class DirectorLaserAttack : BossAttack
     [SerializeField, Min(0f)] private float recoveryTime = 0.6f;
 
     [Header("Visuals")]
-    [Tooltip("Looped at the origin while charging.")]
-    [SerializeField] private Sprite[] chargeFrames;
-    [SerializeField, Min(0.05f)] private float chargeVisualSize = 2f;
     [Tooltip("Laser frames (pointing right), shown at their imported size with the pivot on Laser Origin. Required.")]
     [SerializeField] private Sprite[] beamFrames;
     [SerializeField] private float fps = 16f;
-    [Tooltip("The charge and laser are drawn at full brightness (readable in the dark phase 3 room).")]
-    [SerializeField] private bool drawUnlit = true;
     [Tooltip("Red light at the laser's origin while charging / firing (0 = none).")]
     [SerializeField, Min(0f)] private float originLightIntensity = 1.5f;
     [SerializeField, Min(0f)] private float originLightRadius = 3.5f;
@@ -48,7 +43,7 @@ public class DirectorLaserAttack : BossAttack
 
     private SpriteRenderer bossSprite;
     private ShapeTelegraph line;
-    private SpriteFx charge, laser;
+    private SpriteFx laser;
     private Light2D originLight;
 
     private Vector2 Origin => laserOrigin != null ? (Vector2)laserOrigin.position : Boss.Center;
@@ -74,7 +69,6 @@ public class DirectorLaserAttack : BossAttack
         Vector2 dir = (PlayerPos - Origin).normalized;
         Boss.SetAnimBool(chargingBool, true);
         line = ShapeTelegraph.For(HazardArea.Box(Origin, dir, BeamLength, beamWidth), telegraphColor);
-        charge = Spawn(chargeFrames, Origin, 0f, Vector2.one * chargeVisualSize);
 
         float t = 0f;
         while (t < chargeTime)
@@ -83,7 +77,6 @@ public class DirectorLaserAttack : BossAttack
             dir = Follow(dir, chargeTurnSpeed);
             line.Place(Origin, dir);
             line.SetProgress(t / chargeTime);
-            if (charge != null) charge.transform.position = Origin;
             SetOriginLight(Mathf.Lerp(0.3f, 1f, t / chargeTime) * (0.85f + 0.15f * Random.value));
             yield return null;
         }
@@ -144,7 +137,7 @@ public class DirectorLaserAttack : BossAttack
         Vector2 frame = frames[0].bounds.size;
         SpriteFx fx = SpriteFx.Spawn(frames, pos, angle, new Vector2(size.x / frame.x, size.y / frame.y), fps, true, 0f,
                                      bossSprite.sortingLayerName, bossSprite.sortingOrder + 5);
-        if (fx != null && drawUnlit) DirectorFx.MakeUnlit(fx.Renderer);
+        if (fx != null) DirectorFx.MakeUnlit(fx.Renderer);   // full brightness, readable in the dark phase 3 room
         return fx;
     }
 
@@ -172,8 +165,6 @@ public class DirectorLaserAttack : BossAttack
     {
         if (line != null) line.Close();
         line = null;
-        if (charge != null) charge.Stop();
-        charge = null;
     }
 
     private void StopLaser(float fade)

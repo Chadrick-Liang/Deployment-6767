@@ -30,12 +30,8 @@ public class BossPhaseChange
     [Range(0.05f, 0.95f)] public float healthPercent = 0.5f;
     [Tooltip("The boss is invulnerable and idle for this long while changing phase.")]
     public float transitionTime = 1.5f;
-    [Tooltip("Animation / effect / tint / events for the phase change. If no effect is assigned, a simple shockwave flash is shown.")]
+    [Tooltip("Animation / effect / events for the phase change.")]
     public AttackFeedback feedback = new AttackFeedback { animatorTrigger = "PhaseChange" };
-    [Tooltip("Untick to hide the orange flash shown at the phase change when no effect is assigned.")]
-    public bool useFallbackShockwave = true;
-    public float fallbackShockwaveRadius = 3.5f;
-    public Color fallbackShockwaveColor = new Color(1f, 0.8f, 0.3f, 0.8f);
     [Tooltip("Invoked when the new phase starts.")]
     public UnityEvent onPhaseStart = new UnityEvent();
 }
@@ -56,8 +52,6 @@ public class BossController : MobBase
     [SerializeField] protected SpriteRenderer spriteRenderer;
     [Tooltip("Triggers named in the attack scripts are fired on this Animator (missing triggers are ignored). Found automatically if left empty.")]
     [SerializeField] private Animator animator;
-    [Tooltip("Tick if your sprite artwork faces right by default.")]
-    [SerializeField] private bool spriteFacesRight = true;
     [Tooltip("Middle of the boss' body relative to its pivot. Leave at 0 if the pivot is already centred; " +
              "if the pivot is at the feet, set Y to about half the boss' height. Attacks aim and measure from here.")]
     [SerializeField] protected Vector2 bodyCenterOffset = Vector2.zero;
@@ -76,10 +70,6 @@ public class BossController : MobBase
     [Tooltip("The boss stops walking toward the player once it is this close.")]
     [SerializeField] private float idleMinDistance = 3f;
 
-    [Header("Boss Audio")]
-    [Tooltip("Roar / stinger when the fight starts. Walking loop = Move Loop Sound above; phase change and death sounds are on their feedback slots below.")]
-    [SerializeField] private AudioClip introSound;
-
     [Header("Phases")]
     [Tooltip("The boss starts in phase 1; each entry adds one more phase (entry 1 = phase 2, entry 2 = phase 3...).")]
     [SerializeField] private List<BossPhaseChange> phaseChanges = new List<BossPhaseChange> { new BossPhaseChange() };
@@ -88,7 +78,7 @@ public class BossController : MobBase
 
     [Header("Death")]
     [SerializeField] private float deathDestroyDelay = 2f;
-    [Tooltip("Animation / effect / tint / events when the boss dies.")]
+    [Tooltip("Animation / effect / events when the boss dies.")]
     [SerializeField] private AttackFeedback deathFeedback = new AttackFeedback { animatorTrigger = "Die" };
     public static event System.Action<BossController> BossDied;
 
@@ -211,7 +201,6 @@ public class BossController : MobBase
         }
 
         if (healthBarRoot != null) healthBarRoot.SetActive(true);
-        PlaySfx(introSound);
         yield return new WaitForSeconds(startDelay);
 
         BossAttack last = null;
@@ -326,10 +315,6 @@ public class BossController : MobBase
         Invulnerable = true;
         change.feedback.Play(this, Center, transform);
 
-        // No effect assigned? Show a simple expanding flash so there's still visible feedback.
-        if (change.useFallbackShockwave && change.feedback.effect == null)
-            Telegraph.Burst(Center, change.fallbackShockwaveRadius, change.fallbackShockwaveColor, change.transitionTime);
-
         yield return new WaitForSeconds(change.transitionTime);
         change.feedback.Stop();
 
@@ -423,7 +408,7 @@ public class BossController : MobBase
         if (Mathf.Abs(dx) < 0.05f) return;
         FacingRight = dx > 0f;
         if (spriteRenderer != null)
-            spriteRenderer.flipX = spriteFacesRight ? !FacingRight : FacingRight;
+            spriteRenderer.flipX = !FacingRight;   // artwork faces right
     }
 
     public void FacePlayer()

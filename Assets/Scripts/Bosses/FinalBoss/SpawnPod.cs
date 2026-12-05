@@ -38,8 +38,6 @@ public class SpawnPod : MonoBehaviour
     [SerializeField] private List<PodSpawnEntry> spawns = new List<PodSpawnEntry>();
     [Tooltip("Where the clone appears. Empty = the pod's position.")]
     [SerializeField] private Transform spawnPoint;
-    [Tooltip("The spawned clone is parented here. Empty = no parent (scene root).")]
-    [SerializeField] private Transform spawnParent;
     [Tooltip("The clone stands still inside the pod this long (while it glitches in) before it starts moving.")]
     [SerializeField, Min(0f)] private float spawnHoldTime = 0.6f;
 
@@ -56,8 +54,6 @@ public class SpawnPod : MonoBehaviour
     [SerializeField, Min(0f)] private float randomJitter = 0.5f;
 
     [Header("Animation")]
-    [Tooltip("Found on this object if empty.")]
-    [SerializeField] private Animator animator;
     [SerializeField] private string powerTrigger = "Power";
     [SerializeField] private string openTrigger = "Open";
     [Tooltip("Name of the opening clip, used when Open Time is 0.")]
@@ -86,8 +82,6 @@ public class SpawnPod : MonoBehaviour
     [Tooltip("Extra light added for a moment on each jolt (welding flash).")]
     [SerializeField, Min(0f)] private float joltLightBoost = 2f;
     [SerializeField, Range(0f, 1f)] private float joltShake = 0.04f;
-    [Tooltip("Optional clank / weld sounds, one picked per jolt.")]
-    [SerializeField] private AudioClip[] joltSounds = new AudioClip[0];
     [SerializeField] private Color openFlashColor = new Color(1f, 0.92f, 0.96f, 1f);
     [SerializeField, Min(0f)] private float openFlashIntensity = 4.5f;
     [SerializeField, Min(0.01f)] private float openFlashTime = 0.4f;
@@ -124,6 +118,7 @@ public class SpawnPod : MonoBehaviour
     private Coroutine routine;
 
     private SpriteRenderer podRenderer;
+    private Animator animator;   // on this object
     private ParticleSystem sparks;
     private float nextJolt;
     private float joltFlash;
@@ -142,7 +137,7 @@ public class SpawnPod : MonoBehaviour
 
     private void Awake()
     {
-        if (animator == null) animator = GetComponent<Animator>();
+        animator = GetComponent<Animator>();
         // The sprite lives on the Visual child, which the Animator shakes (the root and its collider stay put).
         Transform visual = transform.Find("Visual");
         podRenderer = visual != null ? visual.GetComponent<SpriteRenderer>() : GetComponent<SpriteRenderer>();
@@ -237,7 +232,7 @@ public class SpawnPod : MonoBehaviour
         Vector3 pos = spawnPoint != null ? spawnPoint.position : transform.position;
         pos.z = prefab.transform.position.z;
 
-        MobBase mob = Instantiate(prefab, pos, prefab.transform.rotation, spawnParent);
+        MobBase mob = Instantiate(prefab, pos, prefab.transform.rotation);
         mob.name = prefab.name;
         // The clone appears inside the pod: ignore the pod's collider until it has walked out,
         // otherwise physics shoves it out underneath.
@@ -402,7 +397,6 @@ public class SpawnPod : MonoBehaviour
 
         joltFlash = 1f;
         CameraShaker.Shake(joltShake * (0.5f + build));
-        if (joltSounds != null && joltSounds.Length > 0) PlaySfx(SfxPlayer.Pick(joltSounds), nextJolt - Time.time);   // cut at the next jolt
         if (UnityEngine.Random.value < 0.25f) EmitSteam(2);
 
         if (sparksPerJolt <= 0 || podRenderer == null) return;
