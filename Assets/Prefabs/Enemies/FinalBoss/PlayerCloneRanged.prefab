@@ -767,14 +767,14 @@ MonoBehaviour:
   flashDuration: 0.3
   flashCount: 3
   deathClip: {fileID: 0}
-  hurtSound: {fileID: 0}
-  deathSound: {fileID: 0}
+  hurtSound: {fileID: 8300000, guid: 0bdfb86d596313c41b16c62243f33338, type: 3}
+  deathSound: {fileID: 8300000, guid: 6c09d33ca354f634c85b78a06e99ee3c, type: 3}
   pitchVariation: 0.1
   minTimeBetweenHurtSounds: 0.06
   deathLayerSound: {fileID: 0}
   audioOutput: {fileID: 4512303047992968733, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
-  alertSound: {fileID: 0}
-  moveLoopSound: {fileID: 0}
+  alertSound: {fileID: 8300000, guid: 77b10d1f8b6ab9447b66882e2500c50c, type: 3}
+  moveLoopSound: {fileID: 8300000, guid: 1bc6e6111337dc14db1674005e6d06c2, type: 3}
   moveLoopOutput: {fileID: 5471187307535606727, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
   OnHealthChanged:
     m_PersistentCalls:
@@ -826,7 +826,7 @@ MonoBehaviour:
   tintDashTelegraph: 0
   dashSwingHold: 0.05
   invulnerableWhileDashing: 0
-  dashSound: {fileID: 0}
+  dashSound: {fileID: 8300000, guid: 905b4e499fbff9641a82669e4cb08ecb, type: 3}
   afterimageInterval: 0.04
   afterimageLife: 0.2
   afterimageColor: {r: 1, g: 0.15, b: 0.18, a: 0.55}

@@ -68,10 +68,8 @@ public class DirectorMissileAttack : BossAttack
     [SerializeField] private string bayOpenBool = "BayOpen";
     [Tooltip("True while the missiles are firing.")]
     [SerializeField] private string animatorBool = "Missiles";
-    [SerializeField] private AudioClip bayOpenSound;
-    [SerializeField] private AudioClip bayCloseSound;
-    [SerializeField] private AudioClip launchSound;
-    [SerializeField] private AudioClip missileLoopSound;
+    [Tooltip("The attack's one sound: plays as the eye starts flashing (the bay opens after the flashes, missiles leave after Bay Open Time) and is cut when the attack ends.")]
+    [SerializeField] private AudioClip attackSound;
 
     private int nextPoint;
     private int volleysFired;
@@ -87,12 +85,13 @@ public class DirectorMissileAttack : BossAttack
 
     public override IEnumerator Execute()
     {
+        PlayAttackSound(attackSound);
+
         // 0. Warning: the eye flashes red.
         if (eyeFlashes > 0 && Boss is DirectorBoss director) yield return director.FlashEye(eyeFlashes, eyeFlashTime);
 
         // 1. Open the bay.
         Boss.SetAnimBool(bayOpenBool, true);
-        Boss.PlaySfx(bayOpenSound);
         yield return new WaitForSeconds(bayOpenTime);
 
         // 2. Fire.
@@ -120,7 +119,6 @@ public class DirectorMissileAttack : BossAttack
 
         // 4. Close the bay.
         Boss.SetAnimBool(bayOpenBool, false);
-        Boss.PlaySfx(bayCloseSound);
         yield return new WaitForSeconds(bayCloseTime + recoveryTime);
     }
 
@@ -164,8 +162,7 @@ public class DirectorMissileAttack : BossAttack
             }
         };
         m.Launch(dir, launchDistance, target, flightTime, explosionPrefab, damage, explosionSize,
-                 markerColor, missileLoopSound, Boss.AudioOutput);
-        Boss.PlaySfx(launchSound);
+                 markerColor, null, Boss.AudioOutput);   // no flight loop: the attack has one sound
     }
 
     public override void Cancel()

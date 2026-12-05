@@ -266,7 +266,7 @@ public class CloneGlitchFx : MonoBehaviour
     {
         Vector3 center = body.bounds.center;
         CameraShaker.Shake(deathShake);
-        if (deathGlitchSound != null) SfxPlayer.Play(deathGlitchSound, center, audioOutput, 0.08f);
+        if (deathGlitchSound != null) SfxPlayer.PlayFor(deathGlitchSound, center, audioOutput, deathDuration, 0.08f);
 
         // Debris lives on its own object so it outlives the clone.
         var debrisRoot = new GameObject("Clone Glitch Debris").transform;

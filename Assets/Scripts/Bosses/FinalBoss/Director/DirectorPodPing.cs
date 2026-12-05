@@ -87,7 +87,7 @@ public class DirectorPodPing : MonoBehaviour
         Vector3 target = pod.PingTarget;
 
         // 1. Charge: the eye swells and the light flares.
-        if (chargeSound != null) SfxPlayer.Play(chargeSound, EyePos, audioOutput, 0.05f);
+        if (chargeSound != null) SfxPlayer.PlayFor(chargeSound, EyePos, audioOutput, chargeTime, 0.05f);   // cut when the beam fires
         eyeGlow.enabled = true;
         float t = 0f;
         while (t < chargeTime)
@@ -103,7 +103,7 @@ public class DirectorPodPing : MonoBehaviour
         }
 
         // 2. Fire: jagged beam to the pod.
-        if (beamSound != null) SfxPlayer.Play(beamSound, EyePos, audioOutput, 0.05f);
+        if (beamSound != null) SfxPlayer.PlayFor(beamSound, EyePos, audioOutput, beamTime, 0.05f);
         CameraShaker.Shake(hitShake);
         pod.Ping();
         outer.enabled = core.enabled = hitGlow.enabled = true;

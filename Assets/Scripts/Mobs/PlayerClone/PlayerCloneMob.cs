@@ -140,6 +140,10 @@ public class PlayerCloneMob : MobBase
     private static readonly int IdleState = Animator.StringToHash("Idle");
 
     private static readonly List<PlayerCloneMob> activeClones = new List<PlayerCloneMob>();
+
+    // Statics survive play sessions when domain reload is off.
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics() => activeClones.Clear();
     private SpriteRenderer slashCore;
 
     private readonly HashSet<int> animParams = new HashSet<int>();
@@ -391,7 +395,7 @@ public class PlayerCloneMob : MobBase
         // 2. Dash in a straight line toward where the player was when it launched (so it can be dodged).
         Vector2 dir = PlayerCenter() - BodyCenter();
         dir = dir.sqrMagnitude > 0.0001f ? dir.normalized : aimDir;
-        PlaySfx(dashSound);
+        AudioSource dashSrc = PlaySfxFor(dashSound, dashDuration);
         if (invulnerableWhileDashing) Invulnerable = true;
 
         float elapsed = 0f, nextGhost = 0f;
@@ -404,6 +408,7 @@ public class PlayerCloneMob : MobBase
             elapsed += Time.fixedDeltaTime;
         }
         rb.linearVelocity = Vector2.zero;
+        SfxPlayer.Cut(dashSrc, 0.08f);   // the dash can end early (close enough / stunned)
         if (invulnerableWhileDashing) Invulnerable = false;
         if (IsStunned) { attacking = false; yield break; }
 

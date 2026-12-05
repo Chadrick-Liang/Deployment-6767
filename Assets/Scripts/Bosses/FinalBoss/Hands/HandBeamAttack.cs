@@ -48,8 +48,8 @@ public class HandBeamAttack : HandAttack
     [Tooltip("Kick the arm gets when the laser fires (degrees per second of sway).")]
     [SerializeField, Min(0f)] private float fireRecoil = 15f;
     [SerializeField] private float fps = 16f;
-    [SerializeField] private AudioClip chargeSound;
-    [SerializeField] private AudioClip fireSound;
+    [Tooltip("The attack's one sound: plays when the beam fires (not during the charge / warning line) and is cut when the beam stops (Beam Duration).")]
+    [SerializeField] private AudioClip attackSound;
 
     private SpriteFx laser, charge, muzzleFlare;
     private Vector2 laserDir;
@@ -69,7 +69,6 @@ public class HandBeamAttack : HandAttack
         Vector2 dir = (PlayerPos - Hand.Fingertip).normalized;
         Hand.AimAt(dir);
         Hand.SetCharging(true);
-        Boss.PlaySfx(chargeSound);
         ShapeTelegraph line = SpawnShapeTelegraph(HazardArea.Box(Hand.Fingertip, dir, beamLength, beamWidth), telegraphColor);
         // The orb is drawn over the warning line, so the line seems to come out of it rather than sit on top of it.
         charge = PlayFx(chargeFrames, Hand.Fingertip, 0f, Vector2.one * chargeVisualSize, fps, loop: true, overTelegraphs: true);
@@ -96,7 +95,7 @@ public class HandBeamAttack : HandAttack
         // 2. Fire: the hand (and the arm on its rail) holds still; damage ticks along the beam.
         Hand.HoldRail();
         Hand.Jolt(-Mathf.Sign(dir.x) * fireRecoil);
-        Boss.PlaySfx(fireSound);
+        PlayAttackSound(attackSound);
         laserDir = dir;
         laser = PlayFx(beamRepeatFrames, Hand.Fingertip, Angle(dir), Vector2.one, fps, loop: true);
         if (muzzleFlareScale > 0f)
@@ -117,6 +116,7 @@ public class HandBeamAttack : HandAttack
             yield return null;
         }
         StopLaser(0.15f);
+        CutAttackSound();   // the beam is over
     }
 
     // After the IK has posed the arm this frame: pin the orb / laser / flare to the muzzle.

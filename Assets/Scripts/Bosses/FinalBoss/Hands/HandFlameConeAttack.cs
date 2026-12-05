@@ -35,11 +35,10 @@ public class HandFlameConeAttack : HandAttack
     [SerializeField, Range(0f, 1f)] private float flameArtStart = 0.08f;
     [SerializeField, Range(0.05f, 1f)] private float flameArtLength = 0.8f;
     [SerializeField, Range(0.05f, 1f)] private float flameArtHeight = 0.65f;
-    [SerializeField] private AudioClip ignitionSound;
-    [SerializeField] private AudioClip flameLoopSound;
+    [Tooltip("The attack's one sound: plays when the flames start (not during the cone warning) and is cut when they stop (Flame Duration).")]
+    [SerializeField] private AudioClip attackSound;
 
     private SpriteFx flames;
-    private AudioSource loop;
 
     protected override void Reset()
     {
@@ -74,8 +73,7 @@ public class HandFlameConeAttack : HandAttack
         CloseShapeTelegraphs();
 
         // 2. Flames: the hand holds still; damage ticks in the cone.
-        Boss.PlaySfx(ignitionSound);
-        loop = Boss.StartLoopSfx(flameLoopSound);
+        PlayAttackSound(attackSound);
         flames = PlayFx(flameFrames, Hand.Fingertip, Angle(dir), Vector2.one, fps, loop: true);
         float height = 2f * coneRange * Mathf.Sin(coneHalfAngle * Mathf.Deg2Rad);
 
@@ -96,13 +94,13 @@ public class HandFlameConeAttack : HandAttack
             yield return null;
         }
         StopFlames(0.2f);
+        CutAttackSound();   // the flames are out
     }
 
     private void StopFlames(float fade)
     {
         if (flames != null) flames.Stop(fade);
         flames = null;
-        Boss.StopLoopSfx(ref loop);
     }
 
     protected override void CleanUp() => StopFlames(0f);

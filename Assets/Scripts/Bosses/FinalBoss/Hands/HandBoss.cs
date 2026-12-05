@@ -279,8 +279,13 @@ public class HandBoss : BossController
         railMode = RailMode.Hold;
     }
 
+    // Statics survive play sessions when domain reload is off: start every session with no hand busy.
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics() => busyHands.Clear();
+
     public static bool OtherHandBusy(HandBoss me)
     {
+        busyHands.RemoveWhere(h => h == null);   // a hand destroyed mid-attack (scene unload, play mode exit) never blocks the other
         foreach (HandBoss h in busyHands)
             if (h != me && h.isActiveAndEnabled && !h.IsDead) return true;
         return false;
@@ -288,6 +293,7 @@ public class HandBoss : BossController
 
     public static void SetBusy(HandBoss hand, bool busy)
     {
+        if (hand == null) return;
         if (busy) busyHands.Add(hand); else busyHands.Remove(hand);
     }
 
@@ -383,7 +389,7 @@ public class HandBoss : BossController
     {
         descending = true;
         Invulnerable = true;
-        PlaySfx(descendSound);
+        PlaySfxFor(descendSound, descendTime);
 
         float start = lift, t = 0f;
         while (t < descendTime)

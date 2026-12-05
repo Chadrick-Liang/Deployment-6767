@@ -46,6 +46,15 @@ public static class SfxPlayer
         return src;
     }
 
+    /// <summary>Fades out and stops a one-shot early (e.g. when its effect ends at a time not known up front). Safe with null.</summary>
+    public static void Cut(AudioSource src, float fadeOut = 0.15f)
+    {
+        if (src == null) return;
+        SfxCutoff cut = src.GetComponent<SfxCutoff>();
+        if (cut == null) cut = src.gameObject.AddComponent<SfxCutoff>();
+        cut.Init(src, fadeOut, fadeOut);
+    }
+
     /// <summary>Plays a random clip from the array (empty entries are skipped).</summary>
     public static AudioSource PlayRandom(AudioClip[] clips, Vector3 position, AudioMixerGroup output,
                                          float pitchVariation = 0f)

@@ -39,8 +39,8 @@ public class HandFireWallAttack : HandAttack
     [SerializeField, Range(0.05f, 1f)] private float wallArtWidth = 0.86f;
     [SerializeField, Range(0.05f, 1f)] private float wallArtHeight = 0.65f;
     [SerializeField, Range(0f, 1f)] private float wallArtBottom = 0.2f;
-    [SerializeField] private AudioClip windupSound;
-    [SerializeField] private AudioClip igniteSound;
+    [Tooltip("The attack's one sound: plays when the hand slams down and the wall ignites (not during the warning line) and is cut when the fire goes out (Burn Time).")]
+    [SerializeField] private AudioClip attackSound;
 
     protected override void Reset()
     {
@@ -52,7 +52,6 @@ public class HandFireWallAttack : HandAttack
     {
         Hand.SetPose(HandBoss.HandPose.Fist);
         Hand.AimAt(Vector2.down);
-        Boss.PlaySfx(windupSound);
 
         // Split the wall into equal pieces centred on the player.
         Vector2 center = PlayerPos;
@@ -83,7 +82,7 @@ public class HandFireWallAttack : HandAttack
         // 2. Slam down; the wall ignites.
         yield return MoveWrist(home, slamTime, easeIn: true);
         CloseShapeTelegraphs();
-        Boss.PlaySfx(igniteSound);
+        Boss.PlaySfxFor(attackSound, burnTime);   // the wall keeps burning after the attack: stops when it goes out
         Hand.Impact(Hand.PalmCenter, impactShake);
 
         foreach (HazardArea area in pieces)

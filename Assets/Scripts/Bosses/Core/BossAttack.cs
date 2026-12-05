@@ -217,7 +217,8 @@ public abstract class BossAttack : MonoBehaviour
         attackSoundSource = Boss.PlaySfxFor(clip, 0f);
     }
 
-    private void CutAttackSound()
+    /// <summary>Fades out the attack sound now (e.g. when the damaging part ends before the attack does).</summary>
+    protected void CutAttackSound()
     {
         if (attackSoundSource != null && attackSoundSource.GetComponent<SfxCutoff>() == null)
             attackSoundSource.gameObject.AddComponent<SfxCutoff>().Init(attackSoundSource, 0.1f, 0.1f);

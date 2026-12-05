@@ -207,17 +207,19 @@ public class SpawnPod : MonoBehaviour
         State = PodState.Powered;
         poweredAt = Time.time;
         Fire(powerTrigger);
-        PlaySfx(powerUpSound);
+        AudioSource powerSrc = PlaySfx(powerUpSound);
         yield return Wait(poweredTime);
         yield return WaitForShakeRest();   // open on the shake's rest frame, so it lines up with the still pod
 
         State = PodState.Open;
         openedAt = Time.time;
         Fire(openTrigger);
-        PlaySfx(openSound);
+        SfxPlayer.Cut(powerSrc);   // the power-up sound ends as the pod opens
+        float openFor = openTime > 0f ? openTime : OpenClipLength();
+        PlaySfx(openSound, openFor);   // cut as the clone comes out
         CameraShaker.Shake(openShake);
         EmitSteam(openSteam);
-        yield return Wait(openTime > 0f ? openTime : OpenClipLength());
+        yield return Wait(openFor);
 
         SpawnOne();   // the pod stays open from here on
         routine = null;
@@ -330,7 +332,7 @@ public class SpawnPod : MonoBehaviour
         if (vented) yield break;
         vented = true;
         Stop();
-        PlaySfx(ventSound);
+        PlaySfx(ventSound, ventTime);
 
         Color startTint = podRenderer != null ? podRenderer.color : Color.white;
         float t = 0f, nextPuff = 0f;
@@ -400,7 +402,7 @@ public class SpawnPod : MonoBehaviour
 
         joltFlash = 1f;
         CameraShaker.Shake(joltShake * (0.5f + build));
-        if (joltSounds != null && joltSounds.Length > 0) PlaySfx(SfxPlayer.Pick(joltSounds));
+        if (joltSounds != null && joltSounds.Length > 0) PlaySfx(SfxPlayer.Pick(joltSounds), nextJolt - Time.time);   // cut at the next jolt
         if (UnityEngine.Random.value < 0.25f) EmitSteam(2);
 
         if (sparksPerJolt <= 0 || podRenderer == null) return;
@@ -474,9 +476,10 @@ public class SpawnPod : MonoBehaviour
 
     private float Jitter() => randomJitter > 0f ? UnityEngine.Random.Range(0f, randomJitter) : 0f;
 
-    private void PlaySfx(AudioClip clip)
+    // One-shot through Audio Output, faded out after maxDuration (0 = plays to the end).
+    private AudioSource PlaySfx(AudioClip clip, float maxDuration = 0f)
     {
-        if (clip != null) SfxPlayer.Play(clip, transform.position, audioOutput, 0.05f);
+        return clip != null ? SfxPlayer.PlayFor(clip, transform.position, audioOutput, maxDuration, 0.05f) : null;
     }
 
     private void OnDrawGizmosSelected()

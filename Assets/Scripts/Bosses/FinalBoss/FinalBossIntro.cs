@@ -84,6 +84,8 @@ public class FinalBossIntro : MonoBehaviour
     [SerializeField] private Transform[] breachPoints = new Transform[0];
     [SerializeField] private AudioClip rumbleSound;
     [SerializeField] private AudioClip breachSound;
+    [Tooltip("The breach is an instant hit: its sound is faded out after this many seconds.")]
+    [SerializeField, Min(0.1f)] private float breachSoundTime = 1f;
 
     [Header("Phase 2 -> 3 transition")]
     [SerializeField, Min(0.5f)] private float phase3TransitionTime = 1.8f;
@@ -188,7 +190,7 @@ public class FinalBossIntro : MonoBehaviour
         yield return new WaitForSeconds(darkHold);
 
         // 2. The eye sputters on.
-        if (eyeOnSound != null) SfxPlayer.Play(eyeOnSound, EyeWorldPos(), audioOutput, 0.03f);
+        PlayFor(eyeOnSound, EyeWorldPos(), eyeIgniteTime + eyeHold, 0.03f);   // until the lights start
         for (float t = 0f; t < eyeIgniteTime; t += Time.deltaTime)
         {
             float k = t / eyeIgniteTime;
@@ -202,7 +204,7 @@ public class FinalBossIntro : MonoBehaviour
         yield return new WaitForSeconds(eyeHold);
 
         // 3. Wall lights come on one by one in the alarm colour, nearest to the Director first.
-        if (alarmSound != null) SfxPlayer.Play(alarmSound, transform.position, audioOutput, 0f);
+        PlayFor(alarmSound, transform.position, lights.Count * lightInterval + lightOnTime, 0f);   // until every light is on
         alarm = 1f;
         Vector3 from = EyeWorldPos();
         lights.Sort((a, b) => Dist(a, from).CompareTo(Dist(b, from)));
@@ -241,7 +243,7 @@ public class FinalBossIntro : MonoBehaviour
         if (toPhase == 3) { yield return Phase3Transition(); yield break; }
         if (toPhase != 2) yield break;
         Collect();
-        if (rumbleSound != null) SfxPlayer.Play(rumbleSound, transform.position, audioOutput, 0f);
+        PlayFor(rumbleSound, transform.position, transitionTime, 0f);
 
         Vector2 offset = eye != null ? eye.RetractedEyeOffset : Vector2.zero;
         float flashLen = transitionTime * 0.55f / Mathf.Max(1, eyeFlashes);
@@ -284,7 +286,7 @@ public class FinalBossIntro : MonoBehaviour
         }
 
         // Breach: big hit and a shower where each hand comes through.
-        if (breachSound != null) SfxPlayer.Play(breachSound, transform.position, audioOutput, 0f);
+        PlayFor(breachSound, transform.position, breachSoundTime, 0f, 0.4f);
         CameraShaker.Shake(Mathf.Max(hitShake, 0.6f));
         if (breachPoints != null && breachPoints.Length > 0)
             foreach (Transform b in breachPoints) DebrisBurst(b, 28);
@@ -304,7 +306,7 @@ public class FinalBossIntro : MonoBehaviour
     private IEnumerator Phase3Transition()
     {
         Collect();
-        if (overrideSound != null) SfxPlayer.Play(overrideSound, transform.position, audioOutput, 0f);
+        PlayFor(overrideSound, transform.position, phase3TransitionTime, 0f);
         Vector2 offset = eye != null ? eye.RetractedEyeOffset : Vector2.zero;
         GlitchOverlay glitch = glitchColor.a > 0.001f ? GlitchOverlay.Create(glitchColor) : null;
 
@@ -348,7 +350,7 @@ public class FinalBossIntro : MonoBehaviour
         }
 
         // The shockwave: the Director's signal floods the room and the darkness begins.
-        if (shockwaveSound != null) SfxPlayer.Play(shockwaveSound, EyePos(offset), audioOutput, 0f);
+        if (shockwaveSound != null) SfxPlayer.Play(shockwaveSound, EyePos(offset), audioOutput, 0f);   // plays in full (not cut with the rings)
         DirectorFx.Ring(EyePos(offset), shockwaveColor, 1f, shockwaveSize, shockwaveTime, "Enemies", 45, thin: true);
         DirectorFx.Ring(EyePos(offset), new Color(shockwaveColor.r, shockwaveColor.g, shockwaveColor.b, shockwaveColor.a * 0.5f),
                         0.5f, shockwaveSize * 0.8f, shockwaveTime * 1.2f);
@@ -358,6 +360,12 @@ public class FinalBossIntro : MonoBehaviour
     }
 
     private Vector2 EyePos(Vector2 offset) => (Vector2)EyeWorldPos() + offset;
+
+    // One-shot through Audio Output, faded out after maxDuration (the length of what it belongs to).
+    private void PlayFor(AudioClip clip, Vector3 pos, float maxDuration, float pitchVariation, float fadeOut = 0.15f)
+    {
+        if (clip != null) SfxPlayer.PlayFor(clip, pos, audioOutput, Mathf.Max(0.05f, maxDuration), pitchVariation, fadeOut);
+    }
 
     // ---------------------------------------------------------------- phase 3 blackout
 
@@ -441,7 +449,7 @@ public class FinalBossIntro : MonoBehaviour
         s.broken = true;
         Vector3 pos = s.light.transform.position;
         EnsureLightSparks();
-        if (lightSparkSound != null) SfxPlayer.Play(lightSparkSound, pos, audioOutput, 0.1f);
+        PlayFor(lightSparkSound, pos, lightBreakTime, 0.1f);   // cut as the light pops
 
         LightFlicker flicker = s.light.GetComponentInParent<LightFlicker>();
         float sparkDebt = 0f;
@@ -586,7 +594,7 @@ public class FinalBossIntro : MonoBehaviour
 
     private IEnumerator SwitchOn(LightState s, bool revealDirector = false)
     {
-        if (lightOnSound != null && s.light != null) SfxPlayer.Play(lightOnSound, s.light.transform.position, audioOutput, 0.08f);
+        if (s.light != null) PlayFor(lightOnSound, s.light.transform.position, lightOnTime, 0.08f);
         CameraShaker.Shake(lightOnShake);
         if (s.light != null) SwapFixture(s.light.transform.position, true);
         for (float t = 0f; t < lightOnTime; t += Time.deltaTime)

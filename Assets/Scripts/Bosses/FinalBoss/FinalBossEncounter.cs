@@ -25,6 +25,10 @@ public class FinalBossEncounter : MonoBehaviour
     [SerializeField, Min(0f)] private float delayBetweenPhases = 2f;
     [Tooltip("Optional entrance played before phase 1 (it retracts the Director itself). Empty = no intro.")]
     [SerializeField] private FinalBossIntro intro;
+    [Tooltip("This arena's room (Boss type). Its combat starts as the intro begins (like Boss 1/2 when the doors lock) and it is "+
+             "cleared when the fight is won, which drives the boss music, boss ambience, seal sound and victory sting (GameAudio). "+
+             "Empty = no room events.")]
+    [SerializeField] private RoomController room;
 
     [Header("Phase 1 - Pods")]
     [Tooltip("Every pod in the arena. Each releases one clone (its own timing is set on the pod).")]
@@ -43,6 +47,8 @@ public class FinalBossEncounter : MonoBehaviour
     [SerializeField, Min(0.1f)] private float lastCloneSpeed = 1.35f;
     [Tooltip("Attack cooldown multiplier for the last clone (lower = attacks more often).")]
     [SerializeField, Min(0.1f)] private float lastCloneCooldown = 0.7f;
+    [Tooltip("Plays when the last clone enrages (through that clone's Enemies group).")]
+    [SerializeField] private AudioClip lastCloneEnrageSound;
 
     [Header("Phase 2 - Hands")]
     [Tooltip("Bosses that fight together in phase 2 (the two hands). All must die to end the phase.")]
@@ -95,6 +101,7 @@ public class FinalBossEncounter : MonoBehaviour
     private IEnumerator RunFight()
     {
         yield return new WaitForSeconds(startDelay);
+        if (room != null) room.BeginCombat(false);   // no doors in this arena: just raises the combat event
 
         if (intro != null && intro.isActiveAndEnabled)
         {
@@ -116,6 +123,7 @@ public class FinalBossEncounter : MonoBehaviour
         CurrentPhase = 4;
         Completed = true;
         Debug.Log("[FinalBoss] Fight complete.", this);
+        if (room != null) room.CompleteCombat(false);
         onFightCompleted.Invoke();
     }
 
@@ -187,6 +195,7 @@ public class FinalBossEncounter : MonoBehaviour
 
         lastCloneEnraged = true;
         last.Enrage(lastCloneTint, lastCloneSpeed, lastCloneCooldown);
+        last.PlaySfx(lastCloneEnrageSound);
         CameraShaker.Shake(0.2f);
     }
 

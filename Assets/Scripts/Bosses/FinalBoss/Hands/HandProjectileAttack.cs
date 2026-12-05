@@ -42,8 +42,8 @@ public class HandProjectileAttack : HandAttack
     [SerializeField] private Sprite[] muzzleFrames;
     [SerializeField, Min(0.05f)] private float muzzleVisualSize = 1.4f;
     [SerializeField] private float effectFps = 18f;
-    [SerializeField] private AudioClip chargeSound;
-    [SerializeField] private AudioClip fireSound;
+    [Tooltip("The attack's one sound: plays when the first volley fires (not during the charge) and is cut when the hand recovers after the last volley.")]
+    [SerializeField] private AudioClip attackSound;
 
     protected override void Reset()
     {
@@ -62,7 +62,6 @@ public class HandProjectileAttack : HandAttack
         Vector2 aim = (PlayerPos - Hand.Fingertip).normalized;
         Hand.AimAt(aim);
         Hand.SetCharging(true);
-        Boss.PlaySfx(chargeSound);
         SpriteFx charge = PlayFx(chargeFrames, Hand.Fingertip, 0f, Vector2.one * chargeVisualSize, effectFps, loop: true);
 
         float t = 0f;
@@ -92,6 +91,7 @@ public class HandProjectileAttack : HandAttack
                     yield return null;
                 }
             }
+            if (v == 0) PlayAttackSound(attackSound);
             FireVolley(Hand.HandDirection);
         }
     }
@@ -106,7 +106,6 @@ public class HandProjectileAttack : HandAttack
     private void FireVolley(Vector2 dir)
     {
         Vector2 muzzle = Hand.Fingertip;
-        Boss.PlaySfx(fireSound);
         PlayFx(muzzleFrames, muzzle, Angle(dir), Vector2.one * muzzleVisualSize, effectFps);
 
         for (int i = 0; i < projectilesPerVolley; i++)

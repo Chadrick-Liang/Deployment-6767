@@ -158,9 +158,9 @@ MonoBehaviour:
   powerTrigger: Power
   openTrigger: Open
   openClipName: Open
-  powerUpSound: {fileID: 0}
-  openSound: {fileID: 0}
-  audioOutput: {fileID: 0}
+  powerUpSound: {fileID: 8300000, guid: fece574e64b4e4047b7b7763ddfe7f9f, type: 3}
+  openSound: {fileID: 8300000, guid: 09a348e2664510e42aae9e0950472aac, type: 3}
+  audioOutput: {fileID: 1602135046323858574, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
   podLight: {fileID: 8140923003645354855}
   poweredColor: {r: 1, g: 0.55, b: 0.25, a: 1}
   poweredIntensity: 0.9
@@ -184,7 +184,7 @@ MonoBehaviour:
   pingFlashIntensity: 3
   ventTime: 1.4
   ventedTint: {r: 0.5, g: 0.5, b: 0.56, a: 1}
-  ventSound: {fileID: 0}
+  ventSound: {fileID: 8300000, guid: b89533087b75f2a4f8ef8c0fd9a49f3e, type: 3}
   onSpawned:
     m_PersistentCalls:
       m_Calls: []

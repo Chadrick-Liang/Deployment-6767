@@ -552,10 +552,7 @@ MonoBehaviour:
   recoveryTime: 0.5
   bayOpenBool: BayOpen
   animatorBool: Missiles
-  bayOpenSound: {fileID: 0}
-  bayCloseSound: {fileID: 0}
-  launchSound: {fileID: 0}
-  missileLoopSound: {fileID: 0}
+  attackSound: {fileID: 0}
 --- !u!95 &182981909
 Animator:
   serializedVersion: 7
@@ -601,15 +598,15 @@ MonoBehaviour:
   flashDuration: 0.16
   flashCount: 1
   deathClip: {fileID: 0}
-  hurtSound: {fileID: 0}
-  deathSound: {fileID: 0}
+  hurtSound: {fileID: 8300000, guid: 0bdfb86d596313c41b16c62243f33338, type: 3}
+  deathSound: {fileID: 8300000, guid: 6c09d33ca354f634c85b78a06e99ee3c, type: 3}
   pitchVariation: 0.1
   minTimeBetweenHurtSounds: 0.06
   deathLayerSound: {fileID: 0}
-  audioOutput: {fileID: 0}
-  alertSound: {fileID: 0}
+  audioOutput: {fileID: 4512303047992968733, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
+  alertSound: {fileID: 8300000, guid: 77b10d1f8b6ab9447b66882e2500c50c, type: 3}
   moveLoopSound: {fileID: 0}
-  moveLoopOutput: {fileID: 0}
+  moveLoopOutput: {fileID: 5471187307535606727, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
   OnHealthChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -648,13 +645,14 @@ MonoBehaviour:
   retractTrigger: Retract
   descendTrigger: Descend
   descendTime: 0.52
+  retractTime: 0
   retractSound: {fileID: 0}
   descendSound: {fileID: 0}
   eyeIdleLevel: 0.6
   eyeBreath: 0.12
   eyeBreathSpeed: 0.6
   eyeFlashRingColor: {r: 1, g: 0.15, b: 0.2, a: 0.85}
-  eyeFlashSound: {fileID: 0}
+  eyeFlashSound: {fileID: 8300000, guid: 77b10d1f8b6ab9447b66882e2500c50c, type: 3}
   dieState: Dying
   riseSpeed: 8
   riseAccelTime: 0.5
@@ -707,9 +705,7 @@ MonoBehaviour:
   originLightColor: {r: 1, g: 0.2, b: 0.25, a: 1}
   chargingBool: LaserCharging
   firingBool: Laser
-  chargeSound: {fileID: 0}
-  fireSound: {fileID: 0}
-  beamLoopSound: {fileID: 0}
+  attackSound: {fileID: 8300000, guid: 6d193c9701daa954894e767b62c5dfde, type: 3}
 --- !u!61 &182981912
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -807,9 +803,9 @@ MonoBehaviour:
   chargeTime: 0.45
   beamTime: 0.35
   hitShake: 0.12
-  chargeSound: {fileID: 0}
-  beamSound: {fileID: 0}
-  audioOutput: {fileID: 0}
+  chargeSound: {fileID: 8300000, guid: a1358f0b5470dbe408db79f3732e0596, type: 3}
+  beamSound: {fileID: 8300000, guid: 3eee9a44924de474fa388a52d9db35af, type: 3}
+  audioOutput: {fileID: 4512303047992968733, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
 --- !u!1839735485 &246407219 stripped
 Tilemap:
   m_CorrespondingSourceObject: {fileID: 4910560093765043240, guid: 1495bc56a014fc14aa3d80bf43e82935, type: 3}
@@ -1245,6 +1241,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 543878153}
   m_CullTransparentMesh: 1
+--- !u!1001 &718748748
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 480153615997186, guid: ee0006e3f5b1ba14a8ee1b8224226792, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1540.3268
+      objectReference: {fileID: 0}
+    - target: {fileID: 480153615997186, guid: ee0006e3f5b1ba14a8ee1b8224226792, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 92.68593
+      objectReference: {fileID: 0}
+    - target: {fileID: 480153615997186, guid: ee0006e3f5b1ba14a8ee1b8224226792, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 480153615997186, guid: ee0006e3f5b1ba14a8ee1b8224226792, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 480153615997186, guid: ee0006e3f5b1ba14a8ee1b8224226792, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 480153615997186, guid: ee0006e3f5b1ba14a8ee1b8224226792, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 480153615997186, guid: ee0006e3f5b1ba14a8ee1b8224226792, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 480153615997186, guid: ee0006e3f5b1ba14a8ee1b8224226792, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 480153615997186, guid: ee0006e3f5b1ba14a8ee1b8224226792, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 480153615997186, guid: ee0006e3f5b1ba14a8ee1b8224226792, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8012538132166503156, guid: ee0006e3f5b1ba14a8ee1b8224226792, type: 3}
+      propertyPath: m_Name
+      value: GameAudio
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ee0006e3f5b1ba14a8ee1b8224226792, type: 3}
 --- !u!1 &756734598
 GameObject:
   m_ObjectHideFlags: 0
@@ -1486,7 +1539,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 134}
+  m_AnchoredPosition: {x: 0, y: 116}
   m_SizeDelta: {x: 660, y: 220}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &783833561
@@ -2187,15 +2240,15 @@ MonoBehaviour:
   flashDuration: 0.16
   flashCount: 1
   deathClip: {fileID: 0}
-  hurtSound: {fileID: 0}
-  deathSound: {fileID: 0}
+  hurtSound: {fileID: 8300000, guid: 0bdfb86d596313c41b16c62243f33338, type: 3}
+  deathSound: {fileID: 8300000, guid: 6c09d33ca354f634c85b78a06e99ee3c, type: 3}
   pitchVariation: 0.1
   minTimeBetweenHurtSounds: 0.06
   deathLayerSound: {fileID: 0}
-  audioOutput: {fileID: 0}
-  alertSound: {fileID: 0}
-  moveLoopSound: {fileID: 0}
-  moveLoopOutput: {fileID: 0}
+  audioOutput: {fileID: 4512303047992968733, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
+  alertSound: {fileID: 8300000, guid: 77b10d1f8b6ab9447b66882e2500c50c, type: 3}
+  moveLoopSound: {fileID: 8300000, guid: 6025b89ba75dbeb41941da1a9a169456, type: 3}
+  moveLoopOutput: {fileID: 5471187307535606727, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
   OnHealthChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -2418,8 +2471,7 @@ MonoBehaviour:
   muzzleFlareScale: 0.55
   fireRecoil: 15
   fps: 16
-  chargeSound: {fileID: 0}
-  fireSound: {fileID: 0}
+  attackSound: {fileID: 8300000, guid: 50f71bbca3315034ea8291cf87c85973, type: 3}
 --- !u!114 &1302709796
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2477,8 +2529,7 @@ MonoBehaviour:
   - {fileID: -5460522712565548503, guid: 2e1601bb62ab8e543a242a49f0bd5344, type: 3}
   muzzleVisualSize: 1.4
   effectFps: 18
-  chargeSound: {fileID: 0}
-  fireSound: {fileID: 0}
+  attackSound: {fileID: 8300000, guid: 50f71bbca3315034ea8291cf87c85973, type: 3}
 --- !u!114 &1302709798
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2521,8 +2572,7 @@ MonoBehaviour:
   - {fileID: -1093597719805096519, guid: 9cc6e58dbb796e442812fda455b1d05f, type: 3}
   impactFps: 16
   impactSizeMultiplier: 1.25
-  windupSound: {fileID: 0}
-  slamSound: {fileID: 0}
+  attackSound: {fileID: 8300000, guid: 50f71bbca3315034ea8291cf87c85973, type: 3}
 --- !u!114 &1302709799
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3476,8 +3526,7 @@ MonoBehaviour:
   flameArtStart: 0.08
   flameArtLength: 0.8
   flameArtHeight: 0.65
-  ignitionSound: {fileID: 0}
-  flameLoopSound: {fileID: 0}
+  attackSound: {fileID: 8300000, guid: 5b0e923bdfa780f45835f5b76b0779a8, type: 3}
 --- !u!114 &1791169009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3533,8 +3582,7 @@ MonoBehaviour:
   wallArtWidth: 0.86
   wallArtHeight: 0.65
   wallArtBottom: 0.2
-  windupSound: {fileID: 0}
-  igniteSound: {fileID: 0}
+  attackSound: {fileID: 8300000, guid: 5b0e923bdfa780f45835f5b76b0779a8, type: 3}
 --- !u!114 &1791169010
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3592,8 +3640,7 @@ MonoBehaviour:
   - {fileID: 9179013756674743878, guid: fae9ee1bf7a05ea448573ae749f26ea0, type: 3}
   muzzleVisualSize: 1.4
   effectFps: 18
-  chargeSound: {fileID: 0}
-  fireSound: {fileID: 0}
+  attackSound: {fileID: 8300000, guid: 5b0e923bdfa780f45835f5b76b0779a8, type: 3}
 --- !u!114 &1791169012
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3636,15 +3683,15 @@ MonoBehaviour:
   flashDuration: 0.16
   flashCount: 1
   deathClip: {fileID: 0}
-  hurtSound: {fileID: 0}
-  deathSound: {fileID: 0}
+  hurtSound: {fileID: 8300000, guid: 0bdfb86d596313c41b16c62243f33338, type: 3}
+  deathSound: {fileID: 8300000, guid: 6c09d33ca354f634c85b78a06e99ee3c, type: 3}
   pitchVariation: 0.1
   minTimeBetweenHurtSounds: 0.06
   deathLayerSound: {fileID: 0}
-  audioOutput: {fileID: 0}
-  alertSound: {fileID: 0}
-  moveLoopSound: {fileID: 0}
-  moveLoopOutput: {fileID: 0}
+  audioOutput: {fileID: 4512303047992968733, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
+  alertSound: {fileID: 8300000, guid: 77b10d1f8b6ab9447b66882e2500c50c, type: 3}
+  moveLoopSound: {fileID: 8300000, guid: 6025b89ba75dbeb41941da1a9a169456, type: 3}
+  moveLoopOutput: {fileID: 5471187307535606727, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
   OnHealthChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -4135,6 +4182,7 @@ GameObject:
   - component: {fileID: 2038042817}
   - component: {fileID: 2038042819}
   - component: {fileID: 2038042820}
+  - component: {fileID: 2038042821}
   m_Layer: 0
   m_Name: FinalBossEncounter
   m_TagString: Untagged
@@ -4158,6 +4206,7 @@ MonoBehaviour:
   startDelay: 0.4
   delayBetweenPhases: 2
   intro: {fileID: 2038042820}
+  room: {fileID: 2038042821}
   pods:
   - {fileID: 2039576863}
   - {fileID: 1793440294}
@@ -4168,6 +4217,7 @@ MonoBehaviour:
   lastCloneTint: {r: 1, g: 0.5, b: 0.5, a: 1}
   lastCloneSpeed: 1.35
   lastCloneCooldown: 0.7
+  lastCloneEnrageSound: {fileID: 0}
   phase2Bosses:
   - {fileID: 1302709791}
   - {fileID: 1791169013}
@@ -4267,8 +4317,9 @@ MonoBehaviour:
   breachPoints:
   - {fileID: 1302709794}
   - {fileID: 1791169016}
-  rumbleSound: {fileID: 0}
-  breachSound: {fileID: 0}
+  rumbleSound: {fileID: 8300000, guid: fc0ac9a462fe0aa45aef5be8c97bb4d3, type: 3}
+  breachSound: {fileID: 8300000, guid: 8afa96e58e56fec4abcf3b9b577cabd0, type: 3}
+  breachSoundTime: 1
   phase3TransitionTime: 1.8
   phase3EyeFlashes: 4
   glitchColor: {r: 1, g: 0.1, b: 0.16, a: 0.7}
@@ -4279,8 +4330,8 @@ MonoBehaviour:
   shockwaveColor: {r: 1, g: 0.15, b: 0.2, a: 0.8}
   shockwaveSize: 30
   shockwaveTime: 1
-  overrideSound: {fileID: 0}
-  shockwaveSound: {fileID: 0}
+  overrideSound: {fileID: 8300000, guid: 2a079e603c80fb743948e16b9fba3d78, type: 3}
+  shockwaveSound: {fileID: 8300000, guid: bdbce7f5d5be5cb4b8edc2ee350cedc3, type: 3}
   phase3StartDarkness: 0.4
   darkenSpeed: 0.35
   lightHitPadding: 0.6
@@ -4291,17 +4342,33 @@ MonoBehaviour:
   breakShake: 0.05
   deadFixtureTint: {r: 0.3, g: 0.3, b: 0.35, a: 1}
   victoryLightTime: 2.5
-  lightSparkSound: {fileID: 0}
-  lightBreakSound: {fileID: 0}
+  lightSparkSound: {fileID: 8300000, guid: 6fac918c0fefe174f8000359fd3f3267, type: 3}
+  lightBreakSound: {fileID: 8300000, guid: d3b2a536a61538e48996adf28584dca5, type: 3}
   bossName: The Director
   bossSubtitle: 
   nameHoldTime: 2.2
   fightStartDelay: 1.6
   blockAttacks: 1
   eyeOnSound: {fileID: 0}
-  lightOnSound: {fileID: 0}
+  lightOnSound: {fileID: 8300000, guid: 6fac918c0fefe174f8000359fd3f3267, type: 3}
   alarmSound: {fileID: 0}
-  audioOutput: {fileID: 0}
+  audioOutput: {fileID: 1602135046323858574, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
+--- !u!114 &2038042821
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2038042816}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c0a859c2fe97e54cb14632e7e57f8f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomController
+  roomType: 2
+  doors: []
+  combatStarted: {fileID: 11400000, guid: ae55606bf4dc2864285253d02def1cf2, type: 2}
+  roomCleared: {fileID: 11400000, guid: a726554acdf451448a151c04d9f9ab53, type: 2}
 --- !u!114 &2039576863 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7044021449153891900, guid: 837c1d54bcb95e14eab38bb0f2dd6739, type: 3}
@@ -4485,6 +4552,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3114372084734819138, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 102.35693
+      objectReference: {fileID: 0}
     - target: {fileID: 4535974034146587372, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
       propertyPath: skillManager
       value: 
@@ -4561,6 +4632,14 @@ PrefabInstance:
       propertyPath: playerHealth
       value: 
       objectReference: {fileID: 1638049384}
+    - target: {fileID: 7203039656237792376, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 409.08545
+      objectReference: {fileID: 0}
+    - target: {fileID: 7203039656237792376, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -99.02051
+      objectReference: {fileID: 0}
     - target: {fileID: 8206969963286647453, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
       propertyPath: specialAttackCharge
       value: 
@@ -4938,4 +5017,5 @@ SceneRoots:
   - {fileID: 2038042818}
   - {fileID: 1302709794}
   - {fileID: 1791169016}
+  - {fileID: 718748748}
   - {fileID: 1464175968}

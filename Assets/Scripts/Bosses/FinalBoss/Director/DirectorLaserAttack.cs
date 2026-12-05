@@ -43,14 +43,12 @@ public class DirectorLaserAttack : BossAttack
     [Header("Animation / Audio")]
     [SerializeField] private string chargingBool = "LaserCharging";
     [SerializeField] private string firingBool = "Laser";
-    [SerializeField] private AudioClip chargeSound;
-    [SerializeField] private AudioClip fireSound;
-    [SerializeField] private AudioClip beamLoopSound;
+    [Tooltip("The attack's one sound: plays when the laser fires (not during the charge / warning line) and is cut when the laser stops (Beam Duration).")]
+    [SerializeField] private AudioClip attackSound;
 
     private SpriteRenderer bossSprite;
     private ShapeTelegraph line;
     private SpriteFx charge, laser;
-    private AudioSource loop;
     private Light2D originLight;
 
     private Vector2 Origin => laserOrigin != null ? (Vector2)laserOrigin.position : Boss.Center;
@@ -75,7 +73,6 @@ public class DirectorLaserAttack : BossAttack
         // 1. Charge: the warning line follows the player.
         Vector2 dir = (PlayerPos - Origin).normalized;
         Boss.SetAnimBool(chargingBool, true);
-        Boss.PlaySfx(chargeSound);
         line = ShapeTelegraph.For(HazardArea.Box(Origin, dir, BeamLength, beamWidth), telegraphColor);
         charge = Spawn(chargeFrames, Origin, 0f, Vector2.one * chargeVisualSize);
 
@@ -95,8 +92,7 @@ public class DirectorLaserAttack : BossAttack
 
         // 2. Fire: the laser keeps turning after the player.
         Boss.SetAnimBool(firingBool, true);
-        Boss.PlaySfx(fireSound);
-        loop = Boss.StartLoopSfx(beamLoopSound);
+        PlayAttackSound(attackSound);
         laser = Spawn(beamFrames, Origin, 0f, beamFrames[0].bounds.size);   // imported size
 
         float tick = 0f;
@@ -118,6 +114,7 @@ public class DirectorLaserAttack : BossAttack
             yield return null;
         }
         StopLaser(0.15f);
+        CutAttackSound();   // the laser is over
         SetOriginLight(0f);
         Boss.SetAnimBool(firingBool, false);
 
@@ -183,7 +180,6 @@ public class DirectorLaserAttack : BossAttack
     {
         if (laser != null) laser.Stop(fade);
         laser = null;
-        Boss.StopLoopSfx(ref loop);
     }
 
     public override void Cancel()

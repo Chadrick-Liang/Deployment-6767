@@ -29,8 +29,8 @@ public class HandSlamAttack : HandAttack
     [SerializeField] private float impactFps = 16f;
     [Tooltip("Impact effect size compared to the damage circle.")]
     [SerializeField] private float impactSizeMultiplier = 1.25f;
-    [SerializeField] private AudioClip windupSound;
-    [SerializeField] private AudioClip slamSound;
+    [Tooltip("The attack's one sound: plays when the fist lands (not during the shadow warning) and is cut when the hand recovers (Recovery Time).")]
+    [SerializeField] private AudioClip attackSound;
 
     protected override void Reset()
     {
@@ -44,7 +44,6 @@ public class HandSlamAttack : HandAttack
     {
         Hand.SetPose(HandBoss.HandPose.Fist);
         Hand.AimAt(Vector2.down);
-        Boss.PlaySfx(windupSound);
 
         // 1. Shadow follows the player, then locks; the fist hangs above it.
         Vector2 target = ReachableTarget(PlayerPos);
@@ -66,7 +65,7 @@ public class HandSlamAttack : HandAttack
 
         // 3. Impact where the fist actually is.
         Vector2 hit = Hand.PalmCenter;
-        Boss.PlaySfx(slamSound);
+        PlayAttackSound(attackSound);
         Hand.Impact(hit, impactShake);
         DealDamage(HazardArea.Circle(hit, radius), damage, new HashSet<IDamageable>());
         float size = radius * 2f * impactSizeMultiplier;
