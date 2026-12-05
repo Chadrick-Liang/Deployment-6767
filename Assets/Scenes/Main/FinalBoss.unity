@@ -4277,6 +4277,7 @@ MonoBehaviour:
   lightSparkSound: {fileID: 8300000, guid: 6fac918c0fefe174f8000359fd3f3267, type: 3}
   lightBreakSound: {fileID: 8300000, guid: d3b2a536a61538e48996adf28584dca5, type: 3}
   bossName: The Director
+  nameFont: {fileID: 11400000, guid: ed8b5551831ddd14898aa3357a5a5b8e, type: 2}
   nameHoldTime: 2.2
   fightStartDelay: 1.6
   lightOnSound: {fileID: 8300000, guid: 6fac918c0fefe174f8000359fd3f3267, type: 3}

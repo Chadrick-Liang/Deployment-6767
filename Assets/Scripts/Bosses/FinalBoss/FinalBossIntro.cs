@@ -127,6 +127,8 @@ public class FinalBossIntro : MonoBehaviour
 
     [Header("Name")]
     [SerializeField] private string bossName = "The Director";
+    [Tooltip("Name card font. Use the other bosses' font (Conthrax-SemiBold SDF) so every boss name looks the same.")]
+    [SerializeField] private TMPro.TMP_FontAsset nameFont;
     [SerializeField, Min(0.1f)] private float nameHoldTime = 2.2f;
     [Tooltip("The fight starts this long after the Director starts retracting.")]
     [SerializeField, Min(0f)] private float fightStartDelay = 1.6f;
@@ -209,7 +211,7 @@ public class FinalBossIntro : MonoBehaviour
         // 4. The Director retracts, the eye fades, the name appears.
         if (director != null) director.Retract();
         StartCoroutine(FadeEye(0.5f));
-        BossNameCard.Show(bossName, "", nameHoldTime, alarmColor);
+        BossNameCard.Show(bossName, nameHoldTime, nameFont);
         yield return new WaitForSeconds(fightStartDelay);
 
         // 5. Fight.

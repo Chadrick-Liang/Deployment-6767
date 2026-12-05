@@ -27,9 +27,6 @@ public sealed class DungeonManager : MonoBehaviour
     /// <summary>Raised when the player moves into a different room. (previous, current); previous may be null.</summary>
     public event Action<GeneratedRoom, GeneratedRoom> RoomChanged;
 
-    [Tooltip("Track which room the player is in and raise RoomChanged.")]
-    [SerializeField] bool trackPlayer = true;
-
     LevelGeneration generator;
     readonly Dictionary<Vector2Int, GeneratedRoom> roomsByGrid = new Dictionary<Vector2Int, GeneratedRoom>();
     Transform player;
@@ -61,7 +58,7 @@ public sealed class DungeonManager : MonoBehaviour
     void Start()
     {
         // Covers the case where the dungeon was generated before we subscribed
-        // (e.g. generateOnPlay is off and something called Generate() early).
+        // (e.g. something called Generate() early).
         if (!IsReady && generator.Layout != null) HandleGenerated(generator);
     }
 
@@ -96,7 +93,7 @@ public sealed class DungeonManager : MonoBehaviour
 
     void Update()
     {
-        if (trackPlayer && IsReady) UpdateCurrentRoom();
+        if (IsReady) UpdateCurrentRoom();   // track which room the player is in and raise RoomChanged
     }
 
     void UpdateCurrentRoom()

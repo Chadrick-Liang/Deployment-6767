@@ -31,7 +31,8 @@ public sealed class MinimapView : MonoBehaviour
     [SerializeField, Min(1)] int cellSize = 16;
 
     [Tooltip("Shrink the tiles (in whole multiples of the art, so pixels stay crisp) until the whole map fits " +
-             "inside this window, and keep it still. If it doesn't fit even at 1x, the map scrolls instead.")]
+             "inside this window, and keep it still. If that would make the map much smaller than the window " +
+             "(or it doesn't fit even at 1x), the map scrolls instead.")]
     [SerializeField] bool fitWholeMap = true;
 
     [Tooltip("Empty space between the map and the window edge, in canvas units (fit mode).")]
@@ -60,8 +61,6 @@ public sealed class MinimapView : MonoBehaviour
     [Header("Discovery")]
     [Tooltip("Visiting a room shows the rooms connected to it (dimmed).")]
     [SerializeField] bool revealNeighbours = true;
-    [Tooltip("Debug / map item: show the whole map from the start.")]
-    [SerializeField] bool revealAllOnStart = false;
     [Tooltip("Show the boss/start icons on rooms you've only seen, not visited.")]
     [SerializeField] bool showIconsOnSeenRooms = true;
 
@@ -210,9 +209,7 @@ public sealed class MinimapView : MonoBehaviour
         // Created last, so it's drawn above every icon. Moved to the player's room on each refresh.
         playerMarker = MinimapCell.Create(overlayLayer, "Player Marker", Vector2.zero, tileSize * playerMarkerTiles);
 
-        changed.Clear();
-        if (revealAllOnStart) state.RevealAll(changed);
-        RefreshAll();
+        RefreshAll();   // only the start room (and its neighbours, once visited) shows; RevealAll() is for a map item
 
         content.anchoredPosition = Vector2.zero;
         slideT = 1f;
@@ -253,7 +250,8 @@ public sealed class MinimapView : MonoBehaviour
 
     /// <summary>
     /// Fit mode: the biggest tile size (a whole multiple of the art, capped at Cell Size) that fits the whole
-    /// map in the window, centred and still. If even 1x doesn't fit, or fit mode is off, scroll instead.
+    /// map in the window, centred and still. If even 1x doesn't fit, rounding down would shrink the map by more
+    /// than a third, or fit mode is off, scroll instead.
     /// The fit uses every room, not just discovered ones, so the map never jumps or rescales while exploring.
     /// </summary>
     void ChooseScale(Vector2Int minPoint, Vector2Int maxPoint, Vector2Int startRoom)
@@ -269,7 +267,14 @@ public sealed class MinimapView : MonoBehaviour
             int fit = Mathf.FloorToInt(Mathf.Min(window.x / count.x, window.y / count.y));
             int crisp = Mathf.Min(cellSize, fit) / art * art;    // round down to a whole multiple of the art
 
-            if (crisp >= art)
+            // Rounding down can halve the map (e.g. a fit of 14 becomes 8 with 8px art), leaving it tiny in the
+            // window. If that would lose more than a third of the fitting size, keep the next crisp size up and
+            // let the map scroll a little instead, so every stage's map is drawn at a similar size.
+            if (crisp >= art && crisp * 3 < fit * 2 && crisp + art <= cellSize)
+            {
+                tileSize = crisp + art;
+            }
+            else if (crisp >= art)
             {
                 tileSize = crisp;
                 scrolling = false;

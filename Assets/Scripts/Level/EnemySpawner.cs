@@ -61,10 +61,6 @@ public sealed class EnemySpawner : MonoBehaviour
     [Tooltip("0 = every Normal room gets an equal share. Higher = rooms further from the start get a bigger share.")]
     [SerializeField, Range(0f, 3f)] float depthBias = 0.5f;
 
-    [Tooltip("Every Normal room gets at least one enemy (the cheapest allowed), even if that means slightly exceeding the budget. " +
-             "Any overspend is taken out of later rooms.")]
-    [SerializeField] bool guaranteeOneEnemyPerRoom = true;
-
     [Header("Enemy pool")]
     [SerializeField] List<EnemyPoolEntry> pool = new List<EnemyPoolEntry>();
 
@@ -72,14 +68,11 @@ public sealed class EnemySpawner : MonoBehaviour
     [SerializeField, Min(1)] int defaultMaxEnemiesPerRoom = 6;
 
     [Header("Boss")]
-    [Tooltip("Boss candidates. Each stage one is picked at random (by weight) and then excluded for the rest of the run. " +
+    [Tooltip("Boss candidates. Each stage one is picked at random (by weight) and then excluded until every boss has " +
+             "been used, then the cycle starts over (never the same boss twice in a row). " +
              "Each needs a MobBase-derived component. Not part of the XP budget or the enemy pool. Leave empty for no boss. " +
              "Add an empty child named 'BossSpawnPoint' to the boss room prefab to choose the exact position.")]
     [SerializeField] List<BossEntry> bosses = new List<BossEntry>();
-
-    [Tooltip("When every boss has already been used, start over (never the same boss twice in a row). " +
-             "If off, stages after that get no boss.")]
-    [SerializeField] bool repeatBossesWhenExhausted = true;
 
     [Header("Placement validation")]
     [Tooltip("Layers that block spawning: walls, decoration, props, doors, other solid things. " +
@@ -256,7 +249,9 @@ public sealed class EnemySpawner : MonoBehaviour
                    TryPlace(plan, Eligible(plan, allowance - spent), false, out int gained))
                 spent += gained;
 
-            if (guaranteeOneEnemyPerRoom && plan.spawns.Count == 0 && plan.cap > 0 &&
+            // Every Normal room gets at least one enemy (the cheapest allowed), even if that slightly exceeds
+            // the budget. Any overspend is taken out of later rooms.
+            if (plan.spawns.Count == 0 && plan.cap > 0 &&
                 TryPlace(plan, Eligible(plan, float.MaxValue), true, out int forced))
                 spent += forced;
         }
@@ -557,12 +552,12 @@ public sealed class EnemySpawner : MonoBehaviour
     }
 
     // Room centre if it's clear, otherwise a random clear spot inside the room, otherwise the centre anyway (with a warning).
-    // Weighted random among bosses not used yet this run. If they've all been used, optionally start a new cycle.
+    // Weighted random among bosses not used yet this run. If they've all been used, start a new cycle.
     BossEntry PickBoss()
     {
         BossEntry choice = PickUnusedBoss();
 
-        if (choice == null && repeatBossesWhenExhausted && UsableBossCount() > 0)
+        if (choice == null && UsableBossCount() > 0)
         {
             usedBosses.Clear();
             // Don't fight the same boss twice in a row when there's another to choose from.

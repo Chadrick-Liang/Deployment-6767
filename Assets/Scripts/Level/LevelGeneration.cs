@@ -23,10 +23,9 @@ public class LevelGeneration : MonoBehaviour
     public int seed = 12345;
 
     [Header("Play mode")]
-    public bool generateOnPlay = true;
+    [Tooltip("On play, the dungeon is generated and the Player is moved to the centre of the start room. " +
+             "Untick to replay the Seed above (for debugging a layout).")]
     public bool randomSeedOnPlay = true;
-    [Tooltip("Teleport the Player to the centre of the start room after generating.")]
-    public bool movePlayerToStart = true;
 
     [Header("Prefabs")]
     public List<GameObject> roomPrefabs = new List<GameObject>();
@@ -91,10 +90,9 @@ public class LevelGeneration : MonoBehaviour
     void Awake()
     {
         // Awake (not Start) so rooms exist before RoomCamera.Start scans for them.
-        if (!generateOnPlay) return;
         if (randomSeedOnPlay) seed = Environment.TickCount;
         Generate();
-        if (movePlayerToStart) MovePlayerToStart();
+        MovePlayerToStart();
     }
 
     [ContextMenu("Generate")]

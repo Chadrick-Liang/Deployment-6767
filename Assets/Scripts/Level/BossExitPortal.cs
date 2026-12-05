@@ -32,10 +32,8 @@ public class BossExitPortal : MonoBehaviour
 
     // ------------------------------------------------------------------ SPAWN-IN
     [Header("Spawn-in animation")]
-    [Tooltip("Animator on the portal (usually on the same object or the sprite child). " +
-             "Needs a Trigger parameter matching 'Spawn Trigger'. Leave empty to use the placeholder flash.")]
-    [SerializeField] private Animator portalAnimator;
-    [Tooltip("Name of the Animator Trigger that plays the spawn-in animation. Empty = placeholder.")]
+    [Tooltip("Name of the Animator Trigger that plays the spawn-in animation (on the portal's Animator, found on " +
+             "this object or a child). Empty, or no Animator = the placeholder flash.")]
     [SerializeField] private string spawnTrigger = "Spawn";
     [Tooltip("Length of your spawn animation in seconds. The portal can't be used until this has passed. " +
              "(Also used as the length of the placeholder flash.)")]
@@ -61,6 +59,7 @@ public class BossExitPortal : MonoBehaviour
     [Tooltip("Fires when the teleport starts (the moment E is pressed). Hook up sounds / particles here.")]
     [SerializeField] private UnityEvent onTeleportStarted;
 
+    private Animator portalAnimator;   // on this object or a child
     private string destinationScene;
     private bool continueRun;
     private float mobHealthMultiplierPerLoop = 1f;
@@ -82,8 +81,7 @@ public class BossExitPortal : MonoBehaviour
 
         if (portalRenderer == null)
             portalRenderer = GetComponentInChildren<SpriteRenderer>();
-        if (portalAnimator == null)
-            portalAnimator = GetComponentInChildren<Animator>();
+        portalAnimator = GetComponentInChildren<Animator>();
         if (floorGlow == null)
             floorGlow = GetComponentInChildren<Light2D>(true);
         if (floorGlow != null)

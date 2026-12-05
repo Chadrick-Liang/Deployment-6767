@@ -13,15 +13,10 @@ public sealed class BossRoomEncounter : MonoBehaviour
     [Header("Encounter")]
     [SerializeField] private GameObject bossRoot;
 
-    [Tooltip("The room this encounter belongs to. If empty, found in the parents.")]
-    [SerializeField] private RoomController room;
-
     [Tooltip("Hand-built scenes only: used when no RoomController is found, to make one on this object.")]
     [SerializeField] private Door[] arenaDoors = Array.Empty<Door>();
 
-    [Header("Completion")]
-    [SerializeField] private bool reopenDoorsOnBossDeath = true;
-
+    private RoomController room;   // found in the parents (or made from Arena Doors in hand-built scenes)
     private MobBase boss;
     private bool started;
 
@@ -39,7 +34,7 @@ public sealed class BossRoomEncounter : MonoBehaviour
             return;
         }
 
-        room = EncounterRoom.Resolve(this, room, arenaDoors);
+        room = EncounterRoom.Resolve(this, null, arenaDoors);
         boss = bossRoot.GetComponentInChildren<BossController>(true);
         bossRoot.SetActive(false);
     }
@@ -69,7 +64,7 @@ public sealed class BossRoomEncounter : MonoBehaviour
             boss.OnDied.RemoveListener(HandleBossDied);
 
         if (room != null)
-            room.CompleteCombat(reopenDoorsOnBossDeath);
+            room.CompleteCombat(true);   // reopen the doors when the boss dies
     }
 
     // for assigning the room to boss

@@ -4,8 +4,9 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Placeholder boss title card in the bottom-left corner: slides in, holds, fades out, removes itself.
-/// Built in code so it needs no setup. Call BossNameCard.Show(...).
+/// Boss title card in the bottom-left corner, styled like Boss 1 / Boss 2's name (BossName in their prefabs:
+/// white text, 72pt, at 70,60 on a 1920x1080 canvas). Slides in, holds, fades out, removes itself.
+/// Built in code so it needs no setup. Call BossNameCard.Show(...) with the bosses' font (Conthrax-SemiBold SDF).
 /// </summary>
 public class BossNameCard : MonoBehaviour
 {
@@ -13,7 +14,7 @@ public class BossNameCard : MonoBehaviour
     private RectTransform panel;
     private Vector2 restPos;
 
-    public static BossNameCard Show(string title, string subtitle, float holdTime, Color accent, TMP_FontAsset font = null)
+    public static BossNameCard Show(string title, float holdTime, TMP_FontAsset font)
     {
         var go = new GameObject("BossNameCard", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(CanvasGroup));
         var canvas = go.GetComponent<Canvas>();
@@ -31,36 +32,19 @@ public class BossNameCard : MonoBehaviour
         card.group.blocksRaycasts = false;
         card.group.interactable = false;
 
-        // Panel anchored to the bottom-left corner.
+        // Same box as the other bosses' name text, anchored to the bottom-left corner.
         card.panel = NewRect("Panel", go.transform);
         card.panel.anchorMin = card.panel.anchorMax = card.panel.pivot = Vector2.zero;
-        card.panel.sizeDelta = new Vector2(1000f, 170f);
-        card.restPos = new Vector2(80f, 90f);
+        card.panel.sizeDelta = new Vector2(1000f, 120f);
+        card.restPos = new Vector2(70f, 60f);
         card.panel.anchoredPosition = card.restPos;
 
-        // Accent bar on the left.
-        RectTransform bar = NewRect("Bar", card.panel);
-        bar.anchorMin = new Vector2(0f, 0f);
-        bar.anchorMax = new Vector2(0f, 1f);
-        bar.pivot = new Vector2(0f, 0.5f);
-        bar.sizeDelta = new Vector2(8f, 0f);
-        bar.anchoredPosition = Vector2.zero;
-        bar.gameObject.AddComponent<Image>().color = accent;
-
-        TextMeshProUGUI sub = NewText("Subtitle", card.panel, subtitle.ToUpperInvariant(), 34f, accent, font);
-        sub.characterSpacing = 12f;
-        RectTransform subRt = sub.rectTransform;
-        subRt.anchorMin = subRt.anchorMax = subRt.pivot = new Vector2(0f, 1f);
-        subRt.anchoredPosition = new Vector2(30f, -8f);
-        subRt.sizeDelta = new Vector2(960f, 48f);
-
-        TextMeshProUGUI name = NewText("Title", card.panel, title, 86f, Color.white, font);
-        name.fontStyle = FontStyles.Bold;
-        name.characterSpacing = 6f;
+        TextMeshProUGUI name = NewText("Title", card.panel, title, 72f, Color.white, font);
         RectTransform nameRt = name.rectTransform;
-        nameRt.anchorMin = nameRt.anchorMax = nameRt.pivot = Vector2.zero;
-        nameRt.anchoredPosition = new Vector2(28f, 6f);
-        nameRt.sizeDelta = new Vector2(960f, 110f);
+        nameRt.anchorMin = Vector2.zero;
+        nameRt.anchorMax = Vector2.one;
+        nameRt.pivot = Vector2.zero;
+        nameRt.offsetMin = nameRt.offsetMax = Vector2.zero;
 
         card.StartCoroutine(card.Run(holdTime));
         return card;

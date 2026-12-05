@@ -14,16 +14,11 @@ public sealed class RoomEncounter : MonoBehaviour
     [Header("Encounter")]
     [SerializeField] private MobBase[] enemies = Array.Empty<MobBase>();
 
-    [Tooltip("The room this encounter belongs to. If empty, found in the parents.")]
-    [SerializeField] private RoomController room;
-
     [Tooltip("Hand-built scenes only: used when no RoomController is found, to make one on this object.")]
     [SerializeField] private Door[] arenaDoors = Array.Empty<Door>();
 
-    [Header("Behaviour")]
-    [SerializeField] private bool disableEnemiesUntilEntered = true;
-    [SerializeField] private bool lockDoorsDuringEncounter = true;
-    [SerializeField] private bool reopenDoorsWhenCleared = true;
+    // Enemies stay inactive until the player enters; the room's doors lock during the fight and reopen when it's cleared.
+    private RoomController room;   // found in the parents (or made from Arena Doors in hand-built scenes)
 
     public bool Started { get; private set; }
     public bool Cleared { get; private set; }
@@ -46,12 +41,9 @@ public sealed class RoomEncounter : MonoBehaviour
         BoxCollider2D trigger = GetComponent<BoxCollider2D>();
         trigger.isTrigger = true;
 
-        room = EncounterRoom.Resolve(this, room, arenaDoors);
+        room = EncounterRoom.Resolve(this, null, arenaDoors);
 
         AssignEnemyRooms();
-
-        if (!disableEnemiesUntilEntered)
-            return;
 
         foreach (MobBase enemy in enemies)
             if (enemy != null)
@@ -99,9 +91,6 @@ public sealed class RoomEncounter : MonoBehaviour
 
         AssignEnemyRooms();
 
-        if (!disableEnemiesUntilEntered)
-            return;
-
         foreach (MobBase enemy in enemies)
             if (enemy != null)
                 enemy.gameObject.SetActive(true);
@@ -115,7 +104,7 @@ public sealed class RoomEncounter : MonoBehaviour
         Started = true;
 
         if (room != null)
-            room.BeginCombat(lockDoorsDuringEncounter);
+            room.BeginCombat(lockDoors: true);
 
         foreach (MobBase enemy in enemies)
             if (enemy != null)
@@ -133,7 +122,7 @@ public sealed class RoomEncounter : MonoBehaviour
         Cleared = true;
 
         if (room != null)
-            room.CompleteCombat(reopenDoorsWhenCleared);
+            room.CompleteCombat(true);   // reopen the doors
     }
 
     // for assigning the room to enemies
