@@ -14,6 +14,6 @@ public class WeaponSelectionButton : MonoBehaviour
 
         CurrentRun.StartNew(weapon);
 
-        SceneManager.LoadScene(gameplaySceneName);
+        SceneTransition.Load(gameplaySceneName);
     }
 }

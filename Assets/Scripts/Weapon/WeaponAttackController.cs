@@ -56,10 +56,13 @@ public class WeaponShoot : MonoBehaviour
     [SerializeField, Range(0f, 0.5f)] private float skillSfxPitchVariation = 0.05f;
     [Tooltip("Electric Wrench: plays when a hit stuns an enemy (when the stun birds appear).")]
     [SerializeField] private AudioClip electricStunSound;
+    [Tooltip("Electric Wrench: optional zap layered on the hit sound when a swing connects (any enemy, stunned or not). " +
+             "A swing that hits nothing only plays the weapon's normal attack sound. Empty = no extra layer.")]
+    [SerializeField] private AudioClip electricHitSound;
     [Tooltip("Wrench Range: extra woosh layered on normal swings while the range bonus is active.")]
     [SerializeField] private AudioClip wrenchRangeWooshSound;
-    [Tooltip("Dual Wrench: extra swing layered on the attack sound when swinging two wrenches, so it is louder. " +
-             "Empty = the weapon's own attack sound plays a second time.")]
+    [Tooltip("Dual Wrench: extra impact layered on the hit sound when a two-wrench swing connects. " +
+             "A swing that hits nothing only plays the weapon's normal attack sound. Empty = no extra layer.")]
     [SerializeField] private AudioClip dualWieldSwingSound;
 
     private AudioSource fullSpinLoop;
@@ -749,18 +752,21 @@ playerRoomTracker != null
                 return;
             }
 
+            Transform playerRoot = transform.root;
             Vector2 direction = weaponPivot != null
                 ? (Vector2)weaponPivot.right
                 : Vector2.right;
 
+            // Aim from the player's centre: that's where the hit wedge is measured from.
+            // (Aiming from the hand, which sits off to the side, tilted the swing away from
+            // enemies close to the player, so some swings missed what the cursor was on.)
             if (weaponAim != null &&
-                weaponAim.TryGetPointerDirection(out Vector2 pointerDirection))
+                weaponAim.TryGetPointerDirectionFrom(playerRoot.position, out Vector2 pointerDirection))
             {
                 direction = pointerDirection;
             }
 
             currentMeleeDirection = direction.normalized;
-            Transform playerRoot = transform.root;
             float normalDamageMultiplier = IsDualWrenchActive
                 ? skillManager.DualWrenchDamageMultiplier
                 : 1f;
@@ -772,6 +778,9 @@ playerRoomTracker != null
             float rangeBonus = skillManager != null
     ? skillManager.MeleeRangeBonus
     : 0f;
+
+            // Hit sounds play once per swing (not once per enemy), and only if the swing connects.
+            bool swingConnected = false;
 
 if (!weaponSwing.TrySwing(
         meleeWeapon,
@@ -785,7 +794,10 @@ if (!weaponSwing.TrySwing(
         target =>
         {
             ApplyElectricWrenchHit(target);
+            if (swingConnected) return;
+            swingConnected = true;
             PlayMeleeHitSound(meleeWeapon, false);
+            PlayWrenchSkillHitSounds();
         },
         IsElectricWrenchActive
             ? electricSlashAnimatorController
@@ -812,20 +824,26 @@ if (!weaponSwing.TrySwing(
             ? skillSfxOutput
             : (gunAudioSource != null ? gunAudioSource.outputAudioMixerGroup : null);
 
-    // Extra layers on a wrench swing: Dual Wrench (second swing) and Wrench Range (woosh).
+    // Extra layer on every wrench swing: Wrench Range (woosh). Skill sounds that belong to a hit
+    // (Dual Wrench, Electric Wrench) play from PlayWrenchSkillHitSounds instead, so a swing that
+    // hits nothing only makes the normal air swing sound.
     private void PlayWrenchSkillSwingSounds(bool normalSwing)
     {
         if (!(currentWeapon is MeleeWeaponData))
             return;
 
-        if (IsDualWrenchActive)
-        {
-            AudioClip second = dualWieldSwingSound != null ? dualWieldSwingSound : currentWeapon.attackSound;
-            SfxPlayer.Play(second, transform.position, SkillSfxOutput, skillSfxPitchVariation);
-        }
-
         if (normalSwing && skillManager != null && skillManager.MeleeRangeBonus > 0f)
             SfxPlayer.Play(wrenchRangeWooshSound, transform.position, SkillSfxOutput, skillSfxPitchVariation);
+    }
+
+    // Skill layers played once when a swing connects with at least one enemy.
+    private void PlayWrenchSkillHitSounds()
+    {
+        if (IsDualWrenchActive)
+            SfxPlayer.Play(dualWieldSwingSound, transform.position, SkillSfxOutput, skillSfxPitchVariation);
+
+        if (IsElectricWrenchActive)
+            SfxPlayer.Play(electricHitSound, transform.position, SkillSfxOutput, skillSfxPitchVariation);
     }
 
     // Called by MeleeAnimationRelay at the impact frame.

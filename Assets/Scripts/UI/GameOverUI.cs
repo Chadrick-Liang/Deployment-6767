@@ -73,9 +73,8 @@ public class GameOverUI : MonoBehaviour
     /// </summary>
     public void Restart()
     {
-        // timeScale persists across scene loads, so restore it before reloading.
-        Time.timeScale = 1f;
+        // SceneTransition restores timeScale when the audio fade ends, so the game stays frozen until then.
         CurrentRun.StartNew();   // fresh progress and loop count, same weapon
-        SceneManager.LoadScene("Lobby");
+        SceneTransition.Load("Lobby");
     }
 }

@@ -69,6 +69,11 @@ public class PauseController : MonoBehaviour
         Time.timeScale = 0f;
         IsPaused = true;
 
+        // Freeze gameplay sounds where they are (boss attacks, footsteps...) so they continue from the same
+        // spot on resume instead of running on while paused and seeming cut off. Music and menu sounds
+        // set ignoreListenerPause, so they keep playing (dimmed by AudioVolumeSettings).
+        AudioListener.pause = true;
+
         if (pausePanel != null) pausePanel.SetActive(true);
         if (pauseChanged != null) pauseChanged.Raise(true);
     }
@@ -80,6 +85,7 @@ public class PauseController : MonoBehaviour
         IsPaused = false;
         Time.timeScale = previousTimeScale;
         waitForMouseRelease = true;
+        AudioListener.pause = false;
 
         if (pausePanel != null) pausePanel.SetActive(false);
         if (pauseChanged != null) pauseChanged.Raise(false);
@@ -87,7 +93,7 @@ public class PauseController : MonoBehaviour
 
     public void BacktoLobby()
     {
-        SceneManager.LoadScene("Lobby");
+        SceneTransition.Load("Lobby");
     }
 
     /// <summary>Quits the game (stops Play mode in the editor). Hooked to the pause menu's Exit Game button.</summary>
@@ -105,6 +111,7 @@ public class PauseController : MonoBehaviour
     {
         // Don't leave the game frozen if the scene unloads while paused.
         if (IsPaused) Time.timeScale = previousTimeScale;
+        if (IsPaused) AudioListener.pause = false;
         IsPaused = false;
         waitForMouseRelease = false;
     }

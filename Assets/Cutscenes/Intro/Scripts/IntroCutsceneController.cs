@@ -458,7 +458,7 @@ public sealed class IntroCutsceneController : MonoBehaviour
 
         if (Application.CanStreamedLevelBeLoaded(nextSceneName))
         {
-            SceneManager.LoadScene(nextSceneName);
+            SceneTransition.Load(nextSceneName);
         }
         else
         {

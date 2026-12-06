@@ -61,7 +61,7 @@ public class StartRun : MonoBehaviour
 
         Debug.Log("Animation finished!");
         CurrentRun.StartNew();   // fresh progress and loop count, same weapon
-        SceneManager.LoadScene("MainMap");
+        SceneTransition.Load("MainMap");
     }
 
     private void OnTriggerEnter2D(Collider2D other)

@@ -25,6 +25,14 @@ public class BossIntroEmerge : MonoBehaviour, IBossIntro
     [SerializeField, Min(0.1f)] private float arcDrawTime = 1.17f;
     [Tooltip("Optional. Sprite shown on each half once it's cut (e.g. the brightest FX_ArcTelegraph frame).")]
     [SerializeField] private Sprite finishedRingSprite;
+    [Tooltip("Size of the arc artwork at scale 1, measured to the middle of its glowing line: half its width (FX_ArcTelegraph ~1.8). " +
+             "Used to scale the ring so it lines up with the hole's edge.")]
+    [SerializeField, Min(0.1f)] private float arcArtRadius = 1.8f;
+    [Tooltip("Same, but how far the arc reaches down from its centre at scale 1. The artwork is already a little flattened " +
+             "(~1.59 deep vs 1.8 wide), so it needs less squashing than the hole.")]
+    [SerializeField, Min(0.1f)] private float arcArtDepth = 1.59f;
+    [Tooltip("Ring size relative to the hole edge (1 = the cut line sits exactly on the hole's edge).")]
+    [SerializeField, Range(0.8f, 1.3f)] private float ringFit = 1f;
     [Tooltip("Pause with the finished ring glowing before the floor drops.")]
     [SerializeField, Min(0f)] private float ringHoldTime = 0.4f;
 
@@ -233,7 +241,10 @@ public class BossIntroEmerge : MonoBehaviour, IBossIntro
     {
         if (arcPrefab == null) yield break;
         GameObject arc = Track(Instantiate(arcPrefab, centre, Quaternion.identity, room));
-        arc.transform.localScale = new Vector3(sign, sign * holeAspect, 1f);   // flattened for the top-down view
+        // Scaled so the cut line traces the hole's edge (same width and flattening as the hole).
+        float sx = holeRadius * ringFit / arcArtRadius;
+        float sy = holeRadius * holeAspect * ringFit / arcArtDepth;
+        arc.transform.localScale = new Vector3(sign * sx, sign * sy, 1f);
         SpriteRenderer sr = arc.GetComponentInChildren<SpriteRenderer>();
         if (sr != null) arcs.Add(sr);
 

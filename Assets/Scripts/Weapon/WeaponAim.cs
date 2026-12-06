@@ -110,6 +110,27 @@ public class WeaponAim : MonoBehaviour
         ApplyWeaponPresentation(direction);
     }
 
+    /// <summary>
+    /// Direction from a given point (e.g. the player's centre, where melee hits are measured from)
+    /// to the cursor. Use this instead of TryGetPointerDirection when the result must match a hit
+    /// check made from that point: the weapon sits off to the side, so aiming from it would tilt
+    /// the swing away from enemies close to the player.
+    /// </summary>
+    public bool TryGetPointerDirectionFrom(Vector3 from, out Vector2 direction)
+    {
+        direction = Vector2.zero;
+
+        if (!TryGetPointerWorldPosition(out Vector3 mouseWorldPosition))
+            return false;
+
+        direction = mouseWorldPosition - from;
+        if (direction.sqrMagnitude < 0.0001f)
+            return false;
+
+        direction.Normalize();
+        return true;
+    }
+
     public bool TryGetPointerDirection(out Vector2 direction)
     {
         direction = Vector2.zero;

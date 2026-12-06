@@ -76,6 +76,17 @@ public class BossController : MobBase
     [Tooltip("Invoked with the new phase number whenever a phase starts (after phase 1).")]
     public UnityEvent<int> onPhaseStart = new UnityEvent<int>();
 
+    [Header("Footsteps (synced to the walk animation)")]
+    [Tooltip("One footstep, played each time a foot lands in the walk animation. When set, it replaces the Move Loop Sound " +
+             "(a looping clip can't stay in step with the legs).")]
+    [SerializeField] private AudioClip footstepSound;
+    [Tooltip("Name of the walk state in the Animator Controller.")]
+    [SerializeField] private string walkStateName = "Move";
+    [Tooltip("When each foot lands, as a fraction of one walk cycle (0-1). One entry per foot.")]
+    [SerializeField] private float[] footstepTimes = { 0.25f, 0.75f };
+    [Tooltip("Each footstep fades out after this many seconds so the next one isn't buried. 0 = play the whole clip.")]
+    [SerializeField, Min(0f)] private float footstepMaxDuration = 0.45f;
+
     [Header("Death")]
     [SerializeField] private float deathDestroyDelay = 2f;
     [Tooltip("Animation / effect / events when the boss dies.")]
@@ -121,6 +132,8 @@ public class BossController : MobBase
     private readonly List<BossAttack> candidates = new List<BossAttack>();
     private readonly HashSet<string> animParams = new HashSet<string>();
     private bool bossLoopStarted;
+    private int walkStateHash;
+    private float lastWalkCycleTime = -1f;
 
     // ---------------------------------------------------------------- setup
 
@@ -152,6 +165,10 @@ public class BossController : MobBase
             foreach (AnimatorControllerParameter p in animator.parameters)
                 animParams.Add(p.name);
 
+        // Footsteps follow the animation instead of a loop.
+        walkStateHash = Animator.StringToHash(walkStateName);
+        if (footstepSound != null) moveLoopSound = null;
+
         attacks = GetComponents<BossAttack>();
         bodyColliders = GetComponentsInChildren<Collider2D>();
 
@@ -169,6 +186,43 @@ public class BossController : MobBase
     {
         base.Start();
         if (healthBarRoot != null) healthBarRoot.SetActive(false);
+    }
+
+    protected virtual void Update() => UpdateFootsteps();
+
+    // Plays the footstep whenever the walk cycle passes one of the Footstep Times.
+    private void UpdateFootsteps()
+    {
+        if (footstepSound == null || animator == null || isDead || footstepTimes == null || footstepTimes.Length == 0)
+        {
+            lastWalkCycleTime = -1f;
+            return;
+        }
+
+        AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+        if (state.shortNameHash != walkStateHash)
+        {
+            lastWalkCycleTime = -1f;
+            return;
+        }
+
+        float now = state.normalizedTime;   // keeps counting up: 1.25 = second loop, a quarter in
+        if (lastWalkCycleTime < 0f || now < lastWalkCycleTime)
+        {
+            lastWalkCycleTime = now;
+            return;
+        }
+
+        foreach (float t in footstepTimes)
+        {
+            if (Mathf.Floor(now - t) > Mathf.Floor(lastWalkCycleTime - t))
+            {
+                SfxPlayer.PlayFor(footstepSound, transform.position,
+                    moveLoopOutput != null ? moveLoopOutput : audioOutput, footstepMaxDuration, pitchVariation);
+                break;   // at most one step per frame
+            }
+        }
+        lastWalkCycleTime = now;
     }
 
     // Only flash the main sprite (not attack effects parented under the boss).

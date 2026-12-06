@@ -82,9 +82,9 @@ public class VictoryScreenUI : MonoBehaviour
     /// <summary>Ends the run and loads the lobby. Hook your own button's OnClick here.</summary>
     public void ReturnToLobby()
     {
-        Time.timeScale = 1f;   // timeScale survives scene loads
+        // SceneTransition restores timeScale when the audio fade ends, so the game stays frozen until then.
         CurrentRun.End();      // the run is over; the next one starts fresh from the lobby
-        SceneManager.LoadScene(lobbySceneName);
+        SceneTransition.Load(lobbySceneName);
     }
 
     // ---------------------------------------------------------------- showing

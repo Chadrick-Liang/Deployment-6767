@@ -333,7 +333,7 @@ public sealed class ReleaseCutsceneController : MonoBehaviour
 
         if (!string.IsNullOrWhiteSpace(nextSceneName) && Application.CanStreamedLevelBeLoaded(nextSceneName))
         {
-            SceneManager.LoadScene(nextSceneName);
+            SceneTransition.Load(nextSceneName);
         }
         else
         {

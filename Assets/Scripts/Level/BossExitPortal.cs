@@ -329,12 +329,12 @@ public class BossExitPortal : MonoBehaviour
 
         if (!string.IsNullOrEmpty(destinationScene))
         {
-            SceneManager.LoadScene(destinationScene);
+            SceneTransition.Load(destinationScene);
         }
         else
         {
             // No name given: fall back to the next scene in Build Settings.
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+            SceneTransition.Load(SceneManager.GetActiveScene().buildIndex + 1);
         }
     }
 
