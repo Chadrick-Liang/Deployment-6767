@@ -173,6 +173,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RAMSpawn
   bounceForce: 2
   maxBounces: 2
+  magnetDelay: 2
+  magnetStartSpeed: 3
+  magnetAcceleration: 20
+  magnetMaxSpeed: 15
 --- !u!1 &8050858266442559231
 GameObject:
   m_ObjectHideFlags: 0
@@ -231,7 +235,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 07a7cc0047785024b892c50dccf58301, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

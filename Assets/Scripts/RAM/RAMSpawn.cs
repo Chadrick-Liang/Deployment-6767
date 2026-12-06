@@ -5,10 +5,21 @@ public class RAMSpawn : MonoBehaviour
     [SerializeField] private float bounceForce = 2f;
     [SerializeField] private int maxBounces = 2;
 
+    [Header("Magnet")]
+    [SerializeField] private float magnetDelay = 2f;        // seconds on the floor before flying to the player
+    [SerializeField] private float magnetStartSpeed = 3f;
+    [SerializeField] private float magnetAcceleration = 20f;
+    [SerializeField] private float magnetMaxSpeed = 15f;
+
     private Rigidbody2D rb;
     private float landingY;
     private int bounceCount;
     private bool hasLanded;
+
+    private float landedTimer;
+    private bool isMagnetized;
+    private float magnetSpeed;
+    private Transform player;
 
     private void Awake()
     {
@@ -20,6 +31,8 @@ public class RAMSpawn : MonoBehaviour
         landingY = targetY;
         bounceCount = 0;
         hasLanded = false;
+        isMagnetized = false;
+        landedTimer = 0f;
 
         rb.gravityScale = 1f;
         rb.linearVelocity = Vector2.zero;
@@ -29,8 +42,19 @@ public class RAMSpawn : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (hasLanded)
+        if (isMagnetized)
+        {
+            MoveTowardPlayer();
             return;
+        }
+
+        if (hasLanded)
+        {
+            landedTimer += Time.fixedDeltaTime;
+            if (landedTimer >= magnetDelay)
+                StartMagnet();
+            return;
+        }
 
         if (rb.position.y <= landingY && rb.linearVelocity.y < 0)
         {
@@ -50,7 +74,36 @@ public class RAMSpawn : MonoBehaviour
                 hasLanded = true;
                 rb.gravityScale = 0f;
                 rb.linearVelocity = Vector2.zero;
+                Debug.Log($"[RAMSpawn] {name} landed, magnet in {magnetDelay}s");
             }
         }
+    }
+
+    private void StartMagnet()
+    {
+        GameObject p = GameObject.FindWithTag("Player");
+        Debug.Log($"[RAMSpawn] {name} starting magnet, player found: {(p != null ? p.name : "NONE")}");
+        if (p == null)
+            return;   // no player yet; try again next frame
+
+        player = p.transform;
+        magnetSpeed = magnetStartSpeed;
+        isMagnetized = true;
+    }
+
+    private void MoveTowardPlayer()
+    {
+        if (player == null)
+        {
+            isMagnetized = false;   // player gone (e.g. died); sit still and retry later
+            landedTimer = 0f;
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
+        magnetSpeed = Mathf.Min(magnetSpeed + magnetAcceleration * Time.fixedDeltaTime, magnetMaxSpeed);
+
+        Vector2 direction = ((Vector2)player.position - rb.position).normalized;
+        rb.linearVelocity = direction * magnetSpeed;
     }
 }
