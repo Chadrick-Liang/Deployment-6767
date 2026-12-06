@@ -265,6 +265,7 @@ public class GameAudioDirector : MonoBehaviour
         src.playOnAwake = false;
         src.spatialBlend = 0f;
         src.volume = 0f;
+        src.ignoreListenerPause = true;   // music keeps playing (dimmed) in the pause menu
         src.outputAudioMixerGroup = output;
         tracks[clip] = src;
         return src;
@@ -290,6 +291,7 @@ public class GameAudioDirector : MonoBehaviour
                 src.playOnAwake = false;
                 src.spatialBlend = 0f;
                 src.volume = 0f;
+                src.ignoreListenerPause = true;   // background ambience keeps playing in the pause menu
                 src.outputAudioMixerGroup = ambientOutput;
                 ambienceLoops.Add(src);
             }

@@ -29,6 +29,12 @@ public class AudioVolumeSettings : MonoBehaviour
     [SerializeField] private float musicFullDb = 0f;
     [SerializeField] private float sfxFullDb = 0f;
 
+    [Header("Pause")]
+    [Tooltip("The whole mix (Master) drops by this much while the pause menu is open.")]
+    [SerializeField] private float pauseMasterDuckDb = -10f;
+    [Tooltip("Seconds to dip / come back when pausing and resuming.")]
+    [SerializeField, Min(0f)] private float pauseDuckTime = 0.2f;
+
     [Header("Game Over")]
     [Tooltip("Extra SFX drop during Game Over (the GameOver snapshot used to do this).")]
     [SerializeField] private float gameOverSfxDuckDb = -10f;
@@ -40,6 +46,7 @@ public class AudioVolumeSettings : MonoBehaviour
 
     private float master = 1f, music = 1f, sfx = 1f;
     private float sfxDuckDb, sfxDuckFrom, sfxDuckTo, sfxDuckTime = -1f, sfxDuckDuration;
+    private float pauseDuckDb;
 
     private void Awake()
     {
@@ -75,7 +82,7 @@ public class AudioVolumeSettings : MonoBehaviour
         slider.onValueChanged.AddListener(handler);
     }
 
-    public void SetMaster(float v) { master = v; PlayerPrefs.SetFloat(MasterKey, v); Apply(masterParam, master, masterFullDb); }
+    public void SetMaster(float v) { master = v; PlayerPrefs.SetFloat(MasterKey, v); Apply(masterParam, master, masterFullDb + pauseDuckDb); }
     public void SetMusic(float v)  { music = v;  PlayerPrefs.SetFloat(MusicKey, v);  Apply(musicParam, music, musicFullDb); }
     public void SetSfx(float v)    { sfx = v;    PlayerPrefs.SetFloat(SfxKey, v);    Apply(sfxParam, sfx, sfxFullDb + sfxDuckDb); }
 
@@ -91,12 +98,24 @@ public class AudioVolumeSettings : MonoBehaviour
 
     private void Update()
     {
+        UpdatePauseDuck();
         if (sfxDuckTime < 0f) return;
         sfxDuckTime += Time.unscaledDeltaTime;
         float t = Mathf.Clamp01(sfxDuckTime / sfxDuckDuration);
         sfxDuckDb = Mathf.Lerp(sfxDuckFrom, sfxDuckTo, t);
         Apply(sfxParam, sfx, sfxFullDb + sfxDuckDb);
         if (t >= 1f) FinishDuck();
+    }
+
+    // Dims the whole mix while the pause menu is open (unscaled time: the game is frozen).
+    private void UpdatePauseDuck()
+    {
+        float target = PauseController.IsPaused ? pauseMasterDuckDb : 0f;
+        if (Mathf.Approximately(pauseDuckDb, target)) return;
+
+        float speed = pauseDuckTime > 0f ? Mathf.Abs(pauseMasterDuckDb) / pauseDuckTime : float.MaxValue;
+        pauseDuckDb = Mathf.MoveTowards(pauseDuckDb, target, speed * Time.unscaledDeltaTime);
+        Apply(masterParam, master, masterFullDb + pauseDuckDb);
     }
 
     private void FinishDuck()
@@ -108,7 +127,7 @@ public class AudioVolumeSettings : MonoBehaviour
 
     private void ApplyAll()
     {
-        Apply(masterParam, master, masterFullDb);
+        Apply(masterParam, master, masterFullDb + pauseDuckDb);
         Apply(musicParam, music, musicFullDb);
         Apply(sfxParam, sfx, sfxFullDb + sfxDuckDb);
     }

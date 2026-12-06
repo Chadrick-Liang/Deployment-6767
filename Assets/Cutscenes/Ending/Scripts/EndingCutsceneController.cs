@@ -601,7 +601,7 @@ public sealed class EndingCutsceneController : MonoBehaviour
         if (!string.IsNullOrWhiteSpace(nextSceneName) && Application.CanStreamedLevelBeLoaded(nextSceneName))
         {
             yield return new WaitForSeconds(2.5f);
-            SceneManager.LoadScene(nextSceneName);
+            SceneTransition.Load(nextSceneName);
         }
     }
 

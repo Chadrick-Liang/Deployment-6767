@@ -14,6 +14,9 @@ public class MeleeWeaponData : WeaponData
     [Min(0f)] public float finisherAttackRange = 3f;
     [Min(0.01f)] public float hitRadius = 0.5f;
 
+    // Enemies whose body is this close to the player's centre are hit whatever way the swing faces.
+    private const float PointBlankDistance = 0.15f;
+
     [SerializeField] private LayerMask enemyLayers;
     public LayerMask EnemyLayers => enemyLayers;
 
@@ -106,27 +109,21 @@ public int AttackWithRange(
 
         // Check the actual distance to the enemy collider.
         Vector2 closestPoint = hit.ClosestPoint(origin);
+        float closestDistance = Vector2.Distance(origin, closestPoint);
 
-        if (Vector2.Distance(origin, closestPoint) > range)
+        if (closestDistance > range)
             continue;
 
-        // Check whether the enemy is in front of the player.
-        Vector2 targetDirection =
-            (Vector2)hit.bounds.center - origin;
-
-        if (targetDirection.sqrMagnitude < 0.001f)
+        // Check whether the enemy is in front of the player. Enemies pressed right up against
+        // the player (overlapping, or within PointBlankDistance) are always hit, and a body only partly inside the
+        // wedge counts: its centre OR its nearest point may be in the slash angle. (Testing the
+        // centre alone missed large or off-centre enemies the slash was visibly passing through.)
+        if (closestDistance > PointBlankDistance &&
+            !InCone(origin, (Vector2)hit.bounds.center, attackDirection, minimumDot) &&
+            !InCone(origin, closestPoint, attackDirection, minimumDot))
+        {
             continue;
-
-        targetDirection.Normalize();
-
-        float dot = Vector2.Dot(
-            attackDirection,
-            targetDirection
-        );
-
-        // Reject enemies outside the slash angle.
-        if (dot < minimumDot)
-            continue;
+        }
 
         MonoBehaviour[] components =
             hit.GetComponentsInParent<MonoBehaviour>();
@@ -149,6 +146,14 @@ public int AttackWithRange(
 
     return damaged.Count;
 }
+
+    private static bool InCone(Vector2 origin, Vector2 point, Vector2 direction, float minimumDot)
+    {
+        Vector2 toPoint = point - origin;
+        if (toPoint.sqrMagnitude < 0.0001f)
+            return true;   // the point is on the player: treat as in front
+        return Vector2.Dot(direction, toPoint.normalized) >= minimumDot;
+    }
 
     // for full spin attack
     /// <returns>Number of enemies damaged.</returns>

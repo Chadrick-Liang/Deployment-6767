@@ -34,6 +34,7 @@ public class PauseMenuAudio : MonoBehaviour
         source = GetComponent<AudioSource>();
         source.playOnAwake = false;
         source.spatialBlend = 0f; // 2D UI sound
+        source.ignoreListenerPause = true; // menu sounds keep playing while gameplay audio is paused
 
         if (pauseMenuRoot == null) return;
 

@@ -25,6 +25,17 @@ public class BossIntroEmerge : MonoBehaviour, IBossIntro
     [SerializeField, Min(0.1f)] private float arcDrawTime = 1.17f;
     [Tooltip("Optional. Sprite shown on each half once it's cut (e.g. the brightest FX_ArcTelegraph frame).")]
     [SerializeField] private Sprite finishedRingSprite;
+    [Tooltip("The arc artwork's circle at scale 1 (measured from FX_ArcTelegraph): horizontal radius to the middle of its line.")]
+    [SerializeField, Min(0.1f)] private float arcArtRadius = 1.81f;
+    [Tooltip("The arc artwork's circle at scale 1: vertical radius (centre to the bottom of the line).")]
+    [SerializeField, Min(0.1f)] private float arcArtDepth = 1.92f;
+    [Tooltip("Where the artwork's circle centre sits relative to the sprite pivot at scale 1. The art is drawn ~0.3 above " +
+             "its pivot, so without this the two mirrored halves don't share a centre and the ring looks broken.")]
+    [SerializeField] private Vector2 arcArtCentre = new Vector2(-0.018f, 0.30f);
+    [Tooltip("How far each half reaches past the middle into the other half, so their tapered ends overlap at the sides with no gap.")]
+    [SerializeField, Min(0f)] private float halfOverlap = 0.15f;
+    [Tooltip("Ring size relative to the hole edge (1 = the cut line sits exactly on the hole's edge).")]
+    [SerializeField, Range(0.8f, 1.3f)] private float ringFit = 1f;
     [Tooltip("Pause with the finished ring glowing before the floor drops.")]
     [SerializeField, Min(0f)] private float ringHoldTime = 0.4f;
 
@@ -232,8 +243,15 @@ public class BossIntroEmerge : MonoBehaviour, IBossIntro
     private IEnumerator DrawHalf(Vector2 centre, float sign, List<SpriteRenderer> arcs, Transform room)
     {
         if (arcPrefab == null) yield break;
-        GameObject arc = Track(Instantiate(arcPrefab, centre, Quaternion.identity, room));
-        arc.transform.localScale = new Vector3(sign, sign * holeAspect, 1f);   // flattened for the top-down view
+        // Scaled so the cut line traces the hole's edge (same width and flattening as the hole). Each half is
+        // a bit taller than half the hole and pushed towards the other by the same amount, so its far edge
+        // still lands on the rim while its ends overlap the other half's at the sides.
+        float sx = holeRadius * ringFit / arcArtRadius;
+        float sy = (holeRadius * holeAspect * ringFit + halfOverlap) / arcArtDepth;
+        Vector2 artCentre = new Vector2(sign * sx * arcArtCentre.x, sign * sy * arcArtCentre.y);
+        Vector2 pos = centre - artCentre + new Vector2(0f, sign * halfOverlap);
+        GameObject arc = Track(Instantiate(arcPrefab, pos, Quaternion.identity, room));
+        arc.transform.localScale = new Vector3(sign * sx, sign * sy, 1f);
         SpriteRenderer sr = arc.GetComponentInChildren<SpriteRenderer>();
         if (sr != null) arcs.Add(sr);
 

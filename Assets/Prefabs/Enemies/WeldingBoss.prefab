@@ -5615,6 +5615,12 @@ MonoBehaviour:
   alertSound: {fileID: 8300000, guid: 77b10d1f8b6ab9447b66882e2500c50c, type: 3}
   moveLoopSound: {fileID: 8300000, guid: 0961e8b3d5927e54abbe37a1c5688ba2, type: 3}
   moveLoopOutput: {fileID: 5471187307535606727, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
+  footstepSound: {fileID: 8300000, guid: 0961e8b3d5927e54abbe37a1c5688ba2, type: 3}
+  walkStateName: Move
+  footstepTimes:
+  - 0.245
+  - 0.857
+  footstepMaxDuration: 0.45
   OnHealthChanged:
     m_PersistentCalls:
       m_Calls: []

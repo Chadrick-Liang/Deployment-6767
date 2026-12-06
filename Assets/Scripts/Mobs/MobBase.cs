@@ -36,6 +36,9 @@ public abstract class MobBase : MonoBehaviour, IDamageable, IStunnable, IRobotTa
     [Tooltip("Played on the mob's Animator when it dies, then the mob is removed. " +
              "Doesn't need a state in the Animator Controller. Leave empty to remove the mob instantly.")]
     [SerializeField] protected AnimationClip deathClip;
+    [Tooltip("Material for the body while the death clip plays. The death effect is a bright explosion, so it should " +
+             "ignore room lighting. Empty = URP's Sprite-Unlit-Default.")]
+    [SerializeField] protected Material deathMaterial;
 
     [Header("Hit Audio")]
     [Tooltip("Plays each time this enemy takes damage and survives.")]
@@ -537,10 +540,34 @@ if (isKnockedBack)
         rb.linearVelocity = Vector2.zero;
         rb.simulated = false;
 
+        // The death clip swaps this body's sprite for an explosion: draw it unlit and untinted
+        // (the body's lit material and any hurt / stun tint made it look dark).
+        SpriteRenderer body = GetComponent<SpriteRenderer>();
+        if (body != null)
+        {
+            Material unlit = deathMaterial != null ? deathMaterial : DefaultUnlitMaterial;
+            if (unlit != null) body.sharedMaterial = unlit;
+            body.color = Color.white;
+        }
+
         // Play the clip directly on the Animator, overriding its controller,
         // so every mob can share one clip without a Death state in each controller.
         AnimationPlayableUtilities.PlayClip(animator, deathClip, out deathGraph);
         StartCoroutine(RemoveAfterDeathClip());
+    }
+
+    private static Material defaultUnlitMaterial;
+    private static Material DefaultUnlitMaterial
+    {
+        get
+        {
+            if (defaultUnlitMaterial == null)
+            {
+                Shader shader = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default");
+                if (shader != null) defaultUnlitMaterial = new Material(shader) { name = "Mob Death (Unlit)" };
+            }
+            return defaultUnlitMaterial;
+        }
     }
 
     private IEnumerator RemoveAfterDeathClip()

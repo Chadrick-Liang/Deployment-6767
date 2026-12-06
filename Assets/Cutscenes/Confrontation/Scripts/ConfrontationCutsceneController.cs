@@ -848,7 +848,7 @@ public sealed class ConfrontationCutsceneController : MonoBehaviour
 
         if (!string.IsNullOrWhiteSpace(nextSceneName) && Application.CanStreamedLevelBeLoaded(nextSceneName))
         {
-            SceneManager.LoadScene(nextSceneName);
+            SceneTransition.Load(nextSceneName);
         }
     }
 

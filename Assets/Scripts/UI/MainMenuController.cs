@@ -11,6 +11,9 @@ public sealed class MainMenuController : MonoBehaviour
 
     private bool isStarting;
 
+    // The click beep's main hit is in its first ~quarter second; the rest is tail that the fade covers.
+    private const float MinClickTime = 0.25f;
+
     private void Awake()
     {
         Time.timeScale = 1f;
@@ -46,9 +49,11 @@ public sealed class MainMenuController : MonoBehaviour
 
     private IEnumerator LoadIntro()
     {
-        if (sceneLoadDelay > 0f)
-            yield return new WaitForSecondsRealtime(sceneLoadDelay);
+        // Let the button click be heard before the audio fades out for the scene change.
+        float delay = Mathf.Max(sceneLoadDelay, MinClickTime);
+        if (delay > 0f)
+            yield return new WaitForSecondsRealtime(delay);
 
-        SceneManager.LoadScene(introSceneName);
+        SceneTransition.Load(introSceneName);
     }
 }

@@ -1626,7 +1626,7 @@ MonoBehaviour:
   deflectSound: {fileID: 8300000, guid: 1e6cc6b93b65f53419c2e3ea712e7a8e, type: 3}
   deflectAudioSource: {fileID: 3474216615429775163}
   skillSfxOutput: {fileID: 684093375857553732, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
-  skillSfxPitchVariation: 0.05
+  skillSfxPitchVariation: 0.08
   electricStunSound: {fileID: 8300000, guid: 156a13aa35e08c54faf0f06855b3396d, type: 3}
   wrenchRangeWooshSound: {fileID: 0}
   dualWieldSwingSound: {fileID: 8300000, guid: ffc5e4e7c6d4a854290fbfbedd0d6d4e, type: 3}

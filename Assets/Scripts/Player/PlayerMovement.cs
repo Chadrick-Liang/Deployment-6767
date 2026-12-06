@@ -28,6 +28,8 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
     [Header("Audio")]
     [SerializeField] private AudioSource playerSfxAudioSource;
     [SerializeField] private AudioClip dashAudioClip;
+    [Tooltip("Random pitch +/- this much on each dash sound so repeated dashes don't sound identical. 0 = off.")]
+    [SerializeField, Range(0f, 0.3f)] private float dashPitchVariation = 0.06f;
 
     private Rigidbody2D rb;
     private PlayerSkillManager skillManager;
@@ -218,7 +220,7 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
     private void PlayDashSound()
     {
         if (playerSfxAudioSource != null && dashAudioClip != null)
-            playerSfxAudioSource.PlayOneShot(dashAudioClip);
+            SfxPlayer.Play(dashAudioClip, transform.position, playerSfxAudioSource.outputAudioMixerGroup, dashPitchVariation);
     }
 
     private void EndDash()
