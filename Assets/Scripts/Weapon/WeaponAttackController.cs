@@ -50,6 +50,12 @@ public class WeaponShoot : MonoBehaviour
     [Tooltip("AudioSource on the wrench that plays the deflect sound. Falls back to the gun audio source if empty.")]
     [SerializeField] private AudioSource deflectAudioSource;
 
+    [Header("Attack Sound Variation")]
+    [Tooltip("Random pitch +/- this much on every gun shot / wrench swing, so rapid repeats don't sound identical. 0 = off.")]
+    [SerializeField, Range(0f, 0.3f)] private float attackPitchVariation = 0.06f;
+    [Tooltip("Random pitch +/- this much on wrench hit, Full Spin and deflect sounds.")]
+    [SerializeField, Range(0f, 0.3f)] private float hitPitchVariation = 0.08f;
+
     [Header("Skill Audio")]
     [Tooltip("Mixer group for the skill sounds below (Weapon). Empty = the gun audio source's group.")]
     [SerializeField] private UnityEngine.Audio.AudioMixerGroup skillSfxOutput;
@@ -738,8 +744,7 @@ playerRoomTracker != null
                 // A dedicated Full Spin sound replaces the normal swing sound.
                 if (spinWeapon.fullSpinStartSound != null)
                 {
-                    if (gunAudioSource != null)
-                        gunAudioSource.PlayOneShot(spinWeapon.fullSpinStartSound);
+                    PlayWeaponSfx(spinWeapon.fullSpinStartSound, gunAudioSource, attackPitchVariation);
                     return;
                 }
             }
@@ -1191,24 +1196,30 @@ if (!weaponSwing.TrySwing(
             ? melee.fullSpinHitSound
             : melee.hitSound;
 
-        if (gunAudioSource != null && clip != null)
-            gunAudioSource.PlayOneShot(clip);
+        PlayWeaponSfx(clip, gunAudioSource, hitPitchVariation);
     }
 
     /// <summary>Called by PlayerHealth when a projectile is deflected.</summary>
     public void PlayDeflectSound()
     {
         AudioSource source = deflectAudioSource != null ? deflectAudioSource : gunAudioSource;
-        if (source != null && deflectSound != null)
-            source.PlayOneShot(deflectSound);
+        PlayWeaponSfx(deflectSound, source, hitPitchVariation);
     }
 
     private void PlayAttackSound()
     {
-        if (gunAudioSource != null &&
-            currentWeapon.attackSound != null)
-        {
-            gunAudioSource.PlayOneShot(currentWeapon.attackSound);
-        }
+        if (currentWeapon != null)
+            PlayWeaponSfx(currentWeapon.attackSound, gunAudioSource, attackPitchVariation);
+    }
+
+    /// <summary>
+    /// One-shot through the same mixer group as 'source', with a random pitch per play. Each sound gets its own
+    /// short-lived AudioSource, so overlapping shots each keep their own pitch (PlayOneShot on one shared source
+    /// can't vary pitch per shot, and pitching the mixer group would bend every sound in it at once).
+    /// </summary>
+    private void PlayWeaponSfx(AudioClip clip, AudioSource source, float pitchVariation)
+    {
+        if (clip == null || source == null) return;
+        SfxPlayer.Play(clip, transform.position, source.outputAudioMixerGroup, pitchVariation);
     }
 }

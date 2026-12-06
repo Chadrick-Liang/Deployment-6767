@@ -27,6 +27,17 @@ public sealed class SceneTransition : MonoBehaviour
     private static SceneTransition instance;
     private Coroutine fade;
 
+    // With "Enter Play Mode Options" (no domain reload), statics survive between play sessions:
+    // clear them so the previous session's destroyed object is never used.
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        SceneManager.sceneLoaded -= HandleSceneLoaded;
+        instance = null;
+        IsLoading = false;
+        AudioListener.pause = false;   // in case play mode was stopped while paused
+    }
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Init()
     {
@@ -35,7 +46,8 @@ public sealed class SceneTransition : MonoBehaviour
         go.hideFlags = HideFlags.HideInHierarchy;
         DontDestroyOnLoad(go);
         instance = go.AddComponent<SceneTransition>();
-        SceneManager.sceneLoaded += instance.OnSceneLoaded;
+        SceneManager.sceneLoaded -= HandleSceneLoaded;
+        SceneManager.sceneLoaded += HandleSceneLoaded;
 
         // The very first scene also fades in.
         AudioListener.volume = 0f;
@@ -77,6 +89,19 @@ public sealed class SceneTransition : MonoBehaviour
         fade = null;
         Time.timeScale = 1f;   // the game stays frozen during the fade (pause / game over); timeScale survives scene loads
         load();
+    }
+
+    private static void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (instance != null) instance.OnSceneLoaded(scene, mode);
+    }
+
+    private void OnDestroy()
+    {
+        if (instance != this) return;
+        SceneManager.sceneLoaded -= HandleSceneLoaded;
+        instance = null;
+        IsLoading = false;
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
