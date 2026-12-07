@@ -388,7 +388,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: DEPLOYMENT 6767
+  m_text: '<size=42>DEPLOYMENT</size>
+
+    <size=120>6767</size>'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ed8b5551831ddd14898aa3357a5a5b8e, type: 2}
   m_sharedMaterial: {fileID: -3567529026569307061, guid: ed8b5551831ddd14898aa3357a5a5b8e, type: 2}
@@ -1491,7 +1493,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &519035957
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2555,7 +2557,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cf8122e73baa1eb49822542170871949, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EndingCutsceneController
-  nextSceneName: 
+  nextSceneName: MainMap
   lineGapSeconds: 0.18
   backgroundImage: {fileID: 171097232}
   chamberBackground: {fileID: 21300000, guid: 548422cc6b1cf9b4581cf8404b1e64df, type: 3}
@@ -2576,6 +2578,7 @@ MonoBehaviour:
   opticalScanline: {fileID: 435311566}
   skipHintGroup: {fileID: 1566852130}
   finalTitleGroup: {fileID: 1219926067}
+  finalTitleText: {fileID: 112935237}
   roomDoorFrames:
   - {fileID: 1486228176, guid: 8216c9bcf98fac340b5d2e5128cf1e08, type: 3}
   - {fileID: 249081211, guid: 8216c9bcf98fac340b5d2e5128cf1e08, type: 3}
@@ -2623,6 +2626,8 @@ MonoBehaviour:
   directorTravelDistance: 650
   encaseSeconds: 2.1
   scanlineTravelSeconds: 1.1
+  firstDeploymentNumber: 6767
+  deploymentLoopMultiplier: 1.5
   voiceClips:
   - {fileID: 8300000, guid: cfea9802780a80c4c80e44e6b294d528, type: 3}
   - {fileID: 8300000, guid: 33fd30938d2ae5f4798987d1f09d4ef9, type: 3}

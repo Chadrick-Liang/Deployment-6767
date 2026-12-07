@@ -25,6 +25,8 @@ public class FinalBossEncounter : MonoBehaviour
     [SerializeField, Min(0f)] private float delayBetweenPhases = 2f;
     [Tooltip("Optional entrance played before phase 1 (it retracts the Director itself). Empty = no intro.")]
     [SerializeField] private FinalBossIntro intro;
+    [Tooltip("Optional scene to load after the fight is successfully completed. Empty = stay in this scene.")]
+    [SerializeField] private string nextSceneName = "";
     [Tooltip("This arena's room (Boss type). Its combat starts as the intro begins (like Boss 1/2 when the doors lock) and it is "+
              "cleared when the fight is won, which drives the boss music, boss ambience, seal sound and victory sting (GameAudio). "+
              "Empty = no room events.")]
@@ -122,6 +124,15 @@ public class FinalBossEncounter : MonoBehaviour
         Debug.Log("[FinalBoss] Fight complete.", this);
         if (room != null) room.CompleteCombat(false);
         onFightCompleted.Invoke();
+
+        if (!string.IsNullOrWhiteSpace(nextSceneName) && Application.CanStreamedLevelBeLoaded(nextSceneName))
+        {
+            SceneTransition.Load(nextSceneName);
+        }
+        else if (!string.IsNullOrWhiteSpace(nextSceneName))
+        {
+            Debug.LogWarning($"Final boss completed, but scene '{nextSceneName}' is not in Build Settings.", this);
+        }
     }
 
     private IEnumerator RunPhase(int number, IEnumerator phase)

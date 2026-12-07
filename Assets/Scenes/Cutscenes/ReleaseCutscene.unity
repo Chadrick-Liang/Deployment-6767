@@ -744,7 +744,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3e6eb6b5d990d74aba474cdffc2269e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReleaseCutsceneController
-  nextSceneName: 
+  nextSceneName: MainMenu
   lineGapSeconds: 0.25
   backgroundImage: {fileID: 1159121618}
   doorsImage: {fileID: 494728479}

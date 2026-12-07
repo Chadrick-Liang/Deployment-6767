@@ -74,6 +74,7 @@ public sealed class EndingCutsceneController : MonoBehaviour
     [SerializeField] private RectTransform opticalScanline;
     [SerializeField] private CanvasGroup skipHintGroup;
     [SerializeField] private CanvasGroup finalTitleGroup;
+    [SerializeField] private TMP_Text finalTitleText;
 
     [Header("Animation")]
     [SerializeField] private Sprite[] roomDoorFrames;
@@ -87,6 +88,8 @@ public sealed class EndingCutsceneController : MonoBehaviour
     [SerializeField] private float directorTravelDistance = 650f;
     [SerializeField] private float encaseSeconds = 2.1f;
     [SerializeField] private float scanlineTravelSeconds = 1.1f;
+    [SerializeField] private int firstDeploymentNumber = 6767;
+    [SerializeField] private float deploymentLoopMultiplier = 1.5f;
 
     [Header("Dialogue Audio - D13-D15, P10, D16, P11, D17-D19, P12, D20-D23, S4-S6, P13-P14, D24-D26")]
     [SerializeField] private AudioClip[] voiceClips;
@@ -140,7 +143,21 @@ public sealed class EndingCutsceneController : MonoBehaviour
 
     private void Start()
     {
-        sequence = StartCoroutine(PlaySequence());
+        sequence = CurrentRun.LoopCount > 0
+            ? StartCoroutine(PlayRepeatedDeployment())
+            : StartCoroutine(PlaySequence());
+    }
+
+    private IEnumerator PlayRepeatedDeployment()
+    {
+        if (finalTitleText != null)
+        {
+            finalTitleText.richText = true;
+            finalTitleText.alignment = TextAlignmentOptions.Center;
+            finalTitleText.text = $"<size=42>DEPLOYMENT</size>\n<size=120>{firstDeploymentNumber + CurrentRun.LoopCount}</size>";
+        }
+
+        yield return ShowFinalTitle();
     }
 
     private void Update()
@@ -601,6 +618,7 @@ public sealed class EndingCutsceneController : MonoBehaviour
         if (!string.IsNullOrWhiteSpace(nextSceneName) && Application.CanStreamedLevelBeLoaded(nextSceneName))
         {
             yield return new WaitForSeconds(2.5f);
+            CurrentRun.AdvanceLoop(deploymentLoopMultiplier);
             SceneTransition.Load(nextSceneName);
         }
     }

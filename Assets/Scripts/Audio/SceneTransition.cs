@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 /// <summary>
 /// Smooth audio between scenes: the whole mix fades out before a scene is loaded and fades back in
@@ -20,12 +21,16 @@ public sealed class SceneTransition : MonoBehaviour
     public static float FadeOutTime = 0.3f;
     /// <summary>Seconds for the audio to fade in after the new scene has loaded.</summary>
     public static float FadeInTime = 0.6f;
+    public static float VisualFadeOutTime = 0.5f;
+    public static float VisualFadeInTime = 0.6f;
 
     /// <summary>True from the moment a Load starts until the new scene has loaded.</summary>
     public static bool IsLoading { get; private set; }
 
     private static SceneTransition instance;
     private Coroutine fade;
+    private Coroutine visualFade;
+    private CanvasGroup visualFadeGroup;
 
     // With "Enter Play Mode Options" (no domain reload), statics survive between play sessions:
     // clear them so the previous session's destroyed object is never used.
@@ -46,12 +51,15 @@ public sealed class SceneTransition : MonoBehaviour
         go.hideFlags = HideFlags.HideInHierarchy;
         DontDestroyOnLoad(go);
         instance = go.AddComponent<SceneTransition>();
+        instance.CreateVisualFade();
         SceneManager.sceneLoaded -= HandleSceneLoaded;
         SceneManager.sceneLoaded += HandleSceneLoaded;
 
         // The very first scene also fades in.
         AudioListener.volume = 0f;
+        instance.SetVisualFade(1f);
         instance.StartFade(1f, FadeInTime);
+        instance.StartVisualFade(0f, VisualFadeInTime);
     }
 
     /// <summary>Fades the audio out, then loads the scene by name.</summary>
@@ -73,19 +81,24 @@ public sealed class SceneTransition : MonoBehaviour
         if (IsLoading) return;   // a second request during the fade is ignored
         IsLoading = true;
         if (fade != null) StopCoroutine(fade);
+        StopVisualFade();
         fade = StartCoroutine(FadeOutThenLoad(load));
     }
 
     private IEnumerator FadeOutThenLoad(System.Action load)
     {
         float start = AudioListener.volume;
-        for (float t = 0f; t < FadeOutTime; t += Time.unscaledDeltaTime)
+        float duration = Mathf.Max(FadeOutTime, VisualFadeOutTime);
+        for (float t = 0f; t < duration; t += Time.unscaledDeltaTime)
         {
-            float k = t / FadeOutTime;
-            AudioListener.volume = start * (1f - k * k);   // eases out, so a button click right before still reads
+            float audioK = Mathf.Clamp01(t / FadeOutTime);
+            float visualK = Mathf.Clamp01(t / VisualFadeOutTime);
+            AudioListener.volume = start * (1f - audioK * audioK);   // eases out, so a button click right before still reads
+            SetVisualFade(visualK * visualK);
             yield return null;
         }
         AudioListener.volume = 0f;
+        SetVisualFade(1f);
         fade = null;
         Time.timeScale = 1f;   // the game stays frozen during the fade (pause / game over); timeScale survives scene loads
         load();
@@ -112,6 +125,72 @@ public sealed class SceneTransition : MonoBehaviour
         if (fade != null) StopCoroutine(fade);
         AudioListener.volume = 0f;
         StartFade(1f, FadeInTime);
+        SetVisualFade(1f);
+        StartVisualFade(0f, VisualFadeInTime);
+    }
+
+    private void CreateVisualFade()
+    {
+        var canvasObject = new GameObject("[SceneTransition Visual Fade]");
+        canvasObject.transform.SetParent(transform, false);
+
+        var canvas = canvasObject.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = short.MaxValue;
+
+        visualFadeGroup = canvasObject.AddComponent<CanvasGroup>();
+        visualFadeGroup.alpha = 1f;
+        visualFadeGroup.interactable = false;
+        visualFadeGroup.blocksRaycasts = true;
+
+        var imageObject = new GameObject("Blackout", typeof(RectTransform), typeof(Image));
+        imageObject.transform.SetParent(canvasObject.transform, false);
+        var rect = imageObject.GetComponent<RectTransform>();
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = Vector2.zero;
+        rect.offsetMax = Vector2.zero;
+        imageObject.GetComponent<Image>().color = Color.black;
+    }
+
+    private void SetVisualFade(float alpha)
+    {
+        if (visualFadeGroup == null) return;
+        visualFadeGroup.alpha = alpha;
+        visualFadeGroup.blocksRaycasts = alpha > 0.001f;
+    }
+
+    private void StartVisualFade(float target, float time)
+    {
+        StopVisualFade();
+        visualFade = StartCoroutine(FadeVisual(target, time));
+    }
+
+    private void StopVisualFade()
+    {
+        if (visualFade == null) return;
+        StopCoroutine(visualFade);
+        visualFade = null;
+    }
+
+    private IEnumerator FadeVisual(float target, float time)
+    {
+        float start = visualFadeGroup != null ? visualFadeGroup.alpha : 0f;
+        if (time <= 0f)
+        {
+            SetVisualFade(target);
+            visualFade = null;
+            yield break;
+        }
+
+        for (float t = 0f; t < time; t += Time.unscaledDeltaTime)
+        {
+            SetVisualFade(Mathf.Lerp(start, target, t / time));
+            yield return null;
+        }
+
+        SetVisualFade(target);
+        visualFade = null;
     }
 
     private void StartFade(float target, float time)
