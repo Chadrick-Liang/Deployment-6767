@@ -744,8 +744,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3e6eb6b5d990d74aba474cdffc2269e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReleaseCutsceneController
-  nextSceneName: 
+  nextSceneName: Lobby
   lineGapSeconds: 0.25
+  skinPreviewSprite: {fileID: -467307283419413426, guid: fb7f046dc3b4f4c428326778688be96d, type: 3}
+  skinPreviewShader: {fileID: 4800000, guid: 11108efe220642ec95af7b75145545c8, type: 3}
   backgroundImage: {fileID: 1159121618}
   doorsImage: {fileID: 494728479}
   directorImage: {fileID: 2019203596}

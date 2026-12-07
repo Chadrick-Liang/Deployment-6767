@@ -4195,7 +4195,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3f3d5df0c1292ef478ec9861b7a09d5a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VictoryScreenUI
+  m_EditorClassIdentifier: Assembly-CSharp::FinalBossVictory
   encounter: {fileID: 0}
   showDelay: 2.5
   fadeTime: 0.6

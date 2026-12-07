@@ -38,8 +38,14 @@ public sealed class ReleaseCutsceneController : MonoBehaviour
     private static readonly Color DirectorLit = new(1f, 1f, 1f, 1f);
 
     [Header("Scene Flow")]
-    [SerializeField] private string nextSceneName = "";
+    [SerializeField] private string nextSceneName = "Lobby";
     [SerializeField] private float lineGapSeconds = 0.25f;
+
+    [Header("Skin Unlock Popup (after the final title)")]
+    [Tooltip("Player sprite shown in the unlocked colours, e.g. Player_Idle_0.")]
+    [SerializeField] private Sprite skinPreviewSprite;
+    [Tooltip("Custom/Sprite Hue Shift (UI): recolours the preview to the unlocked variant.")]
+    [SerializeField] private Shader skinPreviewShader;
 
     [Header("UI")]
     [SerializeField] private UnityEngine.UI.Image backgroundImage;
@@ -73,6 +79,7 @@ public sealed class ReleaseCutsceneController : MonoBehaviour
     [SerializeField] private AudioClip transitionStingClip;
 
     private bool skipCurrentLine;
+    private bool ending;
     private bool directorFlickering;
     private float directorFlickerClock;
     private Coroutine sequence;
@@ -132,7 +139,8 @@ public sealed class ReleaseCutsceneController : MonoBehaviour
             skipCurrentLine = true;
         }
 
-        if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
+        // Once the ending has started (Esc or the sequence reaching it), Esc must not restart it.
+        if (!ending && keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
         {
             if (sequence != null)
             {
@@ -307,6 +315,7 @@ public sealed class ReleaseCutsceneController : MonoBehaviour
 
     private IEnumerator StepIntoLight()
     {
+        ending = true;
         subtitleGroup.alpha = 0f;
         if (skipHintGroup != null)
         {
@@ -330,6 +339,16 @@ public sealed class ReleaseCutsceneController : MonoBehaviour
 
         yield return FadeCanvasGroup(finalTitleGroup, 0f, 1f, 1.1f);
         yield return new WaitForSeconds(3f);
+
+        // Skin reward from beating the final boss (FinalBossVictory queued it). None if every skin was already owned
+        // or the cutscene was played on its own.
+        PlayerColorVariants.Variant unlocked = PlayerColorVariants.PendingUnlockPopup;
+        PlayerColorVariants.PendingUnlockPopup = null;
+        if (unlocked != null)
+        {
+            TMP_FontAsset font = finalTitleText != null ? finalTitleText.font : null;
+            yield return SkinUnlockPopup.Show(unlocked, skinPreviewSprite, skinPreviewShader, font, transform);
+        }
 
         if (!string.IsNullOrWhiteSpace(nextSceneName) && Application.CanStreamedLevelBeLoaded(nextSceneName))
         {

@@ -8,6 +8,10 @@ public class SaveData
     public List<string> collectedMemoryIds = new List<string>();
     /// <summary>Lobby RAM upgrades the player has bought (one entry per upgrade with at least one tier).</summary>
     public List<SavedUpgrade> upgrades = new List<SavedUpgrade>();
+    /// <summary>Player colour variants unlocked by beating the final boss (ids from PlayerColorVariants). "default" is always owned.</summary>
+    public List<string> unlockedColorVariants = new List<string>();
+    /// <summary>Colour variant the player picked at the lobby Skin Change Pod.</summary>
+    public string selectedColorVariant = "default";
 }
 
 /// <summary>Which weapon a lobby upgrade applies to.</summary>

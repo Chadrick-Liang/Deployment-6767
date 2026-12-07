@@ -8,6 +8,17 @@ public class SaveManager : MonoBehaviour
 
     public SaveData Data { get; private set; }
 
+    /// <summary>
+    /// The SaveManager, creating one if the scene has none (e.g. playing the FinalBoss scene directly in the editor;
+    /// normally the Lobby's SaveManager carries over with DontDestroyOnLoad).
+    /// </summary>
+    public static SaveManager GetOrCreate()
+    {
+        if (Instance == null)
+            new GameObject("SaveManager").AddComponent<SaveManager>(); // Awake sets Instance and loads the save
+        return Instance;
+    }
+
     private string SavePath =>
         Path.Combine(Application.persistentDataPath, "playerdata.json");
 
@@ -44,6 +55,8 @@ public class SaveManager : MonoBehaviour
 
             Data.ram = Mathf.Max(0, Data.ram);
             if (Data.upgrades == null) Data.upgrades = new System.Collections.Generic.List<SavedUpgrade>();
+            if (Data.unlockedColorVariants == null) Data.unlockedColorVariants = new System.Collections.Generic.List<string>();
+            if (string.IsNullOrEmpty(Data.selectedColorVariant)) Data.selectedColorVariant = "default";
         }
         catch (Exception e)
         {
