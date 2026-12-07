@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 /// <summary>
-/// Which memories the player has collected. Persists through <see cref="SaveManager"/>
-/// (SaveData.collectedMemoryIds); if there's no SaveManager in the scene it still works for the session.
+/// Which memories the player has collected IN THE CURRENT RUN.
+/// Memories are not saved: every new run (CurrentRun.StartNew) starts at 0, so all of them have to be
+/// found within one run to unlock the final boss.
 ///
 /// Future collection logic only needs: MemoryCollection.Collect(memoryData);
 /// </summary>
@@ -14,18 +16,15 @@ public static class MemoryCollection
     /// <summary>Raised whenever the collected set changes (collect, forget, reset).</summary>
     public static event Action Changed;
 
-    // Fallback when no SaveManager exists (e.g. testing a scene on its own).
-    private static readonly HashSet<string> sessionIds = new HashSet<string>();
+    private static readonly HashSet<string> runIds = new HashSet<string>();
 
-    private static List<string> SavedIds
+    // Statics survive between Play sessions when domain reload is off: start each Play with none.
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetOnPlay()
     {
-        get
-        {
-            SaveManager sm = SaveManager.Instance;
-            if (sm == null || sm.Data == null) return null;
-            if (sm.Data.collectedMemoryIds == null) sm.Data.collectedMemoryIds = new List<string>();
-            return sm.Data.collectedMemoryIds;
-        }
+        runIds.Clear();
+        Collected = null;
+        Changed = null;
     }
 
     public static bool IsCollected(MemoryData memory)
@@ -33,27 +32,15 @@ public static class MemoryCollection
         if (memory == null) return false;
         if (memory.collectedByDefault) return true;
         if (string.IsNullOrEmpty(memory.Id)) return false;
-
-        List<string> saved = SavedIds;
-        return saved != null ? saved.Contains(memory.Id) : sessionIds.Contains(memory.Id);
+        return runIds.Contains(memory.Id);
     }
 
-    /// <summary>Marks a memory collected and saves. Returns false if it was already collected.</summary>
+    /// <summary>Marks a memory collected for this run. Returns false if it was already collected.</summary>
     public static bool Collect(MemoryData memory)
     {
         if (memory == null || string.IsNullOrEmpty(memory.Id) || IsCollected(memory)) return false;
 
-        List<string> saved = SavedIds;
-        if (saved != null)
-        {
-            saved.Add(memory.Id);
-            SaveManager.Instance.SaveGame();
-        }
-        else
-        {
-            sessionIds.Add(memory.Id);
-        }
-
+        runIds.Add(memory.Id);
         Collected?.Invoke(memory);
         Changed?.Invoke();
         return true;
@@ -62,19 +49,13 @@ public static class MemoryCollection
     public static void Forget(MemoryData memory)
     {
         if (memory == null || string.IsNullOrEmpty(memory.Id)) return;
-
-        List<string> saved = SavedIds;
-        if (saved != null) { if (saved.Remove(memory.Id)) SaveManager.Instance.SaveGame(); }
-        else sessionIds.Remove(memory.Id);
-
-        Changed?.Invoke();
+        if (runIds.Remove(memory.Id)) Changed?.Invoke();
     }
 
+    /// <summary>Clears every collected memory (called when a new run starts).</summary>
     public static void ResetAll()
     {
-        List<string> saved = SavedIds;
-        if (saved != null) { saved.Clear(); SaveManager.Instance.SaveGame(); }
-        sessionIds.Clear();
+        runIds.Clear();
         Changed?.Invoke();
     }
 

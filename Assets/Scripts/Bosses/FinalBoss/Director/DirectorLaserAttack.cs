@@ -69,6 +69,8 @@ public class DirectorLaserAttack : BossAttack
         Vector2 dir = (PlayerPos - Origin).normalized;
         Boss.SetAnimBool(chargingBool, true);
         line = ShapeTelegraph.For(HazardArea.Box(Origin, dir, BeamLength, beamWidth), telegraphColor);
+        // The line starts on the boss' body: draw it behind the boss, not over it.
+        if (bossSprite != null) line.SetSorting(bossSprite.sortingLayerName, bossSprite.sortingOrder - 2);
 
         float t = 0f;
         while (t < chargeTime)

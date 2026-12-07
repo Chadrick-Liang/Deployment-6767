@@ -52,6 +52,19 @@ public class Bullet : MonoBehaviour
     [SerializeField] private AudioClip magneticCurveSound;
     [Tooltip("Magnetic Nails: the nail must need at least this many degrees of turning to count as curving.")]
     [SerializeField, Min(0f)] private float magneticCurveMinAngle = 8f;
+    [Tooltip("Magnetic Nails: at most one lock-on sound per this many seconds, across ALL nails (rapid fire / Multi Nail " +
+             "would otherwise stack one per nail).")]
+    [SerializeField, Min(0f)] private float magneticLockOnCooldown = 0.45f;
+    [Tooltip("Magnetic Nails: at most one curve sound per this many seconds, across all nails.")]
+    [SerializeField, Min(0f)] private float magneticCurveCooldown = 0.6f;
+    [Tooltip("Magnetic Nails: the curve sound is faded out after this many seconds. 0 = full clip.")]
+    [SerializeField, Min(0f)] private float magneticCurveMaxDuration = 0.25f;
+
+    // Shared by every nail, so the magnetic sounds are rate-limited globally.
+    private static float nextMagneticLockOnTime, nextMagneticCurveTime;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetMagneticSoundTimers() => nextMagneticLockOnTime = nextMagneticCurveTime = 0f;
 
     private Transform lockOnSoundTarget; // target the lock-on sound last played for
     private bool curveSoundPlayed;       // woosh already played for the current target
@@ -298,7 +311,11 @@ public class Bullet : MonoBehaviour
     {
         lockOnSoundTarget = homingTarget;
         curveSoundPlayed = false;
-        PlaySound(magneticLockOnSound);
+        if (Time.time >= nextMagneticLockOnTime)
+        {
+            nextMagneticLockOnTime = Time.time + magneticLockOnCooldown;
+            PlaySound(magneticLockOnSound);
+        }
     }
 
     // Steer at the centre of the enemy's sprite, not its pivot (which is usually at its feet).
@@ -324,7 +341,11 @@ float turn = Mathf.Clamp(angle, -maxTurn, maxTurn);
 if (!curveSoundPlayed && Mathf.Abs(angle) >= magneticCurveMinAngle)
 {
     curveSoundPlayed = true;
-    PlaySound(magneticCurveSound);
+    if (Time.time >= nextMagneticCurveTime && magneticCurveSound != null)
+    {
+        nextMagneticCurveTime = Time.time + magneticCurveCooldown;
+        SfxPlayer.PlayFor(magneticCurveSound, transform.position, audioOutput, magneticCurveMaxDuration, pitchVariation);
+    }
 }
 
 currentDirection =

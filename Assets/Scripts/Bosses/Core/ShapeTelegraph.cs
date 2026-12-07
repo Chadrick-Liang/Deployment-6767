@@ -71,6 +71,18 @@ public class ShapeTelegraph : MonoBehaviour
         return sr;
     }
 
+    /// <summary>
+    /// Draws the telegraph on another sorting layer / order instead of the Telegraph layer (which is above everything),
+    /// e.g. just behind a boss whose own body the line starts on.
+    /// </summary>
+    public void SetSorting(string layerName, int order)
+    {
+        outer.sortingLayerName = layerName;
+        outer.sortingOrder = order;
+        inner.sortingLayerName = layerName;
+        inner.sortingOrder = order + 1;
+    }
+
     /// <summary>0 = nothing filled, 1 = filled to the end.</summary>
     public void SetProgress(float t)
     {

@@ -55,6 +55,10 @@ public class PlayerHealthUI : MonoBehaviour
     private Coroutine boostRoutine;
     private Color fillBaseColor = Color.white;
     private bool initialised;
+    private int initialisedFrame = -1;
+    // Updates this many frames after the first one still snap: PlayerHealth sends its real starting HP
+    // (e.g. HP carried over from the last stage) in its own Start, which can run after ours.
+    private const int SnapFrames = 2;
     private bool boostPending;
     private bool boostDeferred; // boost arrived while the HUD was inactive: play it on enable
     private float boostDeferredFrom;
@@ -96,10 +100,12 @@ public class PlayerHealthUI : MonoBehaviour
         if (healthFill == null)
             return;
 
-        // First update: snap everything, no animation
-        if (!initialised)
+        // First update(s) after the scene loads: snap everything, no animation
+        if (!initialised || Time.frameCount - initialisedFrame <= SnapFrames)
         {
+            if (!initialised) initialisedFrame = Time.frameCount;
             initialised = true;
+            boostPending = false;
             healthFill.fillAmount = target;
             if (damageTrail != null) damageTrail.fillAmount = target;
             return;

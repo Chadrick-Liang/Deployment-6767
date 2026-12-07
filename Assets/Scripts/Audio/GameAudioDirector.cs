@@ -42,6 +42,9 @@ public class GameAudioDirector : MonoBehaviour
     [Header("Music")]
     [Tooltip("Background track while exploring.")]
     [SerializeField] private AudioClip explorationMusic;
+    [Tooltip("Volume of the exploration track (0-1). Lets a loud track (e.g. the lobby's) sit at the same level as the others " +
+             "so footsteps and other sounds aren't buried. 1 = as imported.")]
+    [SerializeField, Range(0f, 1f)] private float explorationMusicVolume = 1f;
     [Tooltip("Track while fighting normal enemies. Empty = keep the exploration track (the Combat snapshot still applies).")]
     [FormerlySerializedAs("combatMusic")]
     [SerializeField] private AudioClip mobCombatMusic;
@@ -242,7 +245,7 @@ public class GameAudioDirector : MonoBehaviour
                 if (next.time > 0f) next.UnPause();   // resume where it was paused
                 else next.Play();                     // first time: start from the beginning
             }
-            StartFade(next, 1f, fadeInTime, false);
+            StartFade(next, clip == explorationMusic ? explorationMusicVolume : 1f, fadeInTime, false);
         }
 
         currentTrack = next;

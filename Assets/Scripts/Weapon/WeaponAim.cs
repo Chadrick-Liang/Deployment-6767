@@ -107,7 +107,16 @@ public class WeaponAim : MonoBehaviour
 
         ApplySecondaryIdlePose(mouseWorldPosition, angle);
 
-        ApplyWeaponPresentation(direction);
+        // Flip with the body (cursor left/right of the body's centre), not with the aim direction from the hand:
+        // the hand sits off to one side, so aiming nearly straight down used to flip the gun the opposite way
+        // to the player.
+        ApplyWeaponPresentation(direction, IsCursorLeftOfBody(mouseWorldPosition));
+    }
+
+    private bool IsCursorLeftOfBody(Vector3 mouseWorldPosition)
+    {
+        Transform facingFrom = bodyRenderer != null ? bodyRenderer.transform : transform.parent;
+        return facingFrom != null ? mouseWorldPosition.x < facingFrom.position.x : mouseWorldPosition.x < transform.position.x;
     }
 
     /// <summary>
@@ -210,14 +219,16 @@ public class WeaponAim : MonoBehaviour
         }
     }
 
-    public void ApplyWeaponPresentation(Vector2 direction)
+    public void ApplyWeaponPresentation(Vector2 direction) => ApplyWeaponPresentation(direction, direction.x < 0f);
+
+    /// <param name="aimingLeft">True when the player faces left (the sprite is flipped to match).</param>
+    public void ApplyWeaponPresentation(Vector2 direction, bool aimingLeft)
     {
         if (weaponRenderer == null)
             return;
 
         // Rotating past 90 degrees turns the gun upside down. Flip only the
         // weapon sprite so its grip remains below the barrel when aiming left.
-        bool aimingLeft = direction.x < 0f;
         weaponRenderer.flipY = aimingLeft;
 
         if (secondaryWeaponRenderer != null)

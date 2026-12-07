@@ -68,6 +68,7 @@ public static class CurrentRun
     {
         WeaponData keepWeapon = weapon != null ? weapon : Weapon;
         State = new RunState { weapon = keepWeapon };
+        MemoryCollection.ResetAll();   // memories only count within one run
         Debug.Log($"[CurrentRun] New run ({(keepWeapon != null ? keepWeapon.name : "default weapon")}).");
     }
 

@@ -1920,6 +1920,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8300000, guid: 843de8d2bbb9c724090e90ae08db2a93, type: 3}
     - target: {fileID: 355981595096064255, guid: ee0006e3f5b1ba14a8ee1b8224226792, type: 3}
+      propertyPath: explorationMusicVolume
+      value: 0.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 355981595096064255, guid: ee0006e3f5b1ba14a8ee1b8224226792, type: 3}
       propertyPath: explorationAmbience.Array.size
       value: 3
       objectReference: {fileID: 0}
