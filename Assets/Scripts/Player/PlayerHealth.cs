@@ -7,6 +7,9 @@ using UnityEngine.Events;
 /// TakeDamage() work with it automatically. Put it on the ROOT of the player (the same object that
 /// has the Player tag and sits on the Player layer).
 /// </summary>
+/// 
+
+
 public class PlayerHealth : MonoBehaviour, IDamageable
 {
     // Max health and defense are driven by PlayerStats (SetBaseMaxHealth / SetDefense).
@@ -14,6 +17,9 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     private float defense;
     private float baseDefense;
     private float defenseMultiplier = 1f;
+    
+/// <summary>When true, the player takes no damage. Static so it survives scene loads.</summary>
+    public static bool GodMode { get; set; }
 
     [Header("Invulnerability Frames")]
     [Tooltip("After being hit the player can't be hurt for this many seconds (stops multi-hits).")]
@@ -136,7 +142,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     /// <summary>Called by anything that hurts the player.</summary>
     public void TakeDamage(int amount)
     {
-        if (IsDead || IsInvulnerable || amount <= 0) return;
+        if (IsDead || IsInvulnerable || GodMode || amount <= 0) return;
 
         // Apply defense and Glass Cannon damage multiplier.
         float damageMultiplier = skillManager != null

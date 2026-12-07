@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 /// <summary>
 /// Esc pauses / resumes the game.
@@ -16,6 +17,7 @@ public class PauseController : MonoBehaviour
 {
     [SerializeField] private GameObject pausePanel;
     [SerializeField] private BoolEvent pauseChanged;
+    [SerializeField] private Toggle godModeToggle;
 
     /// <summary>True while the pause menu is open.</summary>
     public static bool IsPaused { get; private set; }
@@ -31,6 +33,13 @@ public class PauseController : MonoBehaviour
         IsPaused = false;
         waitForMouseRelease = false;
         if (pausePanel != null) pausePanel.SetActive(false);
+
+        if (godModeToggle != null)
+    {
+        // Match the toggle to the current state (God Mode persists between scenes)
+        godModeToggle.SetIsOnWithoutNotify(PlayerHealth.GodMode);
+        godModeToggle.onValueChanged.AddListener(value => PlayerHealth.GodMode = value);
+    }
     }
 
     private void Update()
