@@ -198,9 +198,19 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
             return;
 
         // Dash toward WASD input, or last moved direction
-        dashDirection = movementInput != Vector2.zero
+        bool hasInput = movementInput != Vector2.zero;
+        dashDirection = hasInput
             ? movementInput
             : lastMoveDirection;
+
+        // Don't waste the dash on a wall or locked door the player is already pressed against
+        // (open doors let the dash carry through, locked ones used to eat it with no movement).
+        if (!TryResolveDashDirection(ref dashDirection, hasInput))
+        {
+            if (dashesUsed == 0)
+                chainActive = false;   // nothing spent: no chain, no cooldown
+            return;
+        }
 
         isDashing = true;
         dashesUsed++;
@@ -215,6 +225,84 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
         Debug.Log(
             $"Dash {dashesUsed}/{maxDashes}"
         );
+    }
+
+    [Header("Dash Blocking")]
+    [Tooltip("If something solid is closer than this along the dash direction, the dash slides along it, " +
+             "turns away from it (no key held), or is not spent at all (dashing straight into it).")]
+    [SerializeField, Min(0f)] private float dashBlockedDistance = 0.1f;
+
+    private readonly RaycastHit2D[] dashCastHits = new RaycastHit2D[8];
+
+    /// <summary>
+    /// Adjusts the dash direction when the feet are already against something solid in that direction.
+    /// Returns false if no useful direction is left (the dash should not be spent).
+    /// </summary>
+    private bool TryResolveDashDirection(ref Vector2 direction, bool hasInput)
+    {
+        if (direction.sqrMagnitude < 0.0001f)
+            return false;
+        direction.Normalize();
+
+        if (!IsDashBlocked(direction, out Vector2 normal))
+            return true;
+
+        // Diagonal into the wall/door: slide along it.
+        Vector2 slide = direction - Vector2.Dot(direction, normal) * normal;
+        if (slide.sqrMagnitude > 0.09f)   // more than ~17 degrees off head-on
+        {
+            slide.Normalize();
+            if (!IsDashBlocked(slide, out _))
+            {
+                direction = slide;
+                return true;
+            }
+        }
+
+        // No key held: the remembered direction points into the door the player walked up to.
+        // Dash away from it instead, which is what the player wants when they just press Space.
+        if (!hasInput)
+        {
+            Vector2 away = normal.normalized;
+            if (!IsDashBlocked(away, out _))
+            {
+                direction = away;
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private bool IsDashBlocked(Vector2 direction, out Vector2 normal)
+    {
+        normal = Vector2.zero;
+        Collider2D body = feet != null ? feet : null;
+        if (body == null || !body.enabled)
+            return false;
+
+        ContactFilter2D filter = new ContactFilter2D();
+        filter.useTriggers = false;
+        filter.SetLayerMask(Physics2D.GetLayerCollisionMask(body.gameObject.layer));
+
+        int count = body.Cast(direction, filter, dashCastHits, dashBlockedDistance, true);
+        float best = float.MaxValue;
+        for (int i = 0; i < count; i++)
+        {
+            RaycastHit2D hit = dashCastHits[i];
+            if (hit.collider == null || hit.collider.isTrigger ||
+                hit.rigidbody == rb ||
+                hit.collider.transform.root == transform.root)
+                continue;
+            if (Vector2.Dot(hit.normal, direction) >= -0.05f)
+                continue;   // surface not actually facing the dash
+            if (hit.distance < best)
+            {
+                best = hit.distance;
+                normal = hit.normal;
+            }
+        }
+        return best < float.MaxValue;
     }
 
     private void PlayDashSound()

@@ -55,6 +55,14 @@ public class Door : MonoBehaviour
     [Header("Colliders")]
     [Tooltip("Solid collider that stops the player while Locked.")]
     public Collider2D blocker;
+    [Tooltip("While Locked, a second solid box fills the whole doorway gap this deep (door centre +/- half), " +
+             "flush with the wall faces on both sides. Without it the player could step into the half-tile " +
+             "pocket in front of the door, where the walls either side block dashing up/down (or left/right). " +
+             "Match the wall gap depth (2 = one wall tile per room). 0 = off.")]
+    [SerializeField, Min(0f)] float lockedGapDepth = 2f;
+    [Tooltip("Solid box filling the whole doorway gap while Locked (child 'Locked Gap Fill'). Baked into the door " +
+             "prefabs; doors without one get it built at runtime from the blocker and Locked Gap Depth.")]
+    [SerializeField] BoxCollider2D lockedGapFill;
 
     // Shared by all doors so a scene with 40 doors doesn't run 40 tag searches.
     static Transform player;
@@ -155,11 +163,41 @@ public class Door : MonoBehaviour
 
         if (blocker) blocker.enabled = state == DoorState.Locked;
 
+        if (Application.isPlaying) EnsureLockedGapFill();
+        if (lockedGapFill) lockedGapFill.enabled = state == DoorState.Locked;
+
         if (Application.isPlaying)
         {
             if (animators == null) CollectAnimators();
             SetBoolOnAll(LockedHash, state == DoorState.Locked);
         }
+    }
+
+    // Builds the gap filler from the blocker box: same doorway width, but as deep as the wall gap.
+    void EnsureLockedGapFill()
+    {
+        if (lockedGapFill != null || lockedGapDepth <= 0f) return;
+        if (!gameObject.scene.IsValid()) return;   // prefab asset (OnValidate): scene doors only
+        if (!(blocker is BoxCollider2D box)) return;
+
+        // Reuse one left over from before a script reload.
+        Transform existing = box.transform.Find("Locked Gap Fill");
+        if (existing != null && existing.TryGetComponent(out lockedGapFill)) return;
+
+        bool throughIsX = box.size.x <= box.size.y;   // the thin side of the blocker points through the doorway
+        float through = Mathf.Max(lockedGapDepth, throughIsX ? box.size.x : box.size.y);
+        float span = throughIsX ? box.size.y : box.size.x;
+
+        var go = new GameObject("Locked Gap Fill");
+        go.layer = box.gameObject.layer;
+        go.transform.SetParent(box.transform, false);
+
+        lockedGapFill = go.AddComponent<BoxCollider2D>();
+        lockedGapFill.isTrigger = false;
+        lockedGapFill.offset = box.offset;
+        lockedGapFill.size = throughIsX ? new Vector2(through, span) : new Vector2(span, through);
+        lockedGapFill.sharedMaterial = box.sharedMaterial;
+        lockedGapFill.enabled = false;
     }
 
     static float RotationFor(DoorDirection d) => d switch
