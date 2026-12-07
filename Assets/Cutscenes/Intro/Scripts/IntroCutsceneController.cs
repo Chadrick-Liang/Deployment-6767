@@ -56,6 +56,8 @@ public sealed class IntroCutsceneController : MonoBehaviour
     [SerializeField] private UnityEngine.UI.Image roomImage;
     [SerializeField] private UnityEngine.UI.Image directorImage;
     [SerializeField] private UnityEngine.UI.Image monitorMapImage;
+    [SerializeField] private Sprite facilityMapSprite;
+    [SerializeField] private Sprite fieldGuideSprite;
     [SerializeField] private CanvasGroup monitorGroup;
     [SerializeField] private TMP_Text monitorText;
     [SerializeField] private CanvasGroup subtitleGroup;
@@ -227,11 +229,24 @@ public sealed class IntroCutsceneController : MonoBehaviour
                 ShowDiagnostics("SUPERVISORY INTERFACE\nDIRECTOR // ONLINE");
                 break;
             case 15:
-                monitorText.gameObject.SetActive(false);
-                monitorMapImage.gameObject.SetActive(true);
-                SetHologramVisible(true);
+                ShowHologramImage(facilityMapSprite);
+                break;
+            case 16:
+                ShowHologramImage(fieldGuideSprite);
                 break;
         }
+    }
+
+    private void ShowHologramImage(Sprite sprite)
+    {
+        monitorText.gameObject.SetActive(false);
+        if (sprite != null)
+        {
+            monitorMapImage.sprite = sprite;
+        }
+
+        monitorMapImage.gameObject.SetActive(true);
+        SetHologramVisible(true);
     }
 
     private IEnumerator PlayLine(int index)

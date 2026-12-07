@@ -2693,6 +2693,8 @@ MonoBehaviour:
   roomImage: {fileID: 1450430898}
   directorImage: {fileID: 275953684}
   monitorMapImage: {fileID: 1171000182}
+  facilityMapSprite: {fileID: -3761599066684396635, guid: d46653c0558c54d478dfa2b943c2f88e, type: 3}
+  fieldGuideSprite: {fileID: -3292208666729573493, guid: 2f960305b570d324d84c1e27b09cb6e2, type: 3}
   monitorGroup: {fileID: 1353413575}
   monitorText: {fileID: 1403698828}
   subtitleGroup: {fileID: 1611587540}
@@ -2984,6 +2986,8 @@ MonoBehaviour:
   masterFullDb: -3
   musicFullDb: 0
   sfxFullDb: 0
+  pauseMasterDuckDb: -10
+  pauseDuckTime: 0.2
   gameOverSfxDuckDb: -10
 --- !u!4 &1909440389
 Transform:
