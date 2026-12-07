@@ -115,6 +115,21 @@ public class Bullet : MonoBehaviour
     public Vector2 Direction => currentDirection;
     public LayerMask WallLayer => wallLayer;
 
+    /// <summary>True if this bullet belongs to someone other than 'target' (e.g. an enemy shot at the player).</summary>
+    public bool IsHostileTo(GameObject target) =>
+        owner != null && target != null && owner.transform.root != target.transform.root;
+
+    /// <summary>Rough radius of the bullet's collider, for contact tests against the wrench slash.</summary>
+    public float ContactRadius
+    {
+        get
+        {
+            if (bulletCollider == null) return 0.05f;
+            Vector3 e = bulletCollider.bounds.extents;
+            return Mathf.Max(0.02f, Mathf.Min(e.x, e.y));
+        }
+    }
+
     /// <summary>This bullet's slot in the volley it was fired in (0-based), and the volley size.</summary>
     public int VolleyIndex { get; private set; }
     public int VolleyCount { get; private set; } = 1;
@@ -628,6 +643,10 @@ private static bool TouchesAny(Collider2D[] colliders, Vector2 point)
     public bool Deflect(GameObject newOwner, float damageMultiplier = 1f)
     {
     if (newOwner == null || owner == null)
+        return false;
+
+    // Already ours (e.g. the player's own nail, or a bullet deflected earlier).
+    if (owner.transform.root == newOwner.transform.root)
         return false;
 
     // Final boss projectiles (clones, hands) can't be deflected.

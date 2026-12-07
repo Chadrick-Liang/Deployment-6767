@@ -368,8 +368,10 @@ private void ApplyDefense()
             return false;
 
         // Check whether the Wrench is currently swinging.
+        // Full Spin deflects anything that reaches the player; a normal swing only
+        // deflects bullets touching its drawn slash arc.
         if (weaponShoot == null ||
-            !weaponShoot.CanDeflect)
+            !(weaponShoot.CanDeflect || weaponShoot.IsBulletInSlashArc(bullet)))
             return false;
 
         // Get the deflected projectile damage multiplier.

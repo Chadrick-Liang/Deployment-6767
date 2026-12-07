@@ -138,9 +138,37 @@ public class WeaponShoot : MonoBehaviour
 
     public bool IsRangedWeapon => currentWeapon is RangedWeaponData;
     public bool IsMeleeAttacking => isMeleeAttacking;
+    // Full Spin has no slash arc: any enemy bullet that reaches the player mid-spin is deflected.
+    // Normal swings deflect only on contact with the drawn slash arc (see WeaponSwing).
     public bool CanDeflect =>
     isMeleeAttacking &&
+    isFullSpinAttack &&
     currentWeapon is MeleeWeaponData;
+
+    /// <summary>True if a normal swing's slash arc is touching this bullet right now.</summary>
+    public bool IsBulletInSlashArc(Bullet bullet) =>
+        isMeleeAttacking &&
+        !isFullSpinAttack &&
+        weaponSwing != null &&
+        weaponSwing.IsTouchingSlash(bullet);
+
+    /// <summary>Deflect skill: send an enemy bullet back at its shooter. Called by WeaponSwing on arc contact.</summary>
+    public bool TryDeflectBullet(Bullet bullet)
+    {
+        if (bullet == null ||
+            skillManager == null ||
+            !skillManager.IsDeflectUnlocked)
+            return false;
+
+        bool deflected = bullet.Deflect(
+            transform.root.gameObject,
+            skillManager.DeflectedProjectileDamageMultiplier);
+
+        if (deflected)
+            PlayDeflectSound();
+
+        return deflected;
+    }
 
     // speacial attack ui
     public WeaponData CurrentWeapon => currentWeapon;
@@ -807,7 +835,10 @@ if (!weaponSwing.TrySwing(
         IsElectricWrenchActive
             ? electricSlashAnimatorController
             : null,
-        IsDualWrenchActive))
+        IsDualWrenchActive,
+        skillManager != null && skillManager.IsDeflectUnlocked
+            ? TryDeflectBullet
+            : (System.Func<Bullet, bool>)null))
 {
     return;
 }

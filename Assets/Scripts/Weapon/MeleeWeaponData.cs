@@ -15,7 +15,7 @@ public class MeleeWeaponData : WeaponData
     [Min(0.01f)] public float hitRadius = 0.5f;
 
     // Enemies whose body is this close to the player's centre are hit whatever way the swing faces.
-    private const float PointBlankDistance = 0.15f;
+    public const float PointBlankDistance = 0.15f;
 
     [SerializeField] private LayerMask enemyLayers;
     public LayerMask EnemyLayers => enemyLayers;
@@ -146,6 +146,46 @@ public int AttackWithRange(
 
     return damaged.Count;
 }
+
+    /// <summary>
+    /// Damages each IDamageable behind the given colliders once. Used by WeaponSwing when the hit area
+    /// is the slash artwork itself (see SlashHitShape).
+    /// </summary>
+    /// <returns>Number of enemies damaged.</returns>
+    public int DamageColliders(
+        GameObject owner,
+        IEnumerable<Collider2D> hits,
+        int damageAmount,
+        Func<int, IDamageable, int> damageResolver = null,
+        Action<IDamageable> onHit = null)
+    {
+        if (owner == null || hits == null)
+            return 0;
+
+        HashSet<IDamageable> damaged = new HashSet<IDamageable>();
+
+        foreach (Collider2D hit in hits)
+        {
+            if (hit == null || hit.transform.root == owner.transform.root)
+                continue;
+
+            foreach (MonoBehaviour component in hit.GetComponentsInParent<MonoBehaviour>())
+            {
+                if (component is IDamageable target && damaged.Add(target))
+                {
+                    int resolvedDamage = damageResolver != null
+                        ? damageResolver(damageAmount, target)
+                        : damageAmount;
+
+                    target.TakeDamage(resolvedDamage);
+                    onHit?.Invoke(target);
+                    break;
+                }
+            }
+        }
+
+        return damaged.Count;
+    }
 
     private static bool InCone(Vector2 origin, Vector2 point, Vector2 direction, float minimumDot)
     {

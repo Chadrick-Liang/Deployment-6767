@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -64,6 +65,18 @@ public sealed class WeaponSwing : MonoBehaviour
     [Tooltip("Colour of the second (off-hand) Dual Wrench stroke.")]
     [SerializeField] private Color offhandSlashTint = new Color(1f, 0.35f, 0.35f, 1f);
 
+    [Header("Hit Area = Slash Glow")]
+    [Tooltip("On: enemies are hit, and (with Deflect) bullets are deflected, exactly where the slash glow is " +
+             "drawn: every stroke (Dual Wrench), at its drawn size (Wrench Range), for whichever slash art is " +
+             "playing (Electric Wrench). Off: the old invisible wedge (Normal Attack Range / Angle).")]
+    [SerializeField] private bool hitMatchesSlashArt = true;
+    [Tooltip("How opaque the glow must be to count. Lower = the soft outer glow counts too.")]
+    [SerializeField, Range(0.02f, 1f)] private float slashHitAlphaThreshold = 0.25f;
+    [Tooltip("Layers searched for enemy bullets to deflect.")]
+    [SerializeField] private LayerMask deflectableLayers = ~0;
+    [Tooltip("Play mode, object selected: draw the current hit area (red) and deflect area (cyan).")]
+    [SerializeField] private bool drawHitAreaGizmo = true;
+
     private Coroutine swingRoutine;
     private Vector3 restLocalPosition;
     private Quaternion restRotation;
@@ -71,6 +84,15 @@ public sealed class WeaponSwing : MonoBehaviour
     private Quaternion secondaryRestRotation;
     private bool hasRestPose;
     private bool hasSecondaryRestPose;
+
+    // Live swing state used by the glow hit area / deflect.
+    private bool activeDualWield;
+    private bool slashActive;
+    private RuntimeAnimatorController activeSlashController;
+    private readonly Dictionary<RuntimeAnimatorController, Sprite> lastSlashSprite = new();
+    private readonly HashSet<Collider2D> hitCandidates = new();
+    private readonly HashSet<Bullet> deflectedThisSwing = new();
+    private readonly List<Collider2D> overlapBuffer = new();
 
     public bool IsSwinging => swingRoutine != null;
     public float Duration => duration;
@@ -118,7 +140,8 @@ public sealed class WeaponSwing : MonoBehaviour
         Func<int, IDamageable, int> damageResolver = null,
         Action<IDamageable> onHit = null,
         RuntimeAnimatorController slashControllerOverride = null,
-        bool dualWield = false) // < 0 = use the weapon asset's damage
+        bool dualWield = false,
+        Func<Bullet, bool> deflectHandler = null) // damageAmount < 0 = use the weapon asset's damage
     {
         if (IsSwinging ||
             weapon == null ||
@@ -141,12 +164,14 @@ public sealed class WeaponSwing : MonoBehaviour
             damageResolver,
             onHit,
             slashControllerOverride,
-            dualWield));
+            dualWield,
+            deflectHandler));
         return true;
     }
 
     public void CancelSwing()
     {
+        slashActive = false;
         if (swingRoutine != null)
         {
             StopCoroutine(swingRoutine);
@@ -173,10 +198,18 @@ public sealed class WeaponSwing : MonoBehaviour
         Func<int, IDamageable, int> damageResolver,
         Action<IDamageable> onHit,
         RuntimeAnimatorController slashControllerOverride,
-        bool dualWield)
+        bool dualWield,
+        Func<Bullet, bool> deflectHandler)
     {
         dualWield = dualWield && secondaryWeaponTransform != null;
         EnsureSlashVisual(dualWield);
+
+        activeDualWield = dualWield;
+        activeSlashController = slashControllerOverride != null
+            ? slashControllerOverride
+            : weapon.SlashAnimatorController;
+        slashActive = false;
+        deflectedThisSwing.Clear();
 
         restLocalPosition = transform.localPosition;
         restRotation = transform.rotation;
@@ -248,11 +281,21 @@ public sealed class WeaponSwing : MonoBehaviour
             {
                 StartSlashVisual(weapon, slashControllerOverride, dualWield);
                 slashStarted = true;
+                slashActive = true;
+            }
+
+            if (slashStarted)
+            {
+                RememberSlashSprites();
+
+                // Deflect: bullets bounce off the moment they touch the drawn arc.
+                if (deflectHandler != null)
+                    DeflectBulletsTouchingSlash(owner, deflectHandler);
             }
 
             if (!damageApplied && normalizedTime >= impactTime)
             {
-                DealSwingDamage(
+                damageApplied = TryDealSwingDamage(
                     weapon,
                     owner,
                     attackOrigin,
@@ -260,8 +303,8 @@ public sealed class WeaponSwing : MonoBehaviour
                     damageAmount,
                     rangeBonus,
                     damageResolver,
-                    onHit);
-                damageApplied = true;
+                    onHit,
+                    false);
             }
 
             elapsed += Time.deltaTime;
@@ -269,7 +312,7 @@ public sealed class WeaponSwing : MonoBehaviour
         }
 
         if (!damageApplied)
-            DealSwingDamage(
+            TryDealSwingDamage(
                 weapon,
                 owner,
                 attackOrigin,
@@ -277,7 +320,10 @@ public sealed class WeaponSwing : MonoBehaviour
                 damageAmount,
                 rangeBonus,
                 damageResolver,
-                onHit);
+                onHit,
+                true);
+
+        slashActive = false;
 
         transform.localPosition = restLocalPosition;
         transform.rotation = Quaternion.Euler(0f, 0f, aimAngle);
@@ -295,7 +341,209 @@ public sealed class WeaponSwing : MonoBehaviour
         onFinished?.Invoke();
     }
 
-    private static void DealSwingDamage(
+    /// <returns>False only when the slash art isn't on screen yet and the hit should wait a frame.</returns>
+    private bool TryDealSwingDamage(
+        MeleeWeaponData weapon,
+        GameObject owner,
+        Transform attackOrigin,
+        Vector2 direction,
+        int damageAmount,
+        float rangeBonus,
+        Func<int, IDamageable, int> damageResolver,
+        Action<IDamageable> onHit,
+        bool force)
+    {
+        if (hitMatchesSlashArt && activeSlashController != null)
+        {
+            Sprite mainSprite = GetSlashSprite(slashRenderer);
+            if (mainSprite == null && !force)
+                return false;
+
+            if (mainSprite != null)
+            {
+                DealSlashAreaDamage(
+                    weapon,
+                    owner,
+                    attackOrigin,
+                    mainSprite,
+                    damageAmount < 0 ? weapon.damage : damageAmount,
+                    damageResolver,
+                    onHit);
+                return true;
+            }
+        }
+
+        DealWedgeDamage(
+            weapon,
+            owner,
+            attackOrigin,
+            direction,
+            damageAmount,
+            rangeBonus,
+            damageResolver,
+            onHit);
+        return true;
+    }
+
+    // Hit area = everything the slash glow covers over the whole animation (the full arc), for
+    // every stroke. Enemies pressed against the player are always hit, as before.
+    private void DealSlashAreaDamage(
+        MeleeWeaponData weapon,
+        GameObject owner,
+        Transform attackOrigin,
+        Sprite mainSprite,
+        int damageAmount,
+        Func<int, IDamageable, int> damageResolver,
+        Action<IDamageable> onHit)
+    {
+        hitCandidates.Clear();
+        Transform ownerRoot = owner.transform.root;
+
+        AddStrokeHits(slashRenderer, mainSprite, weapon.EnemyLayers, ownerRoot);
+        if (activeDualWield)
+        {
+            Sprite offSprite = GetSlashSprite(secondarySlashRenderer);
+            AddStrokeHits(
+                secondarySlashRenderer,
+                offSprite != null ? offSprite : mainSprite,
+                weapon.EnemyLayers,
+                ownerRoot);
+        }
+
+        foreach (Collider2D c in Physics2D.OverlapCircleAll(
+                     attackOrigin.position,
+                     MeleeWeaponData.PointBlankDistance,
+                     weapon.EnemyLayers))
+        {
+            if (c.transform.root != ownerRoot)
+                hitCandidates.Add(c);
+        }
+
+        weapon.DamageColliders(owner, hitCandidates, damageAmount, damageResolver, onHit);
+        hitCandidates.Clear();
+    }
+
+    private void AddStrokeHits(
+        SpriteRenderer stroke,
+        Sprite sprite,
+        LayerMask layers,
+        Transform ownerRoot)
+    {
+        if (stroke == null || sprite == null)
+            return;
+
+        if (!SlashHitShape.TryGetWorldCircle(
+                stroke, sprite, true, slashHitAlphaThreshold,
+                out Vector2 centre, out float radius))
+            return;
+
+        foreach (Collider2D c in Physics2D.OverlapCircleAll(centre, radius, layers))
+        {
+            if (c.transform.root == ownerRoot || hitCandidates.Contains(c))
+                continue;
+            if (SlashHitShape.OverlapsCollider(stroke, sprite, true, slashHitAlphaThreshold, c))
+                hitCandidates.Add(c);
+        }
+    }
+
+    private void DeflectBulletsTouchingSlash(GameObject owner, Func<Bullet, bool> deflectHandler)
+    {
+        DeflectBulletsTouchingStroke(slashRenderer, owner, deflectHandler);
+        if (activeDualWield)
+            DeflectBulletsTouchingStroke(secondarySlashRenderer, owner, deflectHandler);
+    }
+
+    private void DeflectBulletsTouchingStroke(
+        SpriteRenderer stroke,
+        GameObject owner,
+        Func<Bullet, bool> deflectHandler)
+    {
+        if (stroke == null || !stroke.enabled || stroke.sprite == null)
+            return;
+
+        if (!SlashHitShape.TryGetWorldCircle(
+                stroke, stroke.sprite, false, slashHitAlphaThreshold,
+                out Vector2 centre, out float radius))
+            return;
+
+        // Margin so a fast bullet that crossed the arc since last frame is still found.
+        ContactFilter2D filter = new ContactFilter2D();
+        filter.SetLayerMask(deflectableLayers);
+        filter.useTriggers = true;
+        overlapBuffer.Clear();
+        Physics2D.OverlapCircle(centre, radius + 1.5f, filter, overlapBuffer);
+
+        foreach (Collider2D c in overlapBuffer)
+        {
+            Bullet bullet = c != null ? c.GetComponentInParent<Bullet>() : null;
+            if (bullet == null ||
+                deflectedThisSwing.Contains(bullet) ||
+                !bullet.IsHostileTo(owner))
+                continue;
+
+            if (!BulletTouchesStroke(stroke, bullet))
+                continue;
+
+            deflectedThisSwing.Add(bullet);
+            deflectHandler(bullet);
+        }
+    }
+
+    /// <summary>
+    /// True while a normal swing's slash glow is on screen and touching the bullet (either stroke).
+    /// PlayerHealth uses this so a bullet that reaches the body inside the arc is still deflected.
+    /// </summary>
+    public bool IsTouchingSlash(Bullet bullet)
+    {
+        if (!slashActive || bullet == null)
+            return false;
+
+        return BulletTouchesStroke(slashRenderer, bullet) ||
+               (activeDualWield && BulletTouchesStroke(secondarySlashRenderer, bullet));
+    }
+
+    // Tests the bullet's path since the previous frame, so fast bullets can't skip over the thin arc.
+    private bool BulletTouchesStroke(SpriteRenderer stroke, Bullet bullet)
+    {
+        if (stroke == null || !stroke.enabled || stroke.sprite == null)
+            return false;
+
+        Vector2 now = bullet.transform.position;
+        float travel = bullet.Speed * Mathf.Max(Time.deltaTime, Time.fixedDeltaTime);
+        Vector2 back = -bullet.Direction.normalized * travel;
+        float radius = bullet.ContactRadius;
+        int samples = Mathf.Clamp(Mathf.CeilToInt(travel / Mathf.Max(0.05f, radius * 2f)), 1, 12);
+
+        for (int i = 0; i <= samples; i++)
+        {
+            Vector2 p = now + back * (i / (float)samples);
+            if (SlashHitShape.ContainsCircle(stroke, stroke.sprite, false, slashHitAlphaThreshold, p, radius))
+                return true;
+        }
+        return false;
+    }
+
+    private void RememberSlashSprites()
+    {
+        if (activeSlashController == null)
+            return;
+        if (slashRenderer != null && slashRenderer.sprite != null)
+            lastSlashSprite[activeSlashController] = slashRenderer.sprite;
+    }
+
+    // The renderer's current frame, or the last frame seen for this slash art (the hit uses the
+    // whole sheet anyway, so any frame of it identifies the art).
+    private Sprite GetSlashSprite(SpriteRenderer stroke)
+    {
+        if (stroke != null && stroke.sprite != null)
+            return stroke.sprite;
+        return activeSlashController != null &&
+               lastSlashSprite.TryGetValue(activeSlashController, out Sprite s)
+            ? s
+            : null;
+    }
+
+    private static void DealWedgeDamage(
         MeleeWeaponData weapon,
         GameObject owner,
         Transform attackOrigin,
@@ -304,8 +552,6 @@ public sealed class WeaponSwing : MonoBehaviour
         float rangeBonus,
         Func<int, IDamageable, int> damageResolver,
         Action<IDamageable> onHit)
-
-
     {
 
         float finalRange = weapon.normalAttackRange +
@@ -703,6 +949,35 @@ else
 
         hasRestPose = false;
         hasSecondaryRestPose = false;
+    }
+
+    private readonly List<Vector3> gizmoCells = new();
+
+    private void OnDrawGizmosSelected()
+    {
+        if (!Application.isPlaying || !drawHitAreaGizmo || !hitMatchesSlashArt || !slashActive)
+            return;
+
+        DrawStrokeGizmo(slashRenderer);
+        if (activeDualWield)
+            DrawStrokeGizmo(secondarySlashRenderer);
+    }
+
+    private void DrawStrokeGizmo(SpriteRenderer stroke)
+    {
+        Sprite sprite = GetSlashSprite(stroke);
+        if (sprite == null) return;
+
+        gizmoCells.Clear();
+        float size = SlashHitShape.CollectWorldCells(stroke, sprite, true, slashHitAlphaThreshold, gizmoCells);
+        Gizmos.color = new Color(1f, 0.2f, 0.2f, 0.35f);
+        foreach (Vector3 c in gizmoCells) Gizmos.DrawCube(c, Vector3.one * size);
+
+        if (stroke.sprite == null) return;
+        gizmoCells.Clear();
+        size = SlashHitShape.CollectWorldCells(stroke, stroke.sprite, false, slashHitAlphaThreshold, gizmoCells);
+        Gizmos.color = new Color(0.2f, 1f, 1f, 0.6f);
+        foreach (Vector3 c in gizmoCells) Gizmos.DrawWireCube(c, Vector3.one * size);
     }
 
     private static Vector3 RotateOffset(Vector2 offset, float angle)
