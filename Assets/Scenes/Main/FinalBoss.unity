@@ -4142,6 +4142,7 @@ MonoBehaviour:
   startDelay: 0.4
   delayBetweenPhases: 2
   intro: {fileID: 2038042820}
+  nextSceneName: ReleaseCutscene
   room: {fileID: 2038042821}
   pods:
   - {fileID: 2039576863}

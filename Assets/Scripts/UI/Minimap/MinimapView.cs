@@ -92,6 +92,7 @@ public sealed class MinimapView : MonoBehaviour
     DungeonManager manager;
     Vector2 slideFrom, slideTo;
     float slideT = 1f;
+    bool drawnWithGodMode;   // PlayerHealth.GodMode when the map was last drawn (god mode shows every room)
 
     public MinimapState State => state;
 
@@ -160,6 +161,9 @@ public sealed class MinimapView : MonoBehaviour
 
     void Update()
     {
+        // God mode can be toggled from the pause menu at any time: redraw so the whole map appears / hides again.
+        if (state != null && PlayerHealth.GodMode != drawnWithGodMode) RefreshAll();
+
         if (slideT >= 1f) return;
         slideT = Mathf.Min(1f, slideT + Time.unscaledDeltaTime / Mathf.Max(0.0001f, followTime));
         content.anchoredPosition = Vector2.Lerp(slideFrom, slideTo, Mathf.SmoothStep(0f, 1f, slideT));
@@ -361,6 +365,7 @@ public sealed class MinimapView : MonoBehaviour
     void RefreshAll()
     {
         changed.Clear();
+        drawnWithGodMode = PlayerHealth.GodMode;
         if (tileSet == null) return;
 
         foreach (KeyValuePair<Vector2Int, MinimapCell> pair in tiles)
@@ -431,9 +436,10 @@ public sealed class MinimapView : MonoBehaviour
         return tileSet.seen;
     }
 
-    /// <summary>The room, if it exists and the player knows about it.</summary>
+    /// <summary>The room, if it exists and the player knows about it (god mode: every room).</summary>
     Vector2Int? Known(Vector2Int room) =>
-        state.Contains(room) && state.GetVisibility(room) != MinimapVisibility.Hidden ? room : (Vector2Int?)null;
+        state.Contains(room) && (PlayerHealth.GodMode || state.GetVisibility(room) != MinimapVisibility.Hidden)
+            ? room : (Vector2Int?)null;
 
     /// <summary>The room owning tile-cell (x, y), if it exists and the player knows about it.</summary>
     Vector2Int? KnownRoomAt(int x, int y) =>

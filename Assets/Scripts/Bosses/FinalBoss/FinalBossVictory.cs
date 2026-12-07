@@ -1,25 +1,22 @@
-using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// What happens when the final boss (the Director) is defeated:
+/// Rewards for defeating the final boss (the Director), applied the moment the fight is won:
 ///   1. the player's collected memories are cleared (saved), so they have to find them all again next time;
 ///   2. a random player colour variant is unlocked (saved) and queued for the ReleaseCutscene's "Skin Unlocked" popup;
-///   3. after a short delay (so the death plays out) the run ends and the Release cutscene loads.
-///      The cutscene then shows the popup and returns to the Lobby (ReleaseCutsceneController).
+///   3. the run is ended, so the next one starts fresh.
 ///
-/// Setup: on any object in the FinalBoss scene (it's on FinalBossEncounter's scene object). Finds the FinalBossEncounter
-/// itself; nothing needs wiring. (Replaced the temporary VictoryScreenUI; same script file id, so the scene kept it.)
+/// Loading the Release cutscene is done by FinalBossEncounter (its Next Scene Name = ReleaseCutscene); the cutscene then
+/// shows the popup and returns to the Lobby (ReleaseCutsceneController). Everything here runs synchronously in the
+/// fight-completed event, before that scene load starts.
+///
+/// Setup: on any object in the FinalBoss scene. Finds the FinalBossEncounter itself; nothing needs wiring.
 /// </summary>
 public class FinalBossVictory : MonoBehaviour
 {
     [Tooltip("Found automatically if empty.")]
     [SerializeField] private FinalBossEncounter encounter;
-    [Tooltip("Real seconds after the last boss dies before the cutscene loads (lets the death play out).")]
-    [SerializeField, Min(0f)] private float showDelay = 2.5f;
-    [SerializeField] private string releaseCutsceneSceneName = "ReleaseCutscene";
 
-    [Header("Rewards")]
     [Tooltip("Wipe the player's collected memories (and save) when the final boss is beaten.")]
     [SerializeField] private bool clearMemories = true;
     [Tooltip("Unlock a random player colour variant (and save). The Release cutscene shows it, and it's picked at the lobby Skin Change Pod.")]
@@ -39,13 +36,12 @@ public class FinalBossVictory : MonoBehaviour
         if (encounter != null) encounter.onFightCompleted.RemoveListener(OnVictory);
     }
 
-    /// <summary>Applies the rewards (once) and moves on to the Release cutscene.</summary>
+    /// <summary>Applies the rewards (once). Saved immediately, so quitting during the cutscene still keeps them.</summary>
     public void OnVictory()
     {
         if (done) return;
         done = true;
 
-        // Rewards are saved as soon as the fight is won, so quitting during the cutscene still keeps them.
         if (clearMemories)
         {
             MemoryCollection.ResetAll();
@@ -59,13 +55,6 @@ public class FinalBossVictory : MonoBehaviour
             Debug.Log($"[FinalBossVictory] Colour variant reward: {(unlocked != null ? unlocked.id : "none left")}.", this);
         }
 
-        StartCoroutine(LoadCutscene());
-    }
-
-    private IEnumerator LoadCutscene()
-    {
-        yield return new WaitForSecondsRealtime(showDelay);
         CurrentRun.End();   // the run is over; the next one starts fresh from the lobby
-        SceneTransition.Load(releaseCutsceneSceneName);
     }
 }

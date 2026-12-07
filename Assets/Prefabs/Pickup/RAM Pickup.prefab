@@ -50,6 +50,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RAMPickup
   ramAmount: 1
+  pickupSound: {fileID: 8300000, guid: f72acbdd4270d8e4e870593b51a9bdb7, type: 3}
+  audioOutput: {fileID: 4512303047992968733, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
 --- !u!61 &6330766906633225553
 BoxCollider2D:
   m_ObjectHideFlags: 0

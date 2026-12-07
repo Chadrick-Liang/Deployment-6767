@@ -810,22 +810,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d84ed6f059f5d7242a89b34e6fb569ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossRoomExit
-  portalPrefab: {fileID: 3845383915807874605, guid: 3994f0ec4eb3bb64ba6d4009ecf8e56b, type: 3}
-  portalSpacing: 4
-  lobbySceneName: Lobby
-  nextStageSceneName: MainMap
-  lobbyLabel: '[E] Return to Lobby'
-  nextStageLabel: '[E] Next Stage'
-  lobbyTint: {r: 1, g: 0.005, b: 0, a: 1}
-  nextStageTint: {r: 0.4, g: 0.7, b: 1, a: 1}
+  endingCutsceneSceneName: EndingCutscene
+  confrontationCutsceneSceneName: ConfrontationCutscene
   memoryDatabase: {fileID: 11400000, guid: e46c4fb5477be044ea190b4eb44273cd, type: 2}
   memoriesRequired: 1
   finalBossSceneName: FinalBoss
-  finalBossLabel: '[E] Final Stage'
-  finalBossTint: {r: 0.75, g: 0.3, b: 1, a: 1}
-  mobHealthMultiplierPerLoop: 1.5
-  extraDelayAfterBossGone: 0.4
-  maxWaitForBoss: 8
 --- !u!114 &218006701 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4364395036871085894, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
