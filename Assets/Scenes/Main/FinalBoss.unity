@@ -4140,6 +4140,7 @@ GameObject:
   - component: {fileID: 2038042819}
   - component: {fileID: 2038042820}
   - component: {fileID: 2038042821}
+  - component: {fileID: 2038042822}
   m_Layer: 0
   m_Name: FinalBossEncounter
   m_TagString: Untagged
@@ -4312,6 +4313,34 @@ MonoBehaviour:
   doors: []
   combatStarted: {fileID: 11400000, guid: ae55606bf4dc2864285253d02def1cf2, type: 2}
   roomCleared: {fileID: 11400000, guid: a726554acdf451448a151c04d9f9ab53, type: 2}
+--- !u!114 &2038042822
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2038042816}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 477a2b0803527f54ea0f732106550c49, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FinalBossTaunts
+  encounter: {fileID: 2038042817}
+  taunts:
+  - {fileID: 8300000, guid: d48776ae202ddb1498b9627470ec1ef6, type: 3}
+  - {fileID: 8300000, guid: c8d1c7d3fcabef84099b67e987bfbdd7, type: 3}
+  - {fileID: 8300000, guid: 4907c8fde756de94c8a7fb4dbd15e77a, type: 3}
+  - {fileID: 8300000, guid: 92131e59d3e08ad4a98fc9d1eff0e691, type: 3}
+  - {fileID: 8300000, guid: 0d6f24b575c45ec40859840c3e540b6a, type: 3}
+  - {fileID: 8300000, guid: c2c0568d33542f44f92d53fc94edf1b4, type: 3}
+  - {fileID: 8300000, guid: c6b839cc5c9555544b6fe14b534ac3bd, type: 3}
+  - {fileID: 8300000, guid: 723ce3160aef307489ce7e240ac1af4e, type: 3}
+  output: {fileID: 8582240432167178057, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
+  firstTauntDelay: 4
+  minGap: 10
+  maxGap: 20
+  playChance: 1
+  cutFadeOnVictory: 0.3
 --- !u!114 &2039576863 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7044021449153891900, guid: 837c1d54bcb95e14eab38bb0f2dd6739, type: 3}
