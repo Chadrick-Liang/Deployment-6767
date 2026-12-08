@@ -815,6 +815,8 @@ MonoBehaviour:
   memoryDatabase: {fileID: 11400000, guid: e46c4fb5477be044ea190b4eb44273cd, type: 2}
   memoriesRequired: 1
   finalBossSceneName: FinalBoss
+  delayAfterRAMCollected: 0.25
+  maxWaitForRAM: 15
 --- !u!114 &218006701 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4364395036871085894, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
