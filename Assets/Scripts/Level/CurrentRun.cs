@@ -35,6 +35,10 @@ public class RunState
     public List<RunSkillEntry> skills = new();
     /// <summary>Indexed by (int)PlayerStatType.</summary>
     public int[] statLevels;
+
+    // ---- UI
+    /// <summary>Show the "DEPLOYMENT n -> n+1" banner over the player when the next MainMap starts.</summary>
+    public bool showRoundBanner;
 }
 
 /// <summary>
@@ -125,6 +129,20 @@ public static class CurrentRun
         State.loopCount++;
         State.mobHealthMultiplier *= Mathf.Max(0f, mobHealthMultiplierPerLoop);
         Debug.Log($"[CurrentRun] Loop {State.loopCount}: mob health x{State.mobHealthMultiplier:0.##}");
+    }
+
+    /// <summary>Asks the next MainMap to show the round banner above the player (RoundBanner).</summary>
+    public static void QueueRoundBanner()
+    {
+        if (State != null) State.showRoundBanner = true;
+    }
+
+    /// <summary>True once after QueueRoundBanner; clears the request.</summary>
+    public static bool ConsumeRoundBanner()
+    {
+        if (State == null || !State.showRoundBanner) return false;
+        State.showRoundBanner = false;
+        return true;
     }
 
     /// <summary>Scales a base health value by the current loop multiplier (at least 1).</summary>

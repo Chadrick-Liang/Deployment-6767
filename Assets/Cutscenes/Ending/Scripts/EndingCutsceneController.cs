@@ -90,6 +90,14 @@ public sealed class EndingCutsceneController : MonoBehaviour
     [SerializeField] private float scanlineTravelSeconds = 1.1f;
     [SerializeField] private int firstDeploymentNumber = 6767;
     [SerializeField] private float deploymentLoopMultiplier = 1.5f;
+    [Tooltip("Optional TMP material with Glow enabled, applied to the final title (Conthrax-SemiBold SDF Glow).")]
+    [SerializeField] private Material finalTitleGlowMaterial;
+    [Tooltip("How long the current deployment number is shown before it ticks over to the next one.")]
+    [SerializeField] private float numberChangePause = 1.2f;
+    [Tooltip("How long the new number stays on screen before the next scene loads.")]
+    [SerializeField] private float holdAfterNumberChange = 1.8f;
+
+    private bool finalTitleStarted;
 
     [Header("Dialogue Audio - D13-D15, P10, D16, P11, D17-D19, P12, D20-D23, S4-S6, P13-P14, D24-D26")]
     [SerializeField] private AudioClip[] voiceClips;
@@ -154,7 +162,7 @@ public sealed class EndingCutsceneController : MonoBehaviour
         {
             finalTitleText.richText = true;
             finalTitleText.alignment = TextAlignmentOptions.Center;
-            finalTitleText.text = $"<size=42>DEPLOYMENT</size>\n<size=120>{firstDeploymentNumber + CurrentRun.LoopCount}</size>";
+            finalTitleText.text = FormatFinalTitle((firstDeploymentNumber + CurrentRun.LoopCount).ToString());
         }
 
         yield return ShowFinalTitle();
@@ -187,7 +195,7 @@ public sealed class EndingCutsceneController : MonoBehaviour
             skipCurrentLine = true;
         }
 
-        if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
+        if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame && !finalTitleStarted)
         {
             if (sequence != null)
             {
@@ -606,8 +614,25 @@ public sealed class EndingCutsceneController : MonoBehaviour
         group.alpha = to;
     }
 
+    private static string FormatFinalTitle(string number) =>
+        $"<size=42>DEPLOYMENT</size>\n<size=120>{number}</size>";
+
     private IEnumerator ShowFinalTitle()
     {
+        if (finalTitleStarted) yield break;   // Escape during the title must not start a second one
+        finalTitleStarted = true;
+
+        int current = firstDeploymentNumber + CurrentRun.LoopCount;
+        Color titleColor = finalTitleText != null ? finalTitleText.color : Color.white;
+        if (finalTitleText != null)
+        {
+            finalTitleText.richText = true;
+            finalTitleText.alignment = TextAlignmentOptions.Center;
+            if (finalTitleGlowMaterial != null)
+                finalTitleText.fontSharedMaterial = finalTitleGlowMaterial;
+            finalTitleText.text = FormatFinalTitle(current.ToString());
+        }
+
         subtitleGroup.alpha = 0f;
         skipHintGroup.alpha = 0f;
         SetHologramVisible(false);
@@ -615,9 +640,13 @@ public sealed class EndingCutsceneController : MonoBehaviour
         yield return FadeCanvasGroup(blackOverlay, blackOverlay.alpha, 1f, 0.65f);
         yield return FadeCanvasGroup(finalTitleGroup, 0f, 1f, 0.8f);
 
+        // Pause on the current deployment, then tick over to the next one (6767 -> 6768).
+        yield return new WaitForSeconds(numberChangePause);
+        yield return DeploymentNumberFx.Change(finalTitleText, FormatFinalTitle, current, current + 1, titleColor);
+
         if (!string.IsNullOrWhiteSpace(nextSceneName) && Application.CanStreamedLevelBeLoaded(nextSceneName))
         {
-            yield return new WaitForSeconds(2.5f);
+            yield return new WaitForSeconds(holdAfterNumberChange);
             CurrentRun.AdvanceLoop(deploymentLoopMultiplier);
             SceneTransition.Load(nextSceneName);
         }

@@ -2629,6 +2629,9 @@ MonoBehaviour:
   scanlineTravelSeconds: 1.1
   firstDeploymentNumber: 6767
   deploymentLoopMultiplier: 1.5
+  finalTitleGlowMaterial: {fileID: 2100000, guid: 3bf7b6dbe80e67a429aa1967bb49792e, type: 2}
+  numberChangePause: 1.2
+  holdAfterNumberChange: 1.8
   voiceClips:
   - {fileID: 8300000, guid: cfea9802780a80c4c80e44e6b294d528, type: 3}
   - {fileID: 8300000, guid: 33fd30938d2ae5f4798987d1f09d4ef9, type: 3}

@@ -22,6 +22,7 @@ GameObject:
   - component: {fileID: 830555104085894393}
   - component: {fileID: 8443208085162267532}
   - component: {fileID: 8275117593362970737}
+  - component: {fileID: 5066610912305996649}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -456,6 +457,31 @@ MonoBehaviour:
   lighten: 0.35
   alphaScale: 1.8
   fadeTime: 0.35
+--- !u!114 &5066610912305996649
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 306512460748927734}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfd6803b84a704e489393515918b156e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoundBanner
+  font: {fileID: 11400000, guid: ed8b5551831ddd14898aa3357a5a5b8e, type: 2}
+  glowMaterial: {fileID: 2100000, guid: 3bf7b6dbe80e67a429aa1967bb49792e, type: 2}
+  color: {r: 0.345, g: 0.922, b: 1, a: 1}
+  fontSize: 4
+  sortingOrder: 500
+  heightAbovePlayer: 0.3
+  floatDistance: 0.2
+  firstDeploymentNumber: 6767
+  startDelay: 0.9
+  fadeInDuration: 0.35
+  pauseBeforeChange: 0.9
+  holdAfterChange: 1.4
+  fadeOutDuration: 0.5
 --- !u!1 &521541642301984971
 GameObject:
   m_ObjectHideFlags: 0
@@ -1448,6 +1474,7 @@ MonoBehaviour:
   showBands: 0
   outline: {fileID: 3134504979861516706}
   outlineBaseColor: {r: 0, g: 1, b: 1, a: 1}
+  useSavedVariant: 1
 --- !u!1 &6007254653036582005
 GameObject:
   m_ObjectHideFlags: 0
