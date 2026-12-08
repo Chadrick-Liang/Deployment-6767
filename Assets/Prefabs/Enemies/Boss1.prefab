@@ -494,11 +494,11 @@ MonoBehaviour:
   flashDuration: 0.16
   flashCount: 1
   deathClip: {fileID: 0}
+  deathMaterial: {fileID: 0}
   hurtSound: {fileID: 8300000, guid: 0bdfb86d596313c41b16c62243f33338, type: 3}
   deathSound: {fileID: 8300000, guid: 313c449524257a24c8dd07a100ebc0b8, type: 3}
   pitchVariation: 0.1
   minTimeBetweenHurtSounds: 0.06
-  deathLayerSound: {fileID: 0}
   audioOutput: {fileID: 4512303047992968733, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
   alertSound: {fileID: 8300000, guid: 77b10d1f8b6ab9447b66882e2500c50c, type: 3}
   moveLoopSound: {fileID: 8300000, guid: 0961e8b3d5927e54abbe37a1c5688ba2, type: 3}
@@ -514,7 +514,6 @@ MonoBehaviour:
   wallPadding: 0.02
   spriteRenderer: {fileID: 97548521325728232}
   animator: {fileID: 7456084956629097168}
-  spriteFacesRight: 1
   bodyCenterOffset: {x: 0, y: 0}
   healthBarRoot: {fileID: 4579913691415121215}
   damageLayers:
@@ -523,33 +522,31 @@ MonoBehaviour:
   startDelay: 1.5
   idleTime: 1
   idleMinDistance: 3
-  introSound: {fileID: 0}
   phaseChanges:
   - healthPercent: 0.5
     transitionTime: 1.5
     feedback:
       animatorTrigger: PhaseChange
-      tintBoss: 0
-      tint: {r: 1, g: 1, b: 1, a: 1}
       effect: {fileID: 0}
       effectDuration: 0
       onPlay:
         m_PersistentCalls:
           m_Calls: []
-    useFallbackShockwave: 0
-    fallbackShockwaveRadius: 3.5
-    fallbackShockwaveColor: {r: 1, g: 0.8, b: 0.3, a: 0.8}
     onPhaseStart:
       m_PersistentCalls:
         m_Calls: []
   onPhaseStart:
     m_PersistentCalls:
       m_Calls: []
+  footstepSound: {fileID: 0}
+  walkStateName: Move
+  footstepTimes:
+  - 0.25
+  - 0.75
+  footstepMaxDuration: 0.45
   deathDestroyDelay: 2
   deathFeedback:
     animatorTrigger: Die
-    tintBoss: 0
-    tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
     onPlay:
@@ -576,24 +573,19 @@ MonoBehaviour:
   onHitTarget:
     m_PersistentCalls:
       m_Calls: []
-  hitTargetSound: {fileID: 0}
   radius: 2.5
-  damage: 2
+  damage: 7
   windupTime: 1.3
-  trackTime: 0.6
+  trackTime: 1
   recoveryTime: 0.8
   telegraphColor: {r: 1, g: 0.55, b: 0.1, a: 0.45}
-  useTargetReticle: 1
   reticleSprite: {fileID: 5091146171140590353, guid: f84bfb6de468abb4794b0a87bb796d8d, type: 3}
   reticleColor: {r: 1, g: 1, b: 1, a: 1}
   smokeSheet: {fileID: 2800000, guid: bf2e4b73321e8684a99a3ea2eb4b3952, type: 3}
   shellFallTime: 0.35
-  fallbackImpactColor: {r: 1, g: 0.8, b: 0.3, a: 0.8}
   attackSound: {fileID: 8300000, guid: a696b09f6ec8ab54f81bda75f0bb14cd, type: 3}
   windupFeedback:
     animatorTrigger: SlamWindup
-    tintBoss: 0
-    tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
     onPlay:
@@ -601,8 +593,6 @@ MonoBehaviour:
         m_Calls: []
   impactFeedback:
     animatorTrigger: Slam
-    tintBoss: 0
-    tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 7565251892749751187, guid: 290b62a1e7a058b4aa9f38a1d72a661c, type: 3}
     effectDuration: 1.8
     onPlay:
@@ -629,26 +619,22 @@ MonoBehaviour:
   onHitTarget:
     m_PersistentCalls:
       m_Calls: []
-  hitTargetSound: {fileID: 0}
   windupTime: 0.35
   dashSpeed: 14
   dashMaxTime: 1
   dashStopDistance: 1
   dashBurstMultiplier: 2
   dashEndMultiplier: 0.25
-  slashChargeTime: 0.6
+  slashChargeTime: 0.3
   swingDuration: 0.45
   swingMoveSpeed: 3
-  damage: 1
-  recoveryTime: 0.6
+  damage: 10
+  recoveryTime: 0.3
   swordHitbox: {fileID: 5765830351706997786}
   swordPivot: {fileID: 8124366495920641851}
-  pivotAuthoredFacingRight: 1
   attackSound: {fileID: 8300000, guid: d5b11321d2df18c42b96656fa9561483, type: 3}
   windupFeedback:
     animatorTrigger: DashWindup
-    tintBoss: 0
-    tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
     onPlay:
@@ -656,8 +642,6 @@ MonoBehaviour:
         m_Calls: []
   dashFeedback:
     animatorTrigger: Dash
-    tintBoss: 0
-    tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
     onPlay:
@@ -665,8 +649,6 @@ MonoBehaviour:
         m_Calls: []
   chargeFeedback:
     animatorTrigger: SlashCharge
-    tintBoss: 0
-    tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
     onPlay:
@@ -674,8 +656,6 @@ MonoBehaviour:
         m_Calls: []
   swingFeedback:
     animatorTrigger: Slash
-    tintBoss: 0
-    tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 2682934768013915845, guid: 43c82c6c55562184aa9d28be03cf86a7, type: 3}
     effectDuration: 0.8
     onPlay:
@@ -702,27 +682,20 @@ MonoBehaviour:
   onHitTarget:
     m_PersistentCalls:
       m_Calls: []
-  hitTargetSound: {fileID: 0}
   chargeTime: 1.2
   chargeRadius: 1.5
   chargeColor: {r: 1, g: 0.55, b: 0.1, a: 0.45}
-  useRingWarning: 0
-  ringColor: {r: 1, g: 1, b: 1, a: 1}
   projectilePrefab: {fileID: 3443028058532373506, guid: 808882486c4d5da4aaa3e8559a469ac7, type: 3}
   projectileCount: 4
   shotInterval: 0.15
   spawnOffset: 1
   projectileSpeed: 4
-  turnRate: 100
+  turnRate: 105
   projectileLifetime: 5
-  damage: 1
+  damage: 3
   recoveryTime: 1.2
-  fallbackColor: {r: 1, g: 0.5, b: 0.1, a: 1}
-  fallbackSize: 0.5
   chargeFeedback:
     animatorTrigger: BarrageCharge
-    tintBoss: 0
-    tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
     onPlay:
@@ -730,8 +703,6 @@ MonoBehaviour:
         m_Calls: []
   fireFeedback:
     animatorTrigger: BarrageFire
-    tintBoss: 0
-    tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
     onPlay:
@@ -759,24 +730,20 @@ MonoBehaviour:
   onHitTarget:
     m_PersistentCalls:
       m_Calls: []
-  hitTargetSound: {fileID: 0}
   windupTime: 0.4
   leapHeight: 14
   riseTime: 0.5
   shadowGrowTime: 1.8
-  shadowTrackTime: 1
+  shadowTrackTime: 1.6
   shadowStartScale: 0.15
   shadowColor: {r: 0, g: 0, b: 0, a: 0.55}
   fallTime: 0.2
   landingRadius: 2.5
-  damage: 2
+  damage: 20
   recoveryTime: 1
-  fallbackImpactColor: {r: 1, g: 0.8, b: 0.3, a: 0.8}
   attackSound: {fileID: 8300000, guid: 0961e8b3d5927e54abbe37a1c5688ba2, type: 3}
   windupFeedback:
     animatorTrigger: LeapWindup
-    tintBoss: 0
-    tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
     onPlay:
@@ -784,8 +751,6 @@ MonoBehaviour:
         m_Calls: []
   jumpFeedback:
     animatorTrigger: Leap
-    tintBoss: 0
-    tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
     onPlay:
@@ -793,8 +758,6 @@ MonoBehaviour:
         m_Calls: []
   landFeedback:
     animatorTrigger: Land
-    tintBoss: 0
-    tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 2877602522357850874, guid: ae2647ed76c81424cad3bab806150c06, type: 3}
     effectDuration: 1.5
     onPlay:
@@ -877,7 +840,6 @@ MonoBehaviour:
   strobeRate: 2
   strobeDepth: 0.75
   ambientMultiplier: 0.75
-  tintGlowSprites: 1
   restoreTime: 2
   blackoutAmbient: 0
   alarmSound: {fileID: 8300000, guid: 38d1c95288ac6a346a70dacb790a9d75, type: 3}
@@ -903,8 +865,6 @@ MonoBehaviour:
   nameText: {fileID: 3802852765753905792}
   nameShowTime: 3
   fightStartDelay: 1.2
-  blockShooting: 1
-  powerDownSound: {fileID: 0}
   coreOnSound: {fileID: 8300000, guid: 95bbf7000e81c8741a5e856ffe38e0d2, type: 3}
 --- !u!114 &7128335822861695170
 MonoBehaviour:
@@ -1068,10 +1028,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossHealthBar
   boss: {fileID: 2468163486454958963}
   healthSlider: {fileID: 5751999189234293493}
-  delayedSlider: {fileID: 0}
-  delayedWait: 0.4
-  delayedSpeed: 0.6
-  hideOnDeath: 1
 --- !u!1 &4908993889211053869
 GameObject:
   m_ObjectHideFlags: 0
@@ -1251,10 +1207,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossHealthBar
   boss: {fileID: 2468163486454958963}
   healthSlider: {fileID: 5751999189234293493}
-  delayedSlider: {fileID: 0}
-  delayedWait: 0.4
-  delayedSpeed: 0.6
-  hideOnDeath: 1
 --- !u!1 &6408620723741830957
 GameObject:
   m_ObjectHideFlags: 0

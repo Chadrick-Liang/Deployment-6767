@@ -134,4 +134,4 @@ MonoBehaviour:
   explosionSound: {fileID: 8300000, guid: c900190bc7d092640bd4c06f0094aeba, type: 3}
   debrisSound: {fileID: 0}
   audioOutput: {fileID: 4512303047992968733, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
-  size: 1
+  size: 1.5

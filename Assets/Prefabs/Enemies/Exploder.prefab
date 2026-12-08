@@ -156,20 +156,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d080b2bafa928124882fcbd5afb2cbc9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExploderMob
+  isRobot: 1
+  stunnedTint: {r: 0.35, g: 0.85, b: 1, a: 1}
   maxHealth: 20
-  moveSpeed: 1.5
-  damage: 15
+  moveSpeed: 2
+  damage: 25
   xpReward: 1
   ramReward: 0
   flashColor: {r: 1, g: 0, b: 0, a: 1}
   flashDuration: 0.3
   flashCount: 3
   deathClip: {fileID: 7400000, guid: 04d9ecd26cfe35c458eb7961fcf0251a, type: 2}
+  deathMaterial: {fileID: 0}
   hurtSound: {fileID: 8300000, guid: 0bdfb86d596313c41b16c62243f33338, type: 3}
   deathSound: {fileID: 8300000, guid: d4a8c47f447860d41beb8159dcfaf9da, type: 3}
   pitchVariation: 0
   minTimeBetweenHurtSounds: 0
-  deathLayerSound: {fileID: 0}
   audioOutput: {fileID: 4512303047992968733, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
   alertSound: {fileID: 8300000, guid: 77b10d1f8b6ab9447b66882e2500c50c, type: 3}
   moveLoopSound: {fileID: 8300000, guid: c49e9d30cd04a12439fb529dfdd2c9ac, type: 3}
@@ -182,8 +184,9 @@ MonoBehaviour:
       m_Calls: []
   ToggleAI: 0
   playerTag: Player
+  wallPadding: 0.02
   triggerRange: 0.8
-  explosionSize: 1
+  explosionSize: 1.2
   explodeWhenKilled: 0
   explosionPrefab: {fileID: 1517883655360203118, guid: bf73b855c3c83d9498840e0be9db03bc, type: 3}
   fuseLoopSound: {fileID: 8300000, guid: a696b09f6ec8ab54f81bda75f0bb14cd, type: 3}
