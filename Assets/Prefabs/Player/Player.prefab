@@ -1712,8 +1712,8 @@ MonoBehaviour:
   strikeEnd: 0.6
   windupAngle: 75
   strikeAngle: -45
-  windupHandOffset: {x: -0.08, y: 0.18}
-  strikeHandOffset: {x: 0.12, y: -0.1}
+  windupHandOffset: {x: 0, y: 0}
+  strikeHandOffset: {x: 0, y: 0}
   weaponAim: {fileID: 0}
   secondaryWeaponTransform: {fileID: 0}
   secondaryWeaponRenderer: {fileID: 0}
