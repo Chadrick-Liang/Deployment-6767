@@ -281,6 +281,7 @@ AudioMixerController:
   - {fileID: 563433128483776099}
   - {fileID: 922484093471279099}
   - {fileID: 400114338216381059}
+  - {fileID: 8187890146956726681}
   m_StartSnapshot: {fileID: 24500006}
   m_SuspendThreshold: -80
   m_EnableSuspend: 1
@@ -310,7 +311,7 @@ AudioMixerController:
     - ce2bb480d17442e4db9b5b158914486c
     name: View
   m_CurrentViewIndex: 0
-  m_TargetSnapshot: {fileID: 24500006}
+  m_TargetSnapshot: {fileID: 8187890146956726681}
 --- !u!243 &24300002
 AudioMixerGroupController:
   m_ObjectHideFlags: 0
@@ -365,6 +366,7 @@ AudioMixerSnapshotController:
     f8594aa12b83dc245a60c40df43ecc41: 1.3
     cae019624de202c4d852d5a882f15c81: 0.5
     e2287903ad61a034b9644030b427c30c: -12
+    0717b454e32c0a94c95c70424be6522a: -0.38642502
     6a249a84391034d409c273b5fb1501ae: -600
     196df26777a244a47bc2940671c37482: -10000
     11a9ee6789f3fb74dab366d63edcb0ad: 22000
@@ -382,7 +384,7 @@ AudioMixerSnapshotController:
     9ec7492c11c879949b0ddc639dd39b13: -12
     69efa07d47cf54947923a2963f25a0ba: 3
     accbac7dd66f331468748b366aae37af: -10
-    0fd7a2fd4f509b84d927d70a2402956f: -4
+    0fd7a2fd4f509b84d927d70a2402956f: -3.54491
     881bd9be6d87c3b418f98a4bb69441c0: -6
     ec25f16f5a49a0b4289778a912a5d017: 10
     a488a3ff074b3624688ad3e6caaedd2e: -10
@@ -842,6 +844,45 @@ AudioMixerGroupController:
   m_Mute: 0
   m_Solo: 0
   m_BypassEffects: 0
+--- !u!245 &8187890146956726681
+AudioMixerSnapshotController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Cutscene
+  m_AudioMixer: {fileID: 24100000}
+  m_SnapshotID: 1dbf1bf720af20e409c9ff308f7824d2
+  m_FloatValues:
+    d76dae105f8a4ac4699af0381ede80e0: -12
+    79424f80d8347a64c800c97335b83f08: -200
+    f97b7de041246724fb2cb680548c7973: 80
+    f8594aa12b83dc245a60c40df43ecc41: 1.3
+    cae019624de202c4d852d5a882f15c81: 0.5
+    e2287903ad61a034b9644030b427c30c: 0
+    0717b454e32c0a94c95c70424be6522a: 20
+    6a249a84391034d409c273b5fb1501ae: -600
+    196df26777a244a47bc2940671c37482: -10000
+    11a9ee6789f3fb74dab366d63edcb0ad: 22000
+    16d3bb284307a4e4180058c473cb82c2: -6
+    5a43baa8f1c6c2d46832cfd6fc58e7e1: -12
+    a2872ae867a42c846bda1d441dcfe55e: 100
+    90bd1539f0e087d408c85727c42d1829: -25
+    2e9a4f595a0403240982835a40d4b256: -4.3535094
+    ddec35f9412a98140af9efb7fe4b715c: 0.05
+    7a074b2a47e23544681b782fe20bc017: -46.605053
+    1e0cca7ae98e8c4489b8eff39682b916: -1000
+    f181918a09ed5fc469504c1d94858bb7: 0.06802497
+    114fd89a553dcd7418b14e039554af9a: 10
+    2eb4f0cb8ee0d8e41957ca516e855980: -400
+    9ec7492c11c879949b0ddc639dd39b13: -12
+    69efa07d47cf54947923a2963f25a0ba: 3
+    accbac7dd66f331468748b366aae37af: -10
+    0fd7a2fd4f509b84d927d70a2402956f: -3.5922942
+    881bd9be6d87c3b418f98a4bb69441c0: -6
+    ec25f16f5a49a0b4289778a912a5d017: 10
+    a488a3ff074b3624688ad3e6caaedd2e: -10
+  m_TransitionOverrides: {}
 --- !u!244 &8526354175234308407
 AudioMixerEffectController:
   m_ObjectHideFlags: 3

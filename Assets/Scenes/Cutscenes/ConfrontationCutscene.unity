@@ -930,10 +930,18 @@ MonoBehaviour:
   effectsSource: {fileID: 883776510}
   ambienceSource: {fileID: 350579085}
   d32bInterruptionLeadSeconds: 0.65
+  musicSource: {fileID: 794306392}
+  musicCues:
+  - lineId: P16
+    timing: 0
+    clip: {fileID: 8300000, guid: 100fa290cdf952c4eb8c8c8095ecbe25, type: 3}
+    volume: 1
+    loop: 1
+    fadeSeconds: 1
   directorDescentClip: {fileID: 8300000, guid: 9727e95b5227f7a46a59a0f2fa1dc4bb, type: 3}
   activationChirpClip: {fileID: 8300000, guid: db1ac7a56bb5401469dc2b6575d62078, type: 3}
   environmentalScanClip: {fileID: 8300000, guid: 20a99765f5bf3a146870a573aa24c707, type: 3}
-  alarmKlaxonClip: {fileID: 8300000, guid: 62fda80e5fa253c4d81b34a345c49a55, type: 3}
+  alarmKlaxonClip: {fileID: 8300000, guid: ece26c8ef90605e4a95fd5f4c458bc61, type: 3}
   weaponActivateClip: {fileID: 8300000, guid: f39c8e267aa95e541a67f4827d21dea0, type: 3}
   transitionStingClip: {fileID: 8300000, guid: 558110d04f1f1244296bb7a5af868d14, type: 3}
 --- !u!4 &287066166
@@ -1572,6 +1580,7 @@ GameObject:
   m_Component:
   - component: {fileID: 702659914}
   - component: {fileID: 702659915}
+  - component: {fileID: 702659916}
   m_Layer: 0
   m_Name: CutsceneAudio
   m_TagString: Untagged
@@ -1591,7 +1600,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 794306391}
   m_Father: {fileID: 287066166}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &702659915
@@ -1616,7 +1626,24 @@ MonoBehaviour:
   masterFullDb: -3
   musicFullDb: 0
   sfxFullDb: 0
+  pauseMasterDuckDb: -10
+  pauseDuckTime: 0.2
   gameOverSfxDuckDb: -10
+--- !u!114 &702659916
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 702659913}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea2ee91eb8c565e43bc9cd82c033335f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CutsceneAudioSnapshot
+  mixer: {fileID: 24100000, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
+  snapshotName: Cutscene
+  transitionTime: 0
 --- !u!1 &722462913
 GameObject:
   m_ObjectHideFlags: 0
@@ -1930,6 +1957,135 @@ CanvasGroup:
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
+--- !u!1 &794306390
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 794306391}
+  - component: {fileID: 794306392}
+  m_Layer: 0
+  m_Name: music
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &794306391
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 794306390}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 702659914}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &794306392
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 794306390}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 7532024907463755832, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: f9468b8716e11794a8611b2130bcb4d1, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &841145981
 GameObject:
   m_ObjectHideFlags: 0
@@ -3875,7 +4031,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 0
-  m_AdditionalShaderChannelsFlag: 0
+  m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
   m_SortingOrder: 0

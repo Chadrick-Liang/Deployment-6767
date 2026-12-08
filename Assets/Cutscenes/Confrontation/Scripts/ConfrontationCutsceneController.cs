@@ -29,6 +29,24 @@ public sealed class ConfrontationCutsceneController : MonoBehaviour
         public string Text { get; }
     }
 
+    private enum MusicCueTiming { BeforeLine, AfterLine }
+
+    /// <summary>One music change, fired when a given dialogue line starts or ends.</summary>
+    [System.Serializable]
+    private sealed class MusicCue
+    {
+        [Tooltip("Line ID from the script (D27, P15, D32b, ...).")]
+        public string lineId;
+        [Tooltip("Before Line: as the line starts (before its visuals). After Line: once the line has finished.")]
+        public MusicCueTiming timing = MusicCueTiming.BeforeLine;
+        [Tooltip("Track to switch to. Empty = fade the music out to silence.")]
+        public AudioClip clip;
+        [Range(0f, 1f)] public float volume = 1f;
+        public bool loop = true;
+        [Tooltip("Seconds to crossfade from the current track (or to fade out). 0 = hard cut.")]
+        [Min(0f)] public float fadeSeconds = 1f;
+    }
+
     private static readonly DialogueLine[] Lines =
     {
         new("D27", "DIRECTOR", "Deployment Unit Alpha detected."),
@@ -109,6 +127,17 @@ public sealed class ConfrontationCutsceneController : MonoBehaviour
     [SerializeField] private AudioSource ambienceSource;
     [SerializeField, Min(0f)] private float d32bInterruptionLeadSeconds = 0.65f;
 
+    [Header("Music Cues")]
+    [Tooltip("The scene's music source (CutsceneAudio/music). Whatever it plays on awake is the opening track.")]
+    [SerializeField] private AudioSource musicSource;
+    [Tooltip("Music changes tied to dialogue lines, by line ID. Line IDs: D27 D28 D29 P15 D30 P16 D31 P17 P18 D32 D32b " +
+             "P19 P20 D33 P21 D34 P22 D35 P23 D36 D37 D38.")]
+    [SerializeField] private MusicCue[] musicCues;
+
+    private AudioSource musicSourceB;
+    private AudioSource activeMusic;
+    private readonly Dictionary<AudioSource, Coroutine> musicFades = new();
+
     [Header("Reused Effects")]
     [SerializeField] private AudioClip directorDescentClip;
     [SerializeField] private AudioClip activationChirpClip;
@@ -185,6 +214,8 @@ public sealed class ConfrontationCutsceneController : MonoBehaviour
 
     private void Start()
     {
+        activeMusic = musicSource != null && (musicSource.isPlaying || musicSource.playOnAwake) ? musicSource : null;
+        ValidateMusicCues();
         sequence = StartCoroutine(PlaySequence());
     }
 
@@ -270,9 +301,11 @@ public sealed class ConfrontationCutsceneController : MonoBehaviour
 
         for (int index = 0; index < Lines.Length; index++)
         {
+            ApplyMusicCues(Lines[index].Id, MusicCueTiming.BeforeLine);
             yield return PrepareLine(index);
             yield return PlayLine(index);
             CompleteLine(index);
+            ApplyMusicCues(Lines[index].Id, MusicCueTiming.AfterLine);
             if (Lines[index].Id != "D32b")
             {
                 yield return new WaitForSeconds(lineGapSeconds);
@@ -849,6 +882,146 @@ public sealed class ConfrontationCutsceneController : MonoBehaviour
         if (!string.IsNullOrWhiteSpace(nextSceneName) && Application.CanStreamedLevelBeLoaded(nextSceneName))
         {
             SceneTransition.Load(nextSceneName);
+        }
+    }
+
+    // ------------------------------------------------------------ music cues
+
+    private void ApplyMusicCues(string lineId, MusicCueTiming timing)
+    {
+        if (musicCues == null || musicSource == null)
+        {
+            return;
+        }
+
+        foreach (MusicCue cue in musicCues)
+        {
+            if (cue != null && cue.timing == timing &&
+                string.Equals(cue.lineId?.Trim(), lineId, System.StringComparison.OrdinalIgnoreCase))
+            {
+                ChangeMusic(cue);
+            }
+        }
+    }
+
+    private void ChangeMusic(MusicCue cue)
+    {
+        AudioSource current = activeMusic;
+
+        if (cue.clip == null)
+        {
+            if (current != null)
+            {
+                FadeMusic(current, 0f, cue.fadeSeconds, true);
+            }
+
+            activeMusic = null;
+            return;
+        }
+
+        // Same track already playing: just adjust its volume / looping.
+        if (current != null && current.clip == cue.clip)
+        {
+            current.loop = cue.loop;
+            FadeMusic(current, cue.volume, cue.fadeSeconds, false);
+            return;
+        }
+
+        AudioSource next = current == musicSource ? GetSecondMusicSource() : musicSource;
+        if (current != null)
+        {
+            FadeMusic(current, 0f, cue.fadeSeconds, true);
+        }
+
+        StopMusicFade(next);
+        next.Stop();
+        next.clip = cue.clip;
+        next.loop = cue.loop;
+        next.volume = cue.fadeSeconds > 0f ? 0f : cue.volume;
+        next.Play();
+        FadeMusic(next, cue.volume, cue.fadeSeconds, false);
+        activeMusic = next;
+    }
+
+    // A second source on the same object and mixer group, so tracks can crossfade.
+    private AudioSource GetSecondMusicSource()
+    {
+        if (musicSourceB == null)
+        {
+            musicSourceB = musicSource.gameObject.AddComponent<AudioSource>();
+            musicSourceB.outputAudioMixerGroup = musicSource.outputAudioMixerGroup;
+            musicSourceB.playOnAwake = false;
+            musicSourceB.spatialBlend = musicSource.spatialBlend;
+            musicSourceB.priority = musicSource.priority;
+            musicSourceB.ignoreListenerPause = musicSource.ignoreListenerPause;
+        }
+
+        return musicSourceB;
+    }
+
+    private void FadeMusic(AudioSource source, float target, float seconds, bool stopAtEnd)
+    {
+        StopMusicFade(source);
+        musicFades[source] = StartCoroutine(FadeMusicRoutine(source, target, seconds, stopAtEnd));
+    }
+
+    private void StopMusicFade(AudioSource source)
+    {
+        if (musicFades.TryGetValue(source, out Coroutine running) && running != null)
+        {
+            StopCoroutine(running);
+        }
+
+        musicFades.Remove(source);
+    }
+
+    private IEnumerator FadeMusicRoutine(AudioSource source, float target, float seconds, bool stopAtEnd)
+    {
+        float start = source.volume;
+        for (float t = 0f; t < seconds; t += Time.deltaTime)
+        {
+            source.volume = Mathf.Lerp(start, target, t / seconds);
+            yield return null;
+        }
+
+        source.volume = target;
+        if (stopAtEnd)
+        {
+            source.Stop();
+        }
+
+        musicFades.Remove(source);
+    }
+
+    private void ValidateMusicCues()
+    {
+        if (musicCues == null)
+        {
+            return;
+        }
+
+        if (musicCues.Length > 0 && musicSource == null)
+        {
+            Debug.LogWarning("Confrontation cutscene has music cues but no Music Source assigned.", this);
+        }
+
+        foreach (MusicCue cue in musicCues)
+        {
+            if (cue == null) continue;
+            bool found = false;
+            foreach (DialogueLine line in Lines)
+            {
+                if (string.Equals(line.Id, cue.lineId?.Trim(), System.StringComparison.OrdinalIgnoreCase))
+                {
+                    found = true;
+                    break;
+                }
+            }
+
+            if (!found)
+            {
+                Debug.LogWarning($"Confrontation music cue refers to unknown line ID '{cue.lineId}'.", this);
+            }
         }
     }
 
