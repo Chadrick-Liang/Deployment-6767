@@ -101,7 +101,8 @@ GameObject:
   m_Component:
   - component: {fileID: 7144986508711485993}
   - component: {fileID: 7585725375125093041}
-  - component: {fileID: 598436135411387636}
+  - component: {fileID: 3895962302184307665}
+  - component: {fileID: 8557838195350057815}
   m_Layer: 0
   m_Name: welding_station
   m_TagString: Untagged
@@ -184,8 +185,21 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &598436135411387636
-BoxCollider2D:
+--- !u!210 &3895962302184307665
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8558225270313535206}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 5
+  m_SortAtRoot: 0
+  m_Sort3DAs2D: 0
+--- !u!60 &8557838195350057815
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -228,5 +242,11 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1.5}
-  m_EdgeRadius: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.5, y: 0.75}
+      - {x: -0.5, y: -0.75}
+      - {x: 0.5, y: -0.75}
+      - {x: 0.5, y: 0.46875}
+      - {x: 0.125, y: 0.75}
+  m_UseDelaunayMesh: 1

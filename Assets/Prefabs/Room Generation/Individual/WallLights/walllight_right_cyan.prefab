@@ -187,6 +187,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8918902555578823336}
   - component: {fileID: 4670024185997909688}
+  - component: {fileID: 6368824792909020512}
   m_Layer: 0
   m_Name: walllight_right_cyan
   m_TagString: Untagged
@@ -326,3 +327,15 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!210 &6368824792909020512
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4364490515009975179}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 5
+  m_SortAtRoot: 0

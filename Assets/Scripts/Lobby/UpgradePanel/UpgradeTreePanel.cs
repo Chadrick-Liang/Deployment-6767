@@ -11,6 +11,8 @@ namespace LobbyUpgrades
     /// Builds the circuit-board panel from the UpgradeTreeDefinition, routes the
     /// wires from the core chip to each section, and drives the detail card.
     /// </summary>
+    // Runs before UpgradePanelAudio so the auto-made Reset button exists when it hooks click sounds.
+    [DefaultExecutionOrder(-10)]
     public class UpgradeTreePanel : MonoBehaviour
     {
         [Header("Data")]
@@ -37,6 +39,19 @@ namespace LobbyUpgrades
         [SerializeField] TMP_Text detailCost;
         [SerializeField] Button upgradeButton;
         [SerializeField] TMP_Text upgradeButtonLabel;
+
+        [Header("Reset Stats Button")]
+        [Tooltip("Resets every upgrade back to level 1 (refunding RAM if the UpgradeManager says so). " +
+                 "Empty = a copy of the Upgrade button is made at runtime, to the left of it.")]
+        [SerializeField] Button resetButton;
+        [SerializeField] TMP_Text resetButtonLabel;
+        const string ResetText = "Reset";
+        const string ResetConfirmText = "Confirm?";
+        [Tooltip("The first click asks for confirmation; a second click within this many seconds resets.")]
+        [SerializeField, Min(0.5f)] float resetConfirmWindow = 3f;
+        [Tooltip("Width of the auto-made reset button and its gap from the Upgrade button.")]
+        [SerializeField] float autoResetButtonWidth = 220f;
+        [SerializeField] float autoResetButtonGap = 20f;
 
         [Header("Wires")]
         [SerializeField] float wireThickness = 3f;
@@ -77,12 +92,18 @@ namespace LobbyUpgrades
         bool built;
         bool wiresDirty;
         int seenResets;
+        float resetConfirmUntil = -1f;
+
+        bool ResetConfirming => resetConfirmUntil > Time.unscaledTime;
+
+        void Awake() => EnsureResetButton();
 
         void OnEnable()
         {
             IsOpen = true;
             manager.Changed += Refresh;
             upgradeButton.onClick.AddListener(OnUpgradeClicked);
+            if (resetButton != null) resetButton.onClick.AddListener(OnResetClicked);
             if (built) Refresh();
         }
 
@@ -92,6 +113,8 @@ namespace LobbyUpgrades
             IsOpen = false;
             manager.Changed -= Refresh;
             upgradeButton.onClick.RemoveListener(OnUpgradeClicked);
+            if (resetButton != null) resetButton.onClick.RemoveListener(OnResetClicked);
+            resetConfirmUntil = -1f;   // closing the panel cancels a pending confirm
         }
 
         void Start() => Build();
@@ -101,6 +124,68 @@ namespace LobbyUpgrades
             // Esc closes the panel instead of opening the pause menu.
             if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame && !PauseController.IsPaused)
                 ClosePanel();
+
+            // Confirm window ran out: back to the normal label.
+            if (resetConfirmUntil > 0f && !ResetConfirming)
+            {
+                resetConfirmUntil = -1f;
+                RefreshResetButton();
+            }
+        }
+
+        // ---------- Reset Stats button ----------
+
+        /// <summary>Makes the reset button from a copy of the Upgrade button if none was assigned.</summary>
+        void EnsureResetButton()
+        {
+            if (resetButton == null && upgradeButton != null)
+            {
+                GameObject copy = Instantiate(upgradeButton.gameObject, upgradeButton.transform.parent);
+                copy.name = "ResetStatsButton";
+                resetButton = copy.GetComponent<Button>();
+                resetButton.onClick = new Button.ButtonClickedEvent();   // drop anything copied from Upgrade
+
+                var source = (RectTransform)upgradeButton.transform;
+                var rect = (RectTransform)copy.transform;
+                rect.sizeDelta = new Vector2(autoResetButtonWidth, source.sizeDelta.y);
+                // Same row, to the left of the Upgrade button.
+                float shift = source.sizeDelta.x * source.pivot.x + autoResetButtonGap +
+                              autoResetButtonWidth * (1f - rect.pivot.x);
+                rect.anchoredPosition = source.anchoredPosition - new Vector2(shift, 0f);
+            }
+
+            if (resetButton != null && resetButtonLabel == null)
+                resetButtonLabel = resetButton.GetComponentInChildren<TMP_Text>(true);
+
+            RefreshResetButton();
+        }
+
+        void OnResetClicked()
+        {
+            if (manager == null) return;
+
+            // First click: ask. Second click (within the window): reset.
+            if (!ResetConfirming)
+            {
+                resetConfirmUntil = Time.unscaledTime + resetConfirmWindow;
+                RefreshResetButton();
+                return;
+            }
+
+            resetConfirmUntil = -1f;
+            ResetUpgrades();   // fires Changed -> Refresh
+        }
+
+        void RefreshResetButton()
+        {
+            if (resetButton == null) return;
+
+            // Nothing bought yet: nothing to reset.
+            resetButton.interactable = manager != null && manager.TotalPurchased > 0;
+            if (!resetButton.interactable) resetConfirmUntil = -1f;
+
+            if (resetButtonLabel != null)
+                resetButtonLabel.text = ResetConfirming ? ResetConfirmText : ResetText;
         }
 
         void LateUpdate()
@@ -335,10 +420,11 @@ namespace LobbyUpgrades
             }
 
             if (coreCountLabel != null)
-                coreCountLabel.text = $"{manager.TotalPurchased -7}/{manager.TotalTiers -7}";
+                coreCountLabel.text = $"{manager.TotalPurchased}/{manager.TotalTiers}";
             if (ramBalanceLabel != null)
                 ramBalanceLabel.text = $"{manager.Ram} Ram";
 
+            RefreshResetButton();
             RefreshDetail();
         }
 

@@ -94,8 +94,9 @@ GameObject:
   m_Component:
   - component: {fileID: 7403268097653607777}
   - component: {fileID: 6349943126651018420}
-  - component: {fileID: 6686141233910462458}
   - component: {fileID: 2783131243006702307}
+  - component: {fileID: 2033152581665211327}
+  - component: {fileID: 2564667500049105057}
   m_Layer: 0
   m_Name: generator
   m_TagString: Untagged
@@ -179,8 +180,46 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &6686141233910462458
-BoxCollider2D:
+--- !u!114 &2783131243006702307
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 612532167344979937}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ea7b9d6b50769545bac42d77e530720, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LightFlicker
+  preset: 1
+  targetLight: {fileID: 6699242022199849440}
+  glows:
+  - {fileID: 4617675899659662797}
+  wobbleSpeed: 0.6
+  wobbleAmount: 0.25
+  burstInterval: {x: 5, y: 15}
+  flickersPerBurst: {x: 1, y: 2}
+  flickerDuration: {x: 0.25, y: 0.8}
+  flickerMinLevel: 0.3
+  fadeSpeed: 4
+  outageChance: 0
+  outageDuration: {x: 0.8, y: 2.5}
+--- !u!210 &2033152581665211327
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 612532167344979937}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 5
+  m_SortAtRoot: 0
+  m_Sort3DAs2D: 0
+--- !u!60 &2564667500049105057
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -223,33 +262,13 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2, y: 1.5}
-  m_EdgeRadius: 0
---- !u!114 &2783131243006702307
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 612532167344979937}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8ea7b9d6b50769545bac42d77e530720, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LightFlicker
-  preset: 1
-  targetLight: {fileID: 6699242022199849440}
-  glows:
-  - {fileID: 4617675899659662797}
-  wobbleSpeed: 0.6
-  wobbleAmount: 0.25
-  burstInterval: {x: 5, y: 15}
-  flickersPerBurst: {x: 1, y: 2}
-  flickerDuration: {x: 0.25, y: 0.8}
-  flickerMinLevel: 0.3
-  fadeSpeed: 4
-  outageChance: 0
-  outageDuration: {x: 0.8, y: 2.5}
+  m_Points:
+    m_Paths:
+    - - {x: -1, y: -0.75}
+      - {x: 1, y: -0.75}
+      - {x: 1, y: 0}
+      - {x: -1, y: 0}
+  m_UseDelaunayMesh: 1
 --- !u!1 &3014486492172820684
 GameObject:
   m_ObjectHideFlags: 0

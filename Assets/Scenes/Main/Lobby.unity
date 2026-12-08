@@ -152,7 +152,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SkinChangePod
   promptText: {fileID: 1977215240}
   variantLabel: {fileID: 0}
-  labelFormat: '[E] ({1}/{2}) : {0}  '
+  labelFormat: '({1}/{2}) : {0}  '
   noneUnlockedText: Locked
   previewTint: {fileID: 0}
   changeSound: {fileID: 0}
@@ -190,7 +190,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: -0.00957489, y: -0.20551205}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -200,7 +200,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.4380953, y: 2.4380953}
+  m_Size: {x: 2.2947235, y: 2.4476528}
   m_EdgeRadius: 0
 --- !u!212 &70691374
 SpriteRenderer:
@@ -249,7 +249,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 9162623343914771467, guid: 358243990a32a844798af178ec6b942a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2511,6 +2511,11 @@ MonoBehaviour:
   detailCost: {fileID: 1488964357}
   upgradeButton: {fileID: 1734534900}
   upgradeButtonLabel: {fileID: 1690512983}
+  resetButton: {fileID: 0}
+  resetButtonLabel: {fileID: 0}
+  resetConfirmWindow: 3
+  autoResetButtonWidth: 220
+  autoResetButtonGap: 20
   wireThickness: 3
   pinSpacing: 28
   bendSize: 12

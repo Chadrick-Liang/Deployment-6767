@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4758912893939513020}
   - component: {fileID: 8878853980563654997}
-  - component: {fileID: 3345816401480963757}
+  - component: {fileID: 8955712894605349301}
   m_Layer: 0
   m_Name: vice_bench
   m_TagString: Untagged
@@ -92,8 +92,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &3345816401480963757
-BoxCollider2D:
+--- !u!60 &8955712894605349301
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -136,5 +136,11 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2, y: 1.125}
-  m_EdgeRadius: 0
+  m_Points:
+    m_Paths:
+    - - {x: 1, y: 0.4375}
+      - {x: 0, y: 0.5625}
+      - {x: -1, y: 0.5625}
+      - {x: -1, y: -0.5625}
+      - {x: 1, y: -0.5625}
+  m_UseDelaunayMesh: 1

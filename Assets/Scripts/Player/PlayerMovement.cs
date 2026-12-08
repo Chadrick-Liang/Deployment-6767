@@ -8,7 +8,7 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 5f;
 
-    /// <summary>Multiplier on Move Speed (set by PlayerStats' Movement Speed level). Dash is unaffected.</summary>
+    /// <summary>Multiplier on Move Speed (set by PlayerStats' Movement Speed level). Also scales the dash (see Dash Speed Scaling).</summary>
     public float SpeedMultiplier { get; private set; } = 1f;
     public void SetSpeedMultiplier(float multiplier) => SpeedMultiplier = Mathf.Max(0f, multiplier);
 
@@ -18,6 +18,9 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
     [SerializeField] private float dashDuration = 0.15f;
     [SerializeField] private float chainWindow = 0.6f;
     [SerializeField] private float dashCooldown = 1.5f;
+    [Tooltip("How much the Movement Speed multiplier also speeds up the dash (and so its distance). " +
+             "0 = dash ignores movement speed, 1 = dash scales fully with it.")]
+    [SerializeField, Range(0f, 1f)] private float dashSpeedScaling = 1f;
 
     [Header("Hitboxes")]
     [Tooltip("Trigger over the whole body: what enemy attacks and projectiles hit.")]
@@ -64,6 +67,10 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
             ? skillManager.DashCount
             : baseDashCount;
     
+    /// <summary>Dash speed after Movement Speed scaling.</summary>
+    private float CurrentDashSpeed =>
+        dashSpeed * Mathf.Lerp(1f, SpeedMultiplier, dashSpeedScaling);
+
     // Effective dash cooldown after applying the DashCooldown skill reduction
     private float EffectiveDashCooldown =>
     Mathf.Max(
@@ -370,7 +377,7 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
         // Dash movement takes priority
         if (isDashing)
         {
-            rb.linearVelocity = dashDirection * dashSpeed;
+            rb.linearVelocity = dashDirection * CurrentDashSpeed;
             return;
         }
 

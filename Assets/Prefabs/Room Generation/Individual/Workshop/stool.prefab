@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 674052371131756664}
   - component: {fileID: 6791098378482063247}
-  - component: {fileID: 5195369237902639872}
+  - component: {fileID: 7412343569850046937}
   m_Layer: 0
   m_Name: stool
   m_TagString: Untagged
@@ -92,8 +92,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &5195369237902639872
-BoxCollider2D:
+--- !u!60 &7412343569850046937
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -136,5 +136,10 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.5, y: 0.5625}
-  m_EdgeRadius: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.25, y: 0.28125}
+      - {x: -0.25, y: -0.28125}
+      - {x: 0.25, y: -0.28125}
+      - {x: 0.25, y: 0.28125}
+  m_UseDelaunayMesh: 1

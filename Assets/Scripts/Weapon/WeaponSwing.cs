@@ -21,8 +21,12 @@ public sealed class WeaponSwing : MonoBehaviour
     [SerializeField, Range(0.1f, 0.95f)] private float strikeEnd = 0.6f;
 
     [Header("Arc Relative To Aim")]
-    [SerializeField] private float windupAngle = 75f;
-    [SerializeField] private float strikeAngle = -45f;
+    [Tooltip("Total angle the weapon sweeps around the hand. The arc is centred on the cursor: " +
+             "it starts half this angle above the aim and ends half this angle below it.")]
+    [SerializeField, Range(10f, 300f)] private float swingArc = 120f;
+    [Tooltip("On: the hand stays on its pivot and only the weapon rotates around it. " +
+             "Off: the hand also moves by the Windup / Strike Hand Offsets below.")]
+    [SerializeField] private bool swingFromHandPivot = true;
     [SerializeField]
     private Vector2 windupHandOffset =
         new Vector2(-0.08f, 0.18f);
@@ -50,6 +54,19 @@ public sealed class WeaponSwing : MonoBehaviour
     [SerializeField, Range(20f, 70f)] private float dualSlashAngle = 45f;
     [Tooltip("Local X distance from the slash sprite pivot to the visible arc centre.")]
     [SerializeField, Min(0f)] private float dualSlashArtworkCenterOffset = 0.82f;
+    [Header("Slash Follows Swing Arc")]
+    [Tooltip("On: the slash glow is centred on the hand and sweeps with the weapon's arc (cursor in the middle, " +
+             "top to bottom), timed to the strike. Off: the slash placement settings below are used instead.")]
+    [SerializeField] private bool glowFollowsSwingArc = true;
+    [Tooltip("Centre of the circle the slash artwork's crescent is painted on, in sprite units at scale 1 " +
+             "(measured from slash_sheet_1x: slightly left of the sprite centre).")]
+    [SerializeField] private Vector2 slashArtArcCenter = new Vector2(-0.065f, 0f);
+    [Tooltip("Direction (degrees, sprite space) of the middle of the painted crescent. 0 = along the sprite's +X.")]
+    [SerializeField] private float slashArtArcMidAngle = 5f;
+    [Tooltip("Point in the slash animation (0-1) where the crescent has finished sweeping; the rest is fade-out. " +
+             "That point is lined up with the end of the weapon's strike.")]
+    [SerializeField, Range(0.1f, 1f)] private float slashArtSweepFraction = 0.6f;
+
     [Header("Slash Placement (single slash = dual main stroke)")]
     [Tooltip("Place the single-wrench slash exactly like the Dual Wrench main stroke, so switching between " +
              "one and two wrenches only adds the second stroke. Off = the old single slash placement.")]
@@ -225,11 +242,19 @@ public sealed class WeaponSwing : MonoBehaviour
             lockedDirection.y,
             lockedDirection.x) * Mathf.Rad2Deg;
 
-        Vector3 raisedPosition = restLocalPosition +
-            RotateOffset(windupHandOffset, aimAngle);
-        Vector3 followThroughPosition = restLocalPosition +
-            RotateOffset(strikeHandOffset, aimAngle);
+        Vector2 windupOffset = swingFromHandPivot ? Vector2.zero : windupHandOffset;
+        Vector2 strikeOffset = swingFromHandPivot ? Vector2.zero : strikeHandOffset;
 
+        Vector3 raisedPosition = restLocalPosition +
+            RotateOffset(windupOffset, aimAngle);
+        Vector3 followThroughPosition = restLocalPosition +
+            RotateOffset(strikeOffset, aimAngle);
+
+        // Arc centred on the cursor, swung around the hand. Aiming left mirrors it so the
+        // weapon always starts above the aim line and comes down through it.
+        float halfArc = swingArc * 0.5f * (lockedDirection.x < 0f ? -1f : 1f);
+        float windupAngle = halfArc;
+        float strikeAngle = -halfArc;
         float raisedAngle = aimAngle + windupAngle;
         float followThroughAngle = aimAngle + strikeAngle;
 
@@ -237,11 +262,11 @@ public sealed class WeaponSwing : MonoBehaviour
         // wrenches therefore begin above the player, cross during the
         // strike, and finish below on opposite sides.
         Vector2 mirroredWindupOffset = new Vector2(
-            -windupHandOffset.x,
-            windupHandOffset.y);
+            -windupOffset.x,
+            windupOffset.y);
         Vector2 mirroredStrikeOffset = new Vector2(
-            -strikeHandOffset.x,
-            strikeHandOffset.y);
+            -strikeOffset.x,
+            strikeOffset.y);
         Vector3 secondaryRaisedPosition = secondaryRestLocalPosition +
             RotateOffset(mirroredWindupOffset, aimAngle);
         Vector3 secondaryFollowThroughPosition = secondaryRestLocalPosition +
@@ -277,7 +302,7 @@ public sealed class WeaponSwing : MonoBehaviour
                 lockedDirection,
                 dualWield);
 
-            if (!slashStarted && normalizedTime >= weapon.SlashStartTime)
+            if (!slashStarted && normalizedTime >= SlashStartTime(weapon))
             {
                 StartSlashVisual(weapon, slashControllerOverride, dualWield);
                 slashStarted = true;
@@ -657,9 +682,10 @@ else
                 secondaryFollowThroughPosition,
                 secondaryRestPosition,
                 recovery),
-            Mathf.LerpUnclamped(
+            // Shortest way back to rest (the arc is mirrored when aiming left).
+            Mathf.LerpAngle(
                 secondaryFollowThroughAngle,
-                restAngle + 360f,
+                restAngle,
                 recovery),
             lockedDirection,
             dualWield);
@@ -702,6 +728,24 @@ else
         float hitRange = weapon.normalAttackRange + Mathf.Max(0f, rangeBonus);
         float rangeScale = hitRange / Mathf.Max(0.01f, slashReferenceRange);
         float slashScale = weapon.SlashScale * rangeScale;
+
+        if (glowFollowsSwingArc)
+        {
+            // Same mirroring as the weapon: aiming left flips the arc so it still starts above the aim.
+            bool aimingLeft = Mathf.Cos(aimAngle * Mathf.Deg2Rad) < 0f;
+
+            PlaceSlashOnArc(slashAnimator, slashRenderer, transform.position, aimAngle, slashScale, aimingLeft);
+            if (slashRenderer != null) slashRenderer.color = slashColor;
+
+            // Offhand: from its own hand, sweeping the other way, so the two strokes mirror each other.
+            if (dualWield && secondaryWeaponTransform != null)
+            {
+                PlaceSlashOnArc(secondarySlashAnimator, secondarySlashRenderer,
+                    secondaryWeaponTransform.position, aimAngle, slashScale, !aimingLeft);
+                if (secondarySlashRenderer != null) secondarySlashRenderer.color = slashColor * offhandSlashTint;
+            }
+            return;
+        }
 
         if (dualWield || singleMatchesDualStroke)
         {
@@ -748,6 +792,43 @@ else
             slashScale,
             ownerRoot,
             0f);
+    }
+
+    /// <summary>When the slash glow starts, as a fraction of the swing.</summary>
+    private float SlashStartTime(MeleeWeaponData weapon) =>
+        glowFollowsSwingArc ? windupEnd : weapon.SlashStartTime;
+
+    /// <summary>
+    /// Puts the centre of the painted crescent on <paramref name="handPosition"/> and turns it so the
+    /// middle of the crescent points along the aim. The artwork sweeps from its top (+Y) to its bottom;
+    /// <paramref name="mirror"/> flips it (flipY) so it sweeps the other way.
+    /// </summary>
+    private void PlaceSlashOnArc(
+        Animator animator,
+        SpriteRenderer renderer,
+        Vector3 handPosition,
+        float aimAngle,
+        float scale,
+        bool mirror)
+    {
+        if (animator == null || renderer == null)
+            return;
+
+        float midAngle = mirror ? -slashArtArcMidAngle : slashArtArcMidAngle;
+        float angle = aimAngle - midAngle;
+
+        Vector2 artCenter = slashArtArcCenter;
+        if (mirror) artCenter.y = -artCenter.y;
+
+        Transform slashTransform = animator.transform;
+        Vector3 position = handPosition - RotateOffset(artCenter * scale, angle);
+        position.z = slashTransform.position.z;
+
+        slashTransform.position = position;
+        slashTransform.rotation = Quaternion.Euler(0f, 0f, angle);
+        slashTransform.localScale = Vector3.one * scale;
+        renderer.flipX = false;
+        renderer.flipY = mirror;
     }
 
     private static void ConfigureSlashTransform(
@@ -869,9 +950,11 @@ else
         if (controller == null)
             return;
 
-        float targetDuration = duration * Mathf.Max(
-            0.001f,
-            weapon.SlashEndTime - weapon.SlashStartTime);
+        // Arc mode: the crescent finishes sweeping (slashArtSweepFraction of the clip) exactly when the
+        // weapon's strike ends, then fades out.
+        float targetDuration = glowFollowsSwingArc
+            ? duration * Mathf.Max(0.001f, strikeEnd - windupEnd) / slashArtSweepFraction
+            : duration * Mathf.Max(0.001f, weapon.SlashEndTime - weapon.SlashStartTime);
         float clipDuration = GetSlashClipDuration(
             controller);
 
