@@ -89,6 +89,10 @@ public sealed class BossRoomExit : MonoBehaviour
 
         yield return new WaitForSeconds(delayAfterRAMCollected);
 
+        // A boss kill usually levels the player up: wait for the skill pick so it is captured below.
+        while (SkillSelectionUI.IsSelecting)
+            yield return null;
+
         // Keep level, XP, skills and stats for the next round / the final boss.
         CurrentRun.CaptureFrom(FindPlayerRoot());
 

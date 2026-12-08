@@ -44,6 +44,33 @@ public class SkillSelectionUI : MonoBehaviour
     private Coroutine unlockRoutine;
     private Coroutine selectRoutine;
 
+    /// <summary>
+    /// True from the moment a level-up starts the slowdown until the last queued skill has been picked.
+    /// Scene loads (SceneTransition) and boss exits wait on this so the player always gets to choose.
+    /// </summary>
+    public static bool IsSelecting => selectingCount > 0;
+    private static int selectingCount;
+    private bool countedAsSelecting;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics() => selectingCount = 0;
+
+    private void SetSelecting(bool on)
+    {
+        if (countedAsSelecting == on) return;
+        countedAsSelecting = on;
+        selectingCount = Mathf.Max(0, selectingCount + (on ? 1 : -1));
+    }
+
+    // Other systems (room camera transition, scene fade, hit stop) also write timeScale;
+    // keep the game frozen while the picker is up.
+    private void LateUpdate()
+    {
+        // During the slowdown itself, SlowDownAndShow drives timeScale.
+        if (countedAsSelecting && !transitioning && Time.timeScale != 0f)
+            Time.timeScale = 0f;
+    }
+
     private void Awake()
     {
         if (skillSelectionPanel != null)
@@ -123,6 +150,7 @@ public class SkillSelectionUI : MonoBehaviour
         transitioning = false;
         buttonsReady = false;
         pendingSelections = 0;
+        SetSelecting(false);
 
         if (skillSelectionPanel != null)
             skillSelectionPanel.SetActive(false);
@@ -139,8 +167,11 @@ public class SkillSelectionUI : MonoBehaviour
         // Prevent multiple slowdown coroutines
         if (!selectionOpen && !transitioning)
         {
-            previousTimeScale = Time.timeScale;
+            // A hit stop (boss part dying) can be mid-freeze on the same frame as the level-up;
+            // don't restore to that slow-motion scale afterwards.
+            previousTimeScale = Time.timeScale >= 0.5f ? Time.timeScale : 1f;
             transitioning = true;
+            SetSelecting(true);
 
             slowdownRoutine = StartCoroutine(
                 SlowDownAndShow()
@@ -457,5 +488,6 @@ public class SkillSelectionUI : MonoBehaviour
         transitioning = false;
         buttonsReady = false;
         pendingSelections = 0;
+        SetSelecting(false);
     }
 }

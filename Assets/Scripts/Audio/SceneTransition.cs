@@ -87,6 +87,11 @@ public sealed class SceneTransition : MonoBehaviour
 
     private IEnumerator FadeOutThenLoad(System.Action load)
     {
+        // A level-up's skill picker is open (or about to open): let the player choose before
+        // the screen fades and the next scene / cutscene loads.
+        while (SkillSelectionUI.IsSelecting)
+            yield return null;
+
         float start = AudioListener.volume;
         float duration = Mathf.Max(FadeOutTime, VisualFadeOutTime);
         for (float t = 0f; t < duration; t += Time.unscaledDeltaTime)
