@@ -108,20 +108,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af6243ddef8e94e48b6005191b93e1bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeleeMob
-  maxHealth: 10
-  moveSpeed: 1.5
-  damage: 10
-  xpReward: 5
+  isRobot: 1
+  stunnedTint: {r: 0.35, g: 0.85, b: 1, a: 1}
+  maxHealth: 15
+  moveSpeed: 2
+  damage: 8
+  xpReward: 1
   ramReward: 0
   flashColor: {r: 1, g: 0, b: 0, a: 1}
   flashDuration: 0.3
   flashCount: 3
   deathClip: {fileID: 7400000, guid: 04d9ecd26cfe35c458eb7961fcf0251a, type: 2}
+  deathMaterial: {fileID: 0}
   hurtSound: {fileID: 8300000, guid: 0bdfb86d596313c41b16c62243f33338, type: 3}
   deathSound: {fileID: 8300000, guid: 6c09d33ca354f634c85b78a06e99ee3c, type: 3}
   pitchVariation: 0
   minTimeBetweenHurtSounds: 0
-  deathLayerSound: {fileID: 0}
   audioOutput: {fileID: 4512303047992968733, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
   alertSound: {fileID: 8300000, guid: 77b10d1f8b6ab9447b66882e2500c50c, type: 3}
   moveLoopSound: {fileID: 8300000, guid: c49e9d30cd04a12439fb529dfdd2c9ac, type: 3}
@@ -134,12 +136,10 @@ MonoBehaviour:
       m_Calls: []
   ToggleAI: 0
   playerTag: Player
-  audioSource: {fileID: 0}
+  wallPadding: 0.02
   attackRange: 1
-  attackCooldown: 1
-  maxAttackTime: 1.5
-  attackSound: {fileID: 0}
-  swingSound: {fileID: 0}
+  attackCooldown: 1.5
+  maxAttackTime: 0.7
   hitboxPivot: {fileID: 5705502691815028206}
 --- !u!61 &3802742733799948366
 BoxCollider2D:

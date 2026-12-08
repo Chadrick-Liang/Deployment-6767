@@ -15,6 +15,7 @@ public class MeleeMob : MobBase
     private float nextAttackTime;
     private Animator anim;
     private SpriteRenderer sr;
+    private GameObject hitboxObject;
 
     private bool attacking;
     private float attackEndTime;
@@ -29,15 +30,27 @@ public class MeleeMob : MobBase
         if (hitboxPivot != null)
         {
             MeleeHitbox hitbox = hitboxPivot.GetComponentInChildren<MeleeHitbox>(true);
-            hitbox.Init(damage, transform);
+            if (hitbox != null)
+            {
+                hitbox.Init(damage, transform);
+                hitboxObject = hitbox.gameObject;
+            }
         }
+    }
+
+    // The Attack clip switches the arm hitbox on and off. Make sure it can never stay on
+    // outside an attack (e.g. if the swing was cut short).
+    private void LateUpdate()
+    {
+        if (!attacking && hitboxObject != null && hitboxObject.activeSelf)
+            hitboxObject.SetActive(false);
     }
 
     protected override void HandleAI()
     {
         if (attacking)
         {
-            if (Time.time >= attackEndTime) attacking = false;
+            if (Time.time >= attackEndTime) EndAttack();
             return;
         }
 
@@ -77,6 +90,29 @@ public class MeleeMob : MobBase
 
     public void OnAttackEnd()
     {
-        attacking = false;
+        EndAttack();
     }
+
+    private void EndAttack()
+    {
+        attacking = false;
+        if (hitboxObject != null) hitboxObject.SetActive(false);
+    }
+
+    // Being stunned or knocked back interrupts the swing: without this the Attack animation
+    // kept playing (and the hitbox kept sweeping) while the mob was stunned / sliding back.
+    private void CancelSwing()
+    {
+        if (!attacking) return;
+
+        EndAttack();
+        if (anim != null)
+        {
+            anim.ResetTrigger("Attack");
+            anim.Play("Idle", 0, 0f);
+        }
+    }
+
+    protected override void OnStunStarted() => CancelSwing();
+    protected override void OnKnockbackStarted() => CancelSwing();
 }

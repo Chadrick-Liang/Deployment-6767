@@ -485,7 +485,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossController
   isRobot: 1
   stunnedTint: {r: 0.35, g: 0.85, b: 1, a: 1}
-  maxHealth: 100
+  maxHealth: 150
   moveSpeed: 2
   damage: 5
   xpReward: 10

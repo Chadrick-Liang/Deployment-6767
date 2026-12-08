@@ -160,7 +160,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 062a8257d66cb234288e1fbef561d18c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCloneAnimationRelay
-  footstepSound: {fileID: 0}
 --- !u!114 &6054258440547989703
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -758,20 +757,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCloneMob
   isRobot: 1
   stunnedTint: {r: 0.35, g: 0.85, b: 1, a: 1}
-  maxHealth: 50
+  maxHealth: 67
   moveSpeed: 1.5
-  damage: 3
+  damage: 6
   xpReward: 1
   ramReward: 0
   flashColor: {r: 1, g: 0, b: 0, a: 1}
   flashDuration: 0.3
   flashCount: 3
   deathClip: {fileID: 0}
+  deathMaterial: {fileID: 0}
   hurtSound: {fileID: 8300000, guid: 0bdfb86d596313c41b16c62243f33338, type: 3}
   deathSound: {fileID: 8300000, guid: 6c09d33ca354f634c85b78a06e99ee3c, type: 3}
   pitchVariation: 0.1
   minTimeBetweenHurtSounds: 0.06
-  deathLayerSound: {fileID: 0}
   audioOutput: {fileID: 4512303047992968733, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
   alertSound: {fileID: 8300000, guid: 77b10d1f8b6ab9447b66882e2500c50c, type: 3}
   moveLoopSound: {fileID: 8300000, guid: 1bc6e6111337dc14db1674005e6d06c2, type: 3}
@@ -785,12 +784,8 @@ MonoBehaviour:
   ToggleAI: 1
   playerTag: Player
   wallPadding: 0.02
-  bodyAnimator: {fileID: 0}
-  bodyRenderer: {fileID: 0}
-  skipTeleportIn: 1
   weaponPivot: {fileID: 847262438486331533}
   weaponRenderer: {fileID: 7990115460973599561}
-  muzzleFlash: {fileID: 0}
   cloneTint: {r: 1, g: 0.55, b: 0.6, a: 1}
   turnDeadZone: 0.3
   weaponData: {fileID: 11400000, guid: 14f7220f959654649a5112a29e57e9b8, type: 2}
@@ -814,7 +809,6 @@ MonoBehaviour:
   playerLayers:
     serializedVersion: 2
     m_Bits: 64
-  dashEnabled: 1
   dashMinDistance: 1.8
   dashMaxDistance: 4.5
   dashSpeed: 14
@@ -823,9 +817,7 @@ MonoBehaviour:
   dashWindup: 0.35
   dashTelegraphTint: {r: 1, g: 0.95, b: 0.5, a: 1}
   dashGlint: {fileID: 0}
-  tintDashTelegraph: 0
   dashSwingHold: 0.05
-  invulnerableWhileDashing: 0
   dashSound: {fileID: 8300000, guid: 905b4e499fbff9641a82669e4cb08ecb, type: 3}
   afterimageInterval: 0.04
   afterimageLife: 0.2
@@ -854,7 +846,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0be8c0e68988fc4ab4d14e9120ef648, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CloneGlitchFx
-  body: {fileID: 0}
   glowMaterial: {fileID: 2100000, guid: 2c6cd8ee7322d9248adfb8530a746978, type: 2}
   splitLeft: {r: 1, g: 0.12, b: 0.16, a: 1}
   splitRight: {r: 0.65, g: 0.02, b: 0.08, a: 1}
@@ -881,5 +872,3 @@ MonoBehaviour:
   deathDuration: 0.75
   deathShake: 0.3
   debrisPerColour: 14
-  deathGlitchSound: {fileID: 0}
-  audioOutput: {fileID: 4512303047992968733, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}

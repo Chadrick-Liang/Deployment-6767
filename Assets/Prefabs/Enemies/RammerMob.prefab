@@ -204,7 +204,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RammerMob
   isRobot: 1
   stunnedTint: {r: 0.35, g: 0.85, b: 1, a: 1}
-  maxHealth: 15
+  maxHealth: 20
   moveSpeed: 1.5
   damage: 10
   xpReward: 1
@@ -213,11 +213,11 @@ MonoBehaviour:
   flashDuration: 0.3
   flashCount: 3
   deathClip: {fileID: 7400000, guid: 04d9ecd26cfe35c458eb7961fcf0251a, type: 2}
+  deathMaterial: {fileID: 0}
   hurtSound: {fileID: 8300000, guid: 0bdfb86d596313c41b16c62243f33338, type: 3}
   deathSound: {fileID: 8300000, guid: 6c09d33ca354f634c85b78a06e99ee3c, type: 3}
   pitchVariation: 0
   minTimeBetweenHurtSounds: 0
-  deathLayerSound: {fileID: 0}
   audioOutput: {fileID: 4512303047992968733, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
   alertSound: {fileID: 8300000, guid: 77b10d1f8b6ab9447b66882e2500c50c, type: 3}
   moveLoopSound: {fileID: 8300000, guid: d632ad918bb9edb4fb1d1c26a3cc79bf, type: 3}
@@ -241,8 +241,3 @@ MonoBehaviour:
   recoverTime: 1
   knockbackSpeed: 7
   knockbackDuration: 0.15
-  chargeUpSound: {fileID: 0}
-  chargeLoopSound: {fileID: 0}
-  wallCrashSound: {fileID: 0}
-  ramHitSound: {fileID: 0}
-  recoverSound: {fileID: 0}

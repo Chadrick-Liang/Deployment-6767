@@ -5597,7 +5597,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossController
   isRobot: 1
   stunnedTint: {r: 0.35, g: 0.85, b: 1, a: 1}
-  maxHealth: 100
+  maxHealth: 150
   moveSpeed: 1.5
   damage: 3
   xpReward: 10
@@ -5606,21 +5606,15 @@ MonoBehaviour:
   flashDuration: 0.16
   flashCount: 1
   deathClip: {fileID: 0}
+  deathMaterial: {fileID: 0}
   hurtSound: {fileID: 8300000, guid: 0bdfb86d596313c41b16c62243f33338, type: 3}
   deathSound: {fileID: 8300000, guid: 313c449524257a24c8dd07a100ebc0b8, type: 3}
   pitchVariation: 0.1
   minTimeBetweenHurtSounds: 0.06
-  deathLayerSound: {fileID: 0}
   audioOutput: {fileID: 4512303047992968733, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
   alertSound: {fileID: 8300000, guid: 77b10d1f8b6ab9447b66882e2500c50c, type: 3}
   moveLoopSound: {fileID: 8300000, guid: 0961e8b3d5927e54abbe37a1c5688ba2, type: 3}
   moveLoopOutput: {fileID: 5471187307535606727, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
-  footstepSound: {fileID: 8300000, guid: 0961e8b3d5927e54abbe37a1c5688ba2, type: 3}
-  walkStateName: Move
-  footstepTimes:
-  - 0.245
-  - 0.857
-  footstepMaxDuration: 0.45
   OnHealthChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -5632,7 +5626,6 @@ MonoBehaviour:
   wallPadding: 0.02
   spriteRenderer: {fileID: 0}
   animator: {fileID: 0}
-  spriteFacesRight: 1
   bodyCenterOffset: {x: 0, y: 0}
   healthBarRoot: {fileID: 8769883713596258133}
   damageLayers:
@@ -5641,39 +5634,33 @@ MonoBehaviour:
   startDelay: 1.5
   idleTime: 1.2
   idleMinDistance: 3
-  introSound: {fileID: 0}
   phaseChanges:
   - healthPercent: 0.5
     transitionTime: 1.5
     feedback:
       animatorTrigger: PhaseChange
-      tintBoss: 0
-      tint: {r: 1, g: 1, b: 1, a: 1}
       effect: {fileID: 0}
       effectDuration: 0
-      sound: {fileID: 0}
-      loopSound: {fileID: 0}
       onPlay:
         m_PersistentCalls:
           m_Calls: []
-    useFallbackShockwave: 0
-    fallbackShockwaveRadius: 3.5
-    fallbackShockwaveColor: {r: 1, g: 0.8, b: 0.3, a: 0.8}
     onPhaseStart:
       m_PersistentCalls:
         m_Calls: []
   onPhaseStart:
     m_PersistentCalls:
       m_Calls: []
+  footstepSound: {fileID: 8300000, guid: 0961e8b3d5927e54abbe37a1c5688ba2, type: 3}
+  walkStateName: Move
+  footstepTimes:
+  - 0.245
+  - 0.857
+  footstepMaxDuration: 0.45
   deathDestroyDelay: 2
   deathFeedback:
     animatorTrigger: Die
-    tintBoss: 0
-    tint: {r: 1, g: 1, b: 1, a: 1}
     effect: {fileID: 0}
     effectDuration: 0
-    sound: {fileID: 0}
-    loopSound: {fileID: 0}
     onPlay:
       m_PersistentCalls:
         m_Calls: []
@@ -5698,7 +5685,6 @@ MonoBehaviour:
   onHitTarget:
     m_PersistentCalls:
       m_Calls: []
-  hitTargetSound: {fileID: 0}
   arcPrefab: {fileID: 9191226768067592897, guid: 1c9f694f6ba9d5145bb7f7f85893b40c, type: 3}
   extinguishTrigger: Extinguish
   extinguishTime: 0.72
@@ -5708,7 +5694,7 @@ MonoBehaviour:
   recoveryTime: 0.7
   radius: 1.8
   originOffset: {x: 0, y: -0.3}
-  fireDamage: 1
+  fireDamage: 10
   tickInterval: 0.4
   arcSound: {fileID: 8300000, guid: 46464c3557a556146bd7ba2cb9523450, type: 3}
 --- !u!114 &9050028469834467973
@@ -5732,15 +5718,15 @@ MonoBehaviour:
   onHitTarget:
     m_PersistentCalls:
       m_Calls: []
-  hitTargetSound: {fileID: 0}
   burstPrefab: {fileID: 4043639822751897048, guid: 782478dee94a4684e9a02261d6af330f, type: 3}
   burstPrefabLifetime: 1.8
   animationTrigger: HeatBurst
   hitTime: 1
-  recoveryTime: 0.7
+  recoveryTime: 0.5
   radius: 2
-  damage: 2
+  damage: 15
   burstSound: {fileID: 8300000, guid: c900190bc7d092640bd4c06f0094aeba, type: 3}
+  burstSoundDelay: 1
 --- !u!114 &3209095664683326044
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5762,9 +5748,7 @@ MonoBehaviour:
   onHitTarget:
     m_PersistentCalls:
       m_Calls: []
-  hitTargetSound: {fileID: 0}
   laserPrefab: {fileID: 2685152701533691329, guid: 8a44481c47725364ca82c97505908e40, type: 3}
-  stretchLaserToLength: 1
   laserPrefabLifetime: 1
   firePrefab: {fileID: 1786992345099996198, guid: 0a5c94b71b61b3b449ce41cfe98f288f, type: 3}
   animationTrigger: LineBurn
@@ -5778,7 +5762,7 @@ MonoBehaviour:
   eyeOffset: {x: 1.5, y: 0}
   laneOffsetY: 0
   beamStartDistance: 1.5
-  beamDamage: 2
+  beamDamage: 8
   blockingLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -5786,7 +5770,7 @@ MonoBehaviour:
   fireSpacing: 1
   fireRadius: 0.5
   fireDuration: 4
-  fireTickDamage: 1
+  fireTickDamage: 4
   fireTickInterval: 0.5
   laserSound: {fileID: 8300000, guid: 46464c3557a556146bd7ba2cb9523450, type: 3}
 --- !u!114 &2004491040134489062
@@ -5805,14 +5789,12 @@ MonoBehaviour:
   spewTrigger: Spew
   firstFireballTime: 0.3
   spewDuration: 1.5
-  arena: {fileID: 0}
-  fallbackArenaSize: {x: 16, y: 10}
+  arenaSize: {x: 16, y: 10}
   edgeMargin: 1
   blockingLayers:
     serializedVersion: 2
     m_Bits: 0
   firePrefab: {fileID: 1786992345099996198, guid: 0a5c94b71b61b3b449ce41cfe98f288f, type: 3}
-  fireballPrefab: {fileID: 0}
   fireCount: 8
   aimedAtPlayer: 2
   playerScatter: 3
@@ -5820,14 +5802,11 @@ MonoBehaviour:
   fireballSpeed: 4
   minTravelTime: 0.5
   arcHeight: 1.5
-  damageInFlight: 0
-  flightDamage: 1
-  flightRadius: 0.3
   minDistanceFromBoss: 2
   minDistanceFromPlayer: 2.5
   minSpacing: 1.5
   fireRadius: 0.5
-  fireTickDamage: 1
+  fireTickDamage: 4
   fireTickInterval: 0.5
   spewSound: {fileID: 8300000, guid: d262cc9b816d4894aba7a294a0b614f2, type: 3}
   fireballLandSound: {fileID: 8300000, guid: 34b39340385649e408840dc19d0e897a, type: 3}
@@ -5849,7 +5828,6 @@ MonoBehaviour:
   strobeRate: 2
   strobeDepth: 0.75
   ambientMultiplier: 0.7
-  tintGlowSprites: 1
   restoreTime: 2
   blackoutAmbient: 0.12
   alarmSound: {fileID: 8300000, guid: ece26c8ef90605e4a95fd5f4c458bc61, type: 3}
@@ -5871,8 +5849,12 @@ MonoBehaviour:
   arcPrefab: {fileID: 9191226768067592897, guid: 1c9f694f6ba9d5145bb7f7f85893b40c, type: 3}
   arcDrawTime: 1.17
   finishedRingSprite: {fileID: 6731789466422536166, guid: c00e15a71b556e649965da1a2fa6d967, type: 3}
+  arcArtRadius: 1.81
+  arcArtDepth: 1.92
+  arcArtCentre: {x: -0.018, y: 0.3}
+  halfOverlap: 0.15
+  ringFit: 1
   ringHoldTime: 0.4
-  emergeAtRoomCentre: 1
   holeRadius: 1.8
   holeAspect: 0.45
   lipFraction: 0.45
@@ -5894,11 +5876,8 @@ MonoBehaviour:
   nameText: {fileID: 6831517624746854657}
   nameShowTime: 3
   fightStartDelay: 1.2
-  blockShooting: 1
   stompSound: {fileID: 8300000, guid: 0961e8b3d5927e54abbe37a1c5688ba2, type: 3}
   cutSound: {fileID: 8300000, guid: 46464c3557a556146bd7ba2cb9523450, type: 3}
-  holeOpenSound: {fileID: 0}
-  emergeSound: {fileID: 0}
 --- !u!114 &87915601598315770
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6052,10 +6031,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossHealthBar
   boss: {fileID: 4126660396833824991}
   healthSlider: {fileID: 8747004652727933632}
-  delayedSlider: {fileID: 0}
-  delayedWait: 0.4
-  delayedSpeed: 0.6
-  hideOnDeath: 1
 --- !u!1 &8960449023485403717
 GameObject:
   m_ObjectHideFlags: 0
@@ -6160,10 +6135,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossHealthBar
   boss: {fileID: 4126660396833824991}
   healthSlider: {fileID: 8747004652727933632}
-  delayedSlider: {fileID: 0}
-  delayedWait: 0.4
-  delayedSpeed: 0.6
-  hideOnDeath: 1
 --- !u!1 &9063747697840565345
 GameObject:
   m_ObjectHideFlags: 0

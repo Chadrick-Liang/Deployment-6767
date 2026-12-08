@@ -25,6 +25,8 @@ public class HeatBurstAttack : WelderAttack
     [Header("Heat Burst Audio")]
     [Tooltip("One clip for the whole attack, played as the heat starts building. The blast lands at Hit Time; the sound is cut when the attack ends (Hit Time + Recovery Time).")]
     [SerializeField] private AudioClip burstSound;
+    [Tooltip("Seconds after the attack starts before the burst sound plays. It still stops when the attack ends.")]
+    [SerializeField, Min(0f)] private float burstSoundDelay = 0f;
 
     protected override void Awake()
     {
@@ -51,12 +53,23 @@ public class HeatBurstAttack : WelderAttack
         Boss.PlayAnim(animationTrigger);
         float start = Time.time;
         SpawnEffect(burstPrefab, feet, burstPrefabLifetime);
-        Boss.PlaySfxFor(burstSound, hitTime + recoveryTime);
+        StartCoroutine(PlayBurstSoundDelayed(hitTime + recoveryTime));
 
         yield return WaitUntilElapsed(start, hitTime);
         DealDamage(area, damage);
 
         yield return new WaitForSeconds(recoveryTime);
+    }
+
+    // Runs on this attack, so Cancel() (boss died) stops it before the sound plays.
+    private IEnumerator PlayBurstSoundDelayed(float attackDuration)
+    {
+        if (burstSoundDelay > 0f)
+            yield return new WaitForSeconds(burstSoundDelay);
+
+        float remaining = attackDuration - burstSoundDelay;
+        if (remaining > 0f)
+            Boss.PlaySfxFor(burstSound, remaining);
     }
 
     protected override void OnDrawGizmosSelected()

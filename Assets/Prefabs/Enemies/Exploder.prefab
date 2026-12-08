@@ -158,7 +158,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ExploderMob
   isRobot: 1
   stunnedTint: {r: 0.35, g: 0.85, b: 1, a: 1}
-  maxHealth: 20
+  maxHealth: 15
   moveSpeed: 2
   damage: 25
   xpReward: 1

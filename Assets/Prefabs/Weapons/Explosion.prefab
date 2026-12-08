@@ -127,7 +127,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 815449e7b3d6e75418b88c6b829cc15a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Explosion
-  damage: 10
+  damage: 15
   radius: 0.6
   targetTag: Player
   damageDelay: 0.15
