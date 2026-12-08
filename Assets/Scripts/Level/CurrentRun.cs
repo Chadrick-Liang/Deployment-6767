@@ -23,8 +23,8 @@ public class RunState
     // ---- Loop
     /// <summary>0 on the first pass, 1 after the first loop, etc.</summary>
     public int loopCount;
-    /// <summary>Multiplier applied to every mob's max health this loop.</summary>
-    public float mobHealthMultiplier = 1.5f;
+    /// <summary>Multiplier applied to every mob's max health this loop (stage 1 = x1, per the design doc).</summary>
+    public float mobHealthMultiplier = 1f;
 
     // ---- Player progress (only valid once captured at the end of a stage)
     public bool hasPlayerProgress;
@@ -120,14 +120,17 @@ public static class CurrentRun
         Debug.Log($"[CurrentRun] Saved level {State.level}, {State.currentHealth} HP, {State.skills.Count} skill(s).");
     }
 
-    /// <summary>Call when the player loops back after a boss. 1.5 = mobs get +50% health (compounding).</summary>
+    /// <summary>Call when the player loops back after a boss. 1.5 = each loop adds +50% of base mob health (x1, x1.5, x2...).</summary>
     public static void AdvanceLoop(float mobHealthMultiplierPerLoop)
     {
         if (State == null)
             State = new RunState();
 
         State.loopCount++;
-        State.mobHealthMultiplier *= Mathf.Max(0f, mobHealthMultiplierPerLoop);
+        // Linear per stage, as in the design doc: with 1.5 per loop, stage 1 = x1, stage 2 = x1.5,
+        // stage 3 = x2 (each loop adds the same step instead of compounding 1.5, 2.25, 3.4...).
+        float step = Mathf.Max(0f, mobHealthMultiplierPerLoop - 1f);
+        State.mobHealthMultiplier = 1f + step * State.loopCount;
         Debug.Log($"[CurrentRun] Loop {State.loopCount}: mob health x{State.mobHealthMultiplier:0.##}");
     }
 

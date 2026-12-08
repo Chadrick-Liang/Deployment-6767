@@ -127,11 +127,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 815449e7b3d6e75418b88c6b829cc15a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Explosion
-  damage: 15
+  damage: 10
   radius: 0.6
   targetTag: Player
   damageDelay: 0.15
   explosionSound: {fileID: 8300000, guid: c900190bc7d092640bd4c06f0094aeba, type: 3}
   debrisSound: {fileID: 0}
   audioOutput: {fileID: 4512303047992968733, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
-  size: 1.5
+  size: 1

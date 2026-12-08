@@ -585,7 +585,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DirectorBoss
   isRobot: 1
   stunnedTint: {r: 0.35, g: 0.85, b: 1, a: 1}
-  maxHealth: 200
+  maxHealth: 100
   moveSpeed: 1.5
   damage: 5
   xpReward: 0
@@ -676,7 +676,7 @@ MonoBehaviour:
   chargeTime: 1
   beamDuration: 2
   beamWidth: 0.8
-  damagePerTick: 8
+  damagePerTick: 5
   tickInterval: 0.25
   chargeTurnSpeed: 30
   beamTurnSpeed: 25
@@ -2418,13 +2418,13 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   exclusive: 1
-  recoveryTime: 0.8
+  recoveryTime: 0.6
   chargeTime: 1.1
   lockTime: 0.35
   beamDuration: 1.2
   beamLength: 20
   beamWidth: 0.9
-  damagePerTick: 4
+  damagePerTick: 1
   tickInterval: 0.2
   trackTurnSpeed: 150
   telegraphColor: {r: 0.55, g: 0.15, b: 0.9, a: 0.55}
@@ -2475,10 +2475,10 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   exclusive: 0
-  recoveryTime: 0.6
+  recoveryTime: 0.4
   projectilePrefab: {fileID: 7327767592099711349, guid: 450a36e869d050f43b89fa63dbd52044, type: 3}
   projectileSpeed: 9
-  damage: 6
+  damage: 1
   backOffDistance: 4
   pullBack: 1.5
   backOffTime: 0.6
@@ -2529,14 +2529,14 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   exclusive: 1
-  recoveryTime: 0.8
+  recoveryTime: 0.6
   liftHeight: 3
   trackTime: 1.1
   lockTime: 0.4
   followSharpness: 4
   slamTime: 0.2
   radius: 2
-  damage: 10
+  damage: 2
   shadowColor: {r: 0.12, g: 0, b: 0.2, a: 0.6}
   impactShake: 0.15
   impactFrames:
@@ -3475,12 +3475,12 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   exclusive: 1
-  recoveryTime: 0.8
-  windupTime: 1
+  recoveryTime: 0.6
+  windupTime: 0.8
   flameDuration: 2
   coneRange: 6
   coneHalfAngle: 28
-  damagePerTick: 4
+  damagePerTick: 1
   tickInterval: 0.25
   trackTurnSpeed: 50
   telegraphColor: {r: 0.85, g: 0.92, b: 1, a: 0.45}
@@ -3521,13 +3521,13 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   exclusive: 1
-  recoveryTime: 0.8
+  recoveryTime: 0.6
   shortWallLength: 5
-  segmentLength: 2
+  segmentLength: 1.5
   wallThickness: 1
   telegraphTime: 1.1
   burnTime: 4
-  damagePerTick: 4
+  damagePerTick: 1
   tickInterval: 0.4
   telegraphColor: {r: 0.85, g: 0.92, b: 1, a: 0.45}
   drawBackSharpness: 4
@@ -3568,10 +3568,10 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   exclusive: 0
-  recoveryTime: 0.6
+  recoveryTime: 0.4
   projectilePrefab: {fileID: 8604980803842864939, guid: 5a3dbcc90c7663042b63e1e257d60f0f, type: 3}
   projectileSpeed: 9
-  damage: 6
+  damage: 1
   backOffDistance: 4
   pullBack: 1.5
   backOffTime: 0.6

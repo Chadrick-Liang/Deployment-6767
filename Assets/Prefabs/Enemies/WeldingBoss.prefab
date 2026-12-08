@@ -5597,7 +5597,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossController
   isRobot: 1
   stunnedTint: {r: 0.35, g: 0.85, b: 1, a: 1}
-  maxHealth: 150
+  maxHealth: 100
   moveSpeed: 1.5
   damage: 3
   xpReward: 10
@@ -5722,7 +5722,7 @@ MonoBehaviour:
   burstPrefabLifetime: 1.8
   animationTrigger: HeatBurst
   hitTime: 1
-  recoveryTime: 0.5
+  recoveryTime: 0.7
   radius: 2
   damage: 15
   burstSound: {fileID: 8300000, guid: c900190bc7d092640bd4c06f0094aeba, type: 3}
@@ -5762,7 +5762,7 @@ MonoBehaviour:
   eyeOffset: {x: 1.5, y: 0}
   laneOffsetY: 0
   beamStartDistance: 1.5
-  beamDamage: 8
+  beamDamage: 10
   blockingLayers:
     serializedVersion: 2
     m_Bits: 0

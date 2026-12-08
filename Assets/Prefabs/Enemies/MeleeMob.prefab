@@ -139,7 +139,7 @@ MonoBehaviour:
   wallPadding: 0.02
   attackRange: 1
   attackCooldown: 1.5
-  maxAttackTime: 0.7
+  maxAttackTime: 1.5
   hitboxPivot: {fileID: 5705502691815028206}
 --- !u!61 &3802742733799948366
 BoxCollider2D:

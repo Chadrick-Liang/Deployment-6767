@@ -757,9 +757,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCloneMob
   isRobot: 1
   stunnedTint: {r: 0.35, g: 0.85, b: 1, a: 1}
-  maxHealth: 67
+  maxHealth: 50
   moveSpeed: 1.5
-  damage: 6
+  damage: 3
   xpReward: 1
   ramReward: 0
   flashColor: {r: 1, g: 0, b: 0, a: 1}
