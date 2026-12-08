@@ -1121,6 +1121,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LobbyUpgrades.UpgradeManager
   tree: {fileID: 11400000, guid: 870fceeb15d8f2a44a236089555555e3, type: 2}
+  refundRamOnReset: 1
 --- !u!4 &430734309
 Transform:
   m_ObjectHideFlags: 0

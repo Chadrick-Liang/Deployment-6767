@@ -19,8 +19,11 @@ public class SaveManager : MonoBehaviour
         return Instance;
     }
 
-    private string SavePath =>
+    /// <summary>Where the save file lives (also used to edit it while the game isn't running).</summary>
+    public static string SaveFilePath =>
         Path.Combine(Application.persistentDataPath, "playerdata.json");
+
+    private string SavePath => SaveFilePath;
 
     private void Awake()
     {
@@ -84,6 +87,35 @@ public class SaveManager : MonoBehaviour
 
         Data.upgrades = upgrades ?? new System.Collections.Generic.List<SavedUpgrade>();
         SaveGame();
+    }
+
+    /// <summary>Clears every lobby upgrade (everything goes back to tier 1) and writes the save file.</summary>
+    public void ResetUpgrades()
+    {
+        SetUpgrades(new System.Collections.Generic.List<SavedUpgrade>());
+    }
+
+    /// <summary>
+    /// The same reset, applied straight to the save file for when the game isn't running (the Inspector
+    /// button in edit mode). Everything else in the save (RAM, memories, skins) is kept.
+    /// Returns false if there was no save file to change.
+    /// </summary>
+    public static bool ResetUpgradesInSaveFile()
+    {
+        if (!File.Exists(SaveFilePath)) return false;
+
+        try
+        {
+            SaveData data = JsonUtility.FromJson<SaveData>(File.ReadAllText(SaveFilePath)) ?? new SaveData();
+            data.upgrades = new System.Collections.Generic.List<SavedUpgrade>();
+            File.WriteAllText(SaveFilePath, JsonUtility.ToJson(data, true));
+            return true;
+        }
+        catch (Exception e)
+        {
+            Debug.LogError($"[SaveManager] Failed to reset upgrades in save file: {e.Message}");
+            return false;
+        }
     }
 
     /// <summary>

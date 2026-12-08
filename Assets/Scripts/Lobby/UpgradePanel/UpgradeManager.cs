@@ -13,6 +13,10 @@ namespace LobbyUpgrades
     {
         [SerializeField] UpgradeTreeDefinition tree;
 
+        [Header("Reset")]
+        [Tooltip("When the Reset button is used, also give back the RAM that was spent on upgrades.")]
+        [SerializeField] bool refundRamOnReset = false;
+
         readonly Dictionary<string, int> owned = new();
 
         /// <summary>Fires on any purchase, import, or Ram balance change.</summary>
@@ -21,6 +25,9 @@ namespace LobbyUpgrades
         public event Action<UpgradeDefinition, int> Purchased;
 
         public UpgradeTreeDefinition Tree => tree;
+
+        /// <summary>Goes up every time the upgrades are reset (lets the panel notice, even while it is closed).</summary>
+        public int ResetCount { get; private set; }
         public int Ram => RAMManager.Instance != null ? RAMManager.Instance.CurrentRAM : 0;
 
         void OnEnable()
@@ -143,6 +150,47 @@ namespace LobbyUpgrades
             Purchased?.Invoke(def, current + 1);
             Changed?.Invoke();
             return true;
+        }
+
+        /// <summary>
+        /// Puts every upgrade back at its starting tier (level 1), saves, and updates the panel and the
+        /// lobby player's stats straight away. Optionally refunds the RAM that was spent.
+        /// </summary>
+        public void ResetAllUpgrades()
+        {
+            int refund = refundRamOnReset ? RamSpentOnUpgrades() : 0;
+
+            owned.Clear();      // GetTier falls back to StartingTier
+            ResetCount++;
+            SaveToSave();       // rewrites every upgrade at tier 1 in the save file
+
+            if (refund > 0 && RAMManager.Instance != null)
+                RAMManager.Instance.AddRAM(refund);
+
+            // Drops the lobby player's stat bonuses now (runs read the save, so they start clean too).
+            PlayerStats stats = FindFirstObjectByType<PlayerStats>();
+            if (stats != null) stats.RefreshUpgradeLevels();
+
+            Changed?.Invoke();
+
+            if (refund > 0) Debug.Log($"[UpgradeManager] Lobby upgrades reset to level 1. Refunded {refund} RAM.");
+            else Debug.Log("[UpgradeManager] Lobby upgrades reset to level 1.");
+        }
+
+        // Buying tier t+1 costs tiers[t], so an upgrade at tier T has paid tiers[StartingTier .. T-1].
+        int RamSpentOnUpgrades()
+        {
+            int total = 0;
+            if (tree == null || tree.upgrades == null) return 0;
+
+            foreach (var def in tree.upgrades)
+            {
+                if (def == null) continue;
+                int tier = GetTier(def);
+                for (int i = StartingTier; i < tier && i < def.tiers.Length; i++)
+                    total += def.tiers[i].ramCost;
+            }
+            return total;
         }
 
         // Hooks for your save system.

@@ -76,6 +76,7 @@ namespace LobbyUpgrades
         int selectedTier;
         bool built;
         bool wiresDirty;
+        int seenResets;
 
         void OnEnable()
         {
@@ -305,11 +306,24 @@ namespace LobbyUpgrades
             gameObject.SetActive(false);
         }
 
+        /// <summary>Resets every lobby upgrade to level 1 (see UpgradeManager.ResetAllUpgrades).</summary>
+        public void ResetUpgrades()
+        {
+            if (manager != null) manager.ResetAllUpgrades();
+        }
+
         // ---------- Refresh ----------
 
         void Refresh()
         {
             if (!built) return;
+
+            // The upgrades were reset since the panel last looked: select the first buyable pad again.
+            if (seenResets != manager.ResetCount)
+            {
+                seenResets = manager.ResetCount;
+                SelectDefault();
+            }
 
             foreach (var section in sections)
             {
