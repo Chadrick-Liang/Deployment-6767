@@ -30,6 +30,7 @@ MonoBehaviour:
   slashOffset: {x: 0, y: 0}
   slashAngleOffset: 15
   slashScale: 1.1
+  normalAttackAngle: 90
   hitSound: {fileID: 8300000, guid: a8bd6083f44c2434abe0ebe5400fb4af, type: 3}
   fullSpinHitSound: {fileID: 0}
   fullSpinStartSound: {fileID: 0}

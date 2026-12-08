@@ -485,7 +485,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossController
   isRobot: 1
   stunnedTint: {r: 0.35, g: 0.85, b: 1, a: 1}
-  maxHealth: 100
+  maxHealth: 150
   moveSpeed: 2
   damage: 5
   xpReward: 10
@@ -574,8 +574,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   radius: 2.5
-  damage: 10
-  windupTime: 1.3
+  damage: 7
+  windupTime: 1.8
   trackTime: 1
   recoveryTime: 0.8
   telegraphColor: {r: 1, g: 0.55, b: 0.1, a: 0.45}
@@ -625,11 +625,11 @@ MonoBehaviour:
   dashStopDistance: 1
   dashBurstMultiplier: 2
   dashEndMultiplier: 0.25
-  slashChargeTime: 0.6
+  slashChargeTime: 0.3
   swingDuration: 0.45
   swingMoveSpeed: 3
   damage: 10
-  recoveryTime: 0.6
+  recoveryTime: 0.3
   swordHitbox: {fileID: 5765830351706997786}
   swordPivot: {fileID: 8124366495920641851}
   attackSound: {fileID: 8300000, guid: d5b11321d2df18c42b96656fa9561483, type: 3}

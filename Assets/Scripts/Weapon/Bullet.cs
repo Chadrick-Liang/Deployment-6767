@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
@@ -83,6 +84,16 @@ public class Bullet : MonoBehaviour
     [Tooltip("Impact size after the 1st, 2nd, 3rd... bounce (1 = prefab size). The last value repeats. " +
              "The final hit that destroys the nail uses the size for the bounces it made.")]
     [SerializeField, Min(0f)] private float[] impactScalePerBounce = { 1.3f, 1.6f, 2f };
+    
+    // for bullet explode when hit by wrench
+    [Header("Projectile Destruction")]
+    [SerializeField] private Animator bulletAnimator;
+    [SerializeField] private string explosionTrigger = "Explode";
+    [SerializeField] private string explosionStateName = "Explode";
+    [Tooltip("Sound played when the Wrench destroys this projectile.")]
+    [SerializeField] private AudioClip destroyedByWrenchSound;
+
+private bool isExploding;
 
     private Rigidbody2D rb;
     private Collider2D bulletCollider;
@@ -145,6 +156,9 @@ public class Bullet : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         bulletCollider = GetComponent<Collider2D>();
         glow = GetComponent<NailGlow>();
+
+        if (bulletAnimator == null)
+        bulletAnimator = GetComponent<Animator>();
 
         rb.gravityScale = 0f;
         rb.collisionDetectionMode =
@@ -221,6 +235,9 @@ public class Bullet : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (isExploding)
+        return;
+
         if (!IsPinned && dieAt > 0f && Time.time >= dieAt)
         {
             Destroy(gameObject);
@@ -638,6 +655,80 @@ private static bool TouchesAny(Collider2D[] colliders, Vector2 point)
     {
         SfxPlayer.Play(clip, transform.position, audioOutput, pitchVariation);
     }
+
+    /// <summary>
+/// Plays the projectile explosion when destroyed by the Wrench.
+/// The projectile remains alive until its explosion animation finishes.
+/// </summary>
+public bool PlayExplosion()
+{
+    if (isExploding)
+        return false;
+
+    isExploding = true;
+
+    // Stop all projectile behaviour.
+    bulletSpeed = 0f;
+    homingEnabled = false;
+    homingTarget = null;
+
+    if (rb != null)
+        rb.linearVelocity = Vector2.zero;
+
+    if (bulletCollider != null)
+        bulletCollider.enabled = false;
+
+    // Play destruction sound independently of this projectile.
+    PlaySound(destroyedByWrenchSound);
+
+    // Fallback if this particular projectile has no Animator.
+    if (bulletAnimator == null)
+    {
+        Destroy(gameObject);
+        return true;
+    }
+
+    bulletAnimator.ResetTrigger(explosionTrigger);
+    bulletAnimator.SetTrigger(explosionTrigger);
+
+    StartCoroutine(DestroyAfterExplosion());
+
+    return true;
+}
+private IEnumerator DestroyAfterExplosion()
+{
+    // Wait until the Animator enters the explosion state.
+    float waitTimeout = 1f;
+    float waited = 0f;
+
+    while (!bulletAnimator.GetCurrentAnimatorStateInfo(0)
+               .IsName(explosionStateName))
+    {
+        waited += Time.deltaTime;
+
+        if (waited >= waitTimeout)
+        {
+            Debug.LogWarning(
+                $"Bullet explosion state '{explosionStateName}' was not found. Destroying projectile.",
+                this
+            );
+
+            Destroy(gameObject);
+            yield break;
+        }
+
+        yield return null;
+    }
+
+    // Wait until the explosion animation finishes.
+    while (bulletAnimator.GetCurrentAnimatorStateInfo(0).IsName(explosionStateName) &&
+           bulletAnimator.GetCurrentAnimatorStateInfo(0).normalizedTime < 1f)
+    {
+        yield return null;
+    }
+
+    Destroy(gameObject);
+}
 
     // for defleting bullets using the deflect skill
     public bool Deflect(GameObject newOwner, float damageMultiplier = 1f)

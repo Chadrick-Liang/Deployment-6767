@@ -170,7 +170,7 @@ public class WeaponShoot : MonoBehaviour
         return deflected;
     }
 
-    /// <summary> Handles enemy projectiles touching the Wrench slash. Base melee destroys them; Deflect skill redirects them. </summary>
+    /// <summary> Handles enemy projectiles touching the Wrench slash. Deflect redirects them; otherwise they explode and are destroyed. </summary>
     public bool HandleMeleeProjectile(Bullet bullet)
     {
         if (bullet == null)
@@ -183,8 +183,8 @@ public class WeaponShoot : MonoBehaviour
             return true;
     }
 
-    // Base melee: destroy the projectile.
-    Destroy(bullet.gameObject);
+    // Base melee: play explosion animation and destroy afterwards.
+    bullet.PlayExplosion();
     return true;
     }
 
