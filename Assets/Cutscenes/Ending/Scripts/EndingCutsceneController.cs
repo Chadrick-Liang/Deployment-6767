@@ -203,7 +203,7 @@ public sealed class EndingCutsceneController : MonoBehaviour
             }
 
             StopAllAudio();
-            StartCoroutine(ShowFinalTitle());
+            StartCoroutine(ShowFinalTitle(instant: true));   // hard cut straight to the deployment screen
         }
     }
 
@@ -617,7 +617,9 @@ public sealed class EndingCutsceneController : MonoBehaviour
     private static string FormatFinalTitle(string number) =>
         $"<size=42>DEPLOYMENT</size>\n<size=120>{number}</size>";
 
-    private IEnumerator ShowFinalTitle()
+    /// <param name="instant">True when the player skips (Esc): cut to the black screen and the number at once,
+    /// instead of fading. The pause and number change still play.</param>
+    private IEnumerator ShowFinalTitle(bool instant = false)
     {
         if (finalTitleStarted) yield break;   // Escape during the title must not start a second one
         finalTitleStarted = true;
@@ -637,8 +639,17 @@ public sealed class EndingCutsceneController : MonoBehaviour
         skipHintGroup.alpha = 0f;
         SetHologramVisible(false);
         StopAllAudio();
-        yield return FadeCanvasGroup(blackOverlay, blackOverlay.alpha, 1f, 0.65f);
-        yield return FadeCanvasGroup(finalTitleGroup, 0f, 1f, 0.8f);
+        if (instant)
+        {
+            whiteOverlay.alpha = 0f;
+            blackOverlay.alpha = 1f;
+            finalTitleGroup.alpha = 1f;
+        }
+        else
+        {
+            yield return FadeCanvasGroup(blackOverlay, blackOverlay.alpha, 1f, 0.65f);
+            yield return FadeCanvasGroup(finalTitleGroup, 0f, 1f, 0.8f);
+        }
 
         // Pause on the current deployment, then tick over to the next one (6767 -> 6768).
         yield return new WaitForSeconds(numberChangePause);
