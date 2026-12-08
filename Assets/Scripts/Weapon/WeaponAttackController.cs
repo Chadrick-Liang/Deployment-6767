@@ -1027,6 +1027,12 @@ if (!weaponSwing.TrySwing(
         playerAnimation?.ResetAttackPlaybackSpeed();
         SfxPlayer.StopLoop(ref electricWrenchLoop);
 
+        // Boss intros only disable this component to block attacks; the primary wrench
+        // stays visible then, so the offhand must too. Hide the offhand only when the
+        // whole Weapon object goes away (death, exit portal), like the primary does.
+        if (gameObject.activeInHierarchy)
+            return;
+
         if (secondaryWrenchRenderer != null)
             secondaryWrenchRenderer.enabled = false;
         if (secondaryElectricWrenchOverlay != null)
