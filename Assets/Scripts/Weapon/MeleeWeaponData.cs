@@ -68,7 +68,6 @@ public class MeleeWeaponData : WeaponData
 }
 
     /// <returns>Number of enemies damaged.</returns>
-    /// <returns>Number of enemies damaged.</returns>
 public int AttackWithRange(
     GameObject owner,
     Transform attackOrigin,

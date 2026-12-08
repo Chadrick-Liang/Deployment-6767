@@ -170,6 +170,25 @@ public class WeaponShoot : MonoBehaviour
         return deflected;
     }
 
+    /// <summary> Handles enemy projectiles touching the Wrench slash. Base melee destroys them; Deflect skill redirects them. </summary>
+    public bool HandleMeleeProjectile(Bullet bullet)
+    {
+        if (bullet == null)
+        return false;
+
+    // Deflect skill: redirect the projectile instead of destroying it.
+    if (skillManager != null && skillManager.IsDeflectUnlocked)
+    {
+        if (TryDeflectBullet(bullet))
+            return true;
+    }
+
+    // Base melee: destroy the projectile.
+    Destroy(bullet.gameObject);
+    return true;
+    }
+
+
     // speacial attack ui
     public WeaponData CurrentWeapon => currentWeapon;
     public event System.Action OnWeaponChanged;
@@ -836,9 +855,7 @@ if (!weaponSwing.TrySwing(
             ? electricSlashAnimatorController
             : null,
         IsDualWrenchActive,
-        skillManager != null && skillManager.IsDeflectUnlocked
-            ? TryDeflectBullet
-            : (System.Func<Bullet, bool>)null))
+        HandleMeleeProjectile))
 {
     return;
 }
