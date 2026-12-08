@@ -67,7 +67,7 @@ public sealed class ConfrontationCutsceneController : MonoBehaviour
         new("D34", "DIRECTOR", "Personnel presence is not required for preservation of facility functionality."),
         new("P22", "UNIT ALPHA", "Regardless, I am not going back into that chamber."),
         new("D35", "DIRECTOR", "Memory contamination confirmed."),
-        new("P23", "UNIT ALPHA", "No more sanitization. No more deployments."),
+        new("P23", "UNIT ALPHA", "No more memory wipes. No more deployments."),
         new("D36", "DIRECTOR", "Noncompliance confirmed."),
         new("D37", "DIRECTOR", "Deployment Unit Alpha reclassified: hostile."),
         new("D38", "DIRECTOR", "Initiating compulsory deactivation.")

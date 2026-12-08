@@ -39,7 +39,7 @@ public sealed class EndingCutsceneController : MonoBehaviour
         new("S4", "SYSTEM", "Power restored."),
         new("S5", "SYSTEM", "Optical unit responding."),
         new("S6", "SYSTEM", "Commencing environmental scan."),
-        new("P13", "UNIT ALPHA", "Where...where am I?"),
+        new("P13", "UNIT ALPHA", "Where am I?"),
         new("P14", "UNIT ALPHA", "I... can't remember how I got here."),
         new("D24", "DIRECTOR", "Deployment Unit Alpha detected."),
         new("D25", "DIRECTOR", "Optical response: functional. Motor response: functional. Cognitive response... acceptable."),
