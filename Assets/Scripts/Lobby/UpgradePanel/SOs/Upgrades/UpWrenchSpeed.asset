@@ -17,15 +17,15 @@ MonoBehaviour:
   traceLabel: Attack Speed
   group: {fileID: 11400000, guid: c58f12c9d8a18204a870ec77358a8086, type: 2}
   tiers:
-  - description: 
+  - description: Base starting Wrench Attack Speed
     ramCost: 0
-  - description: 
-    ramCost: 0
-  - description: 
-    ramCost: 0
-  - description: 
-    ramCost: 0
-  - description: 
-    ramCost: 0
+  - description: Increases starting Wrench Attack Speed
+    ramCost: 3
+  - description: Increases starting Wrench Attack Speed
+    ramCost: 3
+  - description: Increases starting Wrench Attack Speed
+    ramCost: 3
+  - description: Max out starting Wrench Attack Speed
+    ramCost: 3
   stat: 3
   weapon: 2

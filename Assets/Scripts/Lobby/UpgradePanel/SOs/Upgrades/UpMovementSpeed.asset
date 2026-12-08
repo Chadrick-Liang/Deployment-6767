@@ -17,15 +17,15 @@ MonoBehaviour:
   traceLabel: Movement speed
   group: {fileID: 11400000, guid: ffe709c88eb090342b5d06f2d61ebb7a, type: 2}
   tiers:
-  - description: 
+  - description: Base starting movement speed
     ramCost: 0
-  - description: 
-    ramCost: 0
-  - description: 
-    ramCost: 0
-  - description: 
-    ramCost: 0
-  - description: 
-    ramCost: 0
+  - description: Increases starting movement speed
+    ramCost: 3
+  - description: Increases starting movement speed
+    ramCost: 3
+  - description: Increases starting movement speed
+    ramCost: 3
+  - description: Max out starting movement speed
+    ramCost: 3
   stat: 4
   weapon: 0

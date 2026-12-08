@@ -17,15 +17,15 @@ MonoBehaviour:
   traceLabel: Attack
   group: {fileID: 11400000, guid: ac7056d96369cb147b8f2170b6e6f5fa, type: 2}
   tiers:
-  - description: 
+  - description: 'Base starting Nail Gun Attack '
     ramCost: 0
-  - description: 
-    ramCost: 0
-  - description: 
-    ramCost: 0
-  - description: 
-    ramCost: 0
-  - description: 
-    ramCost: 0
+  - description: 'Increases starting Nail Gun Attack '
+    ramCost: 3
+  - description: 'Increases starting Nail Gun Attack '
+    ramCost: 3
+  - description: 'Increases starting Nail Gun Attack '
+    ramCost: 3
+  - description: 'Max out starting Nail Gun Attack '
+    ramCost: 3
   stat: 2
   weapon: 1

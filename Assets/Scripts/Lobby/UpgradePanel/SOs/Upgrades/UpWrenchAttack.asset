@@ -17,15 +17,15 @@ MonoBehaviour:
   traceLabel: Attack
   group: {fileID: 11400000, guid: c58f12c9d8a18204a870ec77358a8086, type: 2}
   tiers:
-  - description: 
+  - description: Base Wrench Attack
     ramCost: 0
-  - description: 
-    ramCost: 0
-  - description: 
-    ramCost: 0
-  - description: 
-    ramCost: 0
-  - description: 
-    ramCost: 0
+  - description: Increases starting Wrench Attack
+    ramCost: 3
+  - description: Increases starting Wrench Attack
+    ramCost: 3
+  - description: Increases starting Wrench Attack
+    ramCost: 3
+  - description: Max out starting Wrench Attack
+    ramCost: 3
   stat: 2
   weapon: 2

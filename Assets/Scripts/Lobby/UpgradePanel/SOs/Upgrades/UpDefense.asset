@@ -17,30 +17,15 @@ MonoBehaviour:
   traceLabel: Defense
   group: {fileID: 11400000, guid: ffe709c88eb090342b5d06f2d61ebb7a, type: 2}
   tiers:
-  - description: 'changing ram cost and abilities scale is in scripts/lobby/upgradepanel/SOs/upgrades
-
-      can
-      edit the elements to include description and ram cost'
+  - description: Base starting defense
     ramCost: 0
-  - description: 'changing ram cost and abilities scale is in scripts/lobby/upgradepanel/SOs/upgrades
-
-      can
-      edit the elements to include description and ram cost'
-    ramCost: 0
-  - description: 'changing ram cost and abilities scale is in scripts/lobby/upgradepanel/SOs/upgrades
-
-      can
-      edit the elements to include description and ram cost'
-    ramCost: 0
-  - description: 'changing ram cost and abilities scale is in scripts/lobby/upgradepanel/SOs/upgrades
-
-      can
-      edit the elements to include description and ram cost'
-    ramCost: 0
-  - description: 'changing ram cost and abilities scale is in scripts/lobby/upgradepanel/SOs/upgrades
-
-      can
-      edit the elements to include description and ram cost'
-    ramCost: 0
+  - description: Increases starting defense
+    ramCost: 3
+  - description: Increases starting defense
+    ramCost: 3
+  - description: Increases starting defense
+    ramCost: 3
+  - description: Max out starting defense
+    ramCost: 3
   stat: 0
   weapon: 0
