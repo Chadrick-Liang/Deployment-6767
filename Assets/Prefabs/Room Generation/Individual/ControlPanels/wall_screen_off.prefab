@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3331738995184971105}
   - component: {fileID: 4473057224554340612}
-  - component: {fileID: 8849286043183213272}
+  - component: {fileID: 2341095213230115520}
   m_Layer: 0
   m_Name: wall_screen_off
   m_TagString: Untagged
@@ -92,8 +92,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &8849286043183213272
-BoxCollider2D:
+--- !u!60 &2341095213230115520
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -136,5 +136,10 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2, y: 1}
-  m_EdgeRadius: 0
+  m_Points:
+    m_Paths:
+    - - {x: -1, y: 0.5}
+      - {x: -1, y: -0.5}
+      - {x: 1, y: -0.5}
+      - {x: 1, y: 0.5}
+  m_UseDelaunayMesh: 1

@@ -278,6 +278,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4992197654829753511}
   - component: {fileID: 994184234213267277}
+  - component: {fileID: 8604914263588281775}
   m_Layer: 0
   m_Name: walllight_top_cyan
   m_TagString: Untagged
@@ -326,3 +327,15 @@ MonoBehaviour:
   fadeSpeed: 10
   outageChance: 0.2
   outageDuration: {x: 0.8, y: 2.5}
+--- !u!210 &8604914263588281775
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8312143831510761270}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 5
+  m_SortAtRoot: 0

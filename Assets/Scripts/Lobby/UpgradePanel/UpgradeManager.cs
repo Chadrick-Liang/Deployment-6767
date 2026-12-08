@@ -96,24 +96,29 @@ namespace LobbyUpgrades
         public int GetTier(UpgradeDefinition def) =>
             owned.TryGetValue(def.Id, out var tier) ? tier : Mathf.Min(StartingTier, def.MaxTier);
 
+        /// <summary>Tiers every upgrade gets for free (level 1 of each stat), which don't count as bought.</summary>
+        int FreeTiers(UpgradeDefinition def) => Mathf.Min(StartingTier, def.MaxTier);
+
+        /// <summary>Tiers bought with RAM, not counting the free starting tier of each upgrade.</summary>
         public int TotalPurchased
         {
             get
             {
                 int sum = 0;
                 if (tree == null || tree.upgrades == null) return 0;
-                foreach (var def in tree.upgrades) if (def != null) sum += GetTier(def);
+                foreach (var def in tree.upgrades) if (def != null) sum += GetTier(def) - FreeTiers(def);
                 return sum;
             }
         }
 
+        /// <summary>Tiers that can be bought, not counting the free starting tier of each upgrade.</summary>
         public int TotalTiers
         {
             get
             {
                 int sum = 0;
                 if (tree == null || tree.upgrades == null) return 0;
-                foreach (var def in tree.upgrades) if (def != null) sum += def.MaxTier;
+                foreach (var def in tree.upgrades) if (def != null) sum += def.MaxTier - FreeTiers(def);
                 return sum;
             }
         }

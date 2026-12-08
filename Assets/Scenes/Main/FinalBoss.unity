@@ -585,7 +585,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DirectorBoss
   isRobot: 1
   stunnedTint: {r: 0.35, g: 0.85, b: 1, a: 1}
-  maxHealth: 100
+  maxHealth: 200
   moveSpeed: 1.5
   damage: 5
   xpReward: 0
@@ -594,6 +594,7 @@ MonoBehaviour:
   flashDuration: 0.16
   flashCount: 1
   deathClip: {fileID: 0}
+  deathMaterial: {fileID: 0}
   hurtSound: {fileID: 8300000, guid: 0bdfb86d596313c41b16c62243f33338, type: 3}
   deathSound: {fileID: 8300000, guid: 6c09d33ca354f634c85b78a06e99ee3c, type: 3}
   pitchVariation: 0.1
@@ -625,6 +626,12 @@ MonoBehaviour:
   onPhaseStart:
     m_PersistentCalls:
       m_Calls: []
+  footstepSound: {fileID: 0}
+  walkStateName: Move
+  footstepTimes:
+  - 0.25
+  - 0.75
+  footstepMaxDuration: 0.45
   deathDestroyDelay: 2
   deathFeedback:
     animatorTrigger: Die
@@ -669,7 +676,7 @@ MonoBehaviour:
   chargeTime: 1
   beamDuration: 2
   beamWidth: 0.8
-  damagePerTick: 5
+  damagePerTick: 8
   tickInterval: 0.25
   chargeTurnSpeed: 30
   beamTurnSpeed: 25
@@ -2217,6 +2224,7 @@ MonoBehaviour:
   flashDuration: 0.16
   flashCount: 1
   deathClip: {fileID: 0}
+  deathMaterial: {fileID: 0}
   hurtSound: {fileID: 8300000, guid: 0bdfb86d596313c41b16c62243f33338, type: 3}
   deathSound: {fileID: 8300000, guid: 6c09d33ca354f634c85b78a06e99ee3c, type: 3}
   pitchVariation: 0.1
@@ -2248,6 +2256,12 @@ MonoBehaviour:
   onPhaseStart:
     m_PersistentCalls:
       m_Calls: []
+  footstepSound: {fileID: 0}
+  walkStateName: Move
+  footstepTimes:
+  - 0.25
+  - 0.75
+  footstepMaxDuration: 0.45
   deathDestroyDelay: 2
   deathFeedback:
     animatorTrigger: Die
@@ -2404,13 +2418,13 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   exclusive: 1
-  recoveryTime: 0.6
+  recoveryTime: 0.8
   chargeTime: 1.1
   lockTime: 0.35
   beamDuration: 1.2
   beamLength: 20
   beamWidth: 0.9
-  damagePerTick: 1
+  damagePerTick: 4
   tickInterval: 0.2
   trackTurnSpeed: 150
   telegraphColor: {r: 0.55, g: 0.15, b: 0.9, a: 0.55}
@@ -2461,10 +2475,10 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   exclusive: 0
-  recoveryTime: 0.4
+  recoveryTime: 0.6
   projectilePrefab: {fileID: 7327767592099711349, guid: 450a36e869d050f43b89fa63dbd52044, type: 3}
   projectileSpeed: 9
-  damage: 1
+  damage: 6
   backOffDistance: 4
   pullBack: 1.5
   backOffTime: 0.6
@@ -2515,14 +2529,14 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   exclusive: 1
-  recoveryTime: 0.6
+  recoveryTime: 0.8
   liftHeight: 3
   trackTime: 1.1
   lockTime: 0.4
   followSharpness: 4
   slamTime: 0.2
   radius: 2
-  damage: 2
+  damage: 10
   shadowColor: {r: 0.12, g: 0, b: 0.2, a: 0.6}
   impactShake: 0.15
   impactFrames:
@@ -3461,12 +3475,12 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   exclusive: 1
-  recoveryTime: 0.6
-  windupTime: 0.8
+  recoveryTime: 0.8
+  windupTime: 1
   flameDuration: 2
   coneRange: 6
   coneHalfAngle: 28
-  damagePerTick: 1
+  damagePerTick: 4
   tickInterval: 0.25
   trackTurnSpeed: 50
   telegraphColor: {r: 0.85, g: 0.92, b: 1, a: 0.45}
@@ -3507,13 +3521,13 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   exclusive: 1
-  recoveryTime: 0.6
+  recoveryTime: 0.8
   shortWallLength: 5
-  segmentLength: 1.5
+  segmentLength: 2
   wallThickness: 1
   telegraphTime: 1.1
   burnTime: 4
-  damagePerTick: 1
+  damagePerTick: 4
   tickInterval: 0.4
   telegraphColor: {r: 0.85, g: 0.92, b: 1, a: 0.45}
   drawBackSharpness: 4
@@ -3554,10 +3568,10 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   exclusive: 0
-  recoveryTime: 0.4
+  recoveryTime: 0.6
   projectilePrefab: {fileID: 8604980803842864939, guid: 5a3dbcc90c7663042b63e1e257d60f0f, type: 3}
   projectileSpeed: 9
-  damage: 1
+  damage: 6
   backOffDistance: 4
   pullBack: 1.5
   backOffTime: 0.6
@@ -3628,6 +3642,7 @@ MonoBehaviour:
   flashDuration: 0.16
   flashCount: 1
   deathClip: {fileID: 0}
+  deathMaterial: {fileID: 0}
   hurtSound: {fileID: 8300000, guid: 0bdfb86d596313c41b16c62243f33338, type: 3}
   deathSound: {fileID: 8300000, guid: 6c09d33ca354f634c85b78a06e99ee3c, type: 3}
   pitchVariation: 0.1
@@ -3659,6 +3674,12 @@ MonoBehaviour:
   onPhaseStart:
     m_PersistentCalls:
       m_Calls: []
+  footstepSound: {fileID: 0}
+  walkStateName: Move
+  footstepTimes:
+  - 0.25
+  - 0.75
+  footstepMaxDuration: 0.45
   deathDestroyDelay: 2
   deathFeedback:
     animatorTrigger: Die
@@ -4198,16 +4219,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FinalBossVictory
   encounter: {fileID: 0}
-  showDelay: 2.5
-  fadeTime: 0.6
-  freezeGame: 1
   clearMemories: 1
-  panel: {fileID: 0}
-  title: VICTORY (temp screen)
-  subtitle: The Director has been shut down.
-  buttonText: Return to Lobby
-  lobbySceneName: Lobby
-  font: {fileID: 0}
+  unlockColorVariant: 1
 --- !u!114 &2038042820
 MonoBehaviour:
   m_ObjectHideFlags: 0
