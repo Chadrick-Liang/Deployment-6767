@@ -1005,6 +1005,8 @@ MonoBehaviour:
   headerText: {fileID: 4832121913128647883}
   descriptionText: {fileID: 8155848945242140664}
   picture: {fileID: 2336749919660563633}
+  rotatedPictureMemory: {fileID: 11400000, guid: 4b4272e5ec5ef8341b10d690009f9120, type: 2}
+  rotatedPictureAngle: 90
   freezeTime: 1
 --- !u!1 &534147044853729064
 GameObject:

@@ -29,6 +29,9 @@ public class LorePanelUI : MonoBehaviour
     [SerializeField] private TMP_Text headerText;
     [SerializeField] private TMP_Text descriptionText;
     [SerializeField] private Image picture;
+    [Tooltip("Optional memory whose popup picture should be rotated to fit its artwork.")]
+    [SerializeField] private MemoryData rotatedPictureMemory;
+    [SerializeField] private float rotatedPictureAngle = 90f;
 
     [Tooltip("Stop the game (Time.timeScale = 0) while reading.")]
     [SerializeField] private bool freezeTime = true;
@@ -63,6 +66,10 @@ public class LorePanelUI : MonoBehaviour
         if (picture != null)
         {
             picture.sprite = memory.picture;
+            picture.preserveAspect = true;
+            picture.rectTransform.localRotation = memory == rotatedPictureMemory
+                ? Quaternion.Euler(0f, 0f, rotatedPictureAngle)
+                : Quaternion.identity;
             picture.enabled = memory.picture != null;
         }
 
