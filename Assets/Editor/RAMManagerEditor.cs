@@ -20,6 +20,11 @@ public class RAMManagerEditor : Editor
             ramManager.AddRAM(5);
         }
 
+        if (GUILayout.Button("Reset RAM to 0"))
+        {
+            ramManager.ResetRam();
+        }
+
         if (GUILayout.Button("Reduce RAM by 5"))
         {
             bool success = ramManager.TrySpendRAM(5);

@@ -589,7 +589,7 @@ MonoBehaviour:
   moveSpeed: 1.5
   damage: 5
   xpReward: 0
-  ramReward: 0
+  ramReward: 6
   flashColor: {r: 1, g: 0, b: 0, a: 1}
   flashDuration: 0.16
   flashCount: 1

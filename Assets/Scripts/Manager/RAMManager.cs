@@ -56,6 +56,21 @@ public class RAMManager : MonoBehaviour
         Debug.Log($"[RAMManager] Received {amount} RAM. Total: {CurrentRAM}");
     }
 
+    public void ResetRam()
+    {
+        if (SaveManager.Instance == null)
+        {
+            Debug.LogError("[RAMManager] SaveManager not found!");
+            return;
+        }
+
+        CurrentRAM = 0;
+        SaveManager.Instance.SetRAM(CurrentRAM);
+        OnRAMChanged?.Invoke(CurrentRAM);
+        Debug.Log($"[RAMManager] Reset RAM. Total: {CurrentRAM}");
+        
+    }
+
     public bool TrySpendRAM(int amount)
     {
         if (amount <= 0 || CurrentRAM < amount)
