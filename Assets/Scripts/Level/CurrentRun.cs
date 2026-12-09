@@ -44,7 +44,8 @@ public class RunState
 /// <summary>
 /// The single owner of the current run's state. Static so it survives scene loads.
 ///
-///   StartNew      - lobby weapon pick, and restart after death (fresh progress, same weapon)
+///   StartNew      - lobby weapon pick, and restart after death (fresh progress, same weapon, loop kept)
+///   ResetLoops    - final boss beaten: loop count back to 0
 ///   CaptureFrom   - right before "Next Stage" loads, snapshots the player
 ///   AdvanceLoop   - "Next Stage" after a boss: loop count +1, mobs get tougher
 ///   End           - back to the lobby
@@ -56,6 +57,26 @@ public static class CurrentRun
 {
     public static RunState State { get; private set; }
     public static bool Active => State != null;
+
+    // The loop count survives deaths, new runs and quitting (saved in SaveData): only beating the final boss
+    // resets it (ResetLoops). Mob health does not: every new run starts at x1 and climbs with the loops cleared in that run.
+    private static int KeptLoopCount
+    {
+        get => SaveManager.GetOrCreate().Data.loopCount;
+        set
+        {
+            SaveManager save = SaveManager.GetOrCreate();
+            if (save.Data.loopCount == value) return;
+            save.Data.loopCount = value;
+            save.SaveGame();
+        }
+    }
+
+    private static RunState NewState(WeaponData weapon = null) => new RunState
+    {
+        weapon = weapon,
+        loopCount = KeptLoopCount,
+    };
 
     /// <summary>The run's weapon, or null if none was picked (e.g. playing MainMap directly).</summary>
     public static WeaponData Weapon => State?.weapon;
@@ -71,16 +92,16 @@ public static class CurrentRun
     public static void StartNew(WeaponData weapon = null)
     {
         WeaponData keepWeapon = weapon != null ? weapon : Weapon;
-        State = new RunState { weapon = keepWeapon };
+        State = NewState(keepWeapon);   // keeps the loop count (see ResetLoops)
         MemoryCollection.ResetAll();   // memories only count within one run
-        Debug.Log($"[CurrentRun] New run ({(keepWeapon != null ? keepWeapon.name : "default weapon")}).");
+        Debug.Log($"[CurrentRun] New run ({(keepWeapon != null ? keepWeapon.name : "default weapon")}), loop {State.loopCount}.");
     }
 
     /// <summary>Snapshots the progress of the player rooted at <paramref name="playerRoot"/>.</summary>
     public static void CaptureFrom(Transform playerRoot)
     {
         if (State == null)
-            State = new RunState();   // started straight in MainMap without the lobby
+            State = NewState();   // started straight in MainMap without the lobby
 
         if (playerRoot == null)
             return;
@@ -124,13 +145,16 @@ public static class CurrentRun
     public static void AdvanceLoop(float mobHealthMultiplierPerLoop)
     {
         if (State == null)
-            State = new RunState();
+            State = NewState();
 
         State.loopCount++;
         // Linear per stage, as in the design doc: with 1.5 per loop, stage 1 = x1, stage 2 = x1.5,
         // stage 3 = x2 (each loop adds the same step instead of compounding 1.5, 2.25, 3.4...).
+        // Counted from this run's start (x1 after a death), not from the kept loop count.
         float step = Mathf.Max(0f, mobHealthMultiplierPerLoop - 1f);
-        State.mobHealthMultiplier = 1f + step * State.loopCount;
+        State.mobHealthMultiplier += step;
+
+        KeptLoopCount = State.loopCount;   // saved to disk
         Debug.Log($"[CurrentRun] Loop {State.loopCount}: mob health x{State.mobHealthMultiplier:0.##}");
     }
 
@@ -152,13 +176,28 @@ public static class CurrentRun
     public static int ScaleMobHealth(int baseHealth) =>
         Mathf.Max(1, Mathf.RoundToInt(baseHealth * MobHealthMultiplier));
 
-    /// <summary>Ends the run (back to the lobby).</summary>
+    /// <summary>Ends the run (back to the lobby). The loop count is kept; see ResetLoops.</summary>
     public static void End()
     {
         State = null;
     }
 
+    /// <summary>Back to loop 0 (first pass, normal mob health). Only beating the final boss does this.</summary>
+    public static void ResetLoops()
+    {
+        KeptLoopCount = 0;   // saved to disk
+        if (State != null)
+        {
+            State.loopCount = 0;
+            State.mobHealthMultiplier = 1f;
+        }
+        Debug.Log("[CurrentRun] Loop count reset (final boss beaten).");
+    }
+
     // Statics survive between Play sessions when domain reload is off; start each Play fresh.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetOnPlay() => State = null;
+    private static void ResetOnPlay()
+    {
+        State = null;   // the loop count lives in the save file, so it is not reset here
+    }
 }

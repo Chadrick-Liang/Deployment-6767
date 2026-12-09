@@ -12,6 +12,8 @@ public class SaveData
     public List<string> unlockedColorVariants = new List<string>();
     /// <summary>Colour variant the player picked at the lobby Skin Change Pod.</summary>
     public string selectedColorVariant = "default";
+    /// <summary>Loops cleared since the final boss was last beaten (CurrentRun). Kept through deaths.</summary>
+    public int loopCount;
 }
 
 /// <summary>Which weapon a lobby upgrade applies to.</summary>

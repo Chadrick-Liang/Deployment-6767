@@ -55,6 +55,7 @@ public class FinalBossVictory : MonoBehaviour
             Debug.Log($"[FinalBossVictory] Colour variant reward: {(unlocked != null ? unlocked.id : "none left")}.", this);
         }
 
+        CurrentRun.ResetLoops();   // the only thing that sends the loop count back to 0
         CurrentRun.End();   // the run is over; the next one starts fresh from the lobby
     }
 }

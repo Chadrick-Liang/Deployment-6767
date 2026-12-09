@@ -22,7 +22,7 @@ public class StartRun : MonoBehaviour
     void Awake()
     {
         // Must happen before the Player's Awake (PlayerSkillManager etc. read CurrentRun.PlayerProgress there).
-        CurrentRun.StartNew();   // fresh progress and loop count, same weapon
+        CurrentRun.StartNew();   // fresh progress, same weapon (the loop count is kept)
     }
 
     void Start()
@@ -70,7 +70,7 @@ public class StartRun : MonoBehaviour
         yield return new WaitForSeconds(1.1f);
 
         Debug.Log("Animation finished!");
-        CurrentRun.StartNew();   // fresh progress and loop count, same weapon
+        CurrentRun.StartNew();   // fresh progress, same weapon (the loop count is kept)
         SceneTransition.Load("MainMap");
     }
 
