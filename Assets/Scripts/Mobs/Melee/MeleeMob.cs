@@ -12,6 +12,12 @@ public class MeleeMob : MobBase
     [Tooltip("Empty child object the swing rotates around. Moved to the body's center automatically.")]
     [SerializeField] private Transform hitboxPivot;
 
+    [Header("Melee Audio")]
+    [Tooltip("Played as the arm swings (like the other mobs' attack sounds).")]
+    [SerializeField] private AudioClip attackSound;
+    [Tooltip("Seconds into the Attack animation before the swing sound plays (the arm swings at 0.25s).")]
+    [SerializeField, Min(0f)] private float attackSoundDelay = 0.25f;
+
     private float nextAttackTime;
     private Animator anim;
     private SpriteRenderer sr;
@@ -20,6 +26,8 @@ public class MeleeMob : MobBase
     private bool attacking;
     private float attackEndTime;
     private bool facingLeft;
+    private float attackSoundTime;
+    private bool attackSoundPending;
 
     protected override void Awake()
     {
@@ -50,6 +58,13 @@ public class MeleeMob : MobBase
     {
         if (attacking)
         {
+            // Only reached while the swing is still going, so a stun / knockback cancels the sound too.
+            if (attackSoundPending && Time.time >= attackSoundTime)
+            {
+                attackSoundPending = false;
+                PlaySfx(attackSound);
+            }
+
             if (Time.time >= attackEndTime) EndAttack();
             return;
         }
@@ -77,6 +92,9 @@ public class MeleeMob : MobBase
             anim.SetBool("IsMoving", false);
             anim.SetTrigger("Attack");
             SetMoveLoop(false);
+
+            attackSoundPending = attackSound != null;
+            attackSoundTime = Time.time + attackSoundDelay;
         }
     }
 
@@ -96,6 +114,7 @@ public class MeleeMob : MobBase
     private void EndAttack()
     {
         attacking = false;
+        attackSoundPending = false;
         if (hitboxObject != null) hitboxObject.SetActive(false);
     }
 

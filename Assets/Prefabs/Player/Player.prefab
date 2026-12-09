@@ -187,6 +187,7 @@ MonoBehaviour:
   dashDuration: 0.15
   chainWindow: 0.6
   dashCooldown: 1.5
+  dashSpeedScaling: 1
   hurtbox: {fileID: 4805309263676440188}
   feet: {fileID: 7310000000000000301}
   playerSfxAudioSource: {fileID: 830555104085894393}
@@ -483,6 +484,19 @@ MonoBehaviour:
   pauseBeforeChange: 0.9
   holdAfterChange: 1.4
   fadeOutDuration: 0.5
+--- !u!210 &8614357058242283490
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 306512460748927734}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 5
+  m_SortAtRoot: 0
+  m_Sort3DAs2D: 0
 --- !u!1 &521541642301984971
 GameObject:
   m_ObjectHideFlags: 0
@@ -1688,6 +1702,7 @@ MonoBehaviour:
   electricHitSound: {fileID: 0}
   wrenchRangeWooshSound: {fileID: 0}
   dualWieldSwingSound: {fileID: 8300000, guid: ffc5e4e7c6d4a854290fbfbedd0d6d4e, type: 3}
+  maxBlocksPerSwing: 0
   wrenchSpecialData: {fileID: 11400000, guid: c9ec86d8ef2ca49afaaf481006071705, type: 2}
   wrenchProjectilePrefab: {fileID: 388298523619389870, guid: 7b0e53cda59e047f6b28e01fd63693f1, type: 3}
   nailGunSpecialData: {fileID: 11400000, guid: 0ceec1696219b418caf22e809215e0f2, type: 2}
@@ -1734,6 +1749,10 @@ MonoBehaviour:
   deflectableLayers:
     serializedVersion: 2
     m_Bits: 4294967295
+  bulletsUseWholeArc: 0
+  guardBody: 1
+  guardDuringWindup: 1
+  guardHalfAngle: 100
   drawHitAreaGizmo: 1
 --- !u!82 &7096424012016916167
 AudioSource:
@@ -1924,15 +1943,3 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!210 &8614357058242283490
-SortingGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 306512460748927734}
-  m_Enabled: 1
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 5
-  m_SortAtRoot: 0

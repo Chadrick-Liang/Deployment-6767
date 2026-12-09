@@ -74,6 +74,19 @@ public sealed class WeaponSwing : MonoBehaviour
     [SerializeField, Range(0.02f, 1f)] private float slashHitAlphaThreshold = 0.25f;
     [Tooltip("Layers searched for enemy bullets to deflect.")]
     [SerializeField] private LayerMask deflectableLayers = ~0;
+
+    [Header("Projectile Block / Deflect")]
+    [Tooltip("On: bullets are stopped anywhere inside the whole arc this swing draws (every frame of the slash). " +
+             "Off: only where the CURRENT animation frame is lit (a thin band that sweeps across: very tight timing).")]
+    [SerializeField] private bool bulletsUseWholeArc = true;
+    [Tooltip("Guard: a bullet that reaches the player's body from the side being swung at is stopped too. Covers " +
+             "close range and the gap between the body and the arc, where the slash art never reaches.")]
+    [SerializeField] private bool guardBody = true;
+    [Tooltip("The guard also covers the wind-up (from the click until the slash appears). Needed at close range, " +
+             "where a bullet arrives before the slash is drawn.")]
+    [SerializeField] private bool guardDuringWindup = true;
+    [Tooltip("How wide the guarded side is: bullets coming in within this many degrees of the swing direction.")]
+    [SerializeField, Range(0f, 180f)] private float guardHalfAngle = 100f;
     [Tooltip("Play mode, object selected: draw the current hit area (red) and deflect area (cyan).")]
     [SerializeField] private bool drawHitAreaGizmo = true;
 
@@ -94,7 +107,27 @@ public sealed class WeaponSwing : MonoBehaviour
     private readonly HashSet<Bullet> deflectedThisSwing = new();
     private readonly List<Collider2D> overlapBuffer = new();
 
+    // Guard (see IsGuarding).
+    private bool guardActive;
+    private Vector2 guardDirection;
+    private Rigidbody2D ownerBody;   // for bullet-vs-arc tests relative to the moving player
+
     public bool IsSwinging => swingRoutine != null;
+
+    /// <summary>
+    /// True if this swing's guard stops the bullet: the swing is in its guard window (wind-up / slash) and the
+    /// bullet is coming in from the side being swung at. Used when a bullet touches the player's body.
+    /// </summary>
+    public bool IsGuarding(Bullet bullet)
+    {
+        if (!guardBody || !guardActive || !IsSwinging || bullet == null)
+            return false;
+
+        Vector2 incoming = -bullet.Direction;   // where the bullet is coming from
+        if (incoming.sqrMagnitude < 0.0001f)
+            return false;
+        return Vector2.Angle(guardDirection, incoming) <= guardHalfAngle;
+    }
     public float Duration => duration;
 
     /// <summary>
@@ -172,6 +205,7 @@ public sealed class WeaponSwing : MonoBehaviour
     public void CancelSwing()
     {
         slashActive = false;
+        guardActive = false;
         if (swingRoutine != null)
         {
             StopCoroutine(swingRoutine);
@@ -210,6 +244,9 @@ public sealed class WeaponSwing : MonoBehaviour
             : weapon.SlashAnimatorController;
         slashActive = false;
         deflectedThisSwing.Clear();
+        guardDirection = lockedDirection;
+        guardActive = guardDuringWindup;
+        ownerBody = owner != null ? owner.GetComponentInParent<Rigidbody2D>() : null;
 
         restLocalPosition = transform.localPosition;
         restRotation = transform.rotation;
@@ -282,6 +319,7 @@ public sealed class WeaponSwing : MonoBehaviour
                 StartSlashVisual(weapon, slashControllerOverride, dualWield);
                 slashStarted = true;
                 slashActive = true;
+                guardActive = true;
             }
 
             if (slashStarted)
@@ -324,6 +362,7 @@ public sealed class WeaponSwing : MonoBehaviour
                 true);
 
         slashActive = false;
+        guardActive = false;
 
         transform.localPosition = restLocalPosition;
         transform.rotation = Quaternion.Euler(0f, 0f, aimAngle);
@@ -462,7 +501,7 @@ public sealed class WeaponSwing : MonoBehaviour
             return;
 
         if (!SlashHitShape.TryGetWorldCircle(
-                stroke, stroke.sprite, false, slashHitAlphaThreshold,
+                stroke, stroke.sprite, bulletsUseWholeArc, slashHitAlphaThreshold,
                 out Vector2 centre, out float radius))
             return;
 
@@ -508,16 +547,21 @@ public sealed class WeaponSwing : MonoBehaviour
         if (stroke == null || !stroke.enabled || stroke.sprite == null)
             return false;
 
+        // Path since the previous frame RELATIVE to the arc, which moves with the player: moving into a
+        // bullet doubles the closing speed and it could otherwise skip over the arc between frames.
         Vector2 now = bullet.transform.position;
-        float travel = bullet.Speed * Mathf.Max(Time.deltaTime, Time.fixedDeltaTime);
-        Vector2 back = -bullet.Direction.normalized * travel;
+        float dt = Mathf.Max(Time.deltaTime, Time.fixedDeltaTime);
+        Vector2 relVelocity = bullet.Direction.normalized * bullet.Speed;
+        if (ownerBody != null) relVelocity -= ownerBody.linearVelocity;
+        Vector2 back = -relVelocity * dt;
+        float travel = back.magnitude;
         float radius = bullet.ContactRadius;
         int samples = Mathf.Clamp(Mathf.CeilToInt(travel / Mathf.Max(0.05f, radius * 2f)), 1, 12);
 
         for (int i = 0; i <= samples; i++)
         {
             Vector2 p = now + back * (i / (float)samples);
-            if (SlashHitShape.ContainsCircle(stroke, stroke.sprite, false, slashHitAlphaThreshold, p, radius))
+            if (SlashHitShape.ContainsCircle(stroke, stroke.sprite, bulletsUseWholeArc, slashHitAlphaThreshold, p, radius))
                 return true;
         }
         return false;

@@ -357,37 +357,23 @@ private void ApplyDefense()
     }
 
 
+    /// <summary>
+    /// A hostile projectile reached the player: the Wrench stops it if the timing is right.
+    /// Same timing for Block and Deflect: Full Spin stops anything that reaches the player; a normal
+    /// swing stops bullets touching its drawn slash arc. With the Deflect skill it's sent back,
+    /// otherwise it's blocked (WeaponAttackController.HandleMeleeProjectile).
+    /// </summary>
     public bool TryDeflectProjectile(Bullet bullet)
     {
-        if (bullet == null)
+        if (bullet == null || weaponShoot == null)
             return false;
 
-        // Check whether Deflect has been unlocked.
-        if (skillManager == null ||
-            !skillManager.IsDeflectUnlocked)
+        if (!(weaponShoot.CanDeflect ||
+              weaponShoot.IsBulletInSlashArc(bullet) ||
+              weaponShoot.IsGuardingAgainst(bullet)))   // swing's guard: close range / gap inside the arc
             return false;
 
-        // Check whether the Wrench is currently swinging.
-        // Full Spin deflects anything that reaches the player; a normal swing only
-        // deflects bullets touching its drawn slash arc.
-        if (weaponShoot == null ||
-            !(weaponShoot.CanDeflect || weaponShoot.IsBulletInSlashArc(bullet)))
-            return false;
-
-        // Get the deflected projectile damage multiplier.
-float damageMultiplier =
-    skillManager.DeflectedProjectileDamageMultiplier;
-
-// Redirect the projectile and apply its damage bonus.
-bool deflected = bullet.Deflect(
-    gameObject,
-    damageMultiplier
-);
-
-if (deflected)
-    weaponShoot.PlayDeflectSound();
-
-return deflected;
+        return weaponShoot.HandleMeleeProjectile(bullet);
     }
 
 

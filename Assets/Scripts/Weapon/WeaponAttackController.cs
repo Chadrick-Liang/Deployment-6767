@@ -75,6 +75,12 @@ public class WeaponShoot : MonoBehaviour
     private AudioSource electricWrenchLoop;
     private float electricRobotDamageRemainder;
 
+    [Header("Wrench Projectile Block")]
+    [Tooltip("How many enemy bullets one swing (or Full Spin) can block. 0 = no limit. " +
+             "Only counts blocks; Deflect is unaffected.")]
+    [SerializeField, Min(0)] private int maxBlocksPerSwing = 0;
+    private int blocksThisSwing;
+
     // special attack references
     [Header("Wrench Special Attack")]
     [SerializeField] private WrenchSpecialAttackData wrenchSpecialData;
@@ -152,6 +158,13 @@ public class WeaponShoot : MonoBehaviour
         weaponSwing != null &&
         weaponSwing.IsTouchingSlash(bullet);
 
+    /// <summary>True if the current normal swing's guard covers this bullet (it's coming from the side being swung at).</summary>
+    public bool IsGuardingAgainst(Bullet bullet) =>
+        isMeleeAttacking &&
+        !isFullSpinAttack &&
+        weaponSwing != null &&
+        weaponSwing.IsGuarding(bullet);
+
     /// <summary>Deflect skill: send an enemy bullet back at its shooter. Called by WeaponSwing on arc contact.</summary>
     public bool TryDeflectBullet(Bullet bullet)
     {
@@ -170,22 +183,38 @@ public class WeaponShoot : MonoBehaviour
         return deflected;
     }
 
-    /// <summary> Handles enemy projectiles touching the Wrench slash. Deflect redirects them; otherwise they explode and are destroyed. </summary>
+    /// <summary>
+    /// The one place enemy projectiles are stopped by the Wrench, for BOTH timing checks:
+    /// the slash arc touching the bullet (WeaponSwing) and the bullet reaching the player mid-swing /
+    /// mid-Full-Spin (PlayerHealth.TryDeflectProjectile). So Block and Deflect always share the same timing.
+    /// Deflect skill: send it back. Otherwise (no skill, or a bullet that can't be deflected): block it.
+    /// </summary>
     public bool HandleMeleeProjectile(Bullet bullet)
     {
         if (bullet == null)
-        return false;
+            return false;
 
-    // Deflect skill: redirect the projectile instead of destroying it.
-    if (skillManager != null && skillManager.IsDeflectUnlocked)
-    {
-        if (TryDeflectBullet(bullet))
+        // Deflect skill: redirect the projectile instead of destroying it.
+        if (skillManager != null && skillManager.IsDeflectUnlocked && TryDeflectBullet(bullet))
             return true;
+
+        return TryBlockBullet(bullet);
     }
 
-    // Base melee: play explosion animation and destroy afterwards.
-    bullet.PlayExplosion();
-    return true;
+    /// <summary>Base Wrench block: the projectile explodes and is destroyed. Respects Max Blocks Per Swing.</summary>
+    public bool TryBlockBullet(Bullet bullet)
+    {
+        if (bullet == null)
+            return false;
+
+        if (maxBlocksPerSwing > 0 && blocksThisSwing >= maxBlocksPerSwing)
+            return false;
+
+        if (!bullet.PlayExplosion())   // false if it's already exploding
+            return false;
+
+        blocksThisSwing++;
+        return true;
     }
 
 
@@ -757,6 +786,8 @@ playerRoomTracker != null
     {
         if (weaponGlint != null)
             weaponGlint.Stop();
+
+        blocksThisSwing = 0;   // every swing / Full Spin gets a fresh block count
 
         nextAttackTime = Time.time +
             1f / Mathf.Max(0.1f, EffectiveMeleeAttackRate);

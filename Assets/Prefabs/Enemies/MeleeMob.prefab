@@ -141,6 +141,8 @@ MonoBehaviour:
   attackCooldown: 1.5
   maxAttackTime: 1.5
   hitboxPivot: {fileID: 5705502691815028206}
+  attackSound: {fileID: 8300000, guid: d0abf6788c47b2c4a8f0d6fd254c4eac, type: 3}
+  attackSoundDelay: 0.25
 --- !u!61 &3802742733799948366
 BoxCollider2D:
   m_ObjectHideFlags: 0
