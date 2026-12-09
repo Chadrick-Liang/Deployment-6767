@@ -939,6 +939,10 @@ PrefabInstance:
       propertyPath: 'skillButtons.Array.data[2]'
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 2155889129279875803, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: skillPanel
+      value: 
+      objectReference: {fileID: 1597680405}
     - target: {fileID: 2772573770500760092, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
       propertyPath: m_Name
       value: GameUI
@@ -3976,6 +3980,11 @@ Transform:
   - {fileID: 1620040099}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1597680405 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2163021565325398396, guid: a9b8f565d7cae4ac4a22b9bdbef41bb2, type: 3}
+  m_PrefabInstance: {fileID: 909820282}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1620040098
 GameObject:
   m_ObjectHideFlags: 0

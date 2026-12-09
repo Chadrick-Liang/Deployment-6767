@@ -22,10 +22,10 @@ MonoBehaviour:
   - description: Increases starting movement speed
     ramCost: 3
   - description: Increases starting movement speed
-    ramCost: 3
+    ramCost: 4
   - description: Increases starting movement speed
-    ramCost: 3
+    ramCost: 5
   - description: Max out starting movement speed
-    ramCost: 3
+    ramCost: 6
   stat: 4
   weapon: 0

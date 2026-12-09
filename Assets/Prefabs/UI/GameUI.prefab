@@ -4926,8 +4926,6 @@ MonoBehaviour:
   attackSpeedValue: {fileID: 0}
   defenseValue: {fileID: 0}
   movementSpeedValue: {fileID: 0}
-  ammoValue: {fileID: 0}
-  ammoText: "\u221E"
   showStatLevels: 1
   skillsGrid: {fileID: 0}
   noSkillsMessage: {fileID: 0}
@@ -13029,6 +13027,7 @@ MonoBehaviour:
   pausePanel: {fileID: 6332766646730031134}
   pauseChanged: {fileID: 11400000, guid: 53d5b968b7727f04d91988f6036bcbf7, type: 2}
   godModeToggle: {fileID: 8902440918650148743}
+  skillPanel: {fileID: 2473966325143502030}
 --- !u!82 &6248923135663226001
 AudioSource:
   m_ObjectHideFlags: 0

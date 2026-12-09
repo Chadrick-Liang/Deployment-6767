@@ -604,7 +604,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelGeneration
   settings:
-    roomCount: 8
+    roomCount: 12
     skipChance: 0.5
     maxNeighbours: 1
     minDeadEnds: 3
@@ -812,6 +812,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossRoomExit
   endingCutsceneSceneName: EndingCutscene
   confrontationCutsceneSceneName: ConfrontationCutscene
+  mainMapSceneName: MainMap
+  mobHealthMultiplierPerRound: 1.5
   memoryDatabase: {fileID: 11400000, guid: e46c4fb5477be044ea190b4eb44273cd, type: 2}
   memoriesRequired: 0
   finalBossSceneName: FinalBoss
@@ -6266,6 +6268,18 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2566626072660053774, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 2566626072660053774, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -12
+      objectReference: {fileID: 0}
+    - target: {fileID: 2566626072660053774, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -56
+      objectReference: {fileID: 0}
     - target: {fileID: 2680481140189535991, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -6321,6 +6335,30 @@ PrefabInstance:
     - target: {fileID: 5239153289632622977, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
       propertyPath: m_Enabled
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5268528910319143518, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5268528910319143518, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5268528910319143518, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5268528910319143518, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5268528910319143518, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -798
+      objectReference: {fileID: 0}
+    - target: {fileID: 5268528910319143518, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -331
       objectReference: {fileID: 0}
     - target: {fileID: 6117928731237381429, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
       propertyPath: m_AnchorMax.y
@@ -6402,6 +6440,10 @@ PrefabInstance:
       propertyPath: playerHealth
       value: 
       objectReference: {fileID: 1900900027}
+    - target: {fileID: 7384527352580704402, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8206969963286647453, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
       propertyPath: weaponShoot
       value: 

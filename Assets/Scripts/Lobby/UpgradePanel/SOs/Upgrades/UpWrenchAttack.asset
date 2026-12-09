@@ -22,10 +22,10 @@ MonoBehaviour:
   - description: Increases starting Wrench Attack
     ramCost: 3
   - description: Increases starting Wrench Attack
-    ramCost: 3
+    ramCost: 4
   - description: Increases starting Wrench Attack
-    ramCost: 3
+    ramCost: 5
   - description: Max out starting Wrench Attack
-    ramCost: 3
+    ramCost: 6
   stat: 2
   weapon: 2

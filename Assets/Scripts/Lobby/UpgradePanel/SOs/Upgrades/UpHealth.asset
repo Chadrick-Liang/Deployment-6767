@@ -22,10 +22,10 @@ MonoBehaviour:
   - description: Increases starting max health
     ramCost: 3
   - description: Increases starting max health
-    ramCost: 3
+    ramCost: 4
   - description: Increases starting max health
-    ramCost: 3
+    ramCost: 5
   - description: Max out starting max health
-    ramCost: 3
+    ramCost: 6
   stat: 1
   weapon: 0

@@ -691,8 +691,8 @@ MonoBehaviour:
   spawnOffset: 1
   projectileSpeed: 4
   turnRate: 105
-  projectileLifetime: 5
-  damage: 3
+  projectileLifetime: 4
+  damage: 5
   recoveryTime: 1.2
   chargeFeedback:
     animatorTrigger: BarrageCharge

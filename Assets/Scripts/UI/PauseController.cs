@@ -18,6 +18,7 @@ public class PauseController : MonoBehaviour
     [SerializeField] private GameObject pausePanel;
     [SerializeField] private BoolEvent pauseChanged;
     [SerializeField] private Toggle godModeToggle;
+    [SerializeField] private GameObject skillPanel;
 
     /// <summary>True while the pause menu is open.</summary>
     public static bool IsPaused { get; private set; }
@@ -38,7 +39,9 @@ public class PauseController : MonoBehaviour
     {
         // Match the toggle to the current state (God Mode persists between scenes)
         godModeToggle.SetIsOnWithoutNotify(PlayerHealth.GodMode);
+        skillPanel.SetActive(PlayerHealth.GodMode);
         godModeToggle.onValueChanged.AddListener(value => PlayerHealth.GodMode = value);
+        godModeToggle.onValueChanged.AddListener(value => skillPanel.SetActive(value));
     }
     }
 
