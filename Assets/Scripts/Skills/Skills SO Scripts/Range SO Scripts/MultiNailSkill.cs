@@ -7,29 +7,25 @@ using UnityEngine;
 public class MultiNailSkill : SkillData
 {
     [Header("Nails Per Level")]
-    [Min(1)] public int[] nailsPerLevel = { 2, 3, 4 };
+    [Min(1)] public int nailsPerLevel = 2;
+
+    private void OnValidate()
+    {
+        maxLevel = 1;
+        nailsPerLevel = 2;
+    }
 
     public override void Apply(
         PlayerSkillManager manager,
         int level
     )
     {
-        if (level == 0)
+        if (level <= 0)
         {
             manager.SetMultiNailCount(0);
             return;
         }
 
-        if (nailsPerLevel == null ||
-            nailsPerLevel.Length == 0)
-            return;
-
-        int index = Mathf.Clamp(
-            level - 1,
-            0,
-            nailsPerLevel.Length - 1
-        );
-
-        manager.SetMultiNailCount(nailsPerLevel[index]);
+        manager.SetMultiNailCount(2);
     }
 }

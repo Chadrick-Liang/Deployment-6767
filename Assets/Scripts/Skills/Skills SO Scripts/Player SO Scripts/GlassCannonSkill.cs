@@ -7,8 +7,8 @@ using UnityEngine;
 public class GlassCannonSkill : SkillData
 {
     [Header("Glass Cannon Multipliers")]
-    [Min(1f)] public float damageDealtMultiplier = 1.5f;
-    [Min(1f)] public float damageTakenMultiplier = 1.5f;
+    [Min(1f)] public float damageDealtMultiplier = 2f;
+    [Min(1f)] public float damageTakenMultiplier = 2f;
 
     public override void Apply(
         PlayerSkillManager manager,

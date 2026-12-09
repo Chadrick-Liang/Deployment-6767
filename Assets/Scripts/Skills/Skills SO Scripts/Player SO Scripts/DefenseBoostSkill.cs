@@ -7,7 +7,7 @@ using UnityEngine;
 public class DefenseBoostSkill : SkillData
 {
     [Header("Defense Bonus Per Level")]
-    public float[] defenseMultipliers = { 1.05f, 1.10f, 1.15f };
+    public float[] defenseMultipliers = { 2f, 3f, 4f };
 
     public override void Apply(PlayerSkillManager manager, int level)
     {
