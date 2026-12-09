@@ -530,7 +530,7 @@ MonoBehaviour:
   targetSpread: 3
   explosionPrefab: {fileID: 1517883655360203118, guid: bf73b855c3c83d9498840e0be9db03bc, type: 3}
   explosionSize: 2.5
-  damage: 10
+  damage: 20
   markerColor: {r: 1, g: 0.3, b: 0.1, a: 0.45}
   eyeFlashes: 2
   eyeFlashTime: 0.5
@@ -585,7 +585,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DirectorBoss
   isRobot: 1
   stunnedTint: {r: 0.35, g: 0.85, b: 1, a: 1}
-  maxHealth: 100
+  maxHealth: 300
   moveSpeed: 1.5
   damage: 5
   xpReward: 0
@@ -674,12 +674,12 @@ MonoBehaviour:
       m_Calls: []
   laserOrigin: {fileID: 166582444}
   chargeTime: 1
-  beamDuration: 2
+  beamDuration: 1.5
   beamWidth: 0.8
-  damagePerTick: 5
+  damagePerTick: 15
   tickInterval: 0.25
-  chargeTurnSpeed: 30
-  beamTurnSpeed: 25
+  chargeTurnSpeed: 35
+  beamTurnSpeed: 30
   telegraphColor: {r: 1, g: 0.2, b: 0.2, a: 0.5}
   recoveryTime: 0.5
   beamFrames:
@@ -1283,7 +1283,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8012538132166503156, guid: ee0006e3f5b1ba14a8ee1b8224226792, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1866164719}
   m_SourcePrefab: {fileID: 100100000, guid: ee0006e3f5b1ba14a8ee1b8224226792, type: 3}
 --- !u!1 &756734598
 GameObject:
@@ -1655,6 +1658,17 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &886674504 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4886296222956395026, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+  m_PrefabInstance: {fileID: 2129001940}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1 &919873265
 GameObject:
   m_ObjectHideFlags: 0
@@ -1688,7 +1702,7 @@ MonoBehaviour:
   m_LightType: 3
   m_BlendStyleIndex: 0
   m_FalloffIntensity: 0.6
-  m_Color: {r: 1, g: 0.2, b: 0.25, a: 1}
+  m_Color: {r: 0.32941177, g: 0.7960785, b: 0.8745099, a: 1}
   m_Intensity: 0
   m_LightVolumeIntensity: 1
   m_LightVolumeEnabled: 0
@@ -2215,7 +2229,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HandBoss
   isRobot: 1
   stunnedTint: {r: 0.35, g: 0.85, b: 1, a: 1}
-  maxHealth: 100
+  maxHealth: 150
   moveSpeed: 1.5
   damage: 5
   xpReward: 0
@@ -2249,7 +2263,7 @@ MonoBehaviour:
   damageLayers:
     serializedVersion: 2
     m_Bits: 64
-  startDelay: 1.5
+  startDelay: 1.2
   idleTime: 1.2
   idleMinDistance: 3
   phaseChanges: []
@@ -2418,13 +2432,13 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   exclusive: 1
-  recoveryTime: 0.6
+  recoveryTime: 0.8
   chargeTime: 1.1
   lockTime: 0.35
   beamDuration: 1.2
   beamLength: 20
   beamWidth: 0.9
-  damagePerTick: 1
+  damagePerTick: 8
   tickInterval: 0.2
   trackTurnSpeed: 150
   telegraphColor: {r: 0.55, g: 0.15, b: 0.9, a: 0.55}
@@ -2475,10 +2489,10 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   exclusive: 0
-  recoveryTime: 0.4
+  recoveryTime: 0.8
   projectilePrefab: {fileID: 7327767592099711349, guid: 450a36e869d050f43b89fa63dbd52044, type: 3}
   projectileSpeed: 9
-  damage: 1
+  damage: 10
   backOffDistance: 4
   pullBack: 1.5
   backOffTime: 0.6
@@ -2529,14 +2543,14 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   exclusive: 1
-  recoveryTime: 0.6
+  recoveryTime: 1
   liftHeight: 3
   trackTime: 1.1
   lockTime: 0.4
   followSharpness: 4
   slamTime: 0.2
-  radius: 2
-  damage: 2
+  radius: 2.5
+  damage: 20
   shadowColor: {r: 0.12, g: 0, b: 0.2, a: 0.6}
   impactShake: 0.15
   impactFrames:
@@ -2687,6 +2701,17 @@ MonoBehaviour:
   rimWorldWidth: 0.05
   glowWorldWidth: 0.22
   glowMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+--- !u!114 &1386573303 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4364395036871085894, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+  m_PrefabInstance: {fileID: 2129001940}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1 &1404632027
 GameObject:
   m_ObjectHideFlags: 0
@@ -2992,7 +3017,7 @@ GameObject:
   - component: {fileID: 1464175966}
   - component: {fileID: 1464175965}
   m_Layer: 5
-  m_Name: Canvas
+  m_Name: HealthBars
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3475,12 +3500,12 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   exclusive: 1
-  recoveryTime: 0.6
+  recoveryTime: 1
   windupTime: 0.8
   flameDuration: 2
   coneRange: 6
   coneHalfAngle: 28
-  damagePerTick: 1
+  damagePerTick: 8
   tickInterval: 0.25
   trackTurnSpeed: 50
   telegraphColor: {r: 0.85, g: 0.92, b: 1, a: 0.45}
@@ -3521,13 +3546,13 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   exclusive: 1
-  recoveryTime: 0.6
+  recoveryTime: 0.8
   shortWallLength: 5
   segmentLength: 1.5
   wallThickness: 1
   telegraphTime: 1.1
   burnTime: 4
-  damagePerTick: 1
+  damagePerTick: 8
   tickInterval: 0.4
   telegraphColor: {r: 0.85, g: 0.92, b: 1, a: 0.45}
   drawBackSharpness: 4
@@ -3568,10 +3593,10 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   exclusive: 0
-  recoveryTime: 0.4
+  recoveryTime: 0.8
   projectilePrefab: {fileID: 8604980803842864939, guid: 5a3dbcc90c7663042b63e1e257d60f0f, type: 3}
   projectileSpeed: 9
-  damage: 1
+  damage: 10
   backOffDistance: 4
   pullBack: 1.5
   backOffTime: 0.6
@@ -3633,7 +3658,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HandBoss
   isRobot: 1
   stunnedTint: {r: 0.35, g: 0.85, b: 1, a: 1}
-  maxHealth: 100
+  maxHealth: 150
   moveSpeed: 1.5
   damage: 5
   xpReward: 0
@@ -3667,7 +3692,7 @@ MonoBehaviour:
   damageLayers:
     serializedVersion: 2
     m_Bits: 64
-  startDelay: 1.5
+  startDelay: 1.2
   idleTime: 1.2
   idleMinDistance: 3
   phaseChanges: []
@@ -3951,6 +3976,36 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23afc478b21ff1648b84bb472181d6c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnPod
+--- !u!1 &1866164715 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8012538132166503156, guid: ee0006e3f5b1ba14a8ee1b8224226792, type: 3}
+  m_PrefabInstance: {fileID: 718748748}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1866164719
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1866164715}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9ee0dca813ca4449ab3a621c4d38833, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioVolumeSettings
+  mixer: {fileID: 24100000, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
+  masterParam: MasterVolume
+  musicParam: MusicVolume
+  sfxParam: SFXVolume
+  masterSlider: {fileID: 2134529487}
+  musicSlider: {fileID: 886674504}
+  sfxSlider: {fileID: 1386573303}
+  masterFullDb: -3
+  musicFullDb: 0
+  sfxFullDb: 0
+  pauseMasterDuckDb: -10
+  pauseDuckTime: 0.2
+  gameOverSfxDuckDb: -10
 --- !u!1 &1934298991
 GameObject:
   m_ObjectHideFlags: 0
@@ -4622,6 +4677,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+--- !u!114 &2134529487 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7179527092428400024, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+  m_PrefabInstance: {fileID: 2129001940}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Slider
 --- !u!1 &2138986900
 GameObject:
   m_ObjectHideFlags: 0

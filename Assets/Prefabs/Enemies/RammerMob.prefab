@@ -205,7 +205,7 @@ MonoBehaviour:
   isRobot: 1
   stunnedTint: {r: 0.35, g: 0.85, b: 1, a: 1}
   maxHealth: 20
-  moveSpeed: 1.5
+  moveSpeed: 2
   damage: 10
   xpReward: 1
   ramReward: 0
@@ -231,12 +231,12 @@ MonoBehaviour:
   ToggleAI: 0
   playerTag: Player
   wallPadding: 0.02
-  roamRadius: 3
+  roamRadius: 4
   roamPause: {x: 0.5, y: 1.5}
-  detectRange: 6
+  detectRange: 8
   yTolerance: 0.4
   alertDuration: 0.85
-  chargeSpeed: 8
+  chargeSpeed: 9
   chargeDuration: 1.09
   recoverTime: 1
   knockbackSpeed: 7

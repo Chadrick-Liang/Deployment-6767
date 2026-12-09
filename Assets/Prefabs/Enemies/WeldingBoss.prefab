@@ -5597,7 +5597,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossController
   isRobot: 1
   stunnedTint: {r: 0.35, g: 0.85, b: 1, a: 1}
-  maxHealth: 100
+  maxHealth: 150
   moveSpeed: 1.5
   damage: 3
   xpReward: 10
@@ -5694,7 +5694,7 @@ MonoBehaviour:
   recoveryTime: 0.7
   radius: 1.8
   originOffset: {x: 0, y: -0.3}
-  fireDamage: 10
+  fireDamage: 12
   tickInterval: 0.4
   arcSound: {fileID: 8300000, guid: 46464c3557a556146bd7ba2cb9523450, type: 3}
 --- !u!114 &9050028469834467973
@@ -5724,7 +5724,7 @@ MonoBehaviour:
   hitTime: 1
   recoveryTime: 0.7
   radius: 2
-  damage: 15
+  damage: 20
   burstSound: {fileID: 8300000, guid: c900190bc7d092640bd4c06f0094aeba, type: 3}
   burstSoundDelay: 1
 --- !u!114 &3209095664683326044
@@ -5762,7 +5762,7 @@ MonoBehaviour:
   eyeOffset: {x: 1.5, y: 0}
   laneOffsetY: 0
   beamStartDistance: 1.5
-  beamDamage: 10
+  beamDamage: 12
   blockingLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -5770,7 +5770,7 @@ MonoBehaviour:
   fireSpacing: 1
   fireRadius: 0.5
   fireDuration: 4
-  fireTickDamage: 4
+  fireTickDamage: 5
   fireTickInterval: 0.5
   laserSound: {fileID: 8300000, guid: 46464c3557a556146bd7ba2cb9523450, type: 3}
 --- !u!114 &2004491040134489062
@@ -5806,7 +5806,7 @@ MonoBehaviour:
   minDistanceFromPlayer: 2.5
   minSpacing: 1.5
   fireRadius: 0.5
-  fireTickDamage: 4
+  fireTickDamage: 5
   fireTickInterval: 0.5
   spewSound: {fileID: 8300000, guid: d262cc9b816d4894aba7a294a0b614f2, type: 3}
   fireballLandSound: {fileID: 8300000, guid: 34b39340385649e408840dc19d0e897a, type: 3}

@@ -139,6 +139,7 @@ MonoBehaviour:
   wallPadding: 0.02
   attackRange: 1
   attackCooldown: 1.5
+  verticalTolerance: 0.1
   maxAttackTime: 1.5
   hitboxPivot: {fileID: 5705502691815028206}
   attackSound: {fileID: 8300000, guid: d0abf6788c47b2c4a8f0d6fd254c4eac, type: 3}

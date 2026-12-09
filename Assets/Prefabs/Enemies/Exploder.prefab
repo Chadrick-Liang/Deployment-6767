@@ -185,8 +185,8 @@ MonoBehaviour:
   ToggleAI: 0
   playerTag: Player
   wallPadding: 0.02
-  triggerRange: 0.8
-  explosionSize: 1.2
+  triggerRange: 0.7
+  explosionSize: 2.5
   explodeWhenKilled: 0
   explosionPrefab: {fileID: 1517883655360203118, guid: bf73b855c3c83d9498840e0be9db03bc, type: 3}
   fuseLoopSound: {fileID: 8300000, guid: a696b09f6ec8ab54f81bda75f0bb14cd, type: 3}

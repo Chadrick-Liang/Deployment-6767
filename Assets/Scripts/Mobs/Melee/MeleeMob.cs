@@ -5,6 +5,8 @@ public class MeleeMob : MobBase
     [Header("Melee")]
     [SerializeField] private float attackRange = 0.8f;
     [SerializeField] private float attackCooldown = 2f;
+    [Tooltip("How far above/below the player the mob can be and still swing (the swing only hits left/right).")]
+    [SerializeField] private float verticalTolerance = 0.35f;
     [Tooltip("Safety net: the mob unlocks after this long even if the OnAttackEnd animation event is missing.")]
     [SerializeField] private float maxAttackTime = 1.5f;
 
@@ -70,7 +72,15 @@ public class MeleeMob : MobBase
         }
 
         Vector2 toPlayer = player.position - transform.position;
-        bool moving = toPlayer.magnitude > attackRange;
+
+        // The swing only reaches left/right, so line up beside the player (same height,
+        // on whichever side the mob is already on) instead of walking straight at them.
+        float side = toPlayer.x > 0f ? -1f : 1f;
+        Vector2 standSpot = (Vector2)player.position + new Vector2(side * attackRange * 0.7f, 0f);
+        Vector2 toSpot = standSpot - rb.position;
+
+        bool inSwingZone = Mathf.Abs(toPlayer.x) <= attackRange && Mathf.Abs(toPlayer.y) <= verticalTolerance;
+        bool moving = !inSwingZone;
 
         if (Mathf.Abs(toPlayer.x) > 0.01f)
             facingLeft = toPlayer.x < 0;
@@ -81,7 +91,8 @@ public class MeleeMob : MobBase
 
         if (moving)
         {
-            rb.MovePosition(rb.position + toPlayer.normalized * moveSpeed * Time.fixedDeltaTime);
+            Vector2 step = Vector2.ClampMagnitude(toSpot, moveSpeed * Time.fixedDeltaTime);
+            rb.MovePosition(rb.position + step);
         }
         else if (Time.time >= nextAttackTime && anim != null)
         {
