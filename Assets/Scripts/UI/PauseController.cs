@@ -36,8 +36,6 @@ public class PauseController : MonoBehaviour
         waitForMouseRelease = false;
         if (pausePanel != null) pausePanel.SetActive(false);
 
-        BossRoomExit bossRoomExit = GameObject.Find("Level Generator").GetComponent<BossRoomExit>();
-
         if (godModeToggle != null)
     {
         // Match the toggle to the current state (God Mode persists between scenes)
@@ -45,7 +43,12 @@ public class PauseController : MonoBehaviour
         skillPanel.SetActive(PlayerHealth.GodMode);
         godModeToggle.onValueChanged.AddListener(value => PlayerHealth.GodMode = value);
         godModeToggle.onValueChanged.AddListener(value => skillPanel.SetActive(value));
-        godModeToggle.onValueChanged.AddListener(value => bossRoomExit.finalBoss = value);
+        if (GameObject.Find("Level Generator"))
+        {
+            bossRoomExit = GameObject.Find("Level Generator").GetComponent<BossRoomExit>();
+            godModeToggle.onValueChanged.AddListener(value => bossRoomExit.finalBoss = value);
+        }
+        
     }
     }
 
