@@ -56,7 +56,11 @@ public class PlayerStats : MonoBehaviour
     // ---- Stat values (from the final level: base + lobby upgrades) ----
     public float Defense => GetLevel(PlayerStatType.Defense);
     public int MaxHealth => 50 + 7 * (GetLevel(PlayerStatType.Health) - 1);
-    public float AttackDamage => 3f + 0.5f * (GetLevel(PlayerStatType.AttackDamage) - 1);
+    public float AttackDamage =>
+    (weaponShoot != null && weaponShoot.CurrentWeapon != null
+        ? weaponShoot.CurrentWeapon.damage
+        : 1)
+    + 0.5f * (GetLevel(PlayerStatType.AttackDamage) - 1); // base damage + 0.5 per level
     public float AttackSpeed => 2f + 0.25f * (GetLevel(PlayerStatType.AttackSpeed) - 1);
     public float MovementSpeed => 1f + 0.25f * (GetLevel(PlayerStatType.MovementSpeed) - 1);
 
