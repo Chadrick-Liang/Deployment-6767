@@ -12,7 +12,6 @@ using UnityEngine.UI;
 ///   Attributes/Attributes Box/AttackSpeed Row/AttackSpeed Value  attacks per second
 ///   Attributes/Attributes Box/Defense Row/Defense Value          % of damage blocked
 ///   Attributes/Attributes Box/MovementSpeed Row/MovementSpeed Value  % of base move speed
-///   Attributes/Attributes Box/Ammo Row/Ammo Value                (no ammo system yet: shows Ammo Text)
 ///   Skills/Skills Grid                                            one card per skill the player owns
 ///
 /// Skill cards: the first child of the Skills Grid is used as the template (needs an "Icon" Image and a
@@ -33,9 +32,6 @@ public class StatsPanelUI : MonoBehaviour
     [SerializeField] private TMP_Text attackSpeedValue;
     [SerializeField] private TMP_Text defenseValue;
     [SerializeField] private TMP_Text movementSpeedValue;
-    [SerializeField] private TMP_Text ammoValue;
-    [Tooltip("Shown in the Ammo row (there's no ammo system yet).")]
-    [SerializeField] private string ammoText = "∞";
 
     [Tooltip("Add each stat's upgrade level after its value, e.g. \"57 / 57  Lv 2\".")]
     [SerializeField] private bool showStatLevels = true;
@@ -76,7 +72,6 @@ public class StatsPanelUI : MonoBehaviour
         if (attackSpeedValue == null) attackSpeedValue = FindText(box + "AttackSpeed Row/AttackSpeed Value");
         if (defenseValue == null) defenseValue = FindText(box + "Defense Row/Defense Value");
         if (movementSpeedValue == null) movementSpeedValue = FindText(box + "MovementSpeed Row/MovementSpeed Value");
-        if (ammoValue == null) ammoValue = FindText(box + "Ammo Row/Ammo Value");
         if (skillsGrid == null) skillsGrid = transform.Find("Skills/Skills Grid");
 
         // The first card becomes the template; all the placeholder cards are hidden.
@@ -153,7 +148,6 @@ public class StatsPanelUI : MonoBehaviour
         if (health != null)
             Set(defenseValue, $"{Mathf.RoundToInt(health.DamageReduction * 100f)}%", PlayerStatType.Defense);
 
-        if (ammoValue != null) ammoValue.text = ammoText;
     }
 
     private void Set(TMP_Text label, string value, PlayerStatType stat)

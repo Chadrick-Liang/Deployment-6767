@@ -3,6 +3,11 @@ using System.Collections;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
+/// <summary>
+/// The lobby teleporter. Also resets the run as the lobby loads: runs before every other script
+/// (DefaultExecutionOrder) so the lobby Player's Awake already sees a fresh run (no skills, level 1).
+/// </summary>
+[DefaultExecutionOrder(-1000)]
 public class StartRun : MonoBehaviour
 {
     [Tooltip("'[E] to ...' prompt shown while the player is in range (like the Chest's 'Instructions'). " +
@@ -14,9 +19,14 @@ public class StartRun : MonoBehaviour
 
     private bool playerInRange;
 
+    void Awake()
+    {
+        // Must happen before the Player's Awake (PlayerSkillManager etc. read CurrentRun.PlayerProgress there).
+        CurrentRun.StartNew();   // fresh progress and loop count, same weapon
+    }
+
     void Start()
     {
-        CurrentRun.StartNew();   // fresh progress and loop count, same weapon
         if (promptText == null)
         {
             Transform t = transform.Find("Instructions");

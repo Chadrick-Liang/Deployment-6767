@@ -102,6 +102,7 @@ public class PauseController : MonoBehaviour
 
     public void BacktoLobby()
     {
+        CurrentRun.StartNew();   // leaving mid-run ends it: skills, level and memories reset (weapon kept)
         SceneTransition.Load("Lobby");
     }
 
