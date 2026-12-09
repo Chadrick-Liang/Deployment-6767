@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -36,6 +37,7 @@ public sealed class BossRoomExit : MonoBehaviour
     [Tooltip("Memories needed to unlock the final boss. 0 = all of them (6/6).")]
     [SerializeField, Min(0)] private int memoriesRequired = 0;
     [SerializeField] private string finalBossSceneName = "FinalBoss";
+    public Boolean finalBoss = false;
 
     [Header("Timing")]
     [Tooltip("Small pause after the final RAM reaches the player before loading the next scene.")]
@@ -145,6 +147,11 @@ public sealed class BossRoomExit : MonoBehaviour
 
     private bool FinalBossUnlocked()
     {
+        if (finalBoss)
+        {
+            return finalBoss;
+        }
+
         if (memoryDatabase == null || memoryDatabase.Count == 0 || string.IsNullOrEmpty(finalBossSceneName))
             return false;
 

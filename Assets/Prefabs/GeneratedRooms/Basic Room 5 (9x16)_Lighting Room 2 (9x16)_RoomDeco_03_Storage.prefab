@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &4347351477823377496
+--- !u!1 &1650561057799238354
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,7 +8,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 8045674993988603998}
+  - component: {fileID: 8157223018443821114}
   m_Layer: 0
   m_Name: Basic Room 5 (9x16)_Lighting Room 2 (9x16)_RoomDeco_03_Storage
   m_TagString: Untagged
@@ -16,48 +16,32 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &8045674993988603998
+--- !u!4 &8157223018443821114
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4347351477823377496}
+  m_GameObject: {fileID: 1650561057799238354}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4214863854821414884}
-  - {fileID: 5414320162331699839}
-  - {fileID: 3041239623777042570}
+  - {fileID: 4542060694161050258}
+  - {fileID: 5866368803526025457}
+  - {fileID: 3201529456561588125}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &586051267326242119
+--- !u!1001 &1042772167096969808
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 8045674993988603998}
+    m_TransformParent: {fileID: 8157223018443821114}
     m_Modifications:
-    - target: {fileID: 272796448938935236, guid: 5c5e96ed286ac4b4c9cea9fc63d69ca6, type: 3}
-      propertyPath: m_ApplyToSortingLayers.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 272796448938935236, guid: 5c5e96ed286ac4b4c9cea9fc63d69ca6, type: 3}
-      propertyPath: 'm_ApplyToSortingLayers.Array.data[1]'
-      value: 1872243504
-      objectReference: {fileID: 0}
-    - target: {fileID: 1728857648267891702, guid: 5c5e96ed286ac4b4c9cea9fc63d69ca6, type: 3}
-      propertyPath: m_ApplyToSortingLayers.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 1728857648267891702, guid: 5c5e96ed286ac4b4c9cea9fc63d69ca6, type: 3}
-      propertyPath: 'm_ApplyToSortingLayers.Array.data[1]'
-      value: 1872243504
-      objectReference: {fileID: 0}
     - target: {fileID: 2456350581081976269, guid: 5c5e96ed286ac4b4c9cea9fc63d69ca6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -98,71 +82,31 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2589185633771504329, guid: 5c5e96ed286ac4b4c9cea9fc63d69ca6, type: 3}
-      propertyPath: m_ApplyToSortingLayers.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2589185633771504329, guid: 5c5e96ed286ac4b4c9cea9fc63d69ca6, type: 3}
-      propertyPath: 'm_ApplyToSortingLayers.Array.data[1]'
-      value: 1872243504
-      objectReference: {fileID: 0}
-    - target: {fileID: 5243490471388600537, guid: 5c5e96ed286ac4b4c9cea9fc63d69ca6, type: 3}
-      propertyPath: m_ApplyToSortingLayers.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 5243490471388600537, guid: 5c5e96ed286ac4b4c9cea9fc63d69ca6, type: 3}
-      propertyPath: 'm_ApplyToSortingLayers.Array.data[1]'
-      value: 1872243504
-      objectReference: {fileID: 0}
     - target: {fileID: 6921152599930670864, guid: 5c5e96ed286ac4b4c9cea9fc63d69ca6, type: 3}
       propertyPath: m_Name
       value: RoomDeco_03_Storage
-      objectReference: {fileID: 0}
-    - target: {fileID: 7665335275469788934, guid: 5c5e96ed286ac4b4c9cea9fc63d69ca6, type: 3}
-      propertyPath: m_ApplyToSortingLayers.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 7665335275469788934, guid: 5c5e96ed286ac4b4c9cea9fc63d69ca6, type: 3}
-      propertyPath: 'm_ApplyToSortingLayers.Array.data[1]'
-      value: 1872243504
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5c5e96ed286ac4b4c9cea9fc63d69ca6, type: 3}
---- !u!4 &3041239623777042570 stripped
+--- !u!4 &3201529456561588125 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2456350581081976269, guid: 5c5e96ed286ac4b4c9cea9fc63d69ca6, type: 3}
-  m_PrefabInstance: {fileID: 586051267326242119}
+  m_PrefabInstance: {fileID: 1042772167096969808}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &2914544507073384929
+--- !u!1001 &3618794109393886063
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 8045674993988603998}
+    m_TransformParent: {fileID: 8157223018443821114}
     m_Modifications:
-    - target: {fileID: 331681675387732756, guid: 457ed67963e6b2b4faa0d53415f48637, type: 3}
-      propertyPath: m_ApplyToSortingLayers.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 331681675387732756, guid: 457ed67963e6b2b4faa0d53415f48637, type: 3}
-      propertyPath: 'm_ApplyToSortingLayers.Array.data[1]'
-      value: 1872243504
-      objectReference: {fileID: 0}
     - target: {fileID: 2435808800895649795, guid: 457ed67963e6b2b4faa0d53415f48637, type: 3}
       propertyPath: m_Name
       value: Lighting Room 2 (9x16)
-      objectReference: {fileID: 0}
-    - target: {fileID: 4678851890730911398, guid: 457ed67963e6b2b4faa0d53415f48637, type: 3}
-      propertyPath: m_Tiles.Array.data[0].second.m_AllTileFlags
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4678851890730911398, guid: 457ed67963e6b2b4faa0d53415f48637, type: 3}
-      propertyPath: m_Tiles.Array.data[1].second.m_AllTileFlags
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7156515893578103710, guid: 457ed67963e6b2b4faa0d53415f48637, type: 3}
       propertyPath: m_LocalPosition.x
@@ -204,31 +148,23 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7954529898047007415, guid: 457ed67963e6b2b4faa0d53415f48637, type: 3}
-      propertyPath: m_ApplyToSortingLayers.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 7954529898047007415, guid: 457ed67963e6b2b4faa0d53415f48637, type: 3}
-      propertyPath: 'm_ApplyToSortingLayers.Array.data[1]'
-      value: 1872243504
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 457ed67963e6b2b4faa0d53415f48637, type: 3}
---- !u!4 &5414320162331699839 stripped
+--- !u!4 &5866368803526025457 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7156515893578103710, guid: 457ed67963e6b2b4faa0d53415f48637, type: 3}
-  m_PrefabInstance: {fileID: 2914544507073384929}
+  m_PrefabInstance: {fileID: 3618794109393886063}
   m_PrefabAsset: {fileID: 0}
---- !u!1001 &6573890959606929518
+--- !u!1001 &6795288098264417560
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 8045674993988603998}
+    m_TransformParent: {fileID: 8157223018443821114}
     m_Modifications:
     - target: {fileID: 2105396767360042205, guid: 2f9025f4fa3e9af419730471bc7a4bc1, type: 3}
       propertyPath: m_Name
@@ -407,8 +343,8 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2f9025f4fa3e9af419730471bc7a4bc1, type: 3}
---- !u!4 &4214863854821414884 stripped
+--- !u!4 &4542060694161050258 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7009028904963166090, guid: 2f9025f4fa3e9af419730471bc7a4bc1, type: 3}
-  m_PrefabInstance: {fileID: 6573890959606929518}
+  m_PrefabInstance: {fileID: 6795288098264417560}
   m_PrefabAsset: {fileID: 0}

@@ -57,7 +57,7 @@ public class PlayerStats : MonoBehaviour
     public float Defense => GetLevel(PlayerStatType.Defense);
     public int MaxHealth => 50 + 7 * (GetLevel(PlayerStatType.Health) - 1);
     public float AttackDamage => 3f + 0.5f * (GetLevel(PlayerStatType.AttackDamage) - 1);
-    public float AttackSpeed => 2f + 0.5f * (GetLevel(PlayerStatType.AttackSpeed) - 1);
+    public float AttackSpeed => 2f + 0.25f * (GetLevel(PlayerStatType.AttackSpeed) - 1);
     public float MovementSpeed => 1f + 0.25f * (GetLevel(PlayerStatType.MovementSpeed) - 1);
 
     void Awake()

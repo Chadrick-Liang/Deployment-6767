@@ -19,6 +19,7 @@ public class PauseController : MonoBehaviour
     [SerializeField] private BoolEvent pauseChanged;
     [SerializeField] private Toggle godModeToggle;
     [SerializeField] private GameObject skillPanel;
+    private BossRoomExit bossRoomExit;
 
     /// <summary>True while the pause menu is open.</summary>
     public static bool IsPaused { get; private set; }
@@ -42,6 +43,12 @@ public class PauseController : MonoBehaviour
         skillPanel.SetActive(PlayerHealth.GodMode);
         godModeToggle.onValueChanged.AddListener(value => PlayerHealth.GodMode = value);
         godModeToggle.onValueChanged.AddListener(value => skillPanel.SetActive(value));
+        if (GameObject.Find("Level Generator"))
+        {
+            bossRoomExit = GameObject.Find("Level Generator").GetComponent<BossRoomExit>();
+            godModeToggle.onValueChanged.AddListener(value => bossRoomExit.finalBoss = value);
+        }
+        
     }
     }
 
