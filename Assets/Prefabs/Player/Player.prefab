@@ -286,8 +286,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerExperience
   startingLevel: 1
-  startingXPRequirement: 5
-  xpIncreasePerLevel: 2
+  startingXPRequirement: 6
+  xpIncreasePerLevel: 4
   percentageHealthIncreasePerLevel: 0.2
   OnLevelUp:
     m_PersistentCalls:
