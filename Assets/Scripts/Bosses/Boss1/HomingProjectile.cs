@@ -149,6 +149,11 @@ public class HomingProjectile : MonoBehaviour
         // Something we're allowed to damage (the player): hurt it and disappear.
         if (((1 << other.gameObject.layer) & damageLayers.value) != 0)
         {
+            // Dashing player: pass straight through instead of being used up.
+            PlayerMovement movement = other.GetComponentInParent<PlayerMovement>();
+            if (movement != null && movement.IsDashing)
+                return;
+
             IDamageable damageable = other.GetComponentInParent<IDamageable>();
             if (damageable != null) damageable.TakeDamage(damage);
 

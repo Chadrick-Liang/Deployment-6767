@@ -135,6 +135,9 @@ public class SpriteHueShift : MonoBehaviour
         block.SetFloat(BrightId[i], b.recolor ? b.brightness : 1f);
     }
 
+    /// <summary>Shifts a colour the same way as the Glow band (like the outline), so effects match the skin.</summary>
+    public Color ShiftByGlow(Color c) => ShiftColor(c, glow);
+
     static Color ShiftColor(Color c, Band b)
     {
         if (!b.recolor) return c;

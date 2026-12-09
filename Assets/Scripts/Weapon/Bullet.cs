@@ -826,6 +826,11 @@ PlayerHealth playerHealth =
 // Attempt projectile deflection before applying damage.
 if (playerHealth != null)
 {
+    // Dashing player: the bullet flies straight through instead of being used up.
+    PlayerMovement movement = playerHealth.GetComponentInParent<PlayerMovement>();
+    if (movement != null && movement.IsDashing)
+        return;
+
     if (playerHealth.TryDeflectProjectile(this))
     {
         Debug.Log("[Deflect] Player successfully deflected projectile!");

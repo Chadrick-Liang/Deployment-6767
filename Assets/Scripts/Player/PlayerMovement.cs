@@ -28,6 +28,15 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
     [Tooltip("Solid collider at the feet: what bumps into walls, doors and enemies.")]
     [SerializeField] private Collider2D feet;
 
+    [Header("Dash Afterimages")]
+    [Tooltip("Body sprite to copy. Empty = the sprite on the PlayerFacing child.")]
+    [SerializeField] private SpriteRenderer bodyRenderer;
+    [Tooltip("Seconds between afterimages during the dash. 0 = no afterimages.")]
+    [SerializeField, Min(0f)] private float afterimageInterval = 0.04f;
+    [SerializeField, Min(0.05f)] private float afterimageLife = 0.2f;
+    [Tooltip("Colour for the default skin. Other skins shift it like the outline (same as their glow colour).")]
+    [SerializeField] private Color afterimageColor = new Color(0.45f, 0.85f, 1f, 0.55f);
+
     [Header("Audio")]
     [SerializeField] private AudioSource playerSfxAudioSource;
     [SerializeField] private AudioClip dashAudioClip;
@@ -48,6 +57,9 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
 
     private int dashesUsed;
     private float dashEndTime;
+    private float nextAfterimageTime;
+    private SpriteHueShift bodyHueShift;
+    private MaterialPropertyBlock afterimageBlock;
     private float chainEndTime;
     private float nextDashReadyTime;
     // Length of the dash cooldown currently running (reduction locked in when it started), so the
@@ -89,6 +101,9 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
     /// <summary>Solid collider at the feet that collides with the world.</summary>
     public Collider2D Feet => feet;
 
+    /// <summary>True while a dash is in progress (enemy projectiles pass through the player).</summary>
+    public bool IsDashing => isDashing;
+
     /// <summary>True when a new dash can be started (not on cooldown).</summary>
     public bool IsDashReady => Time.time >= nextDashReadyTime;
 
@@ -124,6 +139,12 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
 
         push = GetComponent<RoomEntryPush>();
 
+        if (bodyRenderer == null)
+        {
+            PlayerFacing facing = GetComponentInChildren<PlayerFacing>(true);
+            if (facing != null) bodyRenderer = facing.GetComponent<SpriteRenderer>();
+        }
+
         rb.freezeRotation = true;
         rb.gravityScale = 0f;
     }
@@ -139,6 +160,13 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
         if (isDashing && Time.time >= dashEndTime)
         {
             EndDash();
+        }
+
+        // Leave fading copies of the body behind while dashing
+        if (isDashing && afterimageInterval > 0f && Time.time >= nextAfterimageTime)
+        {
+            SpawnAfterimage();
+            nextAfterimageTime = Time.time + afterimageInterval;
         }
 
         // End the chain if the player waits too long
@@ -225,6 +253,7 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
         PlayDashSound();
 
         dashEndTime = Time.time + dashDuration;
+        nextAfterimageTime = Time.time;   // first afterimage right where the dash starts
 
         if (playerHealth != null)
             playerHealth.SetInvulnerable(true);
@@ -310,6 +339,47 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
             }
         }
         return best < float.MaxValue;
+    }
+
+    private void SpawnAfterimage()
+    {
+        if (bodyRenderer == null || bodyRenderer.sprite == null) return;
+
+        // Match the selected skin: same tint shift as the outline, and the same recolour on the copied sprite.
+        if (bodyHueShift == null) bodyHueShift = bodyRenderer.GetComponent<SpriteHueShift>();
+        Color tint = bodyHueShift != null ? bodyHueShift.ShiftByGlow(afterimageColor) : afterimageColor;
+
+        var go = new GameObject("Dash Afterimage");
+        go.transform.SetPositionAndRotation(bodyRenderer.transform.position, bodyRenderer.transform.rotation);
+        go.transform.localScale = bodyRenderer.transform.lossyScale;
+
+        var sr = go.AddComponent<SpriteRenderer>();
+        sr.sprite = bodyRenderer.sprite;
+        sr.flipX = bodyRenderer.flipX;
+        sr.sharedMaterial = bodyRenderer.sharedMaterial;
+        sr.sortingLayerID = bodyRenderer.sortingLayerID;
+        sr.sortingOrder = bodyRenderer.sortingOrder - 1;
+        sr.color = tint;
+
+        afterimageBlock ??= new MaterialPropertyBlock();
+        bodyRenderer.GetPropertyBlock(afterimageBlock);
+        sr.SetPropertyBlock(afterimageBlock);
+
+        StartCoroutine(FadeAfterimage(sr, tint));
+        Destroy(go, afterimageLife + 0.05f);   // cleans up even if the fade is cut short
+    }
+
+    private System.Collections.IEnumerator FadeAfterimage(SpriteRenderer sr, Color tint)
+    {
+        float t = 0f;
+        while (t < afterimageLife && sr != null)
+        {
+            Color c = tint;
+            c.a *= 1f - t / afterimageLife;
+            sr.color = c;
+            t += Time.deltaTime;
+            yield return null;
+        }
     }
 
     private void PlayDashSound()
