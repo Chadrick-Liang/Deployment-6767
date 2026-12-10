@@ -17,7 +17,7 @@ public enum PlayerStatType
 ///   Health        -> 50 + 7(x - 1) max HP
 ///   Attack Damage -> weapon's damage + 0.5(x - 1) per hit
 ///   Attack Speed  -> 2 + 0.25(x - 1) attacks per second (replaces the weapon's attackRate)
-///   Move Speed    -> 1 + 0.25(x - 1) x PlayerMovement's Move Speed
+///   Move Speed    -> 1 + 0.1(x - 1) x PlayerMovement's Move Speed (5 -> 5 + 0.5(x - 1) units/s)
 /// Put it on the player root, next to PlayerHealth.
 ///
 /// Level = base level (Starting Levels, or carried from the last stage) + lobby RAM upgrades
@@ -60,7 +60,7 @@ public class PlayerStats : MonoBehaviour
         : 1)
     + 0.5f * (GetLevel(PlayerStatType.AttackDamage) - 1); // weapon damage (1 if none) + 0.5 per level
     public float AttackSpeed => 2f + 0.25f * (GetLevel(PlayerStatType.AttackSpeed) - 1);
-    public float MovementSpeed => 1f + 0.25f * (GetLevel(PlayerStatType.MovementSpeed) - 1);
+    public float MovementSpeed => 1f + 0.1f * (GetLevel(PlayerStatType.MovementSpeed) - 1); // x Move Speed 5 = 5 + 0.5 per level
 
     void Awake()
     {
