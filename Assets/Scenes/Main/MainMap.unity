@@ -848,7 +848,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MinimapView
   tileSet: {fileID: 11400000, guid: 300f464fce4f401dba8a2040fb8dae2e, type: 2}
-  cellSize: 32
+  cellSize: 24
+  minCellSize: 16
   fitWholeMap: 1
   padding: 4
   roomTilesWide: 3

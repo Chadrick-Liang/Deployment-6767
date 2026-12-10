@@ -30,6 +30,10 @@ public sealed class MinimapView : MonoBehaviour
     [Tooltip("Largest on-screen size of one tile, in canvas units. Use a multiple of the tile art (8px) so pixels stay crisp.")]
     [SerializeField, Min(1)] int cellSize = 16;
 
+    [Tooltip("Smallest on-screen size of one tile, in canvas units (a multiple of the tile art). Fit mode never " +
+             "shrinks below this; a map that doesn't fit at this size scrolls instead, so big stages stay readable.")]
+    [SerializeField, Min(1)] int minCellSize = 16;
+
     [Tooltip("Shrink the tiles (in whole multiples of the art, so pixels stay crisp) until the whole map fits " +
              "inside this window, and keep it still. If that would make the map much smaller than the window " +
              "(or it doesn't fit even at 1x), the map scrolls instead.")]
@@ -253,39 +257,39 @@ public sealed class MinimapView : MonoBehaviour
     }
 
     /// <summary>
-    /// Fit mode: the biggest tile size (a whole multiple of the art, capped at Cell Size) that fits the whole
-    /// map in the window, centred and still. If even 1x doesn't fit, rounding down would shrink the map by more
-    /// than a third, or fit mode is off, scroll instead.
+    /// Fit mode: the biggest tile size (a whole multiple of the art) that fits the whole map in the window,
+    /// clamped between Min Cell Size and Cell Size, so every stage is drawn at a similar size:
+    ///   - fits at a size inside the range -> that size, centred and still;
+    ///   - small map that would fit even bigger -> capped at Cell Size, centred and still;
+    ///   - big map that would need less than Min Cell Size -> Min Cell Size, scrolling with the player.
     /// The fit uses every room, not just discovered ones, so the map never jumps or rescales while exploring.
     /// </summary>
     void ChooseScale(Vector2Int minPoint, Vector2Int maxPoint, Vector2Int startRoom)
     {
-        int art = tileSet != null && tileSet.TilePixelSize > 0 ? tileSet.TilePixelSize : cellSize;
-        tileSize = cellSize;
+        int art = tileSet != null && tileSet.TilePixelSize > 0 ? tileSet.TilePixelSize : 1;
+        int Crisp(int size) => Mathf.Max(art, size / art * art);   // round down to a whole multiple of the art
+        int max = Crisp(cellSize);
+        int min = Mathf.Min(Crisp(minCellSize), max);
+
+        tileSize = max;
         scrolling = true;
 
         if (fitWholeMap)
         {
-            Vector2 window = ((RectTransform)transform).rect.size - Vector2.one * (padding * 2);
+            RectTransform window = (RectTransform)transform;
+            Canvas.ForceUpdateCanvases();   // make sure the window has its final size before we measure it
+            Vector2 inner = window.rect.size - Vector2.one * (padding * 2);
             Vector2Int count = maxPoint - minPoint + Vector2Int.one; // each point's tile is centred on it
-            int fit = Mathf.FloorToInt(Mathf.Min(window.x / count.x, window.y / count.y));
-            int crisp = Mathf.Min(cellSize, fit) / art * art;    // round down to a whole multiple of the art
+            int fit = Mathf.FloorToInt(Mathf.Min(inner.x / count.x, inner.y / count.y));
 
-            // Rounding down can halve the map (e.g. a fit of 14 becomes 8 with 8px art), leaving it tiny in the
-            // window. If that would lose more than a third of the fitting size, keep the next crisp size up and
-            // let the map scroll a little instead, so every stage's map is drawn at a similar size.
-            if (crisp >= art && crisp * 3 < fit * 2 && crisp + art <= cellSize)
+            if (fit >= min)
             {
-                tileSize = crisp + art;
-            }
-            else if (crisp >= art)
-            {
-                tileSize = crisp;
+                tileSize = Mathf.Clamp(Crisp(fit), min, max);
                 scrolling = false;
             }
             else
             {
-                tileSize = art; // smallest crisp size; too big for the window, so scroll
+                tileSize = min;   // too big to fit at a readable size: keep the size, scroll instead
             }
         }
 
