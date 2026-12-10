@@ -3,14 +3,13 @@ using TMPro;
 using UnityEngine;
 
 /// <summary>
-/// Floating "DEPLOYMENT 6768 -> 6769" text above the player's head at the start of a round that was
-/// entered straight from the previous MainMap (every round after the second; the first round change is
-/// shown by the Ending cutscene instead).
+/// Floating "DEPLOYMENT 6768 -> 6769" text above the player's head when a round starts straight from
+/// the previous MainMap (every round after the second; the first change is shown by the Ending cutscene).
 ///
-/// BossRoomExit queues it (CurrentRun.QueueRoundBanner) when it loads a new MainMap directly; this
-/// component consumes it in Start, so it never shows in the FinalBoss scene or on a fresh run.
+/// BossRoomExit queues it (CurrentRun.QueueRoundBanner) when it loads a new MainMap; this component
+/// consumes it in Start, so it doesn't show in other scenes or on a fresh run.
 ///
-/// Setup: on the Player prefab. Assign the Conthrax font and the Conthrax glow material.
+/// Setup: put it on the Player prefab and assign the font and glow material.
 /// </summary>
 public class RoundBanner : MonoBehaviour
 {

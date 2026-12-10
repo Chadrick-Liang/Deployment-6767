@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Attack 3 (phase 2): the boss jumps out of the screen and lands on the player.
+/// The boss jumps off-screen and lands on the player. Available from phase 2 by default.
 ///
-/// Sequence:  wind-up  ->  jump up off-screen (untouchable)  ->  shadow appears under the player,
-///            starts small and grows, follows the player then locks  ->  boss crashes down  ->  damage + recovery
+/// Sequence:  wind-up  ->  jump off-screen (untouchable)  ->  shadow grows under the player,
+///            follows them, then locks  ->  boss crashes down  ->  damage + recovery
 /// </summary>
 public class LeapAttack : BossAttack
 {
@@ -45,7 +45,6 @@ public class LeapAttack : BossAttack
     [Tooltip("The landing (e.g. impact animation). Plays at the landing spot. Set an Effect Duration matching your clip length.")]
     [SerializeField] private AttackFeedback landFeedback = new AttackFeedback { animatorTrigger = "Land", effectDuration = 0.8f };
 
-    // Only used from phase 2 onward by default.
     protected override void Reset()
     {
         base.Reset();
@@ -68,7 +67,7 @@ public class LeapAttack : BossAttack
         yield return new WaitForSeconds(windupTime);
         windupFeedback.Stop();
 
-        // ---- 2. Jump up and out of view. While airborne the boss can't be hit. ----
+        // ---- 2. Jump out of view. The boss can't be hit while airborne. ----
         jumpFeedback.Play(Boss, Boss.Position, Boss.transform);
         Boss.Invulnerable = true;
         Boss.SetBodyColliders(false);
@@ -77,8 +76,8 @@ public class LeapAttack : BossAttack
         yield return MoveBetween(Boss.Position, skyPos, riseTime);
         jumpFeedback.Stop();
 
-        // ---- 3. Shadow: starts small, grows to full size, follows the player then locks ----
-        // (showOuter = false, so the player only sees the growing shadow, not the final size)
+        // ---- 3. Shadow grows to full size, following the player then locking ----
+        // (showOuter = false hides the final-size outline)
         Telegraph shadow = SpawnFillTelegraph(PlayerPos, landingRadius, shadowColor, null, false);
         float t = 0f;
         while (t < shadowGrowTime)
@@ -98,7 +97,7 @@ public class LeapAttack : BossAttack
         // ---- 4. Boss crashes down onto the shadow ----
         yield return MoveBetween(landPos + Vector2.up * leapHeight, landPos, fallTime);
 
-        // ---- 5. Landing: become hittable again, effect, damage ----
+        // ---- 5. Landing: hittable again, effect, damage ----
         CloseTelegraph();
         Boss.SetBodyColliders(true);
         Boss.Invulnerable = false;
@@ -112,7 +111,7 @@ public class LeapAttack : BossAttack
         landFeedback.Stop();
     }
 
-    // Moves the boss between two points, accelerating (ease-in) like a jump/fall.
+    // Moves the boss between two points, speeding up as it goes (ease-in).
     private IEnumerator MoveBetween(Vector2 from, Vector2 to, float duration)
     {
         float t = 0f;
@@ -129,7 +128,7 @@ public class LeapAttack : BossAttack
     public override void Cancel()
     {
         base.Cancel();
-        // Undo the "airborne" state in case we were interrupted mid-jump.
+        // Undo the airborne state in case the jump was interrupted.
         Boss.Invulnerable = false;
         Boss.SetBodyColliders(true);
         ForceStopFeedbacks(windupFeedback, jumpFeedback, landFeedback);

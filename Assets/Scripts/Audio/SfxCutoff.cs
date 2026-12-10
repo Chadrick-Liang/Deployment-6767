@@ -1,8 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Added by SfxPlayer.PlayFor: fades a one-shot out and removes it once its effect is over,
-/// so a long clip never outlasts the thing it belongs to.
+/// Added by SfxPlayer.PlayFor / Cut: fades a one-shot out and destroys it after a set time.
 /// </summary>
 public class SfxCutoff : MonoBehaviour
 {

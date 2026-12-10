@@ -1,8 +1,8 @@
 using UnityEngine;
 
 /// <summary>
-/// Optional. Put this on a room prefab (root or any child) to control how <see cref="EnemySpawner"/>
-/// treats that particular room. Rooms without it use the spawner's defaults.
+/// Optional. Put this on a room prefab (root or any child) to change how <see cref="EnemySpawner"/>
+/// fills that room. Rooms without it use the spawner's defaults.
 /// </summary>
 public sealed class RoomSpawnSettings : MonoBehaviour
 {

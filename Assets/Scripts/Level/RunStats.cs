@@ -12,9 +12,9 @@ public struct SkillPick
 }
 
 /// <summary>
-/// Tallies for one run (lives in <see cref="RunState"/>, so it carries across stages and resets on a new run).
-/// Written through the CurrentRun.Record* methods; read via CurrentRun.Stats, or CurrentRun.LastRunStats
-/// once the run has ended (game over screen, release cutscene...).
+/// Totals for one run. Lives in <see cref="RunState"/>, so it carries across stages and resets on a new run.
+/// Written by the CurrentRun.Record* methods; read via CurrentRun.Stats, or CurrentRun.LastRunStats
+/// after the run has ended.
 /// </summary>
 [Serializable]
 public class RunStats
@@ -26,12 +26,12 @@ public class RunStats
     public int damageDealt;
     /// <summary>HP the player actually lost, after defense and Glass Cannon (overkill not counted).</summary>
     public int damageTaken;
-    /// <summary>Loops cleared back to back in this run (the saved deployment loop count is CurrentRun.LoopCount).</summary>
+    /// <summary>Loops cleared in this run (the saved loop count is CurrentRun.LoopCount).</summary>
     public int loopsCleared;
     /// <summary>Every skill pick, in order. A skill taken to level 3 appears three times.</summary>
     public List<SkillPick> skillsTaken = new();
 
-    /// <summary>Seconds played in MainMap / FinalBoss, not counting pauses (RunTimer).</summary>
+    /// <summary>Seconds played in MainMap / FinalBoss, not counting pauses (see RunTimer).</summary>
     public float runTime;
     /// <summary>Set when the player dies or the Director is killed; the clock stops.</summary>
     public bool finished;

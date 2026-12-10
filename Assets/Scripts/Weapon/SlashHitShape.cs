@@ -2,15 +2,12 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Pixel-accurate hit area for the melee slash artwork. The visible glow of a slash
-/// SpriteRenderer (its sprite's alpha, after the renderer's position, rotation, scale and
-/// flips) is the area that hits enemies and deflects bullets, so what the player sees is
-/// exactly what connects. Works for any slash art (normal / Electric Wrench), any number of
-/// strokes (Dual Wrench) and any scale (Wrench Range).
+/// Pixel-accurate hit area for the melee slash. The visible (non-transparent) part of a
+/// slash sprite, after its transform and flips, is what hits enemies and deflects bullets.
 ///
-/// Masks are built once per sprite from the texture (no Read/Write flag needed) and cached.
-/// "Whole sheet" masks are the union of every equally-sized frame in the sprite's texture,
-/// i.e. the full arc the slash animation sweeps.
+/// Masks are built once per sprite from the texture and cached (the texture doesn't need
+/// Read/Write enabled). A "whole sheet" mask combines every same-size frame on the sprite's
+/// texture, i.e. the full arc the slash animation covers.
 /// </summary>
 public static class SlashHitShape
 {
@@ -39,7 +36,7 @@ public static class SlashHitShape
         maskCache.Clear();
     }
 
-    /// <summary>World circle that encloses the stroke's art (for cheap physics pre-queries).</summary>
+    /// <summary>World circle around the stroke's art, for a cheap first physics check.</summary>
     public static bool TryGetWorldCircle(
         SpriteRenderer renderer, Sprite sprite, bool wholeSheet, float alphaThreshold,
         out Vector2 centre, out float radius)
@@ -108,7 +105,7 @@ public static class SlashHitShape
         return false;
     }
 
-    /// <summary>World positions of the glow cells (debug gizmos).</summary>
+    /// <summary>Adds the world positions of the glow cells (for debug gizmos). Returns the world cell size.</summary>
     public static float CollectWorldCells(
         SpriteRenderer renderer, Sprite sprite, bool wholeSheet, float alphaThreshold, List<Vector3> into)
     {

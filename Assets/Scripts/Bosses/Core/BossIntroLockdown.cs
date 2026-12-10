@@ -4,15 +4,14 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
-/// "Lockdown" boss entrance (about the same length as the welder's). The boss is hidden until the player walks in. Then:
-///   1. the room plunges into darkness at once (room lights, nearby door lights and the map's global lights;
-///      the player keeps its own light so it stays visible),
-///   2. a long pause in the dark,
-///   3. only the reactor core sputters to life: a sharp white-hot point with a halo,
-///   4. light spreads out from the core and fills the room while the room lights fade up in the alarm colour;
-///      the boss is revealed as the light reaches it,
+/// "Lockdown" boss entrance. The boss is hidden until the intro plays. Then:
+///   1. the room goes dark at once (room lights, nearby door lights and the map's global lights),
+///   2. a pause in the dark,
+///   3. only the reactor core sputters on,
+///   4. the boss is shown and light spreads from the core to fill the room while the room lights
+///      fade up in the alarm colour,
 ///   5. the boss name appears and the fight starts.
-/// The player can move during the intro but can't shoot (optional). Needs BossArenaAlarm (set its Fade Time to
+/// The player can move during the intro but can't shoot. Needs BossArenaAlarm (set its Fade Time to
 /// match Fill Time); ReactorCoreFx is optional.
 /// </summary>
 public class BossIntroLockdown : MonoBehaviour, IBossIntro
@@ -59,7 +58,7 @@ public class BossIntroLockdown : MonoBehaviour, IBossIntro
         if (fillLight != null) fillLight.intensity = 0f;
     }
 
-    // Hidden (and core off) until the player arrives.
+    // Hidden, with the core off, until the intro plays.
     private void Start()
     {
         if (core != null) { core.SetCoreLevel(0f); core.SetCoreSpriteLevel(0f); }
@@ -77,14 +76,14 @@ public class BossIntroLockdown : MonoBehaviour, IBossIntro
         boss = b;
         Hide();
         boss.FacePlayer();
-        BlockShooting();   // the player can still move, but can't shoot until the fight starts
+        BlockShooting();   // no shooting until the fight starts
 
-        // 1. Darkness, instantly.
+        // 1. Instant darkness.
         BossArenaAlarm alarm = GetComponent<BossArenaAlarm>();
         if (alarm != null) alarm.BlackoutNow();
         DarkenDoorLights();
 
-        // 2. Hold in the dark.
+        // 2. Wait in the dark.
         yield return new WaitForSeconds(blackoutHoldTime);
 
         // 3. Only the core sputters to life (the body stays hidden).
@@ -101,7 +100,7 @@ public class BossIntroLockdown : MonoBehaviour, IBossIntro
         if (core != null) core.SetCoreSpriteLevel(1f);
         yield return new WaitForSeconds(corePauseTime);
 
-        // 4. Light spreads from the core and fills the room; the room lights fade up in the alarm colour.
+        // 4. Show the boss. Light spreads from the core and the room lights fade up in the alarm colour.
         Show();
         if (alarm != null) alarm.Begin();
         RestoreLights();
@@ -114,7 +113,7 @@ public class BossIntroLockdown : MonoBehaviour, IBossIntro
             {
                 fillLight.transform.position = corePos;
                 fillLight.pointLightOuterRadius = Mathf.Lerp(0.4f, fillRadius, ease);
-                fillLight.intensity = fillIntensity * Mathf.Sin(k * Mathf.PI);   // swells, then hands over to the room lights
+                fillLight.intensity = fillIntensity * Mathf.Sin(k * Mathf.PI);   // rises then fades as the room lights take over
             }
             if (core != null) { core.SetCoreLevel(Mathf.Clamp01(k * 2f)); core.SetCoreSpriteLevel(1f - ease); }
             yield return null;
@@ -151,7 +150,7 @@ public class BossIntroLockdown : MonoBehaviour, IBossIntro
         hidden = false;
     }
 
-    // Door lights (in and around the room) aren't part of the alarm, so switch them off here.
+    // The alarm skips door lights, so switch off the ones in and around the room here.
     private void DarkenDoorLights()
     {
         darkenedLights.Clear();

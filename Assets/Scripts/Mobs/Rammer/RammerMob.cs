@@ -147,7 +147,7 @@ public class RammerMob : MobBase
     private void StartCharge()
     {
         state = State.Charge;
-        chargeDir = facingLeft ? Vector2.left : Vector2.right;   // straight along the Y line
+        chargeDir = facingLeft ? Vector2.left : Vector2.right;   // straight left or right
         chargeTimer = 0f;
         lastPos = rb.position;
 
@@ -233,22 +233,19 @@ public class RammerMob : MobBase
                         transform.position + Vector3.right * reach);
     }
 
-    // Stun interruption
 protected override void OnStunStarted()
 {
     InterruptMovement();
 }
 
-// Knockback interruption
 protected override void OnKnockbackStarted()
 {
     InterruptMovement();
 }
 
-// Shared interruption logic
+// A stun or knockback stops whatever the rammer was doing (including a charge) and puts it into recovery.
 private void InterruptMovement()
 {
-    // Stop the active charge and enter recovery.
     if (state == State.Charge)
     {
         EndCharge();

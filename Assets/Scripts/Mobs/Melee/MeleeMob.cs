@@ -48,7 +48,7 @@ public class MeleeMob : MobBase
         }
     }
 
-    // The Attack clip switches the arm hitbox on and off. Make sure it can never stay on
+    // The Attack clip turns the arm hitbox on and off. Make sure it never stays on
     // outside an attack (e.g. if the swing was cut short).
     private void LateUpdate()
     {
@@ -129,8 +129,7 @@ public class MeleeMob : MobBase
         if (hitboxObject != null) hitboxObject.SetActive(false);
     }
 
-    // Being stunned or knocked back interrupts the swing: without this the Attack animation
-    // kept playing (and the hitbox kept sweeping) while the mob was stunned / sliding back.
+    // A stun or knockback cancels the swing, so the animation and hitbox don't keep going.
     private void CancelSwing()
     {
         if (!attacking) return;

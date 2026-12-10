@@ -4,9 +4,9 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
-/// Tracking laser (Director): a warning line follows the player while he charges, then the laser fires and keeps
-/// slowly turning after the player, damaging every tick. Outrun its turn speed to dodge it.
-/// Animator bools: "LaserCharging" during the warning, "Laser" while firing (each stays true until that part ends).
+/// Director's tracking laser: a warning line follows the player while he charges, then the laser fires and
+/// slowly turns after the player, damaging every tick. Outrun its turn speed to dodge it.
+/// Animator bools: "LaserCharging" during the warning, "Laser" while firing.
 /// </summary>
 public class DirectorLaserAttack : BossAttack
 {

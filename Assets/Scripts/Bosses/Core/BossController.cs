@@ -4,9 +4,9 @@ using UnityEngine;
 using UnityEngine.Events;
 
 /// <summary>
-/// Put a component implementing this on a boss to add a step to its phase transitions.
-/// Run(newPhase) is played after the phase-change animation, while the boss is still standing still and invulnerable;
-/// the new phase (and attacking) only starts once it finishes. Check newPhase to only act on the phase you care about.
+/// Add a component with this to a boss to add an extra step to its phase changes.
+/// Run(newPhase) plays after the phase-change animation, while the boss is still and invulnerable.
+/// The new phase starts once it finishes. Check newPhase to act only on the phase you want.
 /// </summary>
 public interface IPhaseAction
 {
@@ -14,8 +14,8 @@ public interface IPhaseAction
 }
 
 /// <summary>
-/// Put a component implementing this on a boss to play an entrance before the fight (e.g. BossIntroEmerge).
-/// It runs when the player enters the room; the boss is invulnerable and the health bar hidden until it finishes.
+/// Add a component with this to a boss to play an entrance before the fight (e.g. BossIntroEmerge).
+/// It runs when the fight starts. The boss is invulnerable and the health bar hidden until it finishes.
 /// </summary>
 public interface IBossIntro
 {
@@ -37,14 +37,14 @@ public class BossPhaseChange
 }
 
 /// <summary>
-/// The boss' brain. It owns movement, references, phases and death, and runs this loop:
-///     idle (walk toward the player)  ->  pick an attack  ->  run it  ->  repeat
+/// The boss' brain. Handles movement, phases and death, and runs this loop:
+///     walk toward the player -> pick an attack -> run it -> repeat
 ///
-/// The attacks themselves live in separate scripts (DashAttack, AreaAttack, LeapAttack, HomingAttack...)
-/// that inherit from BossAttack and sit on this same GameObject. Add/remove/disable them freely.
+/// Each attack is a separate BossAttack script (DashAttack, AreaAttack...) on this same GameObject.
+/// Add, remove or disable them freely.
 ///
-/// Health, damage flash, tint, XP and the OnHealthChanged / OnDied events come from MobBase.
-/// The base "Move Speed" is the walking speed between attacks.
+/// Health, damage flash, XP and the OnHealthChanged / OnDied events come from MobBase.
+/// MobBase's Move Speed is the walking speed between attacks.
 /// </summary>
 public class BossController : MobBase
 {
@@ -139,9 +139,9 @@ public class BossController : MobBase
 
     protected override void Reset()
     {
-        base.Reset();   // rigidbody + collider setup (Awake switches the body to Kinematic at runtime)
+        base.Reset();   // rigidbody + collider setup (Awake makes the body Kinematic at runtime)
 
-        // Boss-flavoured defaults when the component is first added.
+        // Boss defaults when the component is first added.
         maxHealth = 100;
         xpReward = 10f;
         flashCount = 1;
@@ -156,16 +156,16 @@ public class BossController : MobBase
 
         base.Awake();
 
-        // Kinematic: we move the boss ourselves (velocity / position), physics never pushes it around.
+        // Kinematic: the code moves the boss, physics never pushes it.
         rb.bodyType = RigidbodyType2D.Kinematic;
         rb.gravityScale = 0f;
 
-        // Remember which animator parameters exist so we never fire a trigger that isn't there.
+        // Remember which animator parameters exist so missing ones are skipped.
         if (animator != null && animator.runtimeAnimatorController != null)
             foreach (AnimatorControllerParameter p in animator.parameters)
                 animParams.Add(p.name);
 
-        // Footsteps follow the animation instead of a loop.
+        // A footstep clip replaces the move loop sound.
         walkStateHash = Animator.StringToHash(walkStateName);
         if (footstepSound != null) moveLoopSound = null;
 
@@ -190,7 +190,7 @@ public class BossController : MobBase
 
     protected virtual void Update() => UpdateFootsteps();
 
-    // Plays the footstep whenever the walk cycle passes one of the Footstep Times.
+    // Plays a footstep each time the walk cycle passes one of the Footstep Times.
     private void UpdateFootsteps()
     {
         if (footstepSound == null || animator == null || isDead || footstepTimes == null || footstepTimes.Length == 0)
@@ -206,7 +206,7 @@ public class BossController : MobBase
             return;
         }
 
-        float now = state.normalizedTime;   // keeps counting up: 1.25 = second loop, a quarter in
+        float now = state.normalizedTime;   // counts up across loops: 1.25 = a quarter into the second loop
         if (lastWalkCycleTime < 0f || now < lastWalkCycleTime)
         {
             lastWalkCycleTime = now;
@@ -225,7 +225,7 @@ public class BossController : MobBase
         lastWalkCycleTime = now;
     }
 
-    // Bosses can't be stunned or knocked back (Wall Pin, Electric Wrench, Knockback).
+    // Bosses can't be stunned or knocked back.
     public override bool ImmuneToCrowdControl => true;
 
     // Only flash the main sprite (not attack effects parented under the boss).
@@ -244,7 +244,7 @@ public class BossController : MobBase
     // ---------------------------------------------------------------- main loop
     private IEnumerator BossLoop()
     {
-        // Entrance (if any) before the fight. With an intro, the intro decides when the room alarm starts.
+        // Play the intro, if any. With an intro, the intro decides when the room alarm starts.
         BossArenaAlarm alarm = GetComponent<BossArenaAlarm>();
         IBossIntro intro = GetComponent<IBossIntro>();
         if (intro == null && alarm != null) alarm.Begin();
@@ -264,18 +264,16 @@ public class BossController : MobBase
 
         while (!isDead)
         {
-            // Phase changes happen between attacks, never in the middle of one (one phase at a time if a hit skipped several).
+            // Phase changes only happen between attacks, one phase at a time (even if a hit skipped several).
             while (PhaseChangeDue)
                 yield return PhaseTransition();
 
-            // Walk around for a moment...
             yield return Idle(idleTime);
 
-            // ...then run a randomly chosen attack and wait for it to finish.
             BossAttack attack = PickAttack(last);
 
-            // Nothing usable yet: if an attack is just waiting on its cooldown keep idling,
-            // otherwise (player out of every attack's range) walk all the way toward them until one is usable.
+            // No attack usable yet. If one is just on cooldown, keep walking as normal;
+            // otherwise the player is out of range of every attack, so close in until one is usable.
             while (attack == null && !isDead && !PhaseChangeDue)
             {
                 WalkTowardPlayer(AnyAttackOffCooldown() ? ChaseStopDistance : -1f);
@@ -300,7 +298,7 @@ public class BossController : MobBase
         return false;
     }
 
-    /// <summary>Weighted random pick among attacks available in the current phase (never the same one twice in a row).</summary>
+    /// <summary>Weighted random pick among the usable attacks. Avoids repeating the last one if there is another choice.</summary>
     private BossAttack PickAttack(BossAttack last)
     {
         candidates.Clear();
@@ -325,7 +323,7 @@ public class BossController : MobBase
         return candidates[candidates.Count - 1];
     }
 
-    /// <summary>Between attacks the boss slowly walks toward the player (until idleMinDistance).</summary>
+    /// <summary>Between attacks the boss walks toward the player (stopping at idleMinDistance).</summary>
     private IEnumerator Idle(float duration)
     {
         float t = 0f;
@@ -342,8 +340,8 @@ public class BossController : MobBase
     private const float ChaseStopDistance = 0.1f;
 
     /// <summary>
-    /// One frame of walking toward the player (stops at idleMinDistance, or at minDistance if given).
-    /// Override to change how the boss moves between attacks (e.g. the final boss' hands hover instead).
+    /// One frame of walking toward the player (stops at idleMinDistance, or minDistance if given).
+    /// Override to change how the boss moves between attacks.
     /// </summary>
     protected virtual void WalkTowardPlayer(float minDistance = -1f)
     {
@@ -375,7 +373,7 @@ public class BossController : MobBase
         yield return new WaitForSeconds(change.transitionTime);
         change.feedback.Stop();
 
-        // Extra phase-change actions on this boss (e.g. the welder spewing fire). The boss waits for each one.
+        // Run any extra phase-change actions (e.g. the welder's fires), one after another.
         foreach (IPhaseAction action in GetComponents<IPhaseAction>())
         {
             Stop();
@@ -398,8 +396,8 @@ public class BossController : MobBase
         StopAllCoroutines();   // stops the boss loop and any running attack coroutine
         Stop();
 
-        // Clean up every attack, not just the running one: earlier attacks can leave hazards behind
-        // that outlive them (e.g. the welder's arc and laser-trail fires). Then turn off the body.
+        // Cancel every attack, not just the running one: earlier attacks can leave hazards behind
+        // (e.g. the welder's fires). Then turn off the body and drop RAM.
         foreach (BossAttack a in attacks)
             if (a != null) a.Cancel();
         currentAttack = null;
@@ -424,14 +422,14 @@ public class BossController : MobBase
         rb.linearVelocity = velocity;
         if (animator == null) return;
 
-        // "IsMoving" (bool) drives walk/idle. "Speed" (float) is still set for controllers that use it (Boss 1).
+        // "IsMoving" drives walk/idle. "Speed" is also set for controllers that use it.
         if (animParams.Contains(IsMovingParam))
             animator.SetBool(IsMovingParam, velocity.sqrMagnitude > 0.0001f);
         if (animParams.Contains("Speed"))
             animator.SetFloat("Speed", velocity.magnitude);
     }
 
-    /// <summary>Stops the boss.</summary>
+    /// <summary>Stops the boss and its move sound.</summary>
     public void Stop()
     {
         SetVelocity(Vector2.zero);
@@ -456,7 +454,7 @@ public class BossController : MobBase
     /// <summary>True when the boss is looking right (last direction passed to FaceX).</summary>
     public bool FacingRight { get; private set; } = true;
 
-    /// <summary>True when the boss sprite is currently mirrored (flipX). Use it to mirror attack prefabs to match.</summary>
+    /// <summary>True when the boss sprite is mirrored (flipX). Use it to mirror attack prefabs to match.</summary>
     public bool SpriteFlipped => spriteRenderer != null && spriteRenderer.flipX;
 
     /// <summary>Flips the sprite to look toward a horizontal direction (dx &lt; 0 = left).</summary>

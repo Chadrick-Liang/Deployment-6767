@@ -1,11 +1,9 @@
 using UnityEngine;
 
 /// <summary>
-/// Ricochet Nails: brightens the nail's glow each time it bounces, keeping its hue
-/// (yellow -> bright yellow, pink -> bright pink...). It applies on top of whatever
-/// colour the layers below produced, so it stacks with Multi-Nail and future glow skills.
-/// Bounce 1 uses entry [0], bounce 2 uses [1], and so on (the last entry repeats
-/// if a nail bounces more times than there are entries).
+/// Ricochet Nails: pushes the nail's glow toward white and pops it on each bounce.
+/// Applied on top of other glow layers (e.g. Multi-Nail), so they stack.
+/// Bounce 1 uses entry [0], bounce 2 uses [1], and so on; the last entry repeats.
 /// </summary>
 [RequireComponent(typeof(Bullet))]
 [RequireComponent(typeof(NailGlow))]

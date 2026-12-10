@@ -4,19 +4,16 @@ using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// Feeds the "Custom/Sprite Lit (Mob Ambient)" shader (Materials/MobLit) used by the small mobs.
-///
-/// Mobs sit on the Default sorting layer so they Y-sort with props and the player. The scenes give the
-/// Enemies layer its own brighter Global Light, which Default-layer sprites don't receive. Every frame this
-/// sets _MobAmbientBoost = (global light on Enemies) - (global light on Default), so mobs are lit exactly as if
-/// they were still on the Enemies layer, including while boss fights dim the floor's global light.
-///
-/// Starts itself; nothing to put in a scene.
+/// Feeds the "Custom/Sprite Lit (Mob Ambient)" shader (Materials/MobLit) used by small mobs.
+/// Mobs sit on the Default sorting layer to Y-sort with props and the player, so they miss the Enemies
+/// layer's brighter Global Light. Each frame this sets _MobAmbientBoost = Enemies light - Default light,
+/// so mobs look as if they were on the Enemies layer.
+/// Starts itself; nothing to add to a scene.
 /// </summary>
 public sealed class MobAmbientLight : MonoBehaviour
 {
     static readonly int BoostId = Shader.PropertyToID("_MobAmbientBoost");
-    const float RescanInterval = 1f;   // global lights can be spawned with rooms/bosses; re-find them now and then
+    const float RescanInterval = 1f;   // global lights can spawn later (rooms, bosses), so re-find them every second
 
     readonly List<Light2D> globals = new List<Light2D>();
     float nextScan;
@@ -60,15 +57,14 @@ public sealed class MobAmbientLight : MonoBehaviour
 
         Color enemies = Ambient(enemiesLayer, out bool hasEnemies);
         Color floor = Ambient(defaultLayer, out _);
-        // No Enemies global light in this scene: nothing to make up for.
+        // No Enemies global light in this scene: no boost needed.
         if (!hasEnemies) { Shader.SetGlobalVector(BoostId, Vector4.zero); return; }
 
-        // URP clears each layer's light texture to the raw light colour * intensity (no gamma conversion; checked
-        // against the old Enemies-layer look), so pass the raw difference. SetGlobalVector doesn't convert it.
+        // URP uses the raw colour * intensity (no gamma conversion), so pass the raw difference.
         Shader.SetGlobalVector(BoostId, new Vector4(enemies.r - floor.r, enemies.g - floor.g, enemies.b - floor.b, 0f));
     }
 
-    // Same rule as URP's Light2DManager.GetGlobalColor: the first enabled global light (blend style 0) on that layer.
+    // Matches URP's rule: the first enabled global light (blend style 0) on that layer.
     Color Ambient(int layerId, out bool found)
     {
         found = false;

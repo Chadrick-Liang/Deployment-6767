@@ -5,10 +5,10 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 /// <summary>
-/// Full-screen "NEW SKIN UNLOCKED" popup: the player sprite shown in the unlocked colour variant, its name, and a hint
-/// to change it at the lobby Skin Pod. Built in code on its own overlay canvas (nothing to set up in a scene).
-/// Shown by the Release cutscene after the final boss; run <see cref="Show"/> as a coroutine, it ends when the player
-/// presses a key / clicks (or after <c>autoContinueSeconds</c>) and the popup has faded out.
+/// Full-screen "NEW SKIN UNLOCKED" popup: the player sprite in the unlocked colour variant, its name, and a hint
+/// to change it at the lobby Skin Pod. Built in code on its own overlay canvas.
+/// Shown by the Release cutscene. Run <see cref="Show"/> as a coroutine; it ends when the player presses a key
+/// or clicks (or after <c>AutoContinueSeconds</c>) and the popup has faded out.
 /// </summary>
 public static class SkinUnlockPopup
 {

@@ -3,10 +3,9 @@ using UnityEngine;
 public enum DoorDirection { Up, Right, Down, Left }
 
 /// <summary>
-/// A door's gameplay state. Values are pinned because prefabs/scenes store them as numbers
-/// (a removed "Sealed = 0" used to sit in front; unused sides are now bricked up by LevelGeneration).
+/// A door's state. The numbers are fixed because prefabs and scenes save them as numbers
+/// (0 was a removed "Sealed" state).
 /// </summary>
-/// 
 public enum DoorState
 {
     Locked = 1, // room in combat: red door, blocks the player
@@ -14,17 +13,17 @@ public enum DoorState
 }
 
 /// <summary>
-/// One door sitting in a wall gap. A dumb part: it only shows and enforces its state.
-/// Its <see cref="RoomController"/> decides when it locks or opens; nothing else should call SetState.
-/// The whole object is rotated by <see cref="direction"/>, so local -Y always points into the room.
+/// A door in a wall gap. It only shows and enforces its state; its <see cref="RoomController"/>
+/// decides when it locks or opens, so nothing else should call SetState.
+/// When rotateToDirection is on, the door is rotated by <see cref="direction"/>.
 ///
-/// Visuals are driven by an Animator (Door.controller). Animator parameters:
+/// Animator parameters (Door.controller):
 ///   Locked (bool) - red locked panel
 ///   Near   (bool) - player close to an open door: slide open / closed
 ///
-/// Every Animator with a controller on this object or its children gets the parameters, so a
-/// two-sided door can give each half (e.g. "Bottom" and a 180°-rotated "Top") its own Door.controller.
-/// Put a <see cref="DoorAnimationRelay"/> on each half so its PlayAudio animation events reach this script.
+/// Every Animator with a controller on this object or its children gets these, so each half of a
+/// two-sided door can have its own controller. Give each half a <see cref="DoorAnimationRelay"/>
+/// so its PlayAudio events reach this script.
 /// </summary>
 [RequireComponent(typeof(Animator))]
 public class Door : MonoBehaviour

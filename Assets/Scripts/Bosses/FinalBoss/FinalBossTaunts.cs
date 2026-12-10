@@ -6,14 +6,12 @@ using UnityEngine.Audio;
 /// <summary>
 /// Plays random taunt lines during the final boss fight.
 ///
-/// Taunting starts only once the fight has begun (FinalBossEncounter.onFightStarted, which fires after the
-/// intro animation has finished) and stops when the fight is won. Lines never overlap: the gap is counted
-/// from the end of the previous line. Every line plays once before any line repeats, and the same line
-/// never plays twice in a row.
+/// Starts after the intro (FinalBossEncounter.onFightStarted) and stops when the fight is won.
+/// Lines never overlap: the gap is counted from the end of the previous line. Every line plays once before
+/// any repeats, and the same line never plays twice in a row.
+/// Runs on game time, so it waits while the game is paused or the skill picker is open.
 ///
-/// The timer runs on game time, so it waits while the game is paused or the skill picker is open.
-///
-/// Setup: put this next to FinalBossEncounter (or assign it), drag the voice clips into Taunts and set
+/// Setup: put this next to FinalBossEncounter (or assign it), add the voice clips to Taunts and set
 /// Output to the GameMixer's Voice group.
 /// </summary>
 public class FinalBossTaunts : MonoBehaviour

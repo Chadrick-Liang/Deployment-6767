@@ -4,11 +4,10 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Pause menu > Memories tab.
-/// Slots are filled from a <see cref="MemoryDatabase"/> in order.
-///   - Collected + selected (active): activeSprite   (Panel A_3), details shown on the right.
-///   - Collected, not selected:       inactiveSprite (Panel E_1).
-///   - Not collected:                 lockedSprite   (Panel B_1), shows "?" instead of the picture, can't be clicked.
+/// Pause menu Memories tab. Slots are filled from a <see cref="MemoryDatabase"/> in order:
+///   - Collected and selected: activeSprite, with details shown on the right.
+///   - Collected, not selected: inactiveSprite.
+///   - Not collected: lockedSprite, shows "?" instead of the picture and can't be clicked.
 /// </summary>
 public class MemoriesPanelUI : MonoBehaviour
 {

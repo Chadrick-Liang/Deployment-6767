@@ -2,8 +2,8 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// A brief freeze-frame for heavy moments (a boss part dying). Call HitStop.Play(seconds).
-/// Only restores the time scale if nothing else (pause menu, skill picker) changed it meanwhile.
+/// Brief near-freeze of game time for heavy moments (e.g. a boss hand dying). Call HitStop.Play(seconds).
+/// Only restores the time scale if nothing else (pause, skill picker) changed it meanwhile.
 /// </summary>
 public class HitStop : MonoBehaviour
 {

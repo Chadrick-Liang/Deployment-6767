@@ -2,9 +2,8 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Boss health bar driven by UI Sliders.
-/// healthSlider = the main (red) bar. Hidden when the boss dies.
-/// The script forces the slider to range 0..1, so you don't need to set Max Value yourself.
+/// Boss health bar using a UI Slider. Hidden when the boss dies.
+/// The slider range is set to 0..1 in code, so Max Value doesn't need setting.
 /// </summary>
 public class BossHealthBar : MonoBehaviour
 {

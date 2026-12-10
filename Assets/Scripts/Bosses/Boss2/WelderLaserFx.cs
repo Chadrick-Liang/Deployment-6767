@@ -3,9 +3,9 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
-/// Extra visuals for the welder's laser (LineBurnAttack calls Play): a white-hot flare light at the eye
-/// that builds up while charging and spikes when the beam fires, plus welding sparks.
-/// No sounds of its own: LineBurnAttack's Laser Sound covers the whole attack.
+/// Extra visuals for the welder's laser (LineBurnAttack calls Play): a flare light at the eye
+/// that builds while charging and spikes when the beam fires, plus sparks.
+/// No sounds: LineBurnAttack's Laser Sound covers the whole attack.
 /// </summary>
 public class WelderLaserFx : MonoBehaviour
 {

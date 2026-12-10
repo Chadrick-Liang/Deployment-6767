@@ -1,8 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Plays a list of sprite frames once at a position, then removes itself. Optional drift (e.g. rising smoke).
-/// Used for pixel-art effects (explosions, smoke puffs) spawned from code.
+/// Plays sprite frames once at a position, then destroys itself. Can drift (e.g. rising smoke).
 /// </summary>
 public class SpriteAnimFx : MonoBehaviour
 {

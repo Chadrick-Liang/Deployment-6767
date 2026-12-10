@@ -3,18 +3,16 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// One sprite-based health bar for one or more bosses (the final boss's two hands share one bar).
-/// The bar shows their combined health: (sum of current HP) / (sum of max HP).
+/// A sprite health bar for one or more bosses, showing their combined health
+/// (sum of current HP / sum of max HP).
 ///
 /// Setup (screen-space, e.g. under GameUI/Canvas):
 ///   HandsHealthBar      [this script + CanvasGroup]
-///     Empty             Image, your EMPTY bar sprite (Image Type: Simple)
-///     Trail (optional)  Image, the FULL sprite tinted white/yellow, Image Type: Filled, Horizontal, Origin Left
-///     Fill              Image, your FULL bar sprite, Image Type: Filled, Horizontal, Origin Left
+///     Empty             Image, the EMPTY bar sprite (Image Type: Simple)
+///     Fill              Image, the FULL bar sprite, Image Type: Filled, Horizontal, Origin Left
 ///
-/// The bar stays hidden until a boss's phase starts (FinalBossEncounter switches the boss on and turns its
-/// AI on) and fades out once they are all dead. No events need wiring. Works for the hands and the Director.
-/// Put a single boss in the list to give each hand its own bar instead.
+/// The bar stays hidden until one of its bosses is active with its AI on, and fades out once all are dead.
+/// No events need wiring. Put a single boss in the list to give each boss its own bar.
 /// </summary>
 [RequireComponent(typeof(CanvasGroup))]
 public class BossGroupHealthBar : MonoBehaviour
@@ -49,7 +47,7 @@ public class BossGroupHealthBar : MonoBehaviour
     [SerializeField, Min(0f)] private float deathShakePixels = 14f;
 
     private CanvasGroup group;
-    // Max HP remembered per boss (same order as 'bosses'), so a boss destroyed after dying still counts as 0 HP.
+    // Last known max HP per boss (same order as 'bosses'), so a destroyed boss still counts toward the total.
     private readonly List<int> cachedMax = new List<int>();
     private bool shown;
     private bool finished;
@@ -77,7 +75,7 @@ public class BossGroupHealthBar : MonoBehaviour
     {
         if (!shown)
         {
-            // Wait for the encounter to start this boss's phase. Before that its HP may not be set up yet.
+            // Wait until a boss is engaged; before that its HP may not be set up.
             if (!AnyBossEngaged()) return;
             shown = true;
         }
@@ -124,7 +122,7 @@ public class BossGroupHealthBar : MonoBehaviour
         {
             MobBase boss = bosses[i];
             if (boss != null && boss.gameObject.activeInHierarchy && boss.Max > 0)
-                cachedMax[i] = boss.Max;              // picks up the loop health multiplier too
+                cachedMax[i] = boss.Max;              // includes the loop health multiplier
 
             max += cachedMax[i];
             if (boss != null && !boss.IsDead && cachedMax[i] > 0)
@@ -133,8 +131,8 @@ public class BossGroupHealthBar : MonoBehaviour
         return max > 0 ? Mathf.Clamp01((float)current / max) : 1f;
     }
 
-    // In the scene AND its AI switched on. The Director is in the scene from the start (he only retracts),
-    // so being active isn't enough; FinalBossEncounter turns ToggleAI on when the boss's phase begins.
+    // Active AND its AI on. Some bosses (the Director) are active from the start, so being active
+    // isn't enough; FinalBossEncounter turns ToggleAI on when the boss's phase begins.
     private bool AnyBossEngaged()
     {
         foreach (MobBase boss in bosses)
@@ -151,7 +149,7 @@ public class BossGroupHealthBar : MonoBehaviour
 
     // ---------------------------------------------------------------- visuals
 
-    // The boss died: the bar jolts and greys out (it may stay on screen, dimmed, while the other hand fights).
+    // All bosses dead: the bar shakes, and greys out if it has Keep Shown While Alive bosses.
     private void Dim()
     {
         shakeTimer = deathShakePixels > 0f ? 0.35f : 0f;

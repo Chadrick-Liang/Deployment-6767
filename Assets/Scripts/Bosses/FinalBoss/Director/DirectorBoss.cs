@@ -3,11 +3,11 @@ using UnityEngine;
 
 /// <summary>
 /// The phase 3 boss. Retracts when the fight starts and can't be hurt until phase 3, when he drops down and attacks.
-/// Retracting and descending are Animator animations (triggers "Retract" and "Descend").
+/// Retract and descend are Animator triggers ("Retract", "Descend").
 /// He doesn't move; his attacks are DirectorMissileAttack and DirectorLaserAttack on this object.
-/// When defeated he plays the Die animation, then rises off the top of the screen and is removed.
-/// Phase 3 eye: from the moment he starts descending his eye glows steadily (it's one of the few things lit in the
-/// dark room). FlashEye() makes it flash red (e.g. before the missiles); it fades out when he dies.
+/// On death he plays the Die animation, rises off the top of the screen and is destroyed.
+/// His eye glows from the start of the descent (one of the few lit things in the dark room).
+/// FlashEye() flashes it red (e.g. before missiles); it fades out when he dies.
 /// </summary>
 public class DirectorBoss : BossController
 {
@@ -158,8 +158,8 @@ public class DirectorBoss : BossController
     // Stays where he is between attacks.
     protected override void WalkTowardPlayer(float minDistance = -1f) => Stop();
 
-    // Defeated: play the Die animation, then rise until he's above the top of the screen, then remove him.
-    // The run clock stops on the kill itself, not when the fight completes (that waits for the level-up pick).
+    // Play the Die animation, rise off the top of the screen, then destroy him.
+    // The run clock stops on the kill, not when the fight completes (that waits for the level-up pick).
     protected override void RemoveAfterDeath()
     {
         CurrentRun.FinishRun(won: true);
@@ -183,7 +183,7 @@ public class DirectorBoss : BossController
         Destroy(gameObject);
     }
 
-    // Waits for the Animator to enter the death state, then for it to play to the end.
+    // Waits (up to 0.5s) for the Animator to enter the death state, then for it to finish.
     private IEnumerator WaitForDieAnimation()
     {
         Animator anim = GetComponentInChildren<Animator>();

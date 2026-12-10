@@ -4,9 +4,9 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// Tracks which bosses have been used this run. Lives as an asset, so it survives scene changes.
+/// Tracks which bosses have been used this run. It's an asset, so it survives scene changes.
 /// Picking a boss removes it from the pool; when the pool empties it refills.
-/// Reset when the "Lobby" scene loads.
+/// Resets when the Reset Scene Name scene (default "Lobby") loads.
 /// </summary>
 [CreateAssetMenu(fileName = "BossPool", menuName = "Game/Boss Pool")]
 public sealed class BossPool : ScriptableObject
@@ -16,13 +16,12 @@ public sealed class BossPool : ScriptableObject
     [Tooltip("Loading a scene with this name refills the pool (start of a new run).")]
     [SerializeField] string resetSceneName = "Lobby";
 
-    // Runtime-only state. Not saved to the asset.
+    // Runtime only, not saved to the asset.
     [NonSerialized] readonly HashSet<MobBase> used = new HashSet<MobBase>();
 
     void OnEnable()
     {
-        // Stops Unity from unloading this asset (and losing the state) when it
-        // isn't referenced by the currently loaded scene.
+        // Stop Unity unloading this asset (and losing its state) when no loaded scene uses it.
         hideFlags |= HideFlags.DontUnloadUnusedAsset;
 
         SceneManager.sceneLoaded -= OnSceneLoaded; // avoid double subscription
@@ -48,7 +47,7 @@ public sealed class BossPool : ScriptableObject
     {
         MobBase pick = Roll(rng);
 
-        // Safety net: pool was non-empty but nothing is rollable (e.g. list edited mid-run).
+        // Safety net: nothing left to roll but some bosses are marked used (e.g. list edited mid-run), so refill and retry.
         if (pick == null && used.Count > 0)
         {
             used.Clear();

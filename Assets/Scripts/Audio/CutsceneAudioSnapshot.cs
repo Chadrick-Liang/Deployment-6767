@@ -3,9 +3,7 @@ using UnityEngine.Audio;
 
 /// <summary>
 /// Switches the mixer to the Cutscene snapshot when a cutscene scene starts.
-/// Put it on an object in each cutscene scene (it sits next to AudioVolumeSettings).
-/// Levels for cutscenes are set on the "Cutscene" snapshot in the Audio Mixer window.
-/// The gameplay scenes' GameAudioDirector switches back to Explore when they load.
+/// Put one in each cutscene scene. GameAudioDirector switches back to Explore in gameplay scenes.
 /// </summary>
 public class CutsceneAudioSnapshot : MonoBehaviour
 {
@@ -26,7 +24,7 @@ public class CutsceneAudioSnapshot : MonoBehaviour
         }
         snapshot.TransitionTo(transitionTime);
 
-        // Make sure the player's saved volumes win over whatever the snapshot sets.
+        // Re-apply the player's saved volumes so the snapshot doesn't override them.
         var volume = FindFirstObjectByType<AudioVolumeSettings>();
         if (volume != null) volume.ReapplyAll();
     }

@@ -5,14 +5,13 @@ using UnityEngine.U2D.IK;
 
 /// <summary>
 /// A final boss phase 2 hand: an arm hanging from the ceiling.
-/// The shoulder and upper arm are fixed. The IK (IK Manager 2D + CCD Solver 2D, chain Elbow -> Wrist) rotates the
-/// elbow so the wrist follows the HandTarget; this script moves and turns the HandTarget.
+/// The shoulder and upper arm are fixed. The IK (IK Manager 2D + CCD Solver 2D, chain Elbow -> Wrist) bends the
+/// arm so the wrist follows the HandTarget; this script moves and turns the HandTarget.
 /// Between attacks the hand hovers near the player. It lowers out of the ceiling when its phase starts and pulls
 /// back up when it dies, dropping its broken hand.
 /// Hand Animator parameters: Aim (Bool), Charging (Bool).
-/// Weight: the hand and the rail glide ease in and out (momentum instead of constant speed), the whole arm sways
-/// from its shoulder like a hanging weight (lagging behind rail glides, tugged by the hand, kicked by slams and
-/// recoil), and the elbow / wrist throw sparks when they turn fast.
+/// To feel heavy, the hand and rail movement ease in and out, the whole arm sways from its shoulder, and the
+/// elbow / wrist throw sparks when they turn fast.
 /// </summary>
 [DefaultExecutionOrder(-20)]   // move the HandTarget before the IK Manager (-10) solves
 public class HandBoss : BossController
@@ -151,7 +150,7 @@ public class HandBoss : BossController
         }
     }
 
-    /// <summary>Glide the hand toward a point at Hand Speed.</summary>
+    /// <summary>Glide the hand toward a point (eased, at most Hand Speed).</summary>
     public void MoveTo(Vector2 worldPosition)
     {
         if (!moving) handVel = wristVel;   // carry the momentum it already has
@@ -359,9 +358,8 @@ public class HandBoss : BossController
     private const float AimInset = 0.15f;   // how far inside the forearm box the aim point sits
 
     /// <summary>
-    /// Homing shots steer at the hand, not the first sprite under the root (the upper arm, which can't be hit).
-    /// The hand sprite has no hitbox of its own, so unless one is added they aim at the spot on the forearm
-    /// hitbox closest to the hand (the wrist end), which they can actually hit.
+    /// Where homing shots steer: the hand if it has its own hitbox, otherwise the point on the forearm hitbox
+    /// closest to the hand (the wrist end), so shots can actually hit. Never the upper arm, which can't be hit.
     /// </summary>
     public override Vector2 AimPoint
     {
@@ -525,8 +523,7 @@ public class HandBoss : BossController
         PlaceRoot();
     }
 
-    // The whole arm hangs from its shoulder: it lags behind rail glides, gets tugged by the hand, and wobbles
-    // back (a spring), so moves have weight.
+    // The arm swings from its shoulder like a spring: it lags behind rail glides and gets tugged by the hand.
     private void UpdateSway()
     {
         if (shoulder == null) return;
@@ -607,7 +604,7 @@ public class HandBoss : BossController
         StartCoroutine(DeathRoutine());
     }
 
-    // The broken hand falls and fades while the arm pulls back up into the ceiling.
+    // The broken hand falls and dims while the arm pulls back up into the ceiling.
     private IEnumerator DeathRoutine()
     {
         // The blow: freeze-frame, big shake, sparks bursting from the hand.

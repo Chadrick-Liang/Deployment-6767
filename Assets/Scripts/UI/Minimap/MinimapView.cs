@@ -3,22 +3,22 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// HUD minimap. Reads dungeon data only; it never touches rooms, doors or tilemaps in the scene.
+/// HUD minimap. Only reads dungeon data; it never changes rooms, doors or tilemaps in the scene.
 ///
 ///   DungeonManager.DungeonReady  -> build the map
 ///   DungeonManager.RoomChanged   -> visit the room (reveal neighbours), follow it if the map scrolls
-///   OnCombatStarted / OnRoomCleared (RoomEvent assets) -> tint a room while its doors are locked
+///   Room Cleared (RoomEvent)     -> mark the room cleared (for the Cleared Marker)
 ///
 /// Drawn in two layers:
 ///   Tiles    - "dual grid" walls + floor. Each room covers Room Tiles Wide x High tiles; tiles sit on the
-///              points where room edges meet. For each point we look at the four room-cells around it: a
-///              wall runs between cells of different rooms (or a room and nothing), which picks the wall
-///              piece. Neighbouring rooms share one wall.
-///   Overlays - doors (middle of the wall between connected rooms) and room icons (exact room centre),
-///              drawn on top, so they stay centred for odd room sizes too.
+///              points where room edges meet. Each point looks at the four room-cells around it: a wall runs
+///              between cells of different rooms (or a room and nothing), which picks the wall piece.
+///              Neighbouring rooms share one wall.
+///   Overlays - doors (middle of the wall between connected rooms) and room icons (room centre),
+///              drawn on top so they stay centred even for odd room sizes.
 ///
 /// Put it on a UI object; it becomes the map window (anything outside is clipped).
-/// Everything is created at runtime, so no prefab is needed.
+/// Everything is created at runtime.
 /// </summary>
 [DisallowMultipleComponent]
 [RequireComponent(typeof(RectTransform))]
@@ -217,7 +217,7 @@ public sealed class MinimapView : MonoBehaviour
         // Created last, so it's drawn above every icon. Moved to the player's room on each refresh.
         playerMarker = MinimapCell.Create(overlayLayer, "Player Marker", Vector2.zero, tileSize * playerMarkerTiles);
 
-        RefreshAll();   // only the start room (and its neighbours, once visited) shows; RevealAll() is for a map item
+        RefreshAll();   // only rooms the player knows about are drawn
 
         content.anchoredPosition = Vector2.zero;
         slideT = 1f;
@@ -352,15 +352,6 @@ public sealed class MinimapView : MonoBehaviour
         }
         slideFrom = content.anchoredPosition;
         slideT = 0f;
-    }
-
-    /// <summary>Show every room as at least Seen (map item / debug).</summary>
-    public void RevealAll()
-    {
-        if (state == null) return;
-        changed.Clear();
-        state.RevealAll(changed);
-        RefreshAll();
     }
 
     // ---------------------------------------------------------------- drawing

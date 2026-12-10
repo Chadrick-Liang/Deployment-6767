@@ -8,8 +8,8 @@ using UnityEngine.UI;
 namespace LobbyUpgrades
 {
     /// <summary>
-    /// Builds the circuit-board panel from the UpgradeTreeDefinition, routes the
-    /// wires from the core chip to each section, and drives the detail card.
+    /// Builds the circuit-board upgrade panel from the UpgradeTreeDefinition, draws the
+    /// wires from the core chip to each group, and updates the detail card.
     /// </summary>
     // Runs before UpgradePanelAudio so the auto-made Reset button exists when it hooks click sounds.
     [DefaultExecutionOrder(-10)]
@@ -78,7 +78,7 @@ namespace LobbyUpgrades
         public static bool ConsumesEscape => IsOpen || closedFrame == Time.frameCount;
         static int closedFrame = -1;
 
-        /// <summary>A pad was clicked (its details now show in the card). Used by UpgradePanelAudio.</summary>
+        /// <summary>A tier node was clicked and its details are shown. Used by UpgradePanelAudio.</summary>
         public event Action NodeSelected;
         /// <summary>Upgrade was pressed but the selected tier can't be bought (locked, owned or not enough RAM).</summary>
         public event Action PurchaseDenied;
@@ -195,7 +195,7 @@ namespace LobbyUpgrades
             RebuildWires();
         }
 
-        // Re-route wires if the panel is resized (resolution change, window resize...).
+        // Redraw the wires if the panel is resized.
         void OnRectTransformDimensionsChange() => wiresDirty = true;
 
         // ---------- Build ----------
@@ -283,7 +283,7 @@ namespace LobbyUpgrades
                 // First section sits on the top pin, last on the bottom pin.
                 var pin = new Vector2(chipPin.x, chipPin.y + ((n - 1) * 0.5f - i) * pinSpacing);
 
-                // Feed wire: pin -> straight run -> 45 degree jog toward the section -> trunk.
+                // Feed wire: pin -> straight run -> 45 degree jog toward the group -> trunk.
                 var feed = new List<Vector2> { pin };
                 float startY = pin.y;
                 float toMid = mid - pin.y;
@@ -295,7 +295,7 @@ namespace LobbyUpgrades
                 feed.Add(new Vector2(trunkX, startY));
                 AddLine(feed);
 
-                // Trunk: vertical bus that touches every row (and the feed's end point).
+                // Trunk: vertical line that touches every row and the feed's end point.
                 AddLine(new List<Vector2>
                 {
                     new Vector2(trunkX, Mathf.Min(bottom, startY)),
@@ -319,7 +319,7 @@ namespace LobbyUpgrades
                 AddSegment(points[i], points[i + 1]);
         }
 
-        // A wire piece is just a stretched, rotated Image, the same kind of object the vias use.
+        // A wire piece is a stretched, rotated Image.
         void AddSegment(Vector2 a, Vector2 b)
         {
             Vector2 d = b - a;
@@ -373,10 +373,10 @@ namespace LobbyUpgrades
                 return;
             }
 
-            // Tiers are sequential, so buying the selected available node is always "next tier".
+            // Tiers are bought in order, so the selected available node is always the next tier.
             if (manager.TryPurchase(def))
             {
-                if (selectedTier < def.MaxTier) selectedTier++; // advance selection to the next pad on the trace
+                if (selectedTier < def.MaxTier) selectedTier++; // select the next tier
             }
             else
             {
@@ -403,7 +403,7 @@ namespace LobbyUpgrades
         {
             if (!built) return;
 
-            // The upgrades were reset since the panel last looked: select the first buyable pad again.
+            // The upgrades were reset since the last refresh: go back to the default selection.
             if (seenResets != manager.ResetCount)
             {
                 seenResets = manager.ResetCount;

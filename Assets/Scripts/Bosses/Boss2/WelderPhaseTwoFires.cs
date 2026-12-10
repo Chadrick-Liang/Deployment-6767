@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-// Phase 2 start: the boss spews fireballs that land as fire patches lasting until it dies.
+// At the start of Trigger Phase (default 2) the boss spews fireballs that land as fire patches lasting until it dies.
 [RequireComponent(typeof(BossController))]
 public class WelderPhaseTwoFires : MonoBehaviour, IPhaseAction
 {
@@ -112,7 +112,7 @@ public class WelderPhaseTwoFires : MonoBehaviour, IPhaseAction
                 if (area.Contains(p) && TryAccept(p)) { targets.Add(p); break; }
             }
 
-        // Rest spread over the arena, one per random grid cell.
+        // The rest spread over the arena, at most one per random grid cell.
         int scattered = fireCount - aimed;
         if (scattered > 0)
         {

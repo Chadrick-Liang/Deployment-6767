@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace LobbyUpgrades
 {
-    /// <summary>A bus: coloured tag on top, trace rows underneath.</summary>
+    /// <summary>One upgrade group: coloured tag on top, trace rows underneath.</summary>
     public class UpgradeSectionView : MonoBehaviour
     {
         [SerializeField] Image tagBackground;

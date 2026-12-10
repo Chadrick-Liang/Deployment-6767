@@ -1,9 +1,8 @@
 using UnityEngine;
 
 /// <summary>
-/// Attached to every room spawned by <see cref="LevelGeneration"/>. This is the hand-off point
-/// for room metadata: read <see cref="node"/> (grid pos, depth, dead end, type, door mask)
-/// and the door references. To lock/unlock the room, go through <see cref="controller"/>.
+/// Added to every room spawned by <see cref="LevelGeneration"/>. Holds the room's layout data
+/// (<see cref="node"/>), its doors and its chest. Lock or unlock the room through <see cref="controller"/>.
 /// </summary>
 public class GeneratedRoom : MonoBehaviour
 {

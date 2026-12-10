@@ -7,8 +7,7 @@ namespace LobbyUpgrades.EditorTools
     /// <summary>
     /// Adds a "Reset Lobby Upgrades" button to the UpgradeManager and UpgradeTreePanel inspectors.
     /// In play mode it resets the live upgrades (panel and player stats update at once).
-    /// In edit mode it resets the save file, so the next time you press Play everything is at level 1.
-    /// This file must live in a folder named "Editor".
+    /// In edit mode it resets the save file instead.
     /// </summary>
     static class UpgradeResetUtility
     {

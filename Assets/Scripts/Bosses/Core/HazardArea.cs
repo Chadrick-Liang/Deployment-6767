@@ -4,7 +4,7 @@ using UnityEngine;
 
 public enum HazardShape { Circle, Arc, Box }
 
-// World-space damage shape (circle, arc or box) used for hit checks and gizmos
+// World-space damage shape (circle, arc or box) used for hit checks and gizmos.
 public struct HazardArea
 {
     public HazardShape shape;
@@ -26,7 +26,7 @@ public struct HazardArea
 
     public float AngleDeg => Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
 
-    // Damages each target inside once (skips alreadyHit and bosses). Returns hit count
+    // Damages each target inside once (skips alreadyHit and bosses). Returns the hit count.
     public int DealDamage(LayerMask layers, int damage, HashSet<IDamageable> alreadyHit, Action onHit = null)
     {
         if (damage <= 0) return 0;
@@ -46,7 +46,7 @@ public struct HazardArea
         return hits;
     }
 
-    // True if any of target's colliders is inside
+    // True if any of the target's colliders is inside.
     public bool Touches(Transform target, LayerMask layers)
     {
         if (target == null) return false;

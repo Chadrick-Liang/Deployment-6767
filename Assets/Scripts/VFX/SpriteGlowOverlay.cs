@@ -2,9 +2,8 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Draws an unlit glow sprite on top of a sprite whenever it shows a frame that has a glow version
-/// (matched by sprite name, e.g. Boss_Slash_2 -> the Boss_Slash_2 sprite in the glow sheet).
-/// Used for Boss 1's slash arcs so they glow and bloom regardless of the room lighting.
+/// Draws an unlit glow sprite over a sprite whenever its current frame has a glow version
+/// (matched by sprite name). Used for Boss 1's slash arcs so they glow regardless of room lighting.
 /// </summary>
 public class SpriteGlowOverlay : MonoBehaviour
 {

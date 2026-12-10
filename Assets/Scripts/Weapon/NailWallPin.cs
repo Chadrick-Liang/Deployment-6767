@@ -2,11 +2,10 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// Wall Pin skill (stun only). An enemy touching a wall behind it (along the nail's direction) gets
-/// pinned; Bullet.OnTriggerEnter2D decides this (and Knockback otherwise). This component plays the pin: the enemy is stunned and greyed out in place,
-/// the nail's impact ring appears on the wall behind it (the grey tint and birds come from the shared
-/// StunEffectSettings), and the
-/// nail stays stuck on the enemy's body with its glow pulsing for the stun, then fades out.
+/// Wall Pin skill. When a nail hits an enemy that is touching a wall behind it,
+/// Bullet.OnTriggerEnter2D calls Pin. The enemy is stunned in place, an impact ring
+/// appears on the wall, and the nail stays stuck in the enemy with its glow pulsing
+/// until the stun ends, then fades out.
 /// </summary>
 [RequireComponent(typeof(Bullet))]
 public class NailWallPin : MonoBehaviour
@@ -54,7 +53,7 @@ public class NailWallPin : MonoBehaviour
         nailRenderer = GetComponent<SpriteRenderer>();
     }
 
-    /// <summary>Pins 'mob' (already found to have a wall behind it: wallHit). The nail stops here.</summary>
+    /// <summary>Pins the mob against the wall in wallHit. The nail stops moving.</summary>
     public void Pin(MobBase mob, Vector2 direction, RaycastHit2D wallHit, float stunDuration)
     {
         if (bullet.IsPinned || mob == null || stunDuration <= 0f)
@@ -72,12 +71,12 @@ public class NailWallPin : MonoBehaviour
         if (drawOnTopOfEnemy)
             DrawOnTopOf(mob);
 
-        // The nail stays stuck in the enemy where it hit (a little way in), moving with it.
+        // Stick the nail slightly into the enemy so it moves with it.
         Vector2 offset = (Vector2)transform.position + dir * embedDepth - (Vector2)mob.transform.position;
         transform.position = (Vector2)mob.transform.position + offset;
 
-        // Impact ring on the wall behind the enemy (the wall that pinned it).
-        bullet.SpawnImpactAt(wallHit.point, wallHit.normal);
+        // Impact ring on the wall behind the enemy.
+        bullet.SpawnImpactAt(wallHit.point);
 
         float t = 0f;
         float nextPulse = 0f;

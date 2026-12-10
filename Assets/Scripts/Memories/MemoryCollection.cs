@@ -3,17 +3,15 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Which memories the player has collected IN THE CURRENT RUN.
+/// Which memories the player has collected in the current run.
 /// Memories are not saved: every new run (CurrentRun.StartNew) starts at 0, so all of them have to be
 /// found within one run to unlock the final boss.
-///
-/// Future collection logic only needs: MemoryCollection.Collect(memoryData);
 /// </summary>
 public static class MemoryCollection
 {
     /// <summary>Raised after a memory is newly collected.</summary>
     public static event Action<MemoryData> Collected;
-    /// <summary>Raised whenever the collected set changes (collect, forget, reset).</summary>
+    /// <summary>Raised whenever the collected set changes (collect or reset).</summary>
     public static event Action Changed;
 
     private static readonly HashSet<string> runIds = new HashSet<string>();

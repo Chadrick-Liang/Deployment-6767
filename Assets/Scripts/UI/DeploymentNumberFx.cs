@@ -7,17 +7,16 @@ using UnityEngine.UI;
 using Random = UnityEngine.Random;
 
 /// <summary>
-/// The "deployment number ticks over" effect, shared by the Ending cutscene title and the round banner
-/// above the player's head (works on both TextMeshProUGUI and world-space TextMeshPro).
+/// Glitch effect for changing the deployment number on a text. Used by the Ending cutscene title
+/// and the round banner. Works on both UI and world-space TextMeshPro.
 ///
-/// Same language as the final boss phase 2 -> 3 "signal hijack" (GlitchOverlay), scaled down to the text:
-///   - red / cyan colour-split copies of the text jumping around behind it
+/// Matches the final boss glitch style, scaled down to the text:
+///   - red / cyan copies of the text jumping around behind it
 ///   - each line torn sideways by a different amount
 ///   - short red / cyan / white bars streaking across the text
 ///   - the text and its glow flicker
-/// Everything moves horizontally only, so nothing ever sits above / below the real text.
-/// The old number is shown until half-way, the new one after (no flipping back); it then settles with a
-/// short white flash and a glow pulse. The Ending cutscene and the round banner use exactly this.
+/// Everything moves horizontally only, so nothing appears above or below the real text.
+/// The old number shows until half-way, then the new one; it ends with a short white flash and glow pulse.
 /// </summary>
 public static class DeploymentNumberFx
 {

@@ -3,10 +3,8 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
-/// Artillery shell explosion for Boss 1's area strike, in pixel art (sharp, like Boss 2's effects):
-/// a pixel explosion animation (e.g. FX_HeatExplosion) sitting on the impact point, extra pixel smoke
-/// rising from it, and a strong orange light pulse for the glow. No debris, no camera shake.
-/// Spawned at the impact point by AreaAttack's Impact feedback.
+/// Explosion for Boss 1's area strike: a pixel explosion animation, a few rising smoke puffs
+/// and an orange light pulse. Spawned at the impact point by AreaAttack's impact feedback.
 /// </summary>
 public class SlamImpactFx : MonoBehaviour
 {

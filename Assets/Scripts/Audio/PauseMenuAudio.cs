@@ -2,13 +2,10 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Pause menu sounds, all played from one AudioSource routed to the mixer's SFX/UI group.
-/// - Open / close: listens to the OnPauseChanged event.
-/// - Clicks: hooks every Button (and Toggle) under the pause panel, including inactive tabs,
-///   so new buttons get the sound automatically.
-/// Lives on the always-active PauseController object, so sounds aren't cut off
-/// when the pause panel is hidden.
-/// AudioSources ignore Time.timeScale, so these play while the game is paused.
+/// Pause menu sounds, played from one AudioSource.
+/// - Open / close: from the pause-changed event.
+/// - Clicks: every Button and Toggle under the pause menu root (inactive ones too), hooked in Awake.
+/// Lives on the always-active PauseController object so sounds aren't cut off when the panel hides.
 /// </summary>
 [RequireComponent(typeof(AudioSource))]
 public class PauseMenuAudio : MonoBehaviour
@@ -34,7 +31,7 @@ public class PauseMenuAudio : MonoBehaviour
         source = GetComponent<AudioSource>();
         source.playOnAwake = false;
         source.spatialBlend = 0f; // 2D UI sound
-        source.ignoreListenerPause = true; // menu sounds keep playing while gameplay audio is paused
+        source.ignoreListenerPause = true; // still plays if the AudioListener is paused
 
         if (pauseMenuRoot == null) return;
 

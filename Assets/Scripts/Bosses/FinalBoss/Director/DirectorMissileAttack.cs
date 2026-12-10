@@ -4,11 +4,11 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
-/// Missiles (Director): the missile bay opens, missiles leave the launch points one after another and fly to
-/// marked spots around the player, exploding when they land. The bay smokes for a moment, then closes.
+/// Director's missiles: the bay opens, missiles launch one after another and fly to marked spots around the
+/// player, exploding when they land. The bay smokes for a moment, then closes.
 /// Animator bools: "BayOpen" (true = open, false = close), "Missiles" (true while firing, false = start smoking).
-/// Phase 3 (dark room): the eye flashes red before the bay opens; missiles glow and carry their own light; every
-/// Nth missile aims at a wall light, and any missile landing near one breaks it (FinalBossIntro darkens the room).
+/// The eye flashes red before the bay opens. Missiles glow and carry their own light. Some missiles aim at wall
+/// lights, and any missile landing near one breaks it (FinalBossIntro handles the lights).
 /// </summary>
 public class DirectorMissileAttack : BossAttack
 {
@@ -68,7 +68,7 @@ public class DirectorMissileAttack : BossAttack
     private int volleysFired;
     private readonly HashSet<Light2D> targetedLights = new HashSet<Light2D>();
 
-    private FinalBossIntro room;   // breaks the lights, darkens
+    private FinalBossIntro room;   // owns the wall lights
     private FinalBossIntro Room => room != null ? room : (room = FindAnyObjectByType<FinalBossIntro>());
 
     protected override void Reset()
@@ -114,8 +114,8 @@ public class DirectorMissileAttack : BossAttack
         yield return new WaitForSeconds(bayCloseTime + recoveryTime);
     }
 
-    // Which missiles of this volley go for a wall light: the lights left, shared over the volleys left before the
-    // room must be dark, spread evenly through the volley (the first missile always goes for the player).
+    // Picks which missiles in this volley aim at a wall light: the remaining lights are shared over the volleys
+    // left before the room must be dark, spread evenly. The first missile always goes for the player.
     private bool[] PlanLightShots()
     {
         var plan = new bool[missileCount];
@@ -148,7 +148,7 @@ public class DirectorMissileAttack : BossAttack
             }
         };
         m.Launch(dir, launchDistance, target, flightTime, explosionPrefab, damage, explosionSize,
-                 markerColor, null, Boss.AudioOutput);   // no flight loop: the attack has one sound
+                 markerColor, null, Boss.AudioOutput);   // no flight loop sound
     }
 
     public override void Cancel()

@@ -1,8 +1,8 @@
 using UnityEngine;
 
 /// <summary>
-/// Builds simple particle systems in code (sparks, steam, debris) so effects need no extra assets.
-/// All systems simulate in world space and start stopped; call Emit / EmitAt to use them.
+/// Builds simple particle systems in code (sparks, glow orbs, steam, debris) so effects need no extra assets.
+/// All simulate in world space and don't emit on their own; use Emit or EmitAt.
 /// </summary>
 public static class ParticleFactory
 {
@@ -49,7 +49,7 @@ public static class ParticleFactory
         return ps;
     }
 
-    /// <summary>Glowing orbs (like the enemy bullet glow) that burst out, fall a little and shrink.</summary>
+    /// <summary>Glowing orbs that burst out, fall a little and shrink.</summary>
     public static ParticleSystem GlowOrbs(Transform parent, Texture glowTexture, Color hot, Color cool, string sortingLayer, int order)
     {
         ParticleSystem ps = Create("GlowSparks", parent);

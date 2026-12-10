@@ -1,16 +1,15 @@
 using UnityEngine;
 
 /// <summary>
-/// Rewards for defeating the final boss (the Director), applied the moment the fight is won:
-///   1. the player's collected memories are cleared (saved), so they have to find them all again next time;
-///   2. a random player colour variant is unlocked (saved) and queued for the ReleaseCutscene's "Skin Unlocked" popup;
-///   3. the run is ended, so the next one starts fresh.
+/// Rewards for beating the final boss (the Director), applied the moment the fight is won:
+///   1. the player's collected memories are cleared (saved), so they must be found again next time;
+///   2. a random player colour variant is unlocked (saved) and queued for the Release cutscene's "Skin Unlocked" popup;
+///   3. the loop count is reset and the run is ended, so the next one starts fresh.
 ///
-/// Loading the Release cutscene is done by FinalBossEncounter (its Next Scene Name = ReleaseCutscene); the cutscene then
-/// shows the popup and returns to the Lobby (ReleaseCutsceneController). Everything here runs synchronously in the
-/// fight-completed event, before that scene load starts.
+/// FinalBossEncounter loads the Release cutscene (its Next Scene Name), which shows the popup and returns to the
+/// Lobby. This runs in the fight-completed event, before that scene load starts.
 ///
-/// Setup: on any object in the FinalBoss scene. Finds the FinalBossEncounter itself; nothing needs wiring.
+/// Setup: put it on any object in the FinalBoss scene. It finds the FinalBossEncounter itself.
 /// </summary>
 public class FinalBossVictory : MonoBehaviour
 {

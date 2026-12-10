@@ -3,13 +3,9 @@ using UnityEngine;
 using UnityEngine.Events;
 
 /// <summary>
-/// Player health. Implements IDamageable, so boss attacks, projectiles and anything else that calls
-/// TakeDamage() work with it automatically. Put it on the ROOT of the player (the same object that
-/// has the Player tag and sits on the Player layer).
+/// Player health (IDamageable, so anything that calls TakeDamage works with it).
+/// Put it on the player's root object (Player tag, Player layer).
 /// </summary>
-/// 
-
-
 public class PlayerHealth : MonoBehaviour, IDamageable
 {
     // Max health and defense are driven by PlayerStats (SetBaseMaxHealth / SetDefense).
@@ -67,9 +63,8 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     /// <summary>Fraction of incoming damage blocked (0..1): defense / (defense + 5).</summary>
     public float DamageReduction => defense / (defense + DefenseScaling);
 
-    // Health is an int, so reduced damage keeps its fractional part here and carries it over
-    // to the next hit. Without this, 1-damage hits would round to 0 or 1 and defense would
-    // either make the player immortal or do nothing.
+    // Health is an int, so the fraction left after defense carries over to the next hit.
+    // Otherwise small hits would round to 0 or 1 and defense would do all or nothing.
     private float damageRemainder;
 
     /// <summary>True during hit invulnerability OR when set externally (e.g. a dodge roll).</summary>
@@ -137,7 +132,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     {
         if (IsDead || IsInvulnerable || GodMode || amount <= 0) return;
 
-        // Apply defense and Glass Cannon damage multiplier.
+        // Apply defense and the Glass Cannon damage-taken multiplier.
         float damageMultiplier = skillManager != null
         ? skillManager.DamageTakenMultiplier
         : 1f;
@@ -220,13 +215,12 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         hitRoutine = null;
         SetSpriteColor(originalColor);
 
-        // End gameplay immediately, but leave normal time running long enough
-        // for the body Animator to finish the death sequence.
+        // Stop gameplay now, but leave time running so the death animation can play.
         if (playerMovement != null)
             playerMovement.enabled = false;
 
-        // PlayerFacing runs in Update even while timeScale is zero, so stop the
-        // corpse from continuing to flip toward the mouse after Game Over.
+        // PlayerFacing still runs at timeScale 0, so turn it off or the body keeps
+        // turning toward the mouse after Game Over.
         if (playerFacing != null)
             playerFacing.enabled = false;
 
@@ -288,8 +282,8 @@ private void ApplyDefense()
 }
 
     /// <summary>
-    /// Sets the max HP before skill bonuses (driven by PlayerStats' Health level).
-    /// The Health Boost percentage is re-applied on top.
+    /// Sets max HP (driven by PlayerStats' Health level).
+    /// After Start, any increase is also added to current HP.
     /// </summary>
     public void SetBaseMaxHealth(int value, bool playSound = true)
     {
@@ -304,8 +298,7 @@ private void ApplyDefense()
     }
     else if (!IsDead)
     {
-        // Lobby Health upgrades also restore the increase in max HP.
-        // Never allow current HP to exceed the new maximum.
+        // Heal by the amount max HP went up (e.g. Lobby Health upgrades), capped at the new max.
         Current = Mathf.Clamp(
             Current + Mathf.Max(0, difference),
             0,
@@ -321,10 +314,9 @@ private void ApplyDefense()
     
 
     /// <summary>
-    /// A hostile projectile reached the player: the Wrench stops it if the timing is right.
-    /// Same timing for Block and Deflect: Full Spin stops anything that reaches the player; a normal
-    /// swing stops bullets touching its drawn slash arc. With the Deflect skill it's sent back,
-    /// otherwise it's blocked (WeaponAttackController.HandleMeleeProjectile).
+    /// An enemy projectile reached the player: the Wrench stops it if the timing is right.
+    /// Full Spin stops anything; a normal swing stops bullets touching its slash arc or inside its guard.
+    /// With the Deflect skill it's sent back, otherwise blocked (WeaponShoot.HandleMeleeProjectile).
     /// </summary>
     public bool TryDeflectProjectile(Bullet bullet)
     {
@@ -333,7 +325,7 @@ private void ApplyDefense()
 
         if (!(weaponShoot.CanDeflect ||
               weaponShoot.IsBulletInSlashArc(bullet) ||
-              weaponShoot.IsGuardingAgainst(bullet)))   // swing's guard: close range / gap inside the arc
+              weaponShoot.IsGuardingAgainst(bullet)))   // bullet is on the side being swung at
             return false;
 
         return weaponShoot.HandleMeleeProjectile(bullet);

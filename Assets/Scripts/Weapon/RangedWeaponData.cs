@@ -19,7 +19,7 @@ public class RangedWeaponData : WeaponData
         Vector2 direction
     )
     {
-    // Normal attack without skill overrides
+    // Plain attack, no skill effects.
     AttackWithBulletCount(
         owner,
         attackOrigin,
@@ -49,7 +49,7 @@ public void AttackWithBulletCount(
 )
 {
         int bulletDamage = damageAmount >= 0 ? damageAmount : damage;
-        // Extra nails: rounded, but never below 1 so they always do something.
+        // Extra nails only use the multiplier if it lowers damage; never below 1.
         int extraBulletDamage = extraBulletDamageMultiplier >= 1f
             ? bulletDamage
             : Mathf.Max(1, Mathf.RoundToInt(bulletDamage * extraBulletDamageMultiplier));
@@ -61,7 +61,7 @@ public void AttackWithBulletCount(
 
         for (int i = 0; i < count; i++)
         {
-            // The main nail (index 0) takes the middle slot of the fan, so with an odd count it flies straight.
+            // The main nail (index 0) takes the middle of the fan, so with an odd count it flies straight.
             int slot = (i + count / 2) % count;
             float offset = count == 1
                 ? Random.Range(-spreadAngle / 2f, spreadAngle / 2f)

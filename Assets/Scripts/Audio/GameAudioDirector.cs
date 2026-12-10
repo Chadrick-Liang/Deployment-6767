@@ -5,13 +5,11 @@ using UnityEngine.Audio;
 using UnityEngine.Serialization;
 
 /// <summary>
-/// Scene-wide audio, driven by the AudioMixer.
-///   - The music track changes with the game state (exploring / fighting mobs / boss / game over), crossfaded.
-///   - The mixer snapshot changes with it (Explore / Combat / Boss / GameOver). Group levels, the Duck Volume
-///     on the Background group and the SFX send level are set per snapshot in the Audio Mixer window;
-///     this script only switches between snapshots.
-///   - Room sounds (doors lock/unlock, boss seal, room cleared) play once per room, not once per door.
-/// Listens to the OnCombatStarted / OnRoomCleared room events and to the player's death.
+/// Scene-wide music, ambience and mixer snapshots.
+///   - Music crossfades with the game state (explore / mob fight / boss / game over).
+///   - The mixer snapshot switches with it. Levels live on the snapshots in the Audio Mixer window.
+///   - Room sounds (doors unlock, boss seal, room cleared) play once per room, not once per door.
+/// Driven by the combat-started / room-cleared room events and the player's death.
 /// </summary>
 public class GameAudioDirector : MonoBehaviour
 {
@@ -132,7 +130,7 @@ public class GameAudioDirector : MonoBehaviour
         {
             SfxPlayer.StopLoop(ref bossAmbience);
 
-            // Mixer goes back to Explore right away; the music pauses for the sting, then the exploration track returns.
+            // Mixer returns to Explore now; music pauses for the victory sting, then the exploration track comes back.
             State = MusicState.Explore;
             SetExplorationAmbience(true);
             TransitionToSnapshot(exploreSnapshot, snapshotTransitionTime);
@@ -200,8 +198,8 @@ public class GameAudioDirector : MonoBehaviour
         }
         snapshot.TransitionTo(time);
 
-        // SFX volume is player-controlled (exposed param), so the snapshot can't lower it;
-        // AudioVolumeSettings applies the Game Over SFX drop instead.
+        // SFX volume is an exposed (player-set) param, so snapshots can't change it.
+        // AudioVolumeSettings does the Game Over SFX drop instead.
         var volume = GetComponent<AudioVolumeSettings>();
         if (volume != null) volume.SetGameOverDuck(snapshotName == gameOverSnapshot, time);
     }
@@ -223,8 +221,8 @@ public class GameAudioDirector : MonoBehaviour
     // ------------------------------------------------------------ music tracks
 
     /// <summary>
-    /// Switches to a track. Every other track fades out quickly and PAUSES, so coming back to it later
-    /// continues where it left off instead of restarting. Null pauses all music.
+    /// Switches to a track. Other tracks fade out and pause, so they resume where they left off later.
+    /// Null pauses all music.
     /// </summary>
     public void PlayMusic(AudioClip clip) => PlayMusic(clip, musicOutput);
 
@@ -251,7 +249,7 @@ public class GameAudioDirector : MonoBehaviour
         currentTrack = next;
     }
 
-    // One looping source per clip, created on first use, routed to the Music group.
+    // One looping source per clip, created on first use and routed to the given mixer group.
     private AudioSource GetTrack(AudioClip clip, AudioMixerGroup output)
     {
         if (tracks.TryGetValue(clip, out AudioSource src) && src != null)
@@ -326,8 +324,8 @@ public class GameAudioDirector : MonoBehaviour
         fades[src] = StartCoroutine(Fade(src, target, time, pauseAtEnd));
     }
 
-    // Fades are only for switching tracks (0 <-> 1); loudness itself is the Music mixer group / snapshot.
-    // Unscaled time, so it still works while the game is paused on Game Over.
+    // Fades only handle switching tracks; overall loudness comes from the mixer.
+    // Uses unscaled time so it still runs while the game is paused.
     private IEnumerator Fade(AudioSource src, float target, float time, bool pauseAtEnd)
     {
         float start = src.volume;

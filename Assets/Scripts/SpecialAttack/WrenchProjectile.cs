@@ -4,9 +4,9 @@ using UnityEngine;
 [RequireComponent(typeof(Collider2D))]
 public class WrenchProjectile : MonoBehaviour
 {
-    // Slowest the wrench gets at the far end of its throw, as a fraction of its speed.
+    // Speed at the far end of the throw, as a fraction of full speed.
     private const float MinTurnSpeedFraction = 0.3f;
-    // Return flight that takes longer than this snaps back to the player (stuck, teleported, etc.).
+    // If the return flight takes longer than this, the wrench counts as caught (e.g. player teleported).
     private const float MaxReturnTime = 4f;
 
     private float damage;
@@ -16,7 +16,7 @@ public class WrenchProjectile : MonoBehaviour
     private Vector2 direction;
     private float travelledDistance;
 
-    // Boomerang. No return target = the old behaviour (vanish at max distance).
+    // Boomerang settings. With no return target the wrench vanishes at max distance.
     private Transform returnTarget;
     private float returnSpeedMultiplier = 1f;
     private bool hitsOnReturn = true;
@@ -109,7 +109,7 @@ public class WrenchProjectile : MonoBehaviour
 
     private void UpdateReturn()
     {
-        // Player died / weapon swapped / scene unloading: just go away.
+        // Player is gone (died, scene unloading): just disappear.
         if (returnTarget == null)
         {
             DestroyProjectile();
@@ -147,7 +147,6 @@ public class WrenchProjectile : MonoBehaviour
         if (((1 << other.gameObject.layer) & enemyLayers.value) == 0)
             return;
 
-        // Find the enemy's damageable component.
         IDamageable target = other.GetComponentInParent<IDamageable>();
 
         if (target == null)

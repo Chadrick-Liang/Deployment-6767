@@ -14,7 +14,6 @@ public class PlayerExperience : MonoBehaviour
     [Header("Events")]
     public UnityEvent<int> OnLevelUp = new();
     public UnityEvent<float, int> OnXPChanged = new();   // (current XP, XP needed for the next level)
-    public UnityEvent<float> OnXPGained = new(); // for special attack
 
     public int Level { get; private set; }
     public float CurrentXP { get; private set; }
@@ -63,22 +62,20 @@ public class PlayerExperience : MonoBehaviour
 
         float gained = amount * multiplier;
         CurrentXP += gained;
-        OnXPGained.Invoke(gained);
 
         Debug.Log(
             $"[XP] +{amount:0.##} XP x{multiplier:0.##} = +{gained:0.##} | " +
             $"{CurrentXP:0.##}/{XPToNextLevel}"
         );
 
-        // Allow multiple level-ups if enough XP is gained.
-        // The epsilon stops float error (e.g. 19.99999 instead of 20) from leaving the bar one hair short.
+        // Can level up more than once. The epsilon stops float error (19.99999 vs 20) blocking a level-up.
         while (CurrentXP + 0.0001f >= XPToNextLevel)
         {
             CurrentXP = Mathf.Max(0f, CurrentXP - XPToNextLevel);
             Level++;
 
             // Level-up heal: a percentage of max HP, plus the Health Boost skill's bonus.
-            int levelUpHeal = (int)(playerHealth.Max * percentageHealthIncreasePerLevel); // explicit cast drops the decimal
+            int levelUpHeal = (int)(playerHealth.Max * percentageHealthIncreasePerLevel); // rounds down
             int healthBoostBonus = skillManager != null ? skillManager.LevelUpHealBonus : 0;
             Debug.Log($"[XP] Level-up heal: {levelUpHeal} + Health Boost {healthBoostBonus} (max HP {playerHealth.Max})");
             playerHealth.Heal(levelUpHeal + healthBoostBonus);

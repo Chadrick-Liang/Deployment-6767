@@ -4,8 +4,9 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// The lobby teleporter. Also resets the run as the lobby loads: runs before every other script
-/// (DefaultExecutionOrder) so the lobby Player's Awake already sees a fresh run (no skills, level 1).
+/// Lobby pad that starts a run: press E in range to play the teleport-out animation and load MainMap.
+/// Also resets the run when the lobby loads. It runs before every other script so the lobby
+/// Player's Awake already sees a fresh run (no skills, level 1).
 /// </summary>
 [DefaultExecutionOrder(-1000)]
 public class StartRun : MonoBehaviour
@@ -21,7 +22,7 @@ public class StartRun : MonoBehaviour
 
     void Awake()
     {
-        // Must happen before the Player's Awake (PlayerSkillManager etc. read CurrentRun.PlayerProgress there).
+        // Must run before the Player's Awake, which reads CurrentRun.PlayerProgress.
         CurrentRun.StartNew();   // fresh progress, same weapon (the loop count is kept)
     }
 
@@ -62,7 +63,7 @@ public class StartRun : MonoBehaviour
         animator.SetTrigger(triggerName);
         Debug.Log("animation should've started");
 
-        // Wait one frame for the Animator to enter the new state
+        // Wait one frame for the Animator to enter the new state, then for the animation.
         yield return null;
 
         yield return new WaitForSeconds(1.1f);

@@ -4,10 +4,10 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 /// <summary>
-/// The lore pop-up (Canvas > LorePanel). Shows one memory's header / description / picture.
+/// The lore pop-up. Shows one memory's header, description and picture.
 ///
 ///   Chest --OnLoreRequested(memory)--> LorePanelUI  (shows the panel, freezes time)
-///   Esc   --> LorePanelUI.Close()   --OnLoreClosed(memory)--> Chest (removes key + glow)
+///   Esc   --> LorePanelUI.Close()   --OnLoreClosed(memory)--> Chest (marks it looted)
 ///
 /// Put this on an object that stays active (e.g. the Canvas), not on the panel itself,
 /// so it keeps listening while the panel is hidden.

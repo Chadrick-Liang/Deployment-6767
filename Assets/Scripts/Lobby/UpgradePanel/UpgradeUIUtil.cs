@@ -4,8 +4,8 @@ using UnityEngine.UI;
 namespace LobbyUpgrades
 {
     /// <summary>
-    /// Adds sensible layout components only if the prefab doesn't already have them,
-    /// so you can override any of this by adding your own in the editor.
+    /// Adds default layout components only if the object doesn't already have them,
+    /// so you can override them by adding your own in the editor.
     /// </summary>
     internal static class UpgradeUIUtil
     {

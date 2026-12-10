@@ -3,10 +3,10 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
-/// Boss 1's reactor core: a steady glow on the chest core for the whole fight.
+/// Boss 1's reactor core: a steady glow on the chest core.
 /// At the meltdown phase the core overloads (white-hot flash, sparks and steam from every joint),
-/// then keeps pulsing white-hot, venting steam and throwing sparks until the boss dies.
-/// Offsets are measured from the boss' pivot with the boss facing right; they mirror when it faces left.
+/// then keeps pulsing, venting steam and throwing sparks until the boss dies.
+/// Offsets are from the boss' pivot with the boss facing right; they mirror when it faces left.
 /// </summary>
 public class ReactorCoreFx : MonoBehaviour, IPhaseAction
 {
@@ -54,13 +54,13 @@ public class ReactorCoreFx : MonoBehaviour, IPhaseAction
     private float spriteLevel;         // unlit glow sprite on the core (intro only)
     private SpriteRenderer coreSprite, coreHalo;
 
-    /// <summary>True for the unlit core glow sprites (intros keep them visible while the boss body is hidden).</summary>
+    /// <summary>True for the core glow sprites, which intros keep visible while the body is hidden.</summary>
     public bool IsCoreRenderer(Renderer r) => r != null && (r == coreSprite || r == coreHalo);
     private bool meltdown;
     private float nextSteam, nextSpark;
     private Sprite[] steamFrames;
 
-    // Pixel steam puff (sharp) if a sheet is set, otherwise the soft particle version.
+    // Pixel steam puffs if a sheet is set, otherwise soft particles.
     private void Steam(Vector2 at, int count)
     {
         if (steamFrames == null || steamFrames.Length == 0) { ParticleFactory.EmitAt(steam, at, count); return; }
@@ -96,7 +96,7 @@ public class ReactorCoreFx : MonoBehaviour, IPhaseAction
         return sr;
     }
 
-    /// <summary>Sets the unlit core glow sprite from 0 (hidden) to 1 (bright). Used by the intro in total darkness.</summary>
+    /// <summary>Sets the core glow sprite from 0 (hidden) to 1 (bright). Used by the intro.</summary>
     public void SetCoreSpriteLevel(float k) => spriteLevel = Mathf.Clamp01(k);
 
     /// <summary>Sets the core glow from 0 (off) to 1 (normal). Used by the intro.</summary>

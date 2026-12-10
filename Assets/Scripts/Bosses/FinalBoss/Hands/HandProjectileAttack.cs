@@ -3,7 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// Shooting (Plasma finger gun / Fire fireballs): pull back, aim and charge, then fire volleys from the muzzle.
-/// If Projectile Frames are set, they replace the prefab's sprite; leave them empty to use the prefab's own look.
+/// Projectiles keep the prefab's own look.
 /// </summary>
 public class HandProjectileAttack : HandAttack
 {

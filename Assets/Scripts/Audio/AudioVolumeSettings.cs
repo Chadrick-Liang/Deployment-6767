@@ -3,13 +3,10 @@ using UnityEngine.Audio;
 using UnityEngine.UI;
 
 /// <summary>
-/// Connects the Master / Music / SFX sliders to exposed AudioMixer volumes and
-/// remembers them between sessions (PlayerPrefs).
-/// Put this on an always-active object (GameAudio) so volumes apply at startup
-/// even while the pause menu is hidden.
-///
-/// Slider 0..1 is converted to decibels. At 1 the group plays at its normal mix level
-/// (the "Full Volume dB" value, matching what the mixer snapshots used).
+/// Links the Master / Music / SFX sliders to exposed mixer volumes and saves them in PlayerPrefs.
+/// Put it on an always-active object (GameAudio) so volumes apply at startup while the pause menu is hidden.
+/// Sliders go 0..1 and are converted to dB; 1 = the "Full Volume dB" value.
+/// Also dims Master while paused and SFX during Game Over.
 /// </summary>
 public class AudioVolumeSettings : MonoBehaviour
 {
@@ -70,10 +67,8 @@ public class AudioVolumeSettings : MonoBehaviour
         PlayerPrefs.Save();
     }
 
-    // Mixer values are applied in Start: AudioMixer.SetFloat is ignored in Awake.
-    // They are applied again a frame later and shortly after, because a scene's own audio setup
-    // (e.g. a mixer snapshot transition in a cutscene) can run in the same frame and the very first
-    // SetFloat after a scene load is not always picked up. Re-applying is harmless: it writes the saved values.
+    // Applied in Start because AudioMixer.SetFloat is ignored in Awake. Applied again a frame later and
+    // after 0.25s, because the first SetFloat after a scene load (or a snapshot change that frame) can be lost.
     private void Start() => StartCoroutine(ApplyAtSceneStart());
 
     private System.Collections.IEnumerator ApplyAtSceneStart()
@@ -85,7 +80,7 @@ public class AudioVolumeSettings : MonoBehaviour
         ApplyAll();
     }
 
-    /// <summary>Re-sends the saved Master / Music / SFX volumes to the mixer (e.g. after a snapshot transition).</summary>
+    /// <summary>Re-sends the saved volumes to the mixer (e.g. after a snapshot change).</summary>
     public void ReapplyAll() => ApplyAll();
 
     private void Hook(Slider slider, float value, UnityEngine.Events.UnityAction<float> handler)
@@ -101,7 +96,7 @@ public class AudioVolumeSettings : MonoBehaviour
     public void SetMusic(float v)  { music = v;  PlayerPrefs.SetFloat(MusicKey, v);  Apply(musicParam, music, musicFullDb); }
     public void SetSfx(float v)    { sfx = v;    PlayerPrefs.SetFloat(SfxKey, v);    Apply(sfxParam, sfx, sfxFullDb + sfxDuckDb); }
 
-    /// <summary>Called by GameAudioDirector when the music state changes.</summary>
+    /// <summary>Fades the Game Over SFX drop in or out. Called by GameAudioDirector on each snapshot change.</summary>
     public void SetGameOverDuck(bool on, float fadeTime)
     {
         sfxDuckFrom = sfxDuckDb;
@@ -122,7 +117,7 @@ public class AudioVolumeSettings : MonoBehaviour
         if (t >= 1f) FinishDuck();
     }
 
-    // Dims the whole mix while the pause menu is open (unscaled time: the game is frozen).
+    // Dims the whole mix while paused. Uses unscaled time because the game is frozen.
     private void UpdatePauseDuck()
     {
         float target = PauseController.IsPaused ? pauseMasterDuckDb : 0f;

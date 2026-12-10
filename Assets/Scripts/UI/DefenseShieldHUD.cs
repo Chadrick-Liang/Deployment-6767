@@ -2,11 +2,9 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Defense Boost on the player HUD: a polished steel plate behind the whole HUD (level badge,
-/// health bar, XP bar) with a soft silver glow on its edges and a shine that sweeps across it.
-/// The plate gets taller at levels 1, 2 and 3 (it grows up and down evenly). Hidden at level 0.
-/// It sits behind every HUD piece, so the bars, the HP glow and the XP Boost arrow draw on top.
-/// All art (chrome gradient + bevel, glow, shine) is generated at runtime; no shader needed.
+/// Shows the Defense Boost skill on the HUD: a steel plate behind the HUD pieces, with a soft
+/// edge glow and a shine that sweeps across it. The plate gets taller at each level (1-3)
+/// and is hidden at level 0. All art is generated at runtime.
 /// </summary>
 public class DefenseShieldHUD : MonoBehaviour
 {

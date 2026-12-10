@@ -2,9 +2,9 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
-/// Brief muzzle flash at the gun's fire point: a glow sprite and a small 2D light that pop on
+/// Short muzzle flash at the gun's fire point: a glow sprite and a small 2D light that turn on
 /// when <see cref="Flash"/> is called and fade out over <see cref="duration"/>.
-/// Only one per player, so the light is cheap. Put it on (or under) the FirePoint.
+/// Put it on (or under) the FirePoint.
 /// </summary>
 [DisallowMultipleComponent]
 public class MuzzleFlash : MonoBehaviour

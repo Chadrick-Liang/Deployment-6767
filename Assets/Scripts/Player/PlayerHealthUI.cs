@@ -27,8 +27,8 @@ public class PlayerHealthUI : MonoBehaviour
     private Color fillBaseColor = Color.white;
     private bool initialised;
     private int initialisedFrame = -1;
-    // Updates this many frames after the first one still snap: PlayerHealth sends its real starting HP
-    // (e.g. HP carried over from the last stage) in its own Start, which can run after ours.
+    // Updates within this many frames of the first still snap: PlayerHealth sends its real starting HP
+    // (e.g. carried over from the last stage) in its own Start, which may run after ours.
     private const int SnapFrames = 2;
 
     void Start()

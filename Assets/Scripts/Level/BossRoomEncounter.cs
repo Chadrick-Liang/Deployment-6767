@@ -2,9 +2,8 @@ using System;
 using UnityEngine;
 
 /// <summary>
-/// Starts a boss fight when the player enters the arena, then tells its <see cref="RoomController"/>
-/// to lock the doors for the fight and to reopen them when the boss dies.
-/// The encounter never touches doors directly.
+/// Starts the boss fight when the player enters the arena. Its <see cref="RoomController"/>
+/// locks the doors for the fight and reopens them when the boss dies.
 /// </summary>
 [DisallowMultipleComponent]
 [RequireComponent(typeof(BoxCollider2D))]
@@ -67,7 +66,7 @@ public sealed class BossRoomEncounter : MonoBehaviour
             room.CompleteCombat(true);   // reopen the doors when the boss dies
     }
 
-    // for assigning the room to boss
+    // Tells the player's room tracker it is now in this arena.
     private void UpdatePlayerRoom(Collider2D other)
 {
     if (!EncounterRoom.IsPlayer(other))

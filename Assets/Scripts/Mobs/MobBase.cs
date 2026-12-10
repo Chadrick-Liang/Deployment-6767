@@ -23,8 +23,7 @@ public abstract class MobBase : MonoBehaviour, IDamageable, IStunnable, IRobotTa
     [Header("Rewards")]
     [Tooltip("XP given on death. Can be fractional (e.g. 0.5).")]
     [SerializeField, Min(0f)] protected float xpReward = 1f;
-    public float XpReward => xpReward;
-    /// <summary>What this mob costs from the EnemySpawner's whole-number XP budget (fractional XP rounds up, 0 = free).</summary>
+    /// <summary>Cost in the EnemySpawner's whole-number XP budget (fractional XP rounds up, 0 = free).</summary>
     public int SpawnCost => xpReward > 0f ? Mathf.CeilToInt(xpReward - 0.0001f) : 0;
     [SerializeField, Min(0)] protected int ramReward = 0;
 
@@ -69,28 +68,26 @@ public abstract class MobBase : MonoBehaviour, IDamageable, IStunnable, IRobotTa
     [Tooltip("Invoked once when the mob dies.")]
     public UnityEvent OnDied = new UnityEvent();
 
-    // Switched on at runtime by RoomEncounter / SpawnPod / FinalBossEncounter when this enemy should start fighting.
+    // Turned on by RoomEncounter / SpawnPod / FinalBossEncounter when this enemy should start fighting.
     [HideInInspector] public bool ToggleAI;
 
     [Tooltip("Tag of the object this mob targets. If the tag is on a child of the player, the object with the player's Rigidbody2D is used.")]
     [SerializeField] protected string playerTag = "Player";
 
-    // get stunned by nailgun using stunned skill
     [Header("Stun")]
     private float stunTimer;
 
-    // get thrown back
     [Header("Knockback")]
     private bool isKnockedBack;
     private Vector2 knockbackDirection;
     private float knockbackRemaining;
     private float mobknockbackSpeed;
 
-    // layer mask for the wall to check for nearby walls when thrown back
+    // Walls that stop knockback.
     private int wallLayerMask;
     [SerializeField, Min(0f)] private float wallPadding = 0.02f;
 
-  // for the homing shot
+  // Point homing shots aim at: the sprite's centre.
     public virtual Vector2 AimPoint
     {
         get
@@ -117,7 +114,7 @@ public abstract class MobBase : MonoBehaviour, IDamageable, IStunnable, IRobotTa
     /// <summary>True while a knockback push is moving this mob.</summary>
     public bool IsKnockedBack => isKnockedBack;
 
-    // check room
+    // The room this mob belongs to.
     public RoomController Room { get; private set; }
     public void SetRoom(RoomController room)
     {
@@ -147,8 +144,8 @@ public abstract class MobBase : MonoBehaviour, IDamageable, IStunnable, IRobotTa
     /// <summary>Mixer group this enemy's sounds use (attacks can borrow it).</summary>
     public UnityEngine.Audio.AudioMixerGroup AudioOutput => audioOutput;
 
-    /// Editor only: runs when the script is first added (or Reset from the component menu).
-    /// Sets up the Rigidbody2D and fits the BoxCollider2D to the sprite, matching the other mobs.
+    /// Editor only (runs when the script is added or Reset): sets up the Rigidbody2D
+    /// and fits the BoxCollider2D to the sprite.
     protected virtual void Reset()
     {
         Rigidbody2D body2D = GetComponent<Rigidbody2D>();
@@ -226,9 +223,8 @@ if (wallLayerMask == 0)
     }
 
     /// <summary>
-    /// The player's root: the object with its Rigidbody2D (and solid collider).
-    /// The tag may also sit on a child (e.g. the sprite "Body"), and FindGameObjectWithTag returns any of the
-    /// tagged objects, so climb from whichever one we got to the body that owns it.
+    /// Finds the player's root (the object with its Rigidbody2D).
+    /// The tag may be on a child, so climb up from whichever tagged object was found.
     /// </summary>
     protected Transform FindPlayer()
     {
@@ -239,7 +235,7 @@ if (wallLayerMask == 0)
         return body2D != null ? body2D.transform : p.transform;
     }
 
-    // middle of this mob's visible body. Sprite pivots are at the feet
+    // Centre of this mob's visible sprite (sprite pivots are at the feet).
     protected Vector2 BodyCenter()
     {
         SpriteRenderer s = GetComponentInChildren<SpriteRenderer>();
@@ -252,7 +248,7 @@ if (wallLayerMask == 0)
         return ColliderCenter(playerBody, player);
     }
 
-    // fallback if the collider is missing
+    // Collider centre, or the fallback's position if there is no collider.
     protected static Vector2 ColliderCenter(Collider2D col, Transform fallback)
     {
         if (col != null) return col.bounds.center;
@@ -452,8 +448,7 @@ if (isKnockedBack)
 
     /// <summary>
     /// Turns the movement loop on/off. Call wherever the enemy sets its IsMoving animation.
-    /// Stopping PAUSES the loop and starting again resumes where it was, so long loops don't keep
-    /// replaying their (often quiet) beginning every time the enemy takes a step. Removed on death.
+    /// Stopping pauses the loop so it resumes where it left off instead of restarting. Removed on death.
     /// </summary>
     protected void SetMoveLoop(bool moving)
     {
@@ -647,7 +642,6 @@ if (isKnockedBack)
         }
     }
 
-    // get stunned by nailgun using stunned skill method
     public void Stun(float duration) => Stun(duration, stunnedTint);
 
     /// <summary>Stun with a specific tint (e.g. Wall Pin uses grey instead of the default blue).</summary>
@@ -658,7 +652,7 @@ if (isKnockedBack)
 
     bool wasAlreadyStunned = IsStunned;
 
-    // Refresh the stun if another stun is applied.
+    // A new stun can extend the timer but never shorten it.
     stunTimer = Mathf.Max(stunTimer, duration);
 
     if (!wasAlreadyStunned)
@@ -712,7 +706,7 @@ if (isKnockedBack)
         return count > 0;
     }
 
-    // get thrown back method
+    // Pushes the mob 'distance' units over 0.2 seconds, stopping early at walls.
     public void ApplyKnockback(Vector2 direction, float distance)
 {
     if (isDead || ImmuneToCrowdControl || IsStunned || isKnockedBack ||

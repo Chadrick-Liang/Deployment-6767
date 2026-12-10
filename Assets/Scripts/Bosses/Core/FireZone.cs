@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Burning ground that damages every tick. Spawned in code by the welder attack
+// Burning ground that deals damage every tick. Spawned in code by fire attacks (welder, fire hand).
 public class FireZone : MonoBehaviour
 {
     private HazardArea area;

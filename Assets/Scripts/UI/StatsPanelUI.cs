@@ -66,7 +66,7 @@ public class StatsPanelUI : MonoBehaviour
         setUp = true;
 
         const string box = "Attributes/Attributes Box/";
-        // Plain == null checks: Unity's "empty field" objects aren't C# null, so ??= would skip them.
+        // Use == null, not ??=: empty Unity fields aren't real C# null, so ??= would skip them.
         if (healthValue == null) healthValue = FindText(box + "Health Row/Health Value");
         if (attackValue == null) attackValue = FindText(box + "Attack Row/Attack Value");
         if (attackSpeedValue == null) attackSpeedValue = FindText(box + "AttackSpeed Row/AttackSpeed Value");
@@ -95,7 +95,6 @@ public class StatsPanelUI : MonoBehaviour
 
     private bool FindPlayer()
     {
-        // The linked player first; otherwise find it in the scene.
         if (stats == null) stats = playerStats != null ? playerStats : FindFirstObjectByType<PlayerStats>();
         if (stats != null)
         {

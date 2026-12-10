@@ -3,20 +3,16 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// Handles the transition after a regular boss is defeated.
+/// Loads the next scene after a regular boss dies. It sits on the LevelGeneration object so it
+/// works with the generated boss room. Once all the boss's RAM has reached the player, it loads:
 ///
-/// This lives beside LevelGeneration, EnemySpawner and DungeonManager, so it can react to a boss
-/// in the runtime-generated boss room without adding another object to that room. The RAM drop
-/// announces the spawned pickups; once they have all reached the player, the next scene loads:
+///   enough memories (or Final Boss ticked) -> ConfrontationCutscene (leads to the final boss)
+///   first round                            -> EndingCutscene (it advances the loop, then loads MainMap)
+///   later rounds                           -> a new MainMap (loop advanced here)
 ///
-///   all memories collected  -> ConfrontationCutscene -> FinalBoss -> ReleaseCutscene -> Lobby
-///   otherwise, first round  -> EndingCutscene -> MainMap (the cutscene advances the loop)
-///   otherwise, later rounds -> straight into a new MainMap (loop advanced here)
-///
-/// In every case the player's level, XP, skills and stats are captured first, so they carry over
-/// to the next round and into the final boss. They only reset when a new run starts
-/// (CurrentRun.StartNew: lobby, death).
-/// The Director is excluded because it uses FinalBossEncounter instead of this component.
+/// The player's level, XP, skills and stats are saved first so they carry over. They only reset
+/// when a new run starts (CurrentRun.StartNew).
+/// The final boss is ignored here; FinalBossEncounter handles it.
 /// </summary>
 [DisallowMultipleComponent]
 [RequireComponent(typeof(LevelGeneration))]
@@ -91,7 +87,7 @@ public sealed class BossRoomExit : MonoBehaviour
 
         yield return new WaitForSeconds(delayAfterRAMCollected);
 
-        // A boss kill usually levels the player up: wait for the skill pick so it is captured below.
+        // The boss kill often levels the player up: wait for the skill pick so it gets saved below.
         while (SkillSelectionUI.IsSelecting)
             yield return null;
 

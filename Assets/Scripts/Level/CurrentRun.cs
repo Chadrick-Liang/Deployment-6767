@@ -11,9 +11,8 @@ public struct RunSkillEntry
 }
 
 /// <summary>
-/// Everything that belongs to one run: the chosen weapon, how many times it has looped,
-/// and the player's progress (level, XP, skills, stat levels).
-/// Plain serializable data so it can later be written to disk alongside SaveData.
+/// Everything that belongs to one run: the weapon, the loop count and the player's
+/// progress (level, XP, skills, stat levels).
 /// </summary>
 [Serializable]
 public class RunState
@@ -23,10 +22,10 @@ public class RunState
     // ---- Loop
     /// <summary>0 on the first pass, 1 after the first loop, etc.</summary>
     public int loopCount;
-    /// <summary>Multiplier applied to every mob's max health this loop (stage 1 = x1, per the design doc).</summary>
+    /// <summary>Multiplier on every mob's max health (x1 at the start of a run).</summary>
     public float mobHealthMultiplier = 1f;
 
-    // ---- Player progress (only valid once captured at the end of a stage)
+    // ---- Player progress (only valid once hasPlayerProgress is true)
     public bool hasPlayerProgress;
     public int level = 1;
     public float currentXP;
@@ -37,7 +36,7 @@ public class RunState
     public int[] statLevels;
 
     // ---- Stats
-    /// <summary>Kills, damage, loops and skill picks for this run (shown on end-of-run screens).</summary>
+    /// <summary>Kills, damage, loops, skill picks and time for this run.</summary>
     public RunStats stats = new();
 
     // ---- UI
@@ -46,16 +45,16 @@ public class RunState
 }
 
 /// <summary>
-/// The single owner of the current run's state. Static so it survives scene loads.
+/// Holds the current run's state. Static so it survives scene loads.
 ///
-///   StartNew      - lobby weapon pick, and restart after death (fresh progress, same weapon, loop kept)
-///   ResetLoops    - final boss beaten: loop count back to 0
-///   CaptureFrom   - right before "Next Stage" loads, snapshots the player
-///   AdvanceLoop   - "Next Stage" after a boss: loop count +1, mobs get tougher
-///   End           - back to the lobby
+///   StartNew    - new run (weapon pick or restart): fresh progress, loop count kept
+///   CaptureFrom - after a boss, saves the player's progress for the next scene
+///   AdvanceLoop - next round: loop count +1, mobs get tougher
+///   ResetLoops  - final boss beaten: loop count back to 0
+///   End         - the run is over
 ///
-/// Player components read <see cref="State"/> in Awake/Start. When there is no run, or no
-/// progress has been captured yet, they use their Inspector defaults.
+/// Player components read <see cref="State"/> in Awake/Start. With no run or no saved
+/// progress they use their Inspector defaults.
 /// </summary>
 public static class CurrentRun
 {
@@ -63,7 +62,7 @@ public static class CurrentRun
     public static bool Active => State != null;
 
     /// <summary>
-    /// The current run's stats. Starts a run if there is none (e.g. playing MainMap directly), like CaptureFrom.
+    /// The current run's stats. Creates a run if there is none (e.g. playing MainMap directly).
     /// </summary>
     public static RunStats Stats
     {
@@ -75,8 +74,8 @@ public static class CurrentRun
     }
 
     /// <summary>
-    /// Stats of the run that just ended (End, or replaced by StartNew), so screens shown after the run
-    /// (release cutscene, lobby) can still read them. Null until a run has ended this session.
+    /// Stats of the last run that ended (via End or StartNew), for screens shown after the run.
+    /// Null until a run has ended this session.
     /// </summary>
     public static RunStats LastRunStats { get; private set; }
 
@@ -103,7 +102,7 @@ public static class CurrentRun
         if (skill != null) Stats.skillsTaken.Add(new SkillPick { skill = skill, level = newLevel });
     }
 
-    /// <summary>Stops the run clock. <paramref name="won"/>: the Director was killed (false = the player died).</summary>
+    /// <summary>Marks the run finished, which stops the run clock. <paramref name="won"/> is true if the Director was killed, false if the player died.</summary>
     public static void FinishRun(bool won)
     {
         RunStats stats = Stats;
@@ -122,8 +121,8 @@ public static class CurrentRun
         }
     }
 
-    // The loop count survives deaths, new runs and quitting (saved in SaveData): only beating the final boss
-    // resets it (ResetLoops). Mob health does not: every new run starts at x1 and climbs with the loops cleared in that run.
+    // The loop count is saved to disk and survives deaths, new runs and quitting; only ResetLoops
+    // (final boss beaten) clears it. Mob health does not carry over: each run starts at x1.
     private static int KeptLoopCount
     {
         get => SaveManager.GetOrCreate().Data.loopCount;
@@ -166,7 +165,7 @@ public static class CurrentRun
     public static void CaptureFrom(Transform playerRoot)
     {
         if (State == null)
-            State = NewState();   // started straight in MainMap without the lobby
+            State = NewState();   // started in MainMap without going through the lobby
 
         if (playerRoot == null)
             return;
@@ -206,7 +205,7 @@ public static class CurrentRun
         Debug.Log($"[CurrentRun] Saved level {State.level}, {State.currentHealth} HP, {State.skills.Count} skill(s).");
     }
 
-    /// <summary>Call when the player loops back after a boss. 1.5 = each loop adds +50% of base mob health (x1, x1.5, x2...).</summary>
+    /// <summary>Call when the player loops back after a boss. 1.5 = each loop adds 50% of base mob health (x1, x1.5, x2...).</summary>
     public static void AdvanceLoop(float mobHealthMultiplierPerLoop)
     {
         if (State == null)
@@ -214,9 +213,8 @@ public static class CurrentRun
 
         State.loopCount++;
         State.stats.loopsCleared++;
-        // Linear per stage, as in the design doc: with 1.5 per loop, stage 1 = x1, stage 2 = x1.5,
-        // stage 3 = x2 (each loop adds the same step instead of compounding 1.5, 2.25, 3.4...).
-        // Counted from this run's start (x1 after a death), not from the kept loop count.
+        // Linear, not compounding: each loop adds the same step. Counted from this run's start
+        // (x1 after a death), not from the saved loop count.
         float step = Mathf.Max(0f, mobHealthMultiplierPerLoop - 1f);
         State.mobHealthMultiplier += step;
 
@@ -242,14 +240,14 @@ public static class CurrentRun
     public static int ScaleMobHealth(int baseHealth) =>
         Mathf.Max(1, Mathf.RoundToInt(baseHealth * MobHealthMultiplier));
 
-    /// <summary>Ends the run (back to the lobby). The loop count is kept; see ResetLoops.</summary>
+    /// <summary>Ends the run. The loop count is kept; see ResetLoops.</summary>
     public static void End()
     {
         ArchiveStats();
         State = null;
     }
 
-    /// <summary>Back to loop 0 (first pass, normal mob health). Only beating the final boss does this.</summary>
+    /// <summary>Back to loop 0 with normal mob health. Only beating the final boss does this.</summary>
     public static void ResetLoops()
     {
         KeptLoopCount = 0;   // saved to disk

@@ -10,9 +10,9 @@ using UnityEngine.Events;
 ///   Phase 2  the phase 2 bosses (the two hands) are switched on     -> ends when all of them are dead
 ///   Phase 3  the phase 3 boss (the Director) is switched on         -> ends when it is dead -> fight complete
 ///
-/// Put it on an empty object in the FinalBoss scene. Phase 2 and 3 bosses are hidden when the scene starts
-/// and only appear when their phase begins; the Director instead stays visible, retracts when the fight starts
-/// and descends when phase 3 begins. Leave a phase's list empty to skip it while testing.
+/// Put it on an empty object in the FinalBoss scene. Phase 2 and 3 bosses are hidden until their phase begins,
+/// except the Director, who stays visible, retracts when the fight starts and descends in phase 3.
+/// Leave a phase's list empty to skip it while testing.
 /// </summary>
 public class FinalBossEncounter : MonoBehaviour
 {
@@ -80,7 +80,7 @@ public class FinalBossEncounter : MonoBehaviour
 
     private void Awake()
     {
-        // Later bosses wait off-screen (inactive) until their phase.
+        // Later bosses are switched off until their phase (the Director stays visible).
         HideBosses(phase2Bosses);
         HideBosses(phase3Bosses);
     }
@@ -286,6 +286,6 @@ public class FinalBossEncounter : MonoBehaviour
         return false;
     }
 
-    // Destroyed (null) or dead both count as gone.
+    // Destroyed (null) or dead both count as not alive.
     private static bool IsAlive(MobBase mob) => mob != null && !mob.IsDead;
 }

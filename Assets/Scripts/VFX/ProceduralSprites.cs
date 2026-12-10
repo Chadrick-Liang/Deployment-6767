@@ -1,8 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Small generated sprites for placeholder effects (1 world unit wide, pivot in the centre).
-/// Swap them for real art whenever you like.
+/// Generated sprites for simple effects (1 world unit wide, centred pivot).
 /// </summary>
 public static class ProceduralSprites
 {
@@ -32,7 +31,7 @@ public static class ProceduralSprites
     /// <summary>Hard-edged pixel circle (point filtered) for crisp warning fills.</summary>
     public static Sprite PixelDisc => pixelDisc != null ? pixelDisc : (pixelDisc = Make("PixelDisc", 96, d => d <= 1f ? 1f : 0f, false, true));
 
-    /// <summary>Hard-edged pixel ring outline (point filtered), about 3% of the radius thick.</summary>
+    /// <summary>Hard-edged pixel ring outline (point filtered), about 4.5% of the radius thick.</summary>
     public static Sprite PixelRing => pixelRing != null ? pixelRing : (pixelRing = Make("PixelRing", 128, d => d <= 1f && d >= 0.955f ? 1f : 0f, false, true));
 
     /// <summary>Plain white square (masks).</summary>

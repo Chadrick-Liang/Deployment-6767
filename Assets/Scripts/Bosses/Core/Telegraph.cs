@@ -2,26 +2,26 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// Circle attack indicators, generated in code (no sprite needed).
-///   Spawn() - filled disc: faint outer disc = full area, inner disc grows to fill it.
-/// No collider, so bullets and the player ignore them.
+/// Circle attack warning, drawn in code (no sprite asset needed).
+/// A faint outer disc shows the full area and an inner disc grows to fill it.
+/// No collider, so bullets and the player ignore it.
 /// </summary>
 public class Telegraph : MonoBehaviour
 {
-    // Dedicated sorting layer so telegraphs render above room floors/props.
-    // Create this layer in Project Settings > Tags and Layers (added automatically by tooling).
+    // Own sorting layer so telegraphs draw above floors and props.
+    // The layer must exist in Project Settings > Tags and Layers.
     private const string SortingLayerName = "Telegraph";
 
-    // Relative draw order WITHIN the Telegraph layer (higher = on top).
+    // Draw order within the Telegraph layer (higher = on top).
     private const int SortingOrderOuter = 0;
     private const int SortingOrderInner = 1;
     private const int SortingOrderOutline = 2;
 
     private SpriteRenderer outer;   // faint disc
     private SpriteRenderer inner;   // growing disc
-    private SpriteRenderer edge;    // crisp outline of the full area (filled telegraphs)
+    private SpriteRenderer edge;    // outline of the full area
 
-    /// <summary>Colour of the thin outline drawn around filled telegraphs.</summary>
+    /// <summary>Colour of the thin outline around telegraphs.</summary>
     public static Color OutlineColor = new Color(1f, 1f, 1f, 0.85f);
     private Color baseColor;
     private Transform follow;
@@ -29,7 +29,7 @@ public class Telegraph : MonoBehaviour
 
     // ------------------------------------------------------------ spawning
 
-    /// <summary>Filled telegraph. Pass 'follow' to stick to a transform; showOuter=false hides the faint full-size disc.</summary>
+    /// <summary>Spawns a telegraph. 'follow' makes it stick to a transform; showOuter=false hides the faint full-size disc.</summary>
     public static Telegraph Spawn(Vector2 position, float radius, Color color, Transform follow = null, bool showOuter = true, bool showOutline = true)
     {
         Telegraph t = Create("Telegraph", position, radius);
@@ -37,7 +37,7 @@ public class Telegraph : MonoBehaviour
         return t;
     }
 
-    /// <summary>Quick filled flash that fades out (use for impact moments).</summary>
+    /// <summary>Quick full flash that fades out (for impacts).</summary>
     public static void Burst(Vector2 position, float radius, Color color, float duration = 0.25f)
     {
         Telegraph t = Spawn(position, radius, color, null, true, false);
@@ -76,7 +76,7 @@ public class Telegraph : MonoBehaviour
         follow = followTarget;
         hasFollow = followTarget != null;
 
-        // Crisp, hard-edged pixel discs (match the pixel art) plus a thin white outline of the full area.
+        // Hard-edged pixel discs to match the pixel art, plus an optional outline.
         outer = CreateDisc("Outer", SortingOrderOuter, ProceduralSprites.PixelDisc);
         inner = CreateDisc("Inner", SortingOrderInner, ProceduralSprites.PixelDisc);
         outer.enabled = showOuter;
@@ -86,7 +86,7 @@ public class Telegraph : MonoBehaviour
         SetProgress(0f);
     }
 
-    // Keeps the telegraph attached to its follow target (e.g. the boss).
+    // Follows the target; removes itself if the target is destroyed.
     void LateUpdate()
     {
         if (!hasFollow) return;
@@ -107,7 +107,7 @@ public class Telegraph : MonoBehaviour
 
         SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
         sr.sprite = sprite;
-        // Unlit: the Telegraph sorting layer has no 2D light, so the default lit material would render it black.
+        // Unlit, because no 2D light hits the Telegraph layer and a lit material would show black.
         if (UnlitMaterial != null) sr.sharedMaterial = UnlitMaterial;
         sr.sortingLayerName = SortingLayerName;
         sr.sortingOrder = order;
@@ -139,7 +139,7 @@ public class Telegraph : MonoBehaviour
 
     private static Material unlitMaterial;
 
-    /// <summary>Unlit sprite material for markers and placeholder sprites, so they keep their colour in dark rooms.</summary>
+    /// <summary>Shared unlit sprite material, so markers keep their colour in dark rooms.</summary>
     public static Material UnlitMaterial
     {
         get

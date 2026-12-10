@@ -3,13 +3,12 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// Lobby pod where the player changes their colour variant. Stand in its trigger and press E to switch to the next
-/// unlocked colour (wraps around). The player recolours instantly and the choice is saved.
-/// Variants are unlocked by beating the final boss (see PlayerColorVariants / FinalBossVictory).
+/// Lobby pod for changing the player's colour. Stand in its trigger and press E to cycle to the next
+/// unlocked colour. The change is instant and saved. Colours are unlocked by beating the final boss
+/// (see PlayerColorVariants / FinalBossVictory).
 ///
-/// Setup (same as the weapon switch): put this on the pod with a trigger Collider2D, and a child named
-/// "Instructions" (or assign Prompt Text) that is shown while the player is in range. If the prompt (or
-/// Variant Label) has a TextMeshPro text, it shows the current colour, e.g. "[E] Colour: Crimson (2/4)".
+/// Setup: a trigger Collider2D on the pod, plus a child named "Instructions" (or assign Prompt Text)
+/// shown while the player is in range. Its TextMeshPro text shows the current colour, e.g. "[E] Colour: Crimson (2/4)".
 /// </summary>
 public class SkinChangePod : MonoBehaviour
 {
@@ -89,7 +88,7 @@ public class SkinChangePod : MonoBehaviour
             previewTint.color = selected.armor.recolor ? selected.armor.color : Color.white;
     }
 
-    // ---- testing (right-click the component header in the Inspector, in play mode)
+    // ---- testing (right-click the component header in play mode)
 
     [ContextMenu("Debug: Unlock Random Colour")]
     private void DebugUnlockRandom()

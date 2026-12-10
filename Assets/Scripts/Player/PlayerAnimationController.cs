@@ -2,9 +2,8 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Bridges the player's existing gameplay components to an Animator without
-/// making movement, weapons, or health depend on a specific controller setup.
-/// Missing Animator parameters are ignored, so clips can be added incrementally.
+/// Drives the player's Animator from gameplay (movement, attacks, hits, death).
+/// Parameters missing from the Animator are ignored.
 /// </summary>
 [DisallowMultipleComponent]
 public sealed class PlayerAnimationController : MonoBehaviour

@@ -3,8 +3,8 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
-/// Heavy landing (Boss 1's leap): a shockwave ring that expands across the floor (flattened for the top-down view),
-/// a ring of pixel dust puffs, and a short light pulse. Spawned at the landing point by LeapAttack's Land feedback.
+/// Boss 1 leap landing: an expanding flattened shockwave ring, a ring of dust puffs and a light pulse.
+/// Spawned at the landing point by LeapAttack's land feedback.
 /// </summary>
 public class LandingImpactFx : MonoBehaviour
 {

@@ -1,9 +1,9 @@
 using UnityEngine;
 
 /// <summary>
-/// Screen shake that sits on top of RoomCamera. Call CameraShaker.Shake(0..1) from anywhere;
-/// the component adds itself to the main camera the first time it's needed.
-/// It runs after RoomCamera, so room transitions still move the camera normally.
+/// Screen shake on top of RoomCamera. Call CameraShaker.Shake(0..1) from anywhere;
+/// it adds itself to the main camera when first needed.
+/// Runs after RoomCamera so normal camera movement still works.
 /// </summary>
 [DefaultExecutionOrder(1000)]
 public class CameraShaker : MonoBehaviour
@@ -43,7 +43,7 @@ public class CameraShaker : MonoBehaviour
     private void LateUpdate()
     {
         Vector3 pos = transform.position;
-        // If nobody else moved the camera since last frame, remove our old offset; otherwise keep their new position.
+        // If nothing else moved the camera since last frame, undo our old offset; otherwise use the new position.
         Vector3 basePos = hasWritten && pos == lastWritten ? pos - lastOffset : pos;
 
         Vector3 offset = Vector3.zero;

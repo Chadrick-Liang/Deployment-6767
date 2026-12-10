@@ -14,7 +14,7 @@ public class MeleeWeaponData : WeaponData
     [Min(0f)] public float finisherAttackRange = 3f;
     [Min(0.01f)] public float hitRadius = 0.5f;
 
-    // Enemies whose body is this close to the player's centre are hit whatever way the swing faces.
+    // Enemies this close to the attack origin are hit no matter which way the swing faces.
     public const float PointBlankDistance = 0.15f;
 
     [SerializeField] private LayerMask enemyLayers;
@@ -89,7 +89,7 @@ public int AttackWithRange(
     Vector2 origin = attackOrigin.position;
     Vector2 attackDirection = direction.normalized;
 
-    // Find all enemy colliders within the maximum attack distance.
+    // All enemy colliders within range.
     Collider2D[] hits = Physics2D.OverlapCircleAll(
         origin,
         range,
@@ -106,17 +106,16 @@ public int AttackWithRange(
         if (hit.transform.root == owner.transform.root)
             continue;
 
-        // Check the actual distance to the enemy collider.
+        // Distance to the nearest edge of the collider, not its centre.
         Vector2 closestPoint = hit.ClosestPoint(origin);
         float closestDistance = Vector2.Distance(origin, closestPoint);
 
         if (closestDistance > range)
             continue;
 
-        // Check whether the enemy is in front of the player. Enemies pressed right up against
-        // the player (overlapping, or within PointBlankDistance) are always hit, and a body only partly inside the
-        // wedge counts: its centre OR its nearest point may be in the slash angle. (Testing the
-        // centre alone missed large or off-centre enemies the slash was visibly passing through.)
+        // The enemy must be in front of the player: either its centre or its nearest point
+        // inside the slash angle, so large enemies partly in the wedge still get hit.
+        // Enemies within PointBlankDistance are always hit.
         if (closestDistance > PointBlankDistance &&
             !InCone(origin, (Vector2)hit.bounds.center, attackDirection, minimumDot) &&
             !InCone(origin, closestPoint, attackDirection, minimumDot))
@@ -147,8 +146,8 @@ public int AttackWithRange(
 }
 
     /// <summary>
-    /// Damages each IDamageable behind the given colliders once. Used by WeaponSwing when the hit area
-    /// is the slash artwork itself (see SlashHitShape).
+    /// Damages each IDamageable behind the given colliders once. Used by WeaponSwing when
+    /// the hit area is the slash sprite shape (see SlashHitShape).
     /// </summary>
     /// <returns>Number of enemies damaged.</returns>
     public int DamageColliders(
@@ -190,11 +189,11 @@ public int AttackWithRange(
     {
         Vector2 toPoint = point - origin;
         if (toPoint.sqrMagnitude < 0.0001f)
-            return true;   // the point is on the player: treat as in front
+            return true;   // point is on the origin: count it as in front
         return Vector2.Dot(direction, toPoint.normalized) >= minimumDot;
     }
 
-    // for full spin attack
+    // Used by the Full Spin finisher: hits everything in the circle.
     /// <returns>Number of enemies damaged.</returns>
     public int AttackInCircle(
     GameObject owner,

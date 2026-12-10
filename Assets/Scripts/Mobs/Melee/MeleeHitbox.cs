@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// For the arm swing
+// Trigger hitbox for melee attacks. Hits each target once per activation.
 [RequireComponent(typeof(Collider2D))]
 public class MeleeHitbox : MonoBehaviour
 {
@@ -10,7 +10,7 @@ public class MeleeHitbox : MonoBehaviour
 
     private int damage;
     private Transform owner;
-    private readonly HashSet<IDamageable> hitThisSwing = new HashSet<IDamageable>(); // to track if the swing is hitting once
+    private readonly HashSet<IDamageable> hitThisSwing = new HashSet<IDamageable>(); // targets already hit this swing
 
     /// <summary>Fired each time the swing damages a target.</summary>
     public event System.Action<IDamageable> Hit;
@@ -21,7 +21,7 @@ public class MeleeHitbox : MonoBehaviour
         owner = swingOwner;
     }
 
-    /// <summary>Same as Init, but also overrides the hit mask (e.g. with the boss' Damage Layers).</summary>
+    /// <summary>Same as Init, but also sets which layers can be hit.</summary>
     public void Init(int swingDamage, Transform swingOwner, LayerMask mask)
     {
         Init(swingDamage, swingOwner);

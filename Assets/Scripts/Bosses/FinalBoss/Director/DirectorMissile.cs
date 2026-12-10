@@ -4,11 +4,10 @@ using UnityEngine.Audio;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
-/// Director missile: flies on a curve from its launch point to a target spot, then blows up with an Explosion prefab.
-/// A circle marks where it will land and fills up as it gets closer. The missile artwork should point right.
-/// Spawned and launched by DirectorMissileAttack; the prefab only needs a SpriteRenderer and this script.
-/// MakeBright() turns it into a light source for the dark phase 3 room: drawn unlit with a glow, carrying a light,
-/// and its explosion flashes light too.
+/// Director missile: flies on a curve to a target spot, then explodes using an Explosion prefab.
+/// A circle marks where it will land and fills up as it gets closer. The missile art should point right.
+/// Launched by DirectorMissileAttack; the prefab only needs a SpriteRenderer and this script.
+/// MakeBright() makes it a light source for the dark room (unlit with a glow, carries a light, explosion flashes).
 /// </summary>
 public class DirectorMissile : MonoBehaviour
 {
@@ -28,8 +27,8 @@ public class DirectorMissile : MonoBehaviour
     public event Action<Vector2, float> Exploded;
 
     /// <summary>
-    /// Makes the missile glow at full brightness whatever the lighting and carry a light that shows the floor and
-    /// other attacks around it. Its explosion is also drawn unlit and flashes a bigger light.
+    /// Draws the missile at full brightness with a glow and a light that shows the floor around it.
+    /// Its explosion is also drawn unlit and flashes a bigger light.
     /// </summary>
     public void MakeBright(Color glowColor, float glowSize, Color lightColor, float lightIntensity, float lightRadius,
                            float explosionLightIntensity, float explosionLightRadius)

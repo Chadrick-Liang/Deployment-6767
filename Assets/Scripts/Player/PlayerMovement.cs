@@ -62,8 +62,8 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
     private MaterialPropertyBlock afterimageBlock;
     private float chainEndTime;
     private float nextDashReadyTime;
-    // Length of the dash cooldown currently running (reduction locked in when it started), so the
-    // pie fills from empty to full even if the reduction changes mid-cooldown.
+    // Length of the current cooldown, fixed when it started, so the UI pie fills smoothly
+    // even if the cooldown reduction changes mid-cooldown.
     private float activeDashCooldown;
 
     private Vector2 knockbackVelocity;
@@ -72,8 +72,7 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
 
     RoomEntryPush push;
 
-    // Total dashes per chain: the DashChain skill value (dashesPerLevel) when learned,
-    // otherwise the base count.
+    // Dashes per chain: the DashChain skill's count if learned, otherwise the base count.
     private int MaxDashes =>
         skillManager != null && skillManager.DashCount > 0
             ? skillManager.DashCount
@@ -83,7 +82,7 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
     private float CurrentDashSpeed =>
         dashSpeed * Mathf.Lerp(1f, SpeedMultiplier, dashSpeedScaling);
 
-    // Effective dash cooldown after applying the DashCooldown skill reduction
+    // Dash cooldown minus the DashCooldown skill reduction
     private float EffectiveDashCooldown =>
     Mathf.Max(
         0f,
@@ -93,7 +92,7 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
             : 0f)
     );
 
-    /// <summary>The normalized movement input read during the current frame.</summary>
+    /// <summary>This frame's normalized WASD input.</summary>
     public Vector2 MovementInput => movementInput;
 
     /// <summary>Trigger over the body that attacks hit. Aim at this.</summary>
@@ -235,8 +234,7 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
             ? movementInput
             : lastMoveDirection;
 
-        // Don't waste the dash on a wall or locked door the player is already pressed against
-        // (open doors let the dash carry through, locked ones used to eat it with no movement).
+        // Don't waste a dash on a wall or locked door the player is already pressed against.
         if (!TryResolveDashDirection(ref dashDirection, hasInput))
         {
             if (dashesUsed == 0)
@@ -268,8 +266,8 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
     private readonly RaycastHit2D[] dashCastHits = new RaycastHit2D[8];
 
     /// <summary>
-    /// Adjusts the dash direction when the feet are already against something solid in that direction.
-    /// Returns false if no useful direction is left (the dash should not be spent).
+    /// Adjusts the dash direction if the feet are already against something solid that way.
+    /// Returns false if there's no usable direction (don't spend the dash).
     /// </summary>
     private bool TryResolveDashDirection(ref Vector2 direction, bool hasInput)
     {
@@ -292,8 +290,7 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
             }
         }
 
-        // No key held: the remembered direction points into the door the player walked up to.
-        // Dash away from it instead, which is what the player wants when they just press Space.
+        // No key held: the last direction points into what the player walked up to, so dash away from it.
         if (!hasInput)
         {
             Vector2 away = normal.normalized;
@@ -423,8 +420,7 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
 
     /// <summary>
     /// Pushes the player along <paramref name="direction"/> at <paramref name="speed"/>,
-    /// easing out to zero over <paramref name="duration"/> seconds. Overrides input while active.
-    /// Ignored while dashing.
+    /// slowing linearly to zero over <paramref name="duration"/> seconds. Overrides input. Ignored while dashing.
     /// </summary>
     public void ApplyKnockback(Vector2 direction, float speed, float duration)
     {
@@ -438,7 +434,7 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
 
     void FixedUpdate()
     {
-        // RoomCamera is pushing the player into a new room: don't fight it
+        // RoomCamera is pushing the player into a new room (RoomEntryPush): don't fight it
         if (push != null && push.IsPushing) return;
 
         // Dash movement takes priority

@@ -74,7 +74,7 @@ public class ArcAttack : WelderAttack
             fx.transform.localScale = new Vector3(-s.x, s.y, s.z);
         }
 
-        StartCoroutine(BurnThenExtinguish(fx, arc, start));   // burns on its own
+        StartCoroutine(BurnThenExtinguish(fx, arc, start));   // keeps burning after the attack ends
 
         yield return WaitUntilElapsed(start, fireStartTime);
         yield return new WaitForSeconds(recoveryTime);

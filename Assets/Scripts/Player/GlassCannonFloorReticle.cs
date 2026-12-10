@@ -1,11 +1,9 @@
 using UnityEngine;
 
 /// <summary>
-/// Glass Cannon: a slowly rotating target reticle on the player's floor glow while the skill is
-/// learned. The reticle is a child of the floor glow, so it gets the same floor squash (it spins
-/// flat on the floor) and follows the player. Its colour is taken from the floor glow every frame
-/// (lightened a little so the ring reads), it uses the same material and sorting layer, and it
-/// hides whenever the glow does (e.g. on death), so the two read as one effect.
+/// Glass Cannon: a slowly spinning target reticle on the player's floor glow while the skill is learned.
+/// It's a child of the floor glow, so it lies flat on the floor and follows the player. It copies the
+/// glow's colour each frame (a little lighter) and hides when the glow does (e.g. on death).
 /// </summary>
 public class GlassCannonFloorReticle : MonoBehaviour
 {

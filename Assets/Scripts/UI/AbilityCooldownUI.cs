@@ -116,7 +116,6 @@ public class AbilityCooldownUI : MonoBehaviour
         if (!initialized) { initialized = true; wasReady = ready; }
         else if (ready && !wasReady)
         {
-            // Read the size fresh each time so the pop never uses a stale scale.
             flashTimer = 0f;
             StartPop(popScale, flashDuration);
         }
@@ -192,7 +191,7 @@ public class AbilityCooldownUI : MonoBehaviour
     private void StartPop(float peak, float duration)
     {
         if (popTarget == null) return;
-        // Read the size fresh (only when idle) so the pop never uses a stale scale.
+        // Only grab the base scale when no pop is running, so we never save a mid-pop size.
         if (popTimer < 0f) popBaseScale = popTarget.localScale;
         popPeak = peak;
         popDuration = Mathf.Max(0.01f, duration);
@@ -209,7 +208,7 @@ public class AbilityCooldownUI : MonoBehaviour
         if (t >= 1f) { popTimer = -1f; popTarget.localScale = popBaseScale; }
     }
 
-    // No source yet (e.g. special attack not converted): just show as ready, no pulse.
+    // No cooldown source found: show the icon as ready, with no pie or flash.
     private void ShowIdle()
     {
         if (pieFill != null) pieFill.enabled = false;

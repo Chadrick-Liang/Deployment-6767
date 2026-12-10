@@ -2,10 +2,10 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// Attack 4 (phase 2): charge up, then fire homing projectiles that follow the player for a few seconds.
-/// The projectile behaviour itself lives in HomingProjectile.cs.
+/// Charge up, then fire homing projectiles that chase the player for a few seconds.
+/// Available from phase 2 by default. Projectile behaviour is in HomingProjectile.cs.
 ///
-/// Sequence:  charge-up (circle fills)  ->  projectiles fire outward in a ring, one after another  ->  recovery
+/// Sequence:  charge-up (circle fills)  ->  projectiles fire outward in a ring, one by one  ->  recovery
 /// </summary>
 public class HomingAttack : BossAttack
 {
@@ -66,7 +66,7 @@ public class HomingAttack : BossAttack
         CloseTelegraph();
         chargeFeedback.Stop();
 
-        // ---- 2. Fire: projectiles leave in a ring (random starting angle), then curve toward the player ----
+        // ---- 2. Fire: projectiles leave in a ring (random start angle), then curve toward the player ----
         fireFeedback.Play(Boss, Boss.Position, Boss.transform);
 
         float startAngle = Random.Range(0f, 360f);
@@ -84,7 +84,6 @@ public class HomingAttack : BossAttack
         fireFeedback.Stop();
     }
 
-    // Creates one projectile from the prefab and launches it.
     private void SpawnProjectile(Vector2 position, Vector2 direction)
     {
         if (projectilePrefab == null)

@@ -2,10 +2,10 @@ using System;
 using UnityEngine;
 
 /// <summary>
-/// Recolours a sprite that uses the "Custom/Sprite Hue Shift (Lit/Unlit)" shaders: pixels whose hue falls in a band
-/// are rotated to the band's accent colour, keeping their original shading. Everything else is left alone.
-/// Writes a MaterialPropertyBlock, so each instance can be a different variant while sharing one material, and the
-/// colours survive material swaps on the same renderer (e.g. the Full Spin unlit body material).
+/// Recolours a sprite using the "Custom/Sprite Hue Shift (Lit/Unlit)" shaders: pixels whose hue is in a band
+/// are shifted to the band's accent colour, keeping their shading. Everything else is left alone.
+/// Uses a MaterialPropertyBlock, so instances can share one material, and the colours survive
+/// material swaps (e.g. the Full Spin unlit body material).
 /// Put it on the object with the SpriteRenderer (the player's Body).
 /// </summary>
 [ExecuteAlways]

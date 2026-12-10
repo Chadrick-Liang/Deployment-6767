@@ -2,10 +2,10 @@ using UnityEngine;
 using UnityEngine.Audio;
 
 /// <summary>
-/// Shared helpers for playing sounds through the mixer.
-/// One-shots play from a short-lived object, so they are never cut off when the caller is destroyed.
-/// Every call does nothing if the clip is empty, so unassigned sound slots are always safe.
-/// Sources always play at volume 1: loudness is set only by the AudioMixer group.
+/// Helpers for playing sounds through the mixer.
+/// One-shots play from their own short-lived object, so they aren't cut off when the caller is destroyed.
+/// A null clip does nothing, so empty sound slots are safe.
+/// Sources start at volume 1; loudness comes from the mixer group.
 /// </summary>
 public static class SfxPlayer
 {
@@ -31,8 +31,8 @@ public static class SfxPlayer
     }
 
     /// <summary>
-    /// Plays a clip once, but cuts it off (with a short fade) after maxDuration seconds,
-    /// so the sound never lasts longer than the effect it belongs to. maxDuration &lt;= 0 = no limit.
+    /// Plays a clip once, fading it out after maxDuration seconds so it doesn't outlast its effect.
+    /// maxDuration &lt;= 0 = no limit.
     /// </summary>
     public static AudioSource PlayFor(AudioClip clip, Vector3 position, AudioMixerGroup output, float maxDuration,
                                       float pitchVariation = 0f, float fadeOut = 0.15f)
@@ -46,7 +46,7 @@ public static class SfxPlayer
         return src;
     }
 
-    /// <summary>Fades out and stops a one-shot early (e.g. when its effect ends at a time not known up front). Safe with null.</summary>
+    /// <summary>Fades out and removes a one-shot early. Safe with null.</summary>
     public static void Cut(AudioSource src, float fadeOut = 0.15f)
     {
         if (src == null) return;
@@ -77,8 +77,8 @@ public static class SfxPlayer
     }
 
     /// <summary>
-    /// Starts a looping clip on a child of 'parent' (it follows the parent and dies with it).
-    /// Keep the returned source and pass it to StopLoop. Returns null if the clip is empty.
+    /// Starts a looping clip on a new child of 'parent', so it follows and dies with it.
+    /// Pass the returned source to StopLoop. Returns null if the clip or parent is null.
     /// </summary>
     public static AudioSource StartLoop(AudioClip clip, Transform parent, AudioMixerGroup output)
     {

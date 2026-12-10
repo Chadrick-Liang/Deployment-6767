@@ -8,9 +8,9 @@ public class PlayerSkillManager : MonoBehaviour
     private PlayerHealth playerHealth;
 
 
-    // Runtime weapon modifiers
+    // Stat modifiers set by skills at runtime
 
-    // ranged skills related
+    // Ranged skills
     public int MultiNailCount { get; private set; }
     /// <summary>Damage of Multi-Nail's extra nails compared to the main one (1 = same).</summary>
     public float MultiNailExtraDamageMultiplier { get; private set; } = 1f;
@@ -25,7 +25,7 @@ public class PlayerSkillManager : MonoBehaviour
     public float KnockbackDistance { get; private set; }
 
 
-    // melee skills related
+    // Melee skills
 
     public float FullSpinDamageMultiplier { get; private set; }
     public bool IsDeflectUnlocked { get; private set; }
@@ -51,10 +51,10 @@ public class PlayerSkillManager : MonoBehaviour
     /// <summary>Every skill the player has, with its level.</summary>
     public IReadOnlyDictionary<SkillData, int> SkillLevels => skillLevels;
 
-    // player skills related
+    // Player skills
     public int DashCount { get; private set; }
-    private int appliedHealthBoostLevel; // changed for health boost skill
-    /// <summary>Health Boost: extra HP healed on every level-up, added to the normal level-up heal.</summary>
+    private int appliedHealthBoostLevel;
+    /// <summary>Health Boost: extra HP healed on each level-up, on top of the normal level-up heal.</summary>
     public int LevelUpHealBonus { get; private set; }
     public float DamageDealtMultiplier { get; private set; } = 1f;
     public float DamageTakenMultiplier { get; private set; } = 1f;
@@ -67,7 +67,7 @@ public class PlayerSkillManager : MonoBehaviour
     {
         playerHealth = GetComponent<PlayerHealth>();
 
-        // Looped from a boss via "Next Stage": re-apply the skills from the previous stage.
+        // Coming from a boss via "Next Stage": re-apply the previous stage's skills.
         RunState progress = CurrentRun.PlayerProgress;
         if (progress != null)
         {
@@ -78,7 +78,7 @@ public class PlayerSkillManager : MonoBehaviour
         }
     }
 
-    // ranged skills related
+    // Ranged skills
     public void SetMultiNailCount(int count)
     {
         MultiNailCount = Mathf.Max(0, count);
@@ -118,7 +118,7 @@ public class PlayerSkillManager : MonoBehaviour
         KnockbackDistance = Mathf.Max(0f, distance);
     }
 
-    // melee skills related
+    // Melee skills
 
     public void SetFullSpinDamageMultiplier(float multiplier)
     {
@@ -140,7 +140,7 @@ public class PlayerSkillManager : MonoBehaviour
     MeleeRangeBonus = Mathf.Max(0f, bonus);
     }
 
-    // player skills related
+    // Player skills
 
     public void SetDashCount(int count)
     {
@@ -152,7 +152,7 @@ public class PlayerSkillManager : MonoBehaviour
 
     appliedHealthBoostLevel = level;
 
-    // Passive: every level-up heals this much more (PlayerExperience). Also kept when restoring.
+    // Extra heal on every level-up (read by PlayerExperience). Set even when restoring.
     LevelUpHealBonus = Mathf.Max(0, level) * Mathf.Max(0, levelUpHealPerLevel);
 
     // Don't heal when restoring skills from a previous stage.
@@ -219,7 +219,7 @@ public class PlayerSkillManager : MonoBehaviour
         XPMultiplier = Mathf.Max(1f, multiplier);
     }
 
-    // getters and setters for skill levels
+    // Skill levels
     public int GetSkillLevel(SkillData skill)
     {
         if (skill == null)

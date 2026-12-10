@@ -4,13 +4,13 @@ using UnityEngine.Audio;
 using UnityEngine.UI;
 
 /// <summary>
-/// Lobby upgrade panel sounds, in the same style as <see cref="PauseMenuAudio"/>.
+/// Lobby upgrade panel sounds, like <see cref="PauseMenuAudio"/>.
 /// - Open / close: when the panel is shown / hidden.
-/// - Clicks: every Button under the panel (Upgrade, Done) plus the upgrade pads, which are built at runtime.
-/// - Purchased: extra sound (coins) when an upgrade is actually bought.
-/// - Denied: optional sound when Upgrade is pressed but the tier can't be bought.
-/// Sounds go through SfxPlayer, so they aren't cut off when the panel is hidden.
-/// Put this on the UpgradePanel object (next to UpgradeTreePanel).
+/// - Clicks: Buttons under the panel (Upgrade, Done) and selecting an upgrade pad.
+/// - Purchased: extra sound when an upgrade is bought.
+/// - Denied: optional sound when an upgrade can't be bought.
+/// Plays through SfxPlayer so sounds aren't cut off when the panel hides.
+/// Goes on the UpgradePanel object next to UpgradeTreePanel.
 /// </summary>
 [RequireComponent(typeof(UpgradeTreePanel))]
 public class UpgradePanelAudio : MonoBehaviour
@@ -42,7 +42,7 @@ public class UpgradePanelAudio : MonoBehaviour
         panel = GetComponent<UpgradeTreePanel>();
         manager = panel.Manager;
 
-        // Static buttons (Upgrade, Done). The pads are built later, so they use NodeSelected instead.
+        // Static buttons only. Pads are built at runtime, so they use NodeSelected instead.
         foreach (var button in GetComponentsInChildren<Button>(true))
             if (button.GetComponent<UpgradeNodeView>() == null)
                 button.onClick.AddListener(PlayClick);
@@ -54,7 +54,7 @@ public class UpgradePanelAudio : MonoBehaviour
         panel.PurchaseDenied += OnDenied;
         if (manager != null) manager.Purchased += OnPurchased;
 
-        // Not when the scene loads with the panel active (it's hidden straight away).
+        // Skip on scene load, when the panel starts active and is hidden straight away.
         if (Time.timeSinceLevelLoad > 0f) Play(panelOpenSound, openVolume);
     }
 

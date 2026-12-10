@@ -10,7 +10,7 @@ public class SkillSelectionUI : MonoBehaviour
     [Header("Player References")]
     [SerializeField] private PlayerExperience playerExperience;
     [SerializeField] private PlayerSkillManager skillManager;
-    [SerializeField] private WeaponShoot weaponShoot; // for skills selection based on weapon type
+    [SerializeField] private WeaponShoot weaponShoot; // decides which weapon's skills are offered
 
     [Header("UI References")]
     [SerializeField] private GameObject skillSelectionPanel;
@@ -45,8 +45,8 @@ public class SkillSelectionUI : MonoBehaviour
     private Coroutine selectRoutine;
 
     /// <summary>
-    /// True from the moment a level-up starts the slowdown until the last queued skill has been picked.
-    /// Scene loads (SceneTransition) and boss exits wait on this so the player always gets to choose.
+    /// True from the start of the level-up slowdown until the last queued skill is picked.
+    /// Scene loads and boss exits wait on this so the player always gets to choose.
     /// </summary>
     public static bool IsSelecting => selectingCount > 0;
     private static int selectingCount;
@@ -62,11 +62,11 @@ public class SkillSelectionUI : MonoBehaviour
         selectingCount = Mathf.Max(0, selectingCount + (on ? 1 : -1));
     }
 
-    // Other systems (room camera transition, scene fade, hit stop) also write timeScale;
-    // keep the game frozen while the picker is up.
+    // Other systems (camera transitions, scene fade, hit stop) also set timeScale,
+    // so force it back to 0 while the picker is open.
     private void LateUpdate()
     {
-        // During the slowdown itself, SlowDownAndShow drives timeScale.
+        // During the slowdown, SlowDownAndShow controls timeScale instead.
         if (countedAsSelecting && !transitioning && Time.timeScale != 0f)
             Time.timeScale = 0f;
     }
@@ -164,11 +164,11 @@ public class SkillSelectionUI : MonoBehaviour
             $"[SkillSelection] Level {newLevel} reached."
         );
 
-        // Prevent multiple slowdown coroutines
+        // Only start one slowdown at a time
         if (!selectionOpen && !transitioning)
         {
-            // A hit stop (boss part dying) can be mid-freeze on the same frame as the level-up;
-            // don't restore to that slow-motion scale afterwards.
+            // A hit stop may be active on the same frame; don't restore to its
+            // slow-motion scale afterwards.
             previousTimeScale = Time.timeScale >= 0.5f ? Time.timeScale : 1f;
             transitioning = true;
             SetSelecting(true);
@@ -206,7 +206,6 @@ public class SkillSelectionUI : MonoBehaviour
             yield return null;
         }
 
-        // Completely pause the game
         Time.timeScale = 0f;
         
         transitioning = false;
@@ -275,7 +274,7 @@ public class SkillSelectionUI : MonoBehaviour
             eligibleSkills.Count
         );
 
-        // Randomly select skills without duplicates
+        // Pick random skills without duplicates (partial shuffle)
         for (int i = 0; i < choiceCount; i++)
         {
             int randomIndex = Random.Range(
@@ -283,7 +282,6 @@ public class SkillSelectionUI : MonoBehaviour
                 eligibleSkills.Count
             );
 
-            // Swap a random skill into this position
             SkillData temp = eligibleSkills[i];
             eligibleSkills[i] = eligibleSkills[randomIndex];
             eligibleSkills[randomIndex] = temp;
@@ -357,7 +355,7 @@ public class SkillSelectionUI : MonoBehaviour
     }
 
     
-    private List<SkillData> GetEligibleSkills() // new for weapon-based skill selection
+    private List<SkillData> GetEligibleSkills()
 {
     List<SkillData> eligible = new();
     HashSet<SkillData> seen = new();
@@ -368,7 +366,6 @@ public class SkillSelectionUI : MonoBehaviour
         return eligible;
     }
 
-    // Determine the currently equipped weapon category.
     SkillCategory currentCategory =
         weaponShoot.IsRangedWeapon
             ? SkillCategory.Nailgun
@@ -379,8 +376,7 @@ public class SkillSelectionUI : MonoBehaviour
         if (skill == null || !seen.Add(skill))
             continue;
 
-        // Always allow player skills.
-        // Only allow weapon skills matching the equipped weapon.
+        // Player skills are always offered; weapon skills only for the equipped weapon.
         if (skill.skillCategory != SkillCategory.Player &&
             skill.skillCategory != currentCategory)
         {
@@ -389,7 +385,6 @@ public class SkillSelectionUI : MonoBehaviour
 
         int currentLevel = skillManager.GetSkillLevel(skill);
 
-        // Exclude maxed-out skills.
         if (currentLevel >= skill.maxLevel)
             continue;
 
@@ -446,7 +441,7 @@ public class SkillSelectionUI : MonoBehaviour
 
         skillSelectionPanel.SetActive(false);
 
-        // Process queued level-ups
+        // Show the next queued level-up, if any
         if (pendingSelections > 0)
         {
             ShowNextSelection();
@@ -457,7 +452,7 @@ public class SkillSelectionUI : MonoBehaviour
         }
     }
 
-    // AudioSources ignore Time.timeScale, so these play fine while the game is frozen.
+    // AudioSources ignore Time.timeScale, so this plays fine while the game is frozen.
     private void PlayUISound(AudioClip clip)
     {
         SfxPlayer.Play(clip, transform.position, audioOutput);

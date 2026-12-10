@@ -4,14 +4,12 @@ using UnityEngine;
 public enum RoomState { Idle, InCombat, Cleared }
 
 /// <summary>
-/// Owns one room's doors and combat state. This is the only thing that should change a room's doors.
+/// Owns one room's doors and combat state. Nothing else should change a room's doors.
+/// Encounters call BeginCombat / CompleteCombat; this locks or opens the doors and raises
+/// the room's event channels.
 ///
-///   Encounter  --BeginCombat()/CompleteCombat()-->  RoomController  --SetState-->  its Doors
-///                                                         |
-///                                                         +--Raise()--> RoomEvent assets (UI, audio, XP...)
-///
-/// <see cref="LevelGeneration"/> adds one to every spawned room and fills in its doors and event channels.
-/// In a hand-built scene you can add it yourself; if the door list is empty it collects child Doors.
+/// <see cref="LevelGeneration"/> adds one to every spawned room. In a hand-built scene you can
+/// add it yourself; if the door list is empty it collects child Doors.
 /// </summary>
 [DisallowMultipleComponent]
 public sealed class RoomController : MonoBehaviour
@@ -36,7 +34,7 @@ public sealed class RoomController : MonoBehaviour
         get { EnsureDoors(); return doors; }
     }
 
-    /// <summary>Called by the spawner (or a test-scene fallback) to wire the room up.</summary>
+    /// <summary>Sets up the room. Called by LevelGeneration, or by encounters in hand-built scenes.</summary>
     public void Setup(RoomType type, IEnumerable<Door> roomDoors, RoomEvent onCombatStarted, RoomEvent onRoomCleared)
     {
         roomType = type;
@@ -76,8 +74,8 @@ public sealed class RoomController : MonoBehaviour
         if (state == DoorState.Locked) PlayLockSoundOnEntryDoor();
     }
 
-    // All of the room's doors lock at once; only the one the player just came through
-    // (the nearest one) plays its lock sound, so it's heard once and right where the player is.
+    // All doors lock at once, but only the one nearest the player (the one they came through)
+    // plays the lock sound, so it's heard once.
     void PlayLockSoundOnEntryDoor()
     {
         GameObject p = GameObject.FindGameObjectWithTag("Player");

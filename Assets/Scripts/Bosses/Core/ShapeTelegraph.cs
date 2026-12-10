@@ -2,9 +2,9 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Warning indicators for line (box) and cone (arc) attacks, generated in code like Telegraph (which does circles).
-///   Faint full-size shape = where it will hit; a brighter copy grows from the origin as SetProgress goes 0 -> 1.
-/// Matches a HazardArea, so what the player sees is exactly what gets checked for damage.
+/// Warning for line (box) and cone (arc) attacks, drawn in code. Telegraph does circles.
+/// A faint full-size shape shows where it will hit; a brighter copy grows from the origin as SetProgress goes 0 -> 1.
+/// It can match a HazardArea, so what the player sees is what gets checked for damage.
 /// </summary>
 public class ShapeTelegraph : MonoBehaviour
 {
@@ -72,8 +72,8 @@ public class ShapeTelegraph : MonoBehaviour
     }
 
     /// <summary>
-    /// Draws the telegraph on another sorting layer / order instead of the Telegraph layer (which is above everything),
-    /// e.g. just behind a boss whose own body the line starts on.
+    /// Draws on another sorting layer and order instead of the Telegraph layer (which is on top of everything),
+    /// e.g. just behind a boss whose body the line starts on.
     /// </summary>
     public void SetSorting(string layerName, int order)
     {
@@ -92,7 +92,7 @@ public class ShapeTelegraph : MonoBehaviour
         inner.transform.localScale = cone ? innerFullScale * t : new Vector3(innerFullScale.x * t, innerFullScale.y, 1f);
     }
 
-    /// <summary>Moves / re-aims the telegraph (e.g. while it tracks the player).</summary>
+    /// <summary>Moves and re-aims the telegraph (e.g. while it tracks the player).</summary>
     public void Place(Vector2 origin, Vector2 direction)
     {
         transform.SetPositionAndRotation(origin,
@@ -154,7 +154,7 @@ public class ShapeTelegraph : MonoBehaviour
         tex.SetPixels32(px);
         tex.Apply();
 
-        // 'w' pixels per unit: the wedge is exactly 1 unit long; the pivot sits at the apex.
+        // 'w' pixels per unit makes the wedge 1 unit long. The pivot is at the apex.
         Sprite s = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0f, 0.5f), w);
         wedgeSprites[key] = s;
         return s;

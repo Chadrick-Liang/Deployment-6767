@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-/// Aoe heat explosion at the boss' feet. Damage lands at Hit Time
+/// Heat explosion around the boss, rising from its feet. Damage lands at Hit Time.
 public class HeatBurstAttack : WelderAttack
 {
     [Header("Prefab")]
@@ -61,7 +61,7 @@ public class HeatBurstAttack : WelderAttack
         yield return new WaitForSeconds(recoveryTime);
     }
 
-    // Runs on this attack, so Cancel() (boss died) stops it before the sound plays.
+    // Runs on this attack, so Cancel() can stop it before the sound plays.
     private IEnumerator PlayBurstSoundDelayed(float attackDuration)
     {
         if (burstSoundDelay > 0f)

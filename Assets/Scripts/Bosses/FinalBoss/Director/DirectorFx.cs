@@ -2,11 +2,12 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
-/// Small effect helpers for the final boss's phase 3 (the dark room):
-///   DirectorFx.MakeLight  - a 2D point light made in code (lights the floor and the enemies).
-///   DirectorFx.MakeUnlit  - draws a sprite at full brightness whatever the lighting (attacks stay readable in the dark).
+/// Effect helpers for the final boss's dark phase 3 room:
+///   DirectorFx.MakeLight  - a 2D point light that lights the floor and the enemies.
+///   DirectorFx.MakeUnlit  - draws a sprite at full brightness so attacks stay readable in the dark.
+///   DirectorFx.MakeGlow   - a soft unlit glow behind a sprite.
 ///   DirectorFx.Ring       - an expanding, fading ring (eye flashes, the phase 2 -> 3 shockwave).
-///   LightFlash            - a light that flares and fades out, then removes itself (explosions).
+///   LightFlash            - a light that flares, fades out and removes itself (explosions).
 /// </summary>
 public static class DirectorFx
 {

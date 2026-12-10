@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Attack 2 (phase 1+): an area attack on the player's location.
+/// Artillery strike on the player's position.
 ///
-/// Sequence:  marker appears under the player and follows them briefly  ->  marker locks and fills
-///            ->  impact (burst effect + damage)  ->  recovery
+/// Sequence:  marker appears under the player and follows briefly  ->  marker locks and fills
+///            (a shell falls at the end)  ->  impact (effect + damage)  ->  recovery
 /// </summary>
 public class AreaAttack : BossAttack
 {
@@ -49,13 +49,13 @@ public class AreaAttack : BossAttack
 
     public override IEnumerator Execute()
     {
-        // ---- 1. Wind-up: boss stands still; a marker appears on the player ----
+        // ---- 1. Wind-up: boss stands still, a marker appears on the player ----
         Boss.Stop();
         Boss.FacePlayer();
         PlayAttackSound(attackSound);
         windupFeedback.Play(Boss, Boss.Position, Boss.transform);
 
-        // Artillery strike: the usual expanding warning circle, with a crosshair and a falling shell on top.
+        // Warning circle with a crosshair on top, and a shell that falls just before impact.
         Telegraph marker = SpawnFillTelegraph(PlayerPos, radius, telegraphColor);
         reticle = TargetReticle.Spawn(PlayerPos, radius, reticleSprite, reticleColor, 1.4f, false);
         Sprite[] smoke = smokeSheet != null ? SpriteSheet.Grid(smokeSheet, 4, 4, 70f, new Vector2(0.5f, 0.35f)) : null;

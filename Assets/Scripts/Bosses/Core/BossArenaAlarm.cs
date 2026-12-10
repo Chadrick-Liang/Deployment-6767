@@ -4,11 +4,11 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
-/// Turns the boss room into "alarm" mode when the fight starts: every light in the room fades to the alarm
-/// colour (optionally strobing first), the map's base light dims a little, and an alarm sound plays.
-/// An intro can call BlackoutNow() first to switch the room's lights off (and darken the whole map);
-/// Begin() then brings them back in the alarm colour. When the boss dies everything fades back to normal.
-/// Put it on the boss (the boss must be a child of its room). Without an intro the fight start calls Begin().
+/// Puts the boss room into alarm mode when the fight starts: room lights fade to the alarm colour
+/// (pulsing first if Strobe Time > 0), the floor light dims a little, and an alarm sound plays.
+/// An intro can call BlackoutNow() first to turn the room lights off and darken the map;
+/// Begin() then brings them back in the alarm colour. When the boss dies everything fades back.
+/// Put it on the boss (the boss must be a child of its room). Without an intro, BossController calls Begin().
 /// </summary>
 public class BossArenaAlarm : MonoBehaviour
 {
@@ -68,7 +68,7 @@ public class BossArenaAlarm : MonoBehaviour
         Apply();
     }
 
-    /// <summary>Starts the alarm (safe to call more than once). After BlackoutNow the lights come back straight in the alarm colour.</summary>
+    /// <summary>Starts the alarm (safe to call twice). After BlackoutNow the lights come back in the alarm colour.</summary>
     public void Begin()
     {
         if (active) return;
@@ -100,7 +100,7 @@ public class BossArenaAlarm : MonoBehaviour
                     foreach (SpriteRenderer sr in f.glows)
                         if (sr != null) glows.Add(new GlowState { sr = sr, color = sr.color });
 
-        // Map-wide global lights. The one lighting the floor (Default layer) is also dimmed during the fight.
+        // Map-wide global lights. Ones that light the Default (floor) layer are also dimmed during the fight.
         int defaultId = SortingLayer.NameToID("Default");
         foreach (Light2D l in FindObjectsByType<Light2D>(FindObjectsSortMode.None))
         {
@@ -140,7 +140,7 @@ public class BossArenaAlarm : MonoBehaviour
         if (b != boss || !collected) return;
         StopAllCoroutines();
         if (siren != null) Destroy(siren.gameObject);
-        // The boss object is destroyed shortly after dying, so the fade-back runs on a separate helper.
+        // The boss is destroyed soon after dying, so a separate object runs the fade-back.
         var helper = new GameObject("BossArenaAlarm Restore").AddComponent<AlarmRestorer>();
         helper.Begin(this);
     }
@@ -181,7 +181,7 @@ public class BossArenaAlarm : MonoBehaviour
 
         private IEnumerator Run(BossArenaAlarm alarm)
         {
-            // Snapshot the current state; the boss may be destroyed mid-fade.
+            // Copy the state now, since the boss may be destroyed mid-fade.
             var lights = new List<LightState>(alarm.lights);
             var glows = new List<GlowState>(alarm.glows);
             var globals = new List<GlobalState>(alarm.globals);

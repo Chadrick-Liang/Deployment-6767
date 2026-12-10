@@ -9,13 +9,12 @@ public enum ChestState { Locked, Open, Reading, Looted }
 /// <summary>
 /// Reward chest placed by <see cref="LevelGeneration"/>.
 ///
-///   Locked  --room cleared (OnRoomCleared)-->  Open: open sprite, glow + light on, key bobbing
-///   Open    --player within range: "[E] to open" prompt; E-->  Reading:
-///              picks a random not-yet-collected memory, collects it, plays the key sound,
-///              raises OnLoreRequested(memory) so the lore panel pops up
-///   Reading --lore panel closed with Esc (OnLoreClosed)-->  Looted: key, glow and light removed
+///   Locked  -> Open:    its room is cleared. Shows the open sprite, glow and bobbing key.
+///   Open    -> Reading: player in range presses E. Collects a random new memory, plays the
+///                       key sound and raises loreRequested so the lore panel opens.
+///   Reading -> Looted:  the lore panel closes. Key and glow are hidden.
 ///
-/// If every memory is already collected, a random one is shown again (nothing new is collected).
+/// If every memory is already collected, a random one is shown again.
 /// </summary>
 [DisallowMultipleComponent]
 public class Chest : MonoBehaviour

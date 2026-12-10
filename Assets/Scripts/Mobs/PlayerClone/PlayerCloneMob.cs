@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// An enemy that looks and fights like the player (final boss, phase 1: spawned from the pods).
-///   Nail Gun: keeps its distance, strafes, stops to aim, then fires at the player.
-///   Wrench:   walks up to the player and swings the wrench in the same arc as the player's swing.
-/// Which one it is comes from the Weapon Data asset (the player's NailGun or Wrench asset).
+/// An enemy that looks and fights like the player (spawned from pods in final boss phase 1).
+///   Nail Gun: keeps its distance, strafes, stops to aim, then fires.
+///   Wrench:   walks up and swings like the player, or dashes in from mid range and swings.
+/// The Weapon Data asset (the player's NailGun or Wrench) decides which.
 ///
-/// Prefab layout (copied from the player's VISUAL pieces only, with the same local positions as Player.prefab):
+/// Prefab layout (only the player's visual pieces, same local positions as Player.prefab):
 ///   PlayerClone (this + Rigidbody2D + BoxCollider2D, layer Enemy, NOT tagged Player)
 ///   ├── Body          SpriteRenderer + Animator (Player.controller) + PlayerCloneAnimationRelay
 ///   └── Weapon        the aim pivot (on the gun hand, as seen facing right)
@@ -16,8 +16,8 @@ using UnityEngine;
 ///           └── FirePoint (+ MuzzleFlash, optional)
 /// Leave out PlayerMovement, PlayerHealth, WeaponAttackController, WeaponAim, WeaponSwing, skills and lights.
 ///
-/// When spawning clones, parent them under the arena: bullets ignore everything under the shooter's root
-/// object, so clones under the same root never shoot each other.
+/// Spawn clones under the arena: bullets ignore everything under the shooter's root,
+/// so clones sharing a root never shoot each other.
 /// </summary>
 public class PlayerCloneMob : MobBase
 {
@@ -264,7 +264,7 @@ public class PlayerCloneMob : MobBase
         SetMoveLoop(moving);
     }
 
-    // Aim every frame (not just at physics rate) so the gun tracks the player smoothly.
+    // Keeps the slash core in sync, and aims every frame (not just at physics rate) so the gun tracks smoothly.
     private void LateUpdate()
     {
         if (slashCore != null)
@@ -369,7 +369,7 @@ public class PlayerCloneMob : MobBase
         BeginAttack();
         nextDashTime = Time.time + dashCooldown;
 
-        // 1. Telegraph: glint on the wrench (or the old tint) and keep tracking the player.
+        // 1. Telegraph: glint on the wrench (or a tint if there's no glint) while tracking the player.
         bool useTint = dashGlint == null;
         if (useTint) SetTint(dashTelegraphTint);
         if (dashGlint != null) dashGlint.Play();
@@ -383,7 +383,7 @@ public class PlayerCloneMob : MobBase
         }
         RestoreTint();
 
-        // 2. Dash in a straight line toward where the player was when it launched (so it can be dodged).
+        // 2. Dash straight at where the player was at launch (so it can be dodged).
         Vector2 dir = PlayerCenter() - BodyCenter();
         dir = dir.sqrMagnitude > 0.0001f ? dir.normalized : aimDir;
         AudioSource dashSrc = PlaySfxFor(dashSound, dashDuration);
@@ -609,9 +609,8 @@ public class PlayerCloneMob : MobBase
         if (direction.sqrMagnitude < 0.0001f) return;
         aimDir = direction.normalized;
 
-        // Facing is decided from the body's centre, not the gun pivot: the pivot jumps to the other hand
-        // when the clone turns, which would flip the answer straight back. Then only turn once the player
-        // is clearly on the other side.
+        // Face using the body's centre, not the gun pivot (the pivot swaps hands on turning, which
+        // would flip it straight back). Only turn once the player is clearly on the other side.
         if (player != null)
         {
             float dx = PlayerCenter().x - BodyCenter().x;
@@ -698,7 +697,7 @@ public class PlayerCloneMob : MobBase
         attackCooldown *= cooldownMultiplier;
         dashCooldown *= cooldownMultiplier;
         nextAttackTime = Mathf.Min(nextAttackTime, Time.time + 0.4f);
-        if (glitchFx != null) glitchFx.SetEnraged(tint);
+        if (glitchFx != null) glitchFx.SetEnraged();
     }
 
     // The base OnDeath looks for an Animator on the root; the clone's lives on Body.

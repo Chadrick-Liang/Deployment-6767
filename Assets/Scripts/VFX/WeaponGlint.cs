@@ -1,9 +1,8 @@
 using UnityEngine;
 
 /// <summary>
-/// A four-point star "glint" with a soft halo on the tip of the held weapon. Used to tell the
-/// player something is ready, e.g. the next wrench swing will be the Full Spin.
-/// Put this on the weapon sprite object; the glint is created as a child, so it follows the aim.
+/// A four-point star glint with a soft halo on the weapon's tip, to show something is ready
+/// (e.g. the next wrench swing is the Full Spin). Put it on the weapon sprite object.
 /// </summary>
 [DisallowMultipleComponent]
 public class WeaponGlint : MonoBehaviour
@@ -80,7 +79,7 @@ public class WeaponGlint : MonoBehaviour
     {
         if (!playing) return;
 
-        // Don't float in mid-air if the weapon gets hidden (e.g. thrown, or the Full Spin clip).
+        // Stop if the weapon sprite is hidden, so the glint doesn't float in mid-air.
         if (weaponRenderer != null && !weaponRenderer.enabled)
         {
             Stop();
@@ -99,13 +98,13 @@ public class WeaponGlint : MonoBehaviour
             return;
         }
 
-        // Between twinkles nothing shows.
+        // Between twinkles, t = 1 keeps it invisible.
         Apply(inCycle < duration ? inCycle / duration : 1f);
     }
 
     private void Apply(float t)
     {
-        // Pops open fast, holds briefly, then shrinks away.
+        // Pops open fast, then shrinks away.
         float s = t < 0.25f
             ? Mathf.SmoothStep(0f, 1f, t / 0.25f)
             : Mathf.SmoothStep(1f, 0f, (t - 0.25f) / 0.75f);
@@ -161,7 +160,7 @@ public class WeaponGlint : MonoBehaviour
         return r;
     }
 
-    // Soft four-point star, generated once so no extra artwork is needed.
+    // Soft four-point star, generated once.
     private static Sprite GetStarSprite()
     {
         if (starSprite != null) return starSprite;

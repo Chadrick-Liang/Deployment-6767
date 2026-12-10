@@ -9,18 +9,17 @@ public class SaveManager : MonoBehaviour
     public SaveData Data { get; private set; }
 
     /// <summary>
-    /// The SaveManager, creating one if the scene has none (e.g. playing the FinalBoss scene directly in the editor;
-    /// normally the Lobby's SaveManager carries over with DontDestroyOnLoad).
+    /// Returns the SaveManager, creating one if there is none (e.g. when starting a later scene in the editor).
+    /// Normally the Lobby's one carries over with DontDestroyOnLoad.
     /// </summary>
     public static SaveManager GetOrCreate()
     {
         if (Instance != null)
             return Instance;
 
-        // Quitting / leaving play mode: the SaveManager may already be destroyed while other objects are still
-        // shutting down (e.g. OnTriggerExit2D firing as colliders get destroyed, which refreshes a lobby prompt).
-        // Never spawn a new one then: Unity warns "Some objects were not cleaned up when closing the scene".
-        // The destroyed component's C# data is still readable, so hand that back.
+        // While quitting, the SaveManager may already be destroyed as other objects shut down.
+        // Don't make a new one then (Unity warns about objects not cleaned up); the destroyed
+        // one's data is still readable, so return that.
         if (quitting)
             return ReferenceEquals(Instance, null) ? null : Instance;
 
@@ -30,7 +29,7 @@ public class SaveManager : MonoBehaviour
 
     private static bool quitting;
 
-    // Reset statics for "Enter Play Mode" without a domain reload, and watch for quitting / leaving play mode.
+    // Statics survive play sessions when domain reload is off. Also starts watching for quitting.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics()
     {
@@ -119,9 +118,8 @@ public class SaveManager : MonoBehaviour
     }
 
     /// <summary>
-    /// The same reset, applied straight to the save file for when the game isn't running (the Inspector
-    /// button in edit mode). Everything else in the save (RAM, memories, skins) is kept.
-    /// Returns false if there was no save file to change.
+    /// Same reset, but done directly on the save file while the game isn't running (the Inspector button
+    /// in edit mode). The rest of the save is kept. Returns false if there is no save file.
     /// </summary>
     public static bool ResetUpgradesInSaveFile()
     {
@@ -142,8 +140,8 @@ public class SaveManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Extra stat levels from lobby upgrades: tier 1 is the starting level every player has, so each upgrade
-    /// adds (tier - 1). Weapon-specific upgrades only count for the given weapon.
+    /// Extra stat levels from lobby upgrades. Tier 1 is the starting level, so each upgrade adds (tier - 1).
+    /// Weapon-specific upgrades only count for the given weapon.
     /// </summary>
     public int GetUpgradeLevels(PlayerStatType stat, UpgradeWeapon weapon)
     {

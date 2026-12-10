@@ -2,8 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// Multi-Nail Shot: gives each nail in a volley its own glow colour.
-/// Nail 0 keeps the prefab's default glow (yellow); nail 1 uses nailColors[0],
-/// nail 2 uses nailColors[1], and so on (wrapping if the volley is larger).
+/// Nail 0 keeps the default glow; nail 1 uses nailColors[0], nail 2 nailColors[1], and so on (wrapping).
 /// Does nothing for single-nail shots.
 /// </summary>
 [RequireComponent(typeof(Bullet))]
@@ -26,7 +25,7 @@ public class MultiNailGlow : MonoBehaviour
     [Tooltip("Layer order. Lower is applied first (underneath). Ricochet darkening uses 100.")]
     [SerializeField] private int order = 0;
 
-    // Start runs after RangedWeaponData has called SetVolley/Launch on the new bullet.
+    // Start, not Awake: RangedWeaponData calls SetVolley right after spawning the bullet.
     private void Start()
     {
         Bullet bullet = GetComponent<Bullet>();

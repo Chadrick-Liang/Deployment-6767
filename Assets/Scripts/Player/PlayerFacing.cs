@@ -26,11 +26,9 @@ public class PlayerFacing : MonoBehaviour
         if (Mouse.current == null || mainCamera == null)
             return;
 
-        // Get mouse position in screen coordinates
         Vector2 mouseScreenPosition =
             Mouse.current.position.ReadValue();
 
-        // Convert mouse position to world coordinates
         Vector3 mouseWorldPosition =
             mainCamera.ScreenToWorldPoint(
                 new Vector3(
@@ -41,7 +39,7 @@ public class PlayerFacing : MonoBehaviour
                 )
             );
 
-        // Flip sprite based on cursor position
+        // Face the cursor
         if (mouseWorldPosition.x < transform.position.x)
         {
             spriteRenderer.flipX = true;
@@ -52,6 +50,7 @@ public class PlayerFacing : MonoBehaviour
         }
     }
 
+    // Called by animation events on the walk clips.
     void PlayFootstepAudio()
     {
         if (footstepAudio == null) return;

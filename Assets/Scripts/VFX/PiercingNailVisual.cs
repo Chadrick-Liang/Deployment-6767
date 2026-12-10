@@ -1,9 +1,8 @@
 using UnityEngine;
 
 /// <summary>
-/// Piercing Shot look: a long thin trail behind the nail. Only shows on nails launched with
-/// piercing. The trail follows the nail's stacked glow colour (Multi-Nail colour, Ricochet
-/// brightening, ...), so it stacks with the other skills, and fades out after the nail is gone.
+/// Piercing Shot look: a thin trail behind nails that have piercing. It follows the nail's glow
+/// colour (so it stacks with other skills) and fades out after the nail is gone.
 /// </summary>
 [RequireComponent(typeof(Bullet))]
 public class PiercingNailVisual : MonoBehaviour
@@ -43,7 +42,7 @@ public class PiercingNailVisual : MonoBehaviour
         nailRenderer = GetComponent<SpriteRenderer>();
     }
 
-    // Start runs after RangedWeaponData has called Launch, so MaxPiercing is known.
+    // Start, not Awake: MaxPiercing is only set once RangedWeaponData launches the bullet.
     private void Start()
     {
         if (bullet.MaxPiercing <= 0)
@@ -89,8 +88,8 @@ public class PiercingNailVisual : MonoBehaviour
 
         if (glowTrail != null)
         {
-            // Same colour and opacity as the round glow. It eases in across the round glow's back
-            // half (where the two overlap) so the join doesn't double up, then fades to the tail.
+            // Matches the round glow. Fades in over the round glow's back half so the overlap
+            // doesn't look doubled, then fades out to the tail.
             float a = glow != null ? glow.CurrentColor.a : 1f;
             Gradient gg = new Gradient();
             gg.SetKeys(
@@ -102,7 +101,7 @@ public class PiercingNailVisual : MonoBehaviour
 
     private void CreateTrail()
     {
-        // Separate object (not a child of the nail) so the trail can outlive the nail and fade out.
+        // Not a child of the nail, so the trail can outlive it and fade out.
         GameObject go = new GameObject("Piercing Trail");
         go.layer = gameObject.layer;
         go.transform.position = transform.position;
@@ -122,13 +121,13 @@ public class PiercingNailVisual : MonoBehaviour
             Sprite gs = nailGlowRenderer.sprite;
             float height = gs.bounds.size.y * nailGlowRenderer.transform.lossyScale.y * glowHeightScale;
 
-            // Trail length in world units, to place the ease-in over the round glow's back half.
+            // Trail length in world units, used to size the fade-in over the round glow.
             Rigidbody2D body = GetComponent<Rigidbody2D>();
             float speed = body != null ? body.linearVelocity.magnitude : 0f;
             float length = Mathf.Max(0.001f, speed * time);
             glowFadeIn = Mathf.Clamp(height * 0.5f / length, 0.001f, 0.5f);
 
-            // Soft copy behind the core line, so the glow wraps the whole trail.
+            // Wider soft trail behind the core line.
             GameObject glowGo = new GameObject("Glow");
             glowGo.layer = gameObject.layer;
             glowGo.transform.SetParent(go.transform, false);
@@ -159,8 +158,8 @@ public class PiercingNailVisual : MonoBehaviour
         return t;
     }
 
-    // The round glow's material with a 1-texel-wide column through the centre of its sprite as the
-    // texture, so the trail's cross-section (V runs across the trail) matches the round glow exactly.
+    // The round glow's material, textured with a 1-pixel column through its sprite's centre,
+    // so the trail's cross-section matches the round glow.
     private static Material GetGlowMaterial(SpriteRenderer roundGlow)
     {
         if (glowMaterial != null) return glowMaterial;
@@ -184,7 +183,7 @@ public class PiercingNailVisual : MonoBehaviour
         return glowMaterial;
     }
 
-    // Works whether or not the texture is marked readable (copies it through the GPU if needed).
+    // Works even if the texture isn't readable (copies it through the GPU).
     private static Color[] ReadColumn(Texture2D source, int x, int y, int height)
     {
         if (source.isReadable)

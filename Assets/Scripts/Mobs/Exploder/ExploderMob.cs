@@ -4,7 +4,7 @@ public class ExploderMob : MobBase
     [Header("Explosion")]
     [SerializeField] private float triggerRange = 0.8f;
     [SerializeField, Min(0.01f)] private float explosionSize = 1f;
-    private float fuseTime = 1.2f; // fallback incase onFuseEnd has issue
+    private float fuseTime = 1.2f; // fuse length; also a backup if the OnFuseEnd animation event never fires
     [SerializeField] private bool explodeWhenKilled = false;
     [SerializeField] private Explosion explosionPrefab;
 
@@ -90,7 +90,7 @@ public class ExploderMob : MobBase
         exploded = true;
         StopLoopSfx(ref fuseLoop);
 
-        // The explosion prefab handles the blast
+        // The explosion prefab deals the damage
         if (explosionPrefab != null)
             Explosion.Spawn(explosionPrefab, BodyCenter(), damage, explosionSize);
         else
@@ -141,7 +141,6 @@ public class ExploderMob : MobBase
         }
     }
 
-    // for getting stunned skill
     protected override void OnStunStarted()
 {
     SetMoving(false);

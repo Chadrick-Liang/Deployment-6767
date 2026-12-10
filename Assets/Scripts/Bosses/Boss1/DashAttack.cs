@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// Attack 1 (phase 1+): dash to the player, then slash with the sword hitbox while creeping toward them.
+/// Dash to the player, then slash with the sword hitbox while creeping toward them.
 ///
 /// Sequence:  wind-up  ->  dash  ->  charge pause  ->  swing  ->  recovery
 /// </summary>
@@ -90,7 +90,7 @@ public class DashAttack : BossAttack
         yield return new WaitForSeconds(windupTime);
         windupFeedback.Stop();
 
-        // ---- 2. Dash toward where the player WAS (locked at dash start, so it's dodgeable) ----
+        // ---- 2. Dash to where the player was at dash start (so it can be dodged) ----
         Vector2 targetPos = PlayerPos;
         dashFeedback.Play(Boss, Boss.Position, Boss.transform);
 
@@ -99,7 +99,7 @@ public class DashAttack : BossAttack
         while (t < dashMaxTime && Vector2.Distance(Boss.Position, targetPos) > dashStopDistance)
         {
             Vector2 dir = (targetPos - Boss.Position).normalized;
-            // Fast-then-slow: full burst at the start, braking towards the end of the dash.
+            // Fast at the start, braking toward the end.
             float progress = 1f - Mathf.Clamp01((Vector2.Distance(Boss.Position, targetPos) - dashStopDistance) / dashLength);
             float speed = dashSpeed * Mathf.Lerp(dashBurstMultiplier, dashEndMultiplier, Mathf.Sqrt(progress));
             Boss.SetVelocity(dir * speed);
@@ -111,7 +111,7 @@ public class DashAttack : BossAttack
         Boss.Stop();
         dashFeedback.Stop();
 
-        // ---- 3. Charge: short pause with the SlashCharge animation before the swing ----
+        // ---- 3. Charge: short pause before the swing ----
         chargeFeedback.Play(Boss, Boss.Position, Boss.transform);
         yield return new WaitForSeconds(slashChargeTime);
         chargeFeedback.Stop();
@@ -125,7 +125,7 @@ public class DashAttack : BossAttack
         float elapsed = 0f;
         while (elapsed < swingDuration)
         {
-            // creep toward the player, but don't push into them
+            // Stop short so the boss doesn't push into the player.
             Vector2 toPlayer = PlayerPos - Boss.Position;
             Boss.SetVelocity(toPlayer.magnitude > 0.8f
                 ? toPlayer.normalized * swingMoveSpeed

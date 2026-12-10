@@ -2,11 +2,9 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Magnetic Nails look: the nail's flight is simulated every frame with its own homing rules (fly
-/// straight until an enemy is in range, then turn toward it). Only if that predicted path actually
-/// reaches an enemy does a white dotted line show the path and the enemy get a crosshair marker;
-/// a nail that would miss (or isn't magnetic) shows nothing. Enemies are assumed to stay where they
-/// are, but re-simulating every frame follows them as they move.
+/// Magnetic Nails look: simulates the homing nail's flight every frame. If the predicted path hits
+/// an enemy, shows a dotted line along it and a marker on the enemy; otherwise shows nothing.
+/// The simulation treats enemies as standing still, but re-running it each frame tracks them.
 /// </summary>
 [RequireComponent(typeof(Bullet))]
 public class MagneticNailVisual : MonoBehaviour
@@ -52,7 +50,6 @@ public class MagneticNailVisual : MonoBehaviour
 
     private void LateUpdate()
     {
-        // Predict the flight; only a predicted hit shows the line and the marker.
         Transform hitTarget = bullet.IsHoming ? SimulatePath() : null;
 
         if (hitTarget != lockedTarget)
@@ -80,10 +77,9 @@ public class MagneticNailVisual : MonoBehaviour
         if (lockedTarget != null) TargetLockMarker.Release(lockedTarget);
     }
 
-    // Steps the nail forward with the same rules as Bullet's homing: fly straight until an enemy is
-    // within the homing radius, then turn toward its centre by at most turnSpeed * dt per physics
-    // step. Returns the enemy the nail would hit (and fills the line), or null if it would miss: hit
-    // a wall, run out of path, or never find a target.
+    // Steps the nail forward using Bullet's homing rules: straight until an enemy is in range, then
+    // turn toward it by at most turnSpeed * dt per physics step. Fills 'points' and returns the enemy
+    // it would hit, or null if it hits a wall, runs out of path or never finds a target.
     private Transform SimulatePath()
     {
         float speed = bullet.Speed;
@@ -107,7 +103,7 @@ public class MagneticNailVisual : MonoBehaviour
 
         for (int i = 0; i < maxSteps; i++)
         {
-            // Not locked yet: would an enemy come into range here? (checked every other step)
+            // No target yet: look for one in range (every other step, to save work).
             if (simTarget == null && (i & 1) == 0)
             {
                 simTarget = bullet.FindHomingTargetFrom(pos, dir);
@@ -120,7 +116,7 @@ public class MagneticNailVisual : MonoBehaviour
 
             if (simTarget != null)
             {
-                // Reached the enemy (its centre, or inside its hitbox): a successful hit.
+                // Close to the enemy's centre or inside its hitbox: a hit.
                 Vector2 toTarget = aim - pos;
                 float dist = toTarget.magnitude;
                 if (dist <= hitDistance || Touches(targetColliders, pos))
@@ -187,8 +183,8 @@ public class MagneticNailVisual : MonoBehaviour
         }
     }
 
-    // Material whose texture holds dotsPerUnit dot+gap pairs. In Tile mode the line maps one texture
-    // width per world unit (sprite shaders ignore texture tiling), so the dots are baked in.
+    // Texture with dotsPerUnit dot+gap pairs. Tile mode repeats it once per world unit, and sprite
+    // shaders ignore texture tiling, so the dot density is baked into the texture.
     private static Material GetDottedMaterial(Material baseMaterial, float dotsPerUnit)
     {
         if (dottedMaterial != null && Mathf.Approximately(dottedMaterialScale, dotsPerUnit))

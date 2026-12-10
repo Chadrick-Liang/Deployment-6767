@@ -7,9 +7,8 @@ using UnityEngine.UI;
 namespace LobbyUpgrades
 {
     /// <summary>
-    /// One upgrade trace: [segment][node1][segment][node2]... Segments stretch to fill
-    /// the row, so the same prefab works at any panel width. Segment i feeds node i+1
-    /// and lights up once that tier is owned.
+    /// One upgrade's row: [segment][node 1][segment][node 2]... Segments stretch to fill the row,
+    /// so it works at any panel width. Each segment lights up once the node after it is owned.
     /// </summary>
     public class UpgradeTraceRow : MonoBehaviour
     {

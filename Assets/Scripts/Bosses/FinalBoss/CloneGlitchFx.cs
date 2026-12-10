@@ -3,17 +3,18 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
-/// Digital "glitch" look for the player clones (final boss, phase 1), built the same way as the player's
-/// special-attack flame outline (SpriteOutlineGlow): solid-colour copies of the body sprite drawn behind it.
+/// Digital "glitch" look for the player clones (final boss, phase 1). Like the player's special-attack outline
+/// (SpriteOutlineGlow), it uses solid-colour copies of the body sprite drawn behind it.
 ///
-///   Moving  : the copies split into a cyan / pink colour fringe that jitters, and the body "tears" sideways
+///   Moving  : the copies split into a jittering red / crimson fringe, and the body "tears" sideways
 ///             for a frame or two, leaving a fading ghost. Stronger the faster the clone moves.
-///   Spawn   : PlaySpawnIn() - the clone flickers in from a thin horizontal line with a heavy glitch that settles.
+///   Spawn   : PlaySpawnIn() - the clone flickers in from a thin horizontal line, glitching heavily at first.
 ///   Hit     : Spike() - a short burst of glitch.
-///   Death   : PlayDeath() - violent: wild colour split, constant tearing, ghosts and pixel debris flying off,
-///             then the image collapses to a line and blinks out (like a CRT switching off).
+///   Death   : PlayDeath() - wild colour split, tearing, ghosts and pixel debris, then the image collapses
+///             to a line and blinks out (like a CRT switching off).
 ///
-/// Put it on the clone root (next to PlayerCloneMob). PlayerCloneMob calls Spike / PlayDeath, SpawnPod calls PlaySpawnIn.
+/// Put it on the clone root (next to PlayerCloneMob). PlayerCloneMob calls Spike / SetEnraged / PlayDeath,
+/// SpawnPod calls PlaySpawnIn.
 /// </summary>
 [DisallowMultipleComponent]
 public class CloneGlitchFx : MonoBehaviour
@@ -145,8 +146,8 @@ public class CloneGlitchFx : MonoBehaviour
         StartCoroutine(SpawnIn());
     }
 
-    /// <summary>Last clone standing: angrier colours and a constant glitch.</summary>
-    public void SetEnraged(Color tint)
+    /// <summary>Last clone standing: hotter colours and more glitching.</summary>
+    public void SetEnraged()
     {
         splitLeft = enragedLeft;
         splitRight = enragedRight;

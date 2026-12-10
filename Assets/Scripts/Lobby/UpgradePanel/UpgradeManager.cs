@@ -5,9 +5,8 @@ using UnityEngine;
 namespace LobbyUpgrades
 {
     /// <summary>
-    /// Runtime source of truth: which tier of each upgrade is owned, and the rules
-    /// for buying (strictly sequential, paid in Ram). Gameplay code should read
-    /// GetTier() to apply stat boosts, and/or listen to Purchased.
+    /// Tracks which tier of each lobby upgrade is owned and handles buying them
+    /// (one tier at a time, paid in RAM). Owned tiers are kept in the save file.
     /// </summary>
     public class UpgradeManager : MonoBehaviour
     {
@@ -19,14 +18,14 @@ namespace LobbyUpgrades
 
         readonly Dictionary<string, int> owned = new();
 
-        /// <summary>Fires on any purchase, import, or Ram balance change.</summary>
+        /// <summary>Fires on any purchase, reset, import or RAM balance change.</summary>
         public event Action Changed;
         /// <summary>Fires after a successful purchase: (upgrade, new tier).</summary>
         public event Action<UpgradeDefinition, int> Purchased;
 
         public UpgradeTreeDefinition Tree => tree;
 
-        /// <summary>Goes up every time the upgrades are reset (lets the panel notice, even while it is closed).</summary>
+        /// <summary>Goes up on every reset, so the panel can notice even while it is closed.</summary>
         public int ResetCount { get; private set; }
         public int Ram => RAMManager.Instance != null ? RAMManager.Instance.CurrentRAM : 0;
 
@@ -43,7 +42,7 @@ namespace LobbyUpgrades
             Changed?.Invoke();
         }
 
-        // ---- Saving: owned tiers live in SaveManager's save file so they survive runs and restarts.
+        // ---- Saving: owned tiers live in the save file so they survive runs and restarts.
 
         void LoadFromSave()
         {
@@ -54,7 +53,7 @@ namespace LobbyUpgrades
                 if (u != null && !string.IsNullOrEmpty(u.id)) saved[u.id] = u.tier;
 
             ImportTiers(saved);
-            SaveToSave();   // rewrites each entry's stat / weapon in case the upgrade assets changed
+            SaveToSave();   // rewrites each entry's stat and weapon in case the upgrade assets changed
         }
 
         void SaveToSave()
@@ -86,15 +85,15 @@ namespace LobbyUpgrades
         void HandleRAMChanged(int newRam) => Changed?.Invoke();
 
         /// <summary>
-        /// Tiers every upgrade starts with. Tier 1 = the stat's level 1, which the player always has, so it's
-        /// owned from the start; buying tier 2 gives level 2, and so on.
+        /// Tier every upgrade starts at. Tier 1 is the stat's level 1, which the player always has;
+        /// buying tier 2 gives level 2, and so on.
         /// </summary>
         public const int StartingTier = 1;
 
         public int GetTier(UpgradeDefinition def) =>
             owned.TryGetValue(def.Id, out var tier) ? tier : Mathf.Min(StartingTier, def.MaxTier);
 
-        /// <summary>Tiers every upgrade gets for free (level 1 of each stat), which don't count as bought.</summary>
+        /// <summary>Free starting tiers of an upgrade, which don't count as bought.</summary>
         int FreeTiers(UpgradeDefinition def) => Mathf.Min(StartingTier, def.MaxTier);
 
         /// <summary>Tiers bought with RAM, not counting the free starting tier of each upgrade.</summary>
@@ -146,7 +145,7 @@ namespace LobbyUpgrades
             owned[def.Id] = current + 1;
             SaveToSave();
 
-            // The lobby's player gets the new level straight away (runs read it from the save).
+            // The lobby player gets the new level now (runs read it from the save).
             PlayerStats stats = FindFirstObjectByType<PlayerStats>();
             if (stats != null) stats.RefreshUpgradeLevels();
 
@@ -156,8 +155,8 @@ namespace LobbyUpgrades
         }
 
         /// <summary>
-        /// Puts every upgrade back at its starting tier (level 1), saves, and updates the panel and the
-        /// lobby player's stats straight away. Optionally refunds the RAM that was spent.
+        /// Puts every upgrade back to its starting tier, saves, and updates the panel and the lobby
+        /// player's stats. Optionally refunds the RAM that was spent.
         /// </summary>
         public void ResetAllUpgrades()
         {
@@ -170,7 +169,7 @@ namespace LobbyUpgrades
             if (refund > 0 && RAMManager.Instance != null)
                 RAMManager.Instance.AddRAM(refund);
 
-            // Drops the lobby player's stat bonuses now (runs read the save, so they start clean too).
+            // Drop the lobby player's stat bonuses now (runs read the save, so they start clean too).
             PlayerStats stats = FindFirstObjectByType<PlayerStats>();
             if (stats != null) stats.RefreshUpgradeLevels();
 

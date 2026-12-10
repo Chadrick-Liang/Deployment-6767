@@ -5,10 +5,10 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// Scene 3 "Release" (The Final Deployment). Standalone cutscene: the defeated
-/// Director hangs and flickers out, the system reports it offline, the sealed gate
-/// opens into white light, and the player steps through. Ends on a fade to white
-/// into the credits. Mirrors the Intro/Ending coroutine architecture.
+/// Release cutscene: the defeated Director flickers and falls, the system reports it
+/// offline, the gate opens and the player steps into white light. Then shows the
+/// final title, the Escape Summary and any skin unlock, and loads nextSceneName.
+/// Same structure as the Intro/Ending cutscenes.
 /// </summary>
 public sealed class ReleaseCutsceneController : MonoBehaviour
 {
@@ -138,7 +138,7 @@ public sealed class ReleaseCutsceneController : MonoBehaviour
             skipCurrentLine = true;
         }
 
-        // Once the ending has started (Esc or the sequence reaching it), Esc must not restart it.
+        // Once the ending has started, Esc must not restart it.
         if (!ending && keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
         {
             if (sequence != null)
@@ -171,7 +171,7 @@ public sealed class ReleaseCutsceneController : MonoBehaviour
             yield return new WaitForSeconds(lineGapSeconds);
         }
 
-        // The sealed gate opens only after the player finishes his final line.
+        // The gate opens only after the player's final line.
         yield return OpenGate();
         yield return StepIntoLight();
     }
@@ -181,12 +181,12 @@ public sealed class ReleaseCutsceneController : MonoBehaviour
         switch (index)
         {
             case 0:
-                // Run the shutdown recording underneath D39. The fall coroutine
-                // waits until its natural-speed impact frame will meet the bang.
+                // Start the power-down sound and fall during D39. The fall is delayed
+                // so its impact frame lines up with the impact in the sound.
                 directorFallSequence = StartCoroutine(PlayDirectorFall());
                 break;
             case 1:
-                // Do not begin S7 until the shutdown effect and fall have finished.
+                // Wait for the fall and power-down sound to finish before S7.
                 if (directorFallSequence != null)
                 {
                     yield return directorFallSequence;
@@ -199,8 +199,7 @@ public sealed class ReleaseCutsceneController : MonoBehaviour
 
                 break;
             case 3:
-                // A dedicated defeated animation is not available yet. Remove the
-                // powered-down Director without implying a normal retraction.
+                // No defeated animation yet, so just hide the Director.
                 directorFlickering = false;
                 directorImage.gameObject.SetActive(false);
                 break;
@@ -308,7 +307,7 @@ public sealed class ReleaseCutsceneController : MonoBehaviour
             doorsImage.sprite = doorOpenFrames[^1];
         }
 
-        // Light spilling from the doorway brightens the room.
+        // Light from the doorway brightens the room a little.
         yield return FadeCanvasGroup(whiteOverlay, 0f, 0.25f, 1.2f);
     }
 
@@ -326,7 +325,7 @@ public sealed class ReleaseCutsceneController : MonoBehaviour
             effectsSource.PlayOneShot(transitionStingClip);
         }
 
-        // The player steps through the gate and disappears into the white light.
+        // Fade fully to white as the player steps through the gate.
         yield return FadeCanvasGroup(whiteOverlay, whiteOverlay.alpha, 1f, 2f);
         yield return new WaitForSeconds(0.8f);
         StopAllAudio();
@@ -339,8 +338,8 @@ public sealed class ReleaseCutsceneController : MonoBehaviour
         yield return FadeCanvasGroup(finalTitleGroup, 0f, 1f, 1.1f);
         yield return new WaitForSeconds(3f);
 
-        // Escape Summary: the run's stats, before the skin reward. Needs the GameOverCanvas prefab in this scene.
-        // Skipped when the cutscene is played on its own (no won run to show).
+        // Escape Summary (run stats), before the skin reward. Needs a GameOverUI in this scene.
+        // Skipped if there is no won run, e.g. when the cutscene is played on its own.
         RunStats lastRun = CurrentRun.LastRunStats;
         GameOverUI summary = FindFirstObjectByType<GameOverUI>(FindObjectsInactive.Include);
         if (summary != null && lastRun != null && lastRun.won)
@@ -352,8 +351,8 @@ public sealed class ReleaseCutsceneController : MonoBehaviour
             Debug.LogWarning("[ReleaseCutscene] No GameOverUI in the scene, so the Escape Summary is skipped.", this);
         }
 
-        // Skin reward from beating the final boss (FinalBossVictory queued it). None if every skin was already owned
-        // or the cutscene was played on its own.
+        // Skin reward queued by FinalBossVictory. None if every skin is already owned
+        // or the cutscene is played on its own.
         PlayerColorVariants.Variant unlocked = PlayerColorVariants.PendingUnlockPopup;
         PlayerColorVariants.PendingUnlockPopup = null;
         if (unlocked != null)
@@ -388,8 +387,8 @@ public sealed class ReleaseCutsceneController : MonoBehaviour
             return;
         }
 
-        // Hangs still at a fixed angle; only the lens glow flickers weakly until shutdown.
-        // Modulate RGB only (alpha stays 1) so the Director never looks translucent.
+        // Dim and flicker the whole sprite. Only RGB changes (alpha stays 1)
+        // so the Director never looks see-through.
         directorFlickerClock += Time.deltaTime;
         float baseGlow = 0.7f + Mathf.Sin(directorFlickerClock * 1.8f) * 0.06f;
         float dropout = Mathf.Sin(directorFlickerClock * 15f) > 0.92f ? 0.55f : 1f;

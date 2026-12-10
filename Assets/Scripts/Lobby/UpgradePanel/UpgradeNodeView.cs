@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace LobbyUpgrades
 {
-    /// <summary>One solder pad. Set the Button's Transition to None; colours are driven here.</summary>
+    /// <summary>One tier button on an upgrade row. Set the Button's Transition to None; colours are set here.</summary>
     [RequireComponent(typeof(Button))]
     public class UpgradeNodeView : MonoBehaviour
     {

@@ -2,11 +2,10 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public enum MinimapVisibility { Hidden, Seen, Visited }
-public enum MinimapRoomStatus { Idle, InCombat, Cleared }
+public enum MinimapRoomStatus { Idle, Cleared }
 
 /// <summary>
-/// What the player knows about the map. Plain C# (no Unity objects), so it can be unit-tested,
-/// driven by items ("reveal map"), or saved later.
+/// What the player knows about the map. Plain C#, separate from the drawing (<see cref="MinimapView"/>).
 ///
 ///   Hidden  - not drawn
 ///   Seen    - connected to a visited room: drawn dimmed
@@ -62,16 +61,5 @@ public sealed class MinimapState
         if (!status.ContainsKey(pos) || status[pos] == newStatus) return;
         status[pos] = newStatus;
         changed.Add(pos);
-    }
-
-    /// <summary>Show every room as at least Seen (map item, debug).</summary>
-    public void RevealAll(List<Vector2Int> changed)
-    {
-        foreach (Vector2Int pos in nodes.Keys)
-            if (visibility[pos] == MinimapVisibility.Hidden)
-            {
-                visibility[pos] = MinimapVisibility.Seen;
-                changed.Add(pos);
-            }
     }
 }

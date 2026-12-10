@@ -2,8 +2,8 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
-/// Flickering light for fire effects. Put it on a child Light2D of a fire sprite: the light follows
-/// the sprite's visibility (fades out with it) and flickers around the Inspector intensity.
+/// Flickering light for fire. Put it on a Light2D under a fire sprite: it fades with the sprite's
+/// visibility and flickers around the Inspector intensity.
 /// </summary>
 [RequireComponent(typeof(Light2D))]
 public class FireGlow : MonoBehaviour

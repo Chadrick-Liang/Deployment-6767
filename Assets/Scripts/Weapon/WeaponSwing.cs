@@ -4,9 +4,9 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Rotates a standalone melee sprite through an arc centred on the cursor
-/// direction captured when the attack starts. The aim remains locked until
-/// recovery completes, while idle aiming remains owned by WeaponAim.
+/// Swings the melee weapon sprite through an arc around the aim direction taken
+/// when the attack starts. The aim stays locked until the swing ends; outside of
+/// swings, WeaponAim handles aiming.
 /// </summary>
 [DisallowMultipleComponent]
 public sealed class WeaponSwing : MonoBehaviour
@@ -96,7 +96,7 @@ public sealed class WeaponSwing : MonoBehaviour
     private bool hasRestPose;
     private bool hasSecondaryRestPose;
 
-    // Live swing state used by the glow hit area / deflect.
+    // Current swing state, used by the slash hit area and deflect.
     private bool activeDualWield;
     private bool slashActive;
     private RuntimeAnimatorController activeSlashController;
@@ -113,8 +113,8 @@ public sealed class WeaponSwing : MonoBehaviour
     public bool IsSwinging => swingRoutine != null;
 
     /// <summary>
-    /// True if this swing's guard stops the bullet: the swing is in its guard window (wind-up / slash) and the
-    /// bullet is coming in from the side being swung at. Used when a bullet touches the player's body.
+    /// True if the swing's guard blocks this bullet: the guard is active and the bullet is
+    /// coming from the side being swung at. Checked when a bullet touches the player's body.
     /// </summary>
     public bool IsGuarding(Bullet bullet)
     {
@@ -129,8 +129,8 @@ public sealed class WeaponSwing : MonoBehaviour
     public float Duration => duration;
 
     /// <summary>
-    /// Sets how long one swing lasts (e.g. 1 / attacks-per-second). Takes effect on the next
-    /// swing; the one in progress keeps its timing.
+    /// Sets how long one swing lasts (e.g. 1 / attacks per second).
+    /// Ignored while a swing is in progress.
     /// </summary>
     public void SetDuration(float seconds)
     {
@@ -268,9 +268,8 @@ public sealed class WeaponSwing : MonoBehaviour
         float raisedAngle = aimAngle + windupAngle;
         float followThroughAngle = aimAngle + strikeAngle;
 
-        // Mirror the offhand across the attack's vertical axis. Both
-        // wrenches therefore begin above the player, cross during the
-        // strike, and finish below on opposite sides.
+        // Mirror the offhand's pose so both wrenches start raised,
+        // cross during the strike, and finish on opposite sides.
         Vector2 mirroredWindupOffset = new Vector2(
             -windupHandOffset.x,
             windupHandOffset.y);
@@ -422,8 +421,8 @@ public sealed class WeaponSwing : MonoBehaviour
         return true;
     }
 
-    // Hit area = everything the slash glow covers over the whole animation (the full arc), for
-    // every stroke. Enemies pressed against the player are always hit, as before.
+    // Hit area = the full arc the slash covers over its whole animation, for every stroke.
+    // Enemies within PointBlankDistance of the attack origin are always hit.
     private void DealSlashAreaDamage(
         MeleeWeaponData weapon,
         GameObject owner,
@@ -527,8 +526,8 @@ public sealed class WeaponSwing : MonoBehaviour
     }
 
     /// <summary>
-    /// True while a normal swing's slash glow is on screen and touching the bullet (either stroke).
-    /// PlayerHealth uses this so a bullet that reaches the body inside the arc is still deflected.
+    /// True while the slash is showing and either stroke touches the bullet.
+    /// PlayerHealth uses this so a bullet reaching the body inside the arc is still deflected.
     /// </summary>
     public bool IsTouchingSlash(Bullet bullet)
     {
@@ -545,8 +544,7 @@ public sealed class WeaponSwing : MonoBehaviour
         if (stroke == null || !stroke.enabled || stroke.sprite == null)
             return false;
 
-        // Path since the previous frame RELATIVE to the arc, which moves with the player: moving into a
-        // bullet doubles the closing speed and it could otherwise skip over the arc between frames.
+        // Use the path relative to the player, since the arc moves with the player.
         Vector2 now = bullet.transform.position;
         float dt = Mathf.Max(Time.deltaTime, Time.fixedDeltaTime);
         Vector2 relVelocity = bullet.Direction.normalized * bullet.Speed;
@@ -573,8 +571,8 @@ public sealed class WeaponSwing : MonoBehaviour
             lastSlashSprite[activeSlashController] = slashRenderer.sprite;
     }
 
-    // The renderer's current frame, or the last frame seen for this slash art (the hit uses the
-    // whole sheet anyway, so any frame of it identifies the art).
+    // The current frame, or the last frame seen for this slash art. Any frame works since
+    // the hit area uses the whole sheet.
     private Sprite GetSlashSprite(SpriteRenderer stroke)
     {
         if (stroke != null && stroke.sprite != null)
@@ -737,10 +735,8 @@ else
         bool dualWield,
         float rangeBonus = 0f)
     {
-        // The hit check is a filled wedge from the player out to hitRange, so the slash is scaled
-        // about the player (position and size together) instead of being pushed forward. At the
-        // reference range this is exactly the original look; every stroke (single, Dual Wrench
-        // offhand, Electric Wrench override) shares this factor so range bonuses stack cleanly.
+        // Scale the slash (position and size) around the player by hitRange / slashReferenceRange,
+        // so range bonuses make the whole arc bigger. All strokes share this factor.
         float hitRange = weapon.normalAttackRange + Mathf.Max(0f, rangeBonus);
         float rangeScale = hitRange / Mathf.Max(0.01f, slashReferenceRange);
         float slashScale = weapon.SlashScale * rangeScale;
@@ -758,14 +754,13 @@ else
                 aimAngle + dualSlashAngle,
                 slashScale,
                 ownerRoot,
-                0f,
                 false);
             if (slashRenderer != null) slashRenderer.color = slashColor;
 
             if (!dualWield)
                 return;
 
-            // Second stroke: the main one mirrored across the aim, tinted.
+            // Offhand stroke: the main one mirrored across the aim, tinted.
             ConfigureSlashTransform(
                 secondarySlashAnimator,
                 secondarySlashRenderer,
@@ -774,13 +769,12 @@ else
                 aimAngle - dualSlashAngle,
                 slashScale,
                 ownerRoot,
-                0f,
                 true);
             if (secondarySlashRenderer != null) secondarySlashRenderer.color = slashColor * offhandSlashTint;
             return;
         }
 
-        // Old single-slash placement (singleMatchesDualStroke off).
+        // Legacy single-slash placement (singleMatchesDualStroke off).
         ConfigureSlashTransform(
             slashAnimator,
             slashRenderer,
@@ -788,8 +782,7 @@ else
             aimAngle,
             aimAngle + weapon.SlashAngleOffset,
             slashScale,
-            ownerRoot,
-            0f);
+            ownerRoot);
     }
 
     private static void ConfigureSlashTransform(
@@ -800,31 +793,17 @@ else
         float angle,
         float scale,
         Transform ownerRoot,
-        float artworkCenterOffset,
         bool mirror = false)
     {
         if (animator == null || renderer == null)
             return;
 
         Transform slashTransform = animator.transform;
-        Vector3 position = ownerRoot.position + RotateOffset(offset, offsetAngle);
-        if (artworkCenterOffset > 0f)
-        {
-            // The painted arc sits to the right of the sprite's centred
-            // pivot. Pull that painted centre back to the common crossing
-            // point after applying this stroke's independent Z rotation.
-            position -= RotateOffset(
-                Vector2.right * artworkCenterOffset * scale,
-                angle);
-        }
-        slashTransform.position = position;
+        slashTransform.position = ownerRoot.position + RotateOffset(offset, offsetAngle);
         slashTransform.rotation = Quaternion.Euler(0f, 0f, angle);
         slashTransform.localScale = Vector3.one * scale;
-        // Rotation supplies the two diagonals. Keeping both sprites
-        // unmirrored preserves their shared top-to-bottom frame direction
-        // and prevents them joining into one larger arc.
-        // One dual stroke may be mirrored across its own length (flipY) so the X is symmetric about
-        // the aim line.
+        // Rotation gives each stroke its diagonal. Never flipX, so both strokes play in the
+        // same direction; the offhand stroke uses flipY so the X is symmetric about the aim.
         renderer.flipX = false;
         renderer.flipY = mirror;
     }

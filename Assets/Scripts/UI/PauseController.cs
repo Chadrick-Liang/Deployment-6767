@@ -24,7 +24,7 @@ public class PauseController : MonoBehaviour
     /// <summary>True while the pause menu is open.</summary>
     public static bool IsPaused { get; private set; }
 
-    /// <summary>True while paused or reading the lore panel, and after resuming until the mouse buttons are released.</summary>
+    /// <summary>True while paused, while the lore or lobby upgrade panel is open, and after resuming until the mouse buttons are released.</summary>
     public static bool BlockGameplayInput => IsPaused || waitForMouseRelease || LorePanelUI.IsOpen || LobbyUpgrades.UpgradeTreePanel.IsOpen;
 
     private static bool waitForMouseRelease;
@@ -38,7 +38,7 @@ public class PauseController : MonoBehaviour
 
         if (godModeToggle != null)
     {
-        // Match the toggle to the current state (God Mode persists between scenes)
+        // God Mode persists between scenes, so sync the toggle to it.
         godModeToggle.SetIsOnWithoutNotify(PlayerHealth.GodMode);
         skillPanel.SetActive(PlayerHealth.GodMode);
         godModeToggle.onValueChanged.AddListener(value => PlayerHealth.GodMode = value);
@@ -88,9 +88,8 @@ public class PauseController : MonoBehaviour
         Time.timeScale = 0f;
         IsPaused = true;
 
-        // Freeze gameplay sounds where they are (boss attacks, footsteps...) so they continue from the same
-        // spot on resume instead of running on while paused and seeming cut off. Music and menu sounds
-        // set ignoreListenerPause, so they keep playing (dimmed by AudioVolumeSettings).
+        // Pause gameplay sounds so they resume from the same spot. Music and menu sounds
+        // use ignoreListenerPause, so they keep playing.
         AudioListener.pause = true;
 
         if (pausePanel != null) pausePanel.SetActive(true);

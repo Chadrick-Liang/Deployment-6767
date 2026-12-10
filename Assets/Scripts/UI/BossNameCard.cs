@@ -4,9 +4,9 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Boss title card in the bottom-left corner, styled like Boss 1 / Boss 2's name (BossName in their prefabs:
-/// white text, 72pt, at 70,60 on a 1920x1080 canvas). Slides in, holds, fades out, removes itself.
-/// Built in code so it needs no setup. Call BossNameCard.Show(...) with the bosses' font (Conthrax-SemiBold SDF).
+/// Boss title card in the bottom-left corner, matching the other bosses' name text
+/// (white, 72pt, at 70,60 on a 1920x1080 canvas). Slides in, holds, fades out, then destroys itself.
+/// Built in code, so no scene setup is needed. Create it with BossNameCard.Show(...).
 /// </summary>
 public class BossNameCard : MonoBehaviour
 {

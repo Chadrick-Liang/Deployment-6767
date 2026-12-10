@@ -2,9 +2,9 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Swaps the special attack slot's icon to the current weapon's special attack icon.
-/// The cooldown itself (pie, dimming, ready flash and pop) is drawn by the AbilityCooldownUI
-/// on the slot's AbilityCooldown child, exactly like the dash slot, so it looks the same.
+/// Shows the current weapon's special attack icon in the special attack slot.
+/// The cooldown visuals are drawn by the AbilityCooldownUI on the slot's
+/// AbilityCooldown child, the same as the dash slot.
 /// </summary>
 public class SpecialAttackCooldownUI : MonoBehaviour
 {
@@ -32,8 +32,8 @@ public class SpecialAttackCooldownUI : MonoBehaviour
 
     private void Update()
     {
-        // This UI lives in the GameUI prefab, which can't keep links to a scene's Player,
-        // so keep looking until the player's WeaponShoot exists.
+        // The GameUI prefab can't link to a scene's Player, so keep looking
+        // until the player's WeaponShoot exists.
         if (!subscribed)
         {
             TrySubscribe();

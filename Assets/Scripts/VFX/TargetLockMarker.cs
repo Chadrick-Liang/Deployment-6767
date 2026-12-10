@@ -2,9 +2,9 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// One crosshair marker per targeted enemy, shared by every nail homing on it (reference counted).
-/// Appears when the first nail locks on, sits on the enemy's aim point (MobBase.AimPoint), and disappears
-/// as soon as no nail targets it any more or the enemy dies. Created by MagneticNailVisual.
+/// One crosshair marker per targeted enemy, shared by all nails homing on it (reference counted).
+/// Sits on the enemy's aim point and disappears when no nail targets it or the enemy dies.
+/// Used by MagneticNailVisual.
 /// </summary>
 public class TargetLockMarker : MonoBehaviour
 {
@@ -31,7 +31,7 @@ public class TargetLockMarker : MonoBehaviour
         TargetLockMarker m = go.AddComponent<TargetLockMarker>();
         m.target = target;
         m.mob = target.GetComponentInParent<MobBase>();
-        // Bosses: sort against their main sprite (the hand, for the final boss hands), not the first one found.
+        // Bosses: sort against their main sprite, not the first one found.
         if (m.mob is BossController boss && boss.MainSprite != null) m.targetRenderer = boss.MainSprite;
         else m.targetRenderer = target.GetComponentInChildren<SpriteRenderer>();
         m.refCount = 1;
@@ -47,7 +47,7 @@ public class TargetLockMarker : MonoBehaviour
             sr.sortingOrder = m.targetRenderer.sortingOrder + sortingOrderAboveTarget;
         }
 
-        // Fixed world size, so the marker looks the same on a small mob and a big boss.
+        // Fixed world size, so the marker is the same on small and big enemies.
         float markerSide = Mathf.Max(sprite.bounds.size.x, sprite.bounds.size.y);
         go.transform.localScale = Vector3.one * (markerSide > 0f ? size / markerSide : 1f);
         go.transform.position = m.TargetCentre();
@@ -78,7 +78,7 @@ public class TargetLockMarker : MonoBehaviour
 
     private Vector3 TargetCentre()
     {
-        // Same spot the nails steer at (MobBase.AimPoint), so the cross sits where the shots go.
+        // Same spot the nails steer at, so the marker sits where the shots go.
         if (mob != null)
         {
             Vector3 aim = mob.AimPoint;

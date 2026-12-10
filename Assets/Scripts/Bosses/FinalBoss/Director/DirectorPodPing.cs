@@ -61,7 +61,7 @@ public class DirectorPodPing : MonoBehaviour
     }
 
     /// <summary>
-    /// Shows the eye glowing at a level from 0 (off) to 1 (fully charged), for intros.
+    /// Sets the eye glow from 0 (off) to 1 (fully charged). Used by the intro and by DirectorBoss in phase 3.
     /// 'offset' is from the LaserEye: (0,0) while the Director hangs down, Eye Offset once he has retracted.
     /// </summary>
     public void SetEyeLevel(float level, Vector2 offset, bool withLight = true)

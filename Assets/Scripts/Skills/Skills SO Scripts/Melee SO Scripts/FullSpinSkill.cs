@@ -10,7 +10,7 @@ public class FullSpinSkill : SkillData
     [Min(1f)]
     public float damageMultiplier = 2f;
 
-    [Header("Deflect Bonus")] // used when both deflect and full spin are unlocked
+    [Header("Deflect Bonus")] // only matters if Deflect is also unlocked
     [Min(1f)]
     public float deflectedProjectileDamageMultiplier = 3f;
 

@@ -3,8 +3,8 @@ using UnityEngine.Events;
 
 /// <summary>
 /// A projectile that steers toward a target for its whole lifetime, then fades out and disappears.
-/// Normally spawned and configured by HomingAttack through Launch(), but you can also put this on
-/// your own prefab (it needs a Collider2D set to Is Trigger; the Rigidbody2D is handled automatically).
+/// HomingAttack spawns it and calls Launch(). The prefab needs a trigger Collider2D;
+/// the Rigidbody2D is added and set up automatically.
 /// </summary>
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(Collider2D))]
@@ -42,10 +42,10 @@ public class HomingProjectile : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        rb.bodyType = RigidbodyType2D.Kinematic;   // we steer it ourselves
+        rb.bodyType = RigidbodyType2D.Kinematic;   // moved by code, not physics
         rb.gravityScale = 0f;
 
-        // Remember sprite alphas so the end-of-life fade can restore proportions.
+        // Remember each sprite's starting alpha for the end-of-life fade.
         renderers = GetComponentsInChildren<SpriteRenderer>();
         baseAlpha = new float[renderers.Length];
         for (int i = 0; i < renderers.Length; i++)
@@ -81,7 +81,6 @@ public class HomingProjectile : MonoBehaviour
     {
         if (!launched || finished) return;
 
-        // Lifetime: stop when time is up.
         age += Time.fixedDeltaTime;
         if (age >= lifetime)
         {
@@ -89,7 +88,7 @@ public class HomingProjectile : MonoBehaviour
             return;
         }
 
-        // Homing: rotate our travel direction toward the target, limited by turnRate.
+        // Turn toward the target, at most turnRate degrees per second.
         if (target != null)
         {
             Vector2 desired = ((Vector2)target.position - rb.position).normalized;
@@ -129,14 +128,14 @@ public class HomingProjectile : MonoBehaviour
     {
         if (!launched || finished) return;
 
-        // Ignore the boss that fired us.
+        // Ignore the boss that fired it.
         if (owner != null && other.transform.root == owner.transform.root)
             return;
 
-        // Something we're allowed to damage (the player): hurt it and disappear.
+        // On a damage layer (the player): hurt it and disappear.
         if (((1 << other.gameObject.layer) & damageLayers.value) != 0)
         {
-            // Dashing player: pass straight through instead of being used up.
+            // Pass through a dashing player.
             PlayerMovement movement = other.GetComponentInParent<PlayerMovement>();
             if (movement != null && movement.IsDashing)
                 return;
@@ -148,7 +147,7 @@ public class HomingProjectile : MonoBehaviour
             return;
         }
 
-        // Solid obstacle (wall etc.): disappear. Other triggers are ignored.
+        // Solid obstacle (wall etc.): disappear. Ignore other triggers.
         if (!other.isTrigger)
             Hit();
     }

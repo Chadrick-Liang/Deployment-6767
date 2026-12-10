@@ -7,12 +7,12 @@ using UnityEditor;
 #endif
 
 /// <summary>
-/// Builds a dungeon in the scene from a <see cref="DungeonLayout"/>.
-/// Layout (pure data) comes from <see cref="DungeonLayoutGenerator"/>; this class only spawns it:
-///   - one random room prefab per grid cell, placed edge-to-edge (16x9 stride) so door gaps line up
-///   - one Open Door per connection, on the boundary between the two rooms (shared by both)
-///   - every unconnected side's gap bricked up with solid wall tiles
-///   - a <see cref="GeneratedRoom"/> on each room holding its node data + door references
+/// Spawns a dungeon in the scene from a layout made by <see cref="DungeonLayoutGenerator"/>:
+///   - one random room prefab per grid cell, placed edge-to-edge so door gaps line up
+///   - one open door per connection, on the boundary and shared by both rooms
+///   - unused door gaps bricked up with wall tiles
+///   - a <see cref="GeneratedRoom"/> and <see cref="RoomController"/> on each room
+///   - a few chests in random rooms
 ///
 /// Right-click the component header for Generate / New Seed / Clear in edit mode.
 /// </summary>
@@ -67,7 +67,7 @@ public class LevelGeneration : MonoBehaviour
     [Header("Debug")]
     public bool drawGizmos = true;
 
-    /// <summary>Raised after a dungeon has been spawned. Hook room metadata / encounters here.</summary>
+    /// <summary>Raised after a dungeon has been spawned.</summary>
     public static event Action<LevelGeneration> Generated;
 
     public DungeonLayout Layout { get; private set; }
@@ -76,9 +76,8 @@ public class LevelGeneration : MonoBehaviour
     const string RootName = "Generated Dungeon";
     readonly List<GeneratedRoom> spawned = new List<GeneratedRoom>();
 
-    // Door socket positions / wall-gap cells inside a 16x9 room (taken from the existing scene doors).
-    // A shared door goes halfway between the two rooms' facing sockets.
-    // Indexed by DoorDirection: Up, Right, Down, Left.
+    // Door positions and wall-gap cells inside a 16x9 room, indexed by DoorDirection (Up, Right, Down, Left).
+    // A shared door goes halfway between the two rooms' facing door positions.
     static readonly Vector3[] DoorLocalPos =
     {
         new Vector3(8.5f, 8.42f),
@@ -156,7 +155,7 @@ public class LevelGeneration : MonoBehaviour
 
         var root = new GameObject(RootName).transform;
         root.SetParent(transform, false);
-        var pick = new System.Random(seed ^ 0x5f3759df); // separate stream so prefab picks don't change the layout
+        var pick = new System.Random(seed ^ 0x5f3759df); // separate random stream for prefab picks
 
         foreach (RoomNode node in Layout.Rooms)
         {
@@ -177,8 +176,8 @@ public class LevelGeneration : MonoBehaviour
 
         SpawnDoors(root);
 
-        // Each room's controller owns its doors (shared doors are owned by both rooms).
-        // Use one already on the prefab if there is one.
+        // Each room's controller owns its doors (shared doors belong to both rooms).
+        // Reuse a controller already on the prefab if there is one.
         foreach (GeneratedRoom gen in spawned)
         {
             if (!gen.TryGetComponent(out RoomController controller))
@@ -192,9 +191,8 @@ public class LevelGeneration : MonoBehaviour
     }
 
     /// <summary>
-    /// Pick a random number of chests (minChests..maxChests) and put each one in a different
-    /// random eligible room (Normal rooms, plus Start/Boss if allowed), so every run is guaranteed
-    /// that many chests. Uses its own random stream so it doesn't change the layout or room picks.
+    /// Puts minChests..maxChests chests in different random rooms (Normal rooms, plus Start/Boss
+    /// if allowed). Uses its own random stream so it doesn't change the layout or room picks.
     /// </summary>
     void SpawnChests()
     {
@@ -211,7 +209,7 @@ public class LevelGeneration : MonoBehaviour
         if (count < lo)
             Debug.LogWarning($"[Dungeon] Only {eligible.Count} rooms can hold a chest; spawning {count} instead of at least {lo}.", this);
 
-        // Partial shuffle: the first `count` rooms after this are a uniform random pick.
+        // Partial shuffle: picks `count` random rooms without repeats.
         for (int i = 0; i < count; i++)
         {
             int j = rng.Next(i, eligible.Count);
@@ -228,9 +226,9 @@ public class LevelGeneration : MonoBehaviour
     }
 
     /// <summary>
-    /// One door per connection, placed on the boundary between the two rooms and shared by both:
-    /// it's in both rooms' <see cref="GeneratedRoom.doors"/> (on opposite sides), so either room can lock it.
-    /// Doors are parented under a "Doors" object rather than either room.
+    /// One door per connection, on the boundary between the two rooms. It is in both rooms'
+    /// <see cref="GeneratedRoom.doors"/> (on opposite sides), so either room can lock it.
+    /// Doors are parented under a "Doors" object, not either room.
     /// </summary>
     void SpawnDoors(Transform root)
     {
@@ -248,7 +246,7 @@ public class LevelGeneration : MonoBehaviour
                 GeneratedRoom b = GetRoom(a.node.gridPos + RoomNode.ToOffset(dir));
                 if (b == null) continue;
 
-                // Halfway between where each room's own door socket would be = the shared wall line.
+                // Halfway between the two rooms' door positions is the shared wall line.
                 Vector3 socketA = a.transform.TransformPoint(DoorLocalPos[(int)dir]);
                 Vector3 socketB = b.transform.TransformPoint(DoorLocalPos[(int)opposite]);
 
@@ -279,9 +277,9 @@ public class LevelGeneration : MonoBehaviour
     }
 
     /// <summary>
-    /// Brick up an unused door gap. The gap is 3 cells wide: wall tiles with no collider, plus a
-    /// walkway tile on the Floor layer. On every tilemap layer of the room, copy whatever sits two
-    /// cells further along the same wall (solid wall on Walls, nothing on Floor) into the gap cells.
+    /// Bricks up an unused 3-cell door gap. On each of the room's tilemaps, copies the tile two cells
+    /// along the same wall (or two cells the other way if that is empty) into the gap cells,
+    /// so walls get solid wall and the floor walkway is removed.
     /// </summary>
     static void SealGap(GameObject room, DoorDirection dir)
     {

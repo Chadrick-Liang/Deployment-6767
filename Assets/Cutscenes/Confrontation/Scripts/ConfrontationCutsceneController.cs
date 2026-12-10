@@ -7,11 +7,10 @@ using UnityEngine.SceneManagement;
 using UnityEngine.Video;
 
 /// <summary>
-/// Scene 2B "Confrontation" (Protocol Refusal). Standalone cutscene: the Director
-/// descends, the player refuses the maintenance chamber, a memory-flashback montage
-/// plays, the Director's lens turns red, the player draws their weapon. Ends on the
-/// cut to the (not-yet-built) Director boss fight. Mirrors the Intro/Ending
-/// coroutine architecture: Lines[] is 1:1 with voiceClips[].
+/// Confrontation cutscene: the Director descends, the player refuses the maintenance
+/// chamber, a memory montage plays, a red alert starts and the player draws their
+/// weapon. Then loads nextSceneName. Same structure as the Intro/Ending cutscenes:
+/// Lines[] matches voiceClips[] one to one.
 /// </summary>
 public sealed class ConfrontationCutsceneController : MonoBehaviour
 {
@@ -349,7 +348,7 @@ public sealed class ConfrontationCutsceneController : MonoBehaviour
                 ShowHologram("MAINTENANCE CHAMBER\nTERMINATION // READY");
                 break;
             case 5:
-                // After D30: the chamber waits, the player does not move, vision distorts.
+                // Before P16: hide the hologram and play the memory montage.
                 SetHologramVisible(false);
                 yield return PlayMemoryMontage();
                 break;
@@ -360,7 +359,7 @@ public sealed class ConfrontationCutsceneController : MonoBehaviour
                 ShowHologram("MEMORY FRAGMENTS\nINCOMPLETE // UNRELIABLE");
                 break;
             case 13:
-                // Brief 3s silence after P20: the Director just watches, saying "..."
+                // 3s pause after P20: the Director just shows "..."
                 SetHologramVisible(false);
                 speakerText.text = "DIRECTOR";
                 speakerText.color = SpeakerColor("DIRECTOR");
@@ -369,14 +368,14 @@ public sealed class ConfrontationCutsceneController : MonoBehaviour
                 yield return new WaitForSeconds(3f);
                 break;
             case 17:
-                // The warning wash activates. The Director remains unchanged until a
-                // dedicated lens-only layer or animation is available.
+                // Start the red alert. The Director sprite itself doesn't change
+                // (there is no red-lens art yet).
                 ShowHologram("MEMORY CONTAMINATION\nCONFIRMED");
                 hologramText.color = new Color32(255, 96, 86, 255);
                 ActivateRedAlert();
                 break;
             case 18:
-                // The player draws their weapon.
+                // Before P23: the player draws their weapon.
                 SetHologramVisible(false);
                 yield return DrawWeapon();
                 break;
@@ -464,8 +463,8 @@ public sealed class ConfrontationCutsceneController : MonoBehaviour
 
     private IEnumerator ScanPlayer()
     {
-        // Ducked scan (like Intro/Ending): the sweep keeps running in the background
-        // while the dialogue begins after a short beat, so the Director can be heard.
+        // Quiet scan (like Intro/Ending): it keeps running while dialogue starts
+        // after 1s, so the Director can still be heard.
         if (environmentalScanClip != null)
         {
             scanSource.PlayOneShot(environmentalScanClip, 0.4f);
@@ -626,7 +625,7 @@ public sealed class ConfrontationCutsceneController : MonoBehaviour
 
         while (elapsed < montageDuration)
         {
-            // Fast, flickering spin through the black-and-white fragments.
+            // Flick through the fragments, speeding up over time.
             float progress = elapsed / montageDuration;
             float hold = Mathf.Lerp(0.085f, 0.045f, progress);
 
@@ -634,7 +633,7 @@ public sealed class ConfrontationCutsceneController : MonoBehaviour
             frame++;
             RefreshMemoryGrain();
 
-            // Light jitter + subtle scale pulse = restless memory static.
+            // Random jitter, scale and tilt for a shaky, static-like look.
             float jitter = Mathf.Lerp(8f, 22f, progress);
             rt.anchoredPosition = basePos + new Vector2(
                 Random.Range(-jitter, jitter),
@@ -643,14 +642,14 @@ public sealed class ConfrontationCutsceneController : MonoBehaviour
             rt.localScale = new Vector3(scale, scale, 1f);
             rt.localRotation = Quaternion.Euler(0f, 0f, Random.Range(-1.8f, 1.8f));
 
-            // Occasional hard black strobe between fragments.
+            // Occasional dark flash between fragments.
             blackOverlay.alpha = Random.value < 0.14f ? 0.5f : 0f;
 
             elapsed += hold;
             yield return new WaitForSeconds(hold);
         }
 
-        // Snap to a white flash, then back to the room.
+        // Reset, flash white, then fade back to the room.
         rt.anchoredPosition = basePos;
         rt.localScale = Vector3.one;
         rt.localRotation = Quaternion.identity;
@@ -746,13 +745,13 @@ public sealed class ConfrontationCutsceneController : MonoBehaviour
         {
             weaponImage.sprite = weaponDrawFrames[i];
 
-            // The activation sound hits exactly when the cyan highlights ignite.
+            // Play the activation sound on the frame where the weapon lights up.
             if (i == weaponActivateFrame && weaponActivateClip != null)
             {
                 effectsSource.PlayOneShot(weaponActivateClip, weaponActivateVolume);
             }
 
-            // Hold a beat longer on the ignition frame so it reads clearly.
+            // Hold that frame longer so it reads clearly.
             yield return new WaitForSeconds(i == weaponActivateFrame ? delay * 2.5f : delay);
         }
 

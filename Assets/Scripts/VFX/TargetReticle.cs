@@ -2,11 +2,10 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// Artillery targeting marker for area strikes (white, no glow):
-///   - a crosshair sprite (e.g. target_round_b) in the centre that slowly turns and blinks faster near impact,
-///   - a thin ring showing the exact blast area,
-///   - a second thin ring closing in from outside as the impact nears.
-/// When locked it stops following the player and turns faster. DropShell() sends a shell down onto the centre.
+/// Targeting marker for area strikes:
+///   - a centre crosshair that slowly turns (and blinks faster near impact once locked),
+///   - optionally a thin ring on the blast area and a second ring closing in as impact nears.
+/// The caller moves it; SetProgress tells it whether it's locked. DropShell() drops a shell onto the centre.
 /// Unlit on the Telegraph sorting layer, so it stays readable in dark rooms.
 /// </summary>
 public class TargetReticle : MonoBehaviour
@@ -20,7 +19,7 @@ public class TargetReticle : MonoBehaviour
     private GameObject shell;
 
     /// <param name="markerSize">World size of the centre crosshair.</param>
-    /// <param name="showRings">Draw the area ring and the closing ring (off = crosshair only, e.g. on top of a Telegraph fill).</param>
+    /// <param name="showRings">Draw the area and closing rings (off = crosshair only).</param>
     public static TargetReticle Spawn(Vector2 position, float radius, Sprite markerSprite, Color color, float markerSize = 1.4f, bool showRings = true)
     {
         var go = new GameObject("TargetReticle");
@@ -73,8 +72,7 @@ public class TargetReticle : MonoBehaviour
     }
 
     /// <summary>
-    /// A dark shell falls from above and lands on the centre after fallTime, leaving a trail of pixel smoke
-    /// (smokeFrames, e.g. FX_Smoke) instead of glowing.
+    /// A dark shell falls onto the centre over fallTime, leaving a smoke trail if smokeFrames are given.
     /// </summary>
     public void DropShell(float fallTime, Sprite[] smokeFrames = null, float height = 7f)
     {
@@ -110,7 +108,7 @@ public class TargetReticle : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (shell != null) Destroy(shell);   // the shell "lands" when the reticle is removed at impact
+        if (shell != null) Destroy(shell);   // the shell disappears with the reticle at impact
     }
 
     private SpriteRenderer NewSprite(string name, Sprite s, int order)

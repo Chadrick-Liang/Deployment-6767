@@ -4,16 +4,11 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
-/// Smooth audio between scenes: the whole mix fades out before a scene is loaded and fades back in
-/// after it has loaded, instead of cutting hard.
-///
-/// Load scenes with SceneTransition.Load(...) instead of SceneManager.LoadScene(...) to get the fade-out.
-/// The fade-in happens for every scene load (even ones that still call SceneManager directly),
-/// so there is never a hard start.
-///
-/// Uses AudioListener.volume (a global multiplier on top of the AudioMixer), so it never touches the
-/// player's volume settings, and unscaled time, so it also works from the pause menu / game over (timeScale 0).
-/// Needs no setup: a hidden object is created automatically when the game starts.
+/// Fades audio and the screen (to black) out before a scene loads and back in after.
+/// Use SceneTransition.Load(...) instead of SceneManager.LoadScene(...) to get the fade-out.
+/// The fade-in runs on every scene load, even ones that call SceneManager directly.
+/// Uses AudioListener.volume, so the player's volume settings are untouched, and unscaled time,
+/// so it works while paused. Needs no setup: a hidden object is created when the game starts.
 /// </summary>
 public sealed class SceneTransition : MonoBehaviour
 {
@@ -32,8 +27,7 @@ public sealed class SceneTransition : MonoBehaviour
     private Coroutine visualFade;
     private CanvasGroup visualFadeGroup;
 
-    // With "Enter Play Mode Options" (no domain reload), statics survive between play sessions:
-    // clear them so the previous session's destroyed object is never used.
+    // Without domain reload, statics survive between play sessions, so clear them here.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics()
     {
@@ -87,8 +81,7 @@ public sealed class SceneTransition : MonoBehaviour
 
     private IEnumerator FadeOutThenLoad(System.Action load)
     {
-        // A level-up's skill picker is open (or about to open): let the player choose before
-        // the screen fades and the next scene / cutscene loads.
+        // Let the player finish a level-up skill pick before fading out.
         while (SkillSelectionUI.IsSelecting)
             yield return null;
 
@@ -98,14 +91,14 @@ public sealed class SceneTransition : MonoBehaviour
         {
             float audioK = Mathf.Clamp01(t / FadeOutTime);
             float visualK = Mathf.Clamp01(t / VisualFadeOutTime);
-            AudioListener.volume = start * (1f - audioK * audioK);   // eases out, so a button click right before still reads
+            AudioListener.volume = start * (1f - audioK * audioK);   // starts slow so a click sound right before is still heard
             SetVisualFade(visualK * visualK);
             yield return null;
         }
         AudioListener.volume = 0f;
         SetVisualFade(1f);
         fade = null;
-        Time.timeScale = 1f;   // the game stays frozen during the fade (pause / game over); timeScale survives scene loads
+        Time.timeScale = 1f;   // unfreeze only after the fade; timeScale carries over into the next scene
         load();
     }
 

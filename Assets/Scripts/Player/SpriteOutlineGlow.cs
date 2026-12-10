@@ -2,15 +2,14 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
-/// Neon outline glow for an animated sprite (e.g. the player), matching the glowing props.
-/// Draws unlit, solid-colour copies of the source sprite offset in 8 directions just behind it,
+/// Neon outline glow for an animated sprite (e.g. the player).
+/// Draws solid-colour copies of the sprite offset in 8 directions just behind it,
 /// so the glow follows every animation frame and flip. Optional gentle pulse.
 ///
 /// Flame mode (special attacks): call <see cref="SetFlame"/>. The outline thickens, each copy
-/// sways and licks upward on its own noise, and copies take colours from <see cref="flamePalette"/>
-/// so different sides show different coloured patches. A second, fainter outer ring adds flame tips,
-/// and the optional <see cref="flameLight"/> flickers warm to match.
-/// Put it on the object that has the SpriteRenderer (or assign <see cref="source"/>).
+/// sways and rises on its own noise with colours from <see cref="flamePalette"/>, a fainter
+/// outer ring adds flame tips, and the optional <see cref="flameLight"/> flickers to match.
+/// Put it on the object with the SpriteRenderer (or assign <see cref="source"/>).
 /// </summary>
 [ExecuteAlways]
 [DisallowMultipleComponent]
@@ -208,7 +207,7 @@ public class SpriteOutlineGlow : MonoBehaviour
                 float st = time * flameSwaySpeed;
                 float nx = Mathf.PerlinNoise(st + seed, 0.37f) - 0.5f;
                 float ny = Mathf.PerlinNoise(0.71f, st + seed * 1.31f) - 0.5f;
-                float rise = Mathf.PerlinNoise(st * 1.4f + seed * 2.1f, 3.3f); // 0..1, flickering upward lick
+                float rise = Mathf.PerlinNoise(st * 1.4f + seed * 2.1f, 3.3f); // 0..1 upward flicker
 
                 offset += flame * scale * px *
                           (new Vector2(nx, ny) * 2f * flameSwayPixels + Vector2.up * rise * flameRisePixels);
@@ -226,7 +225,7 @@ public class SpriteOutlineGlow : MonoBehaviour
             sr.transform.localPosition = (Vector3)offset;
         }
 
-        // Light flicker (play mode only so the saved prefab value is never changed).
+        // Light flicker (play mode only, so the saved prefab value never changes).
         if (flameLight != null && Application.isPlaying)
         {
             CacheLight();

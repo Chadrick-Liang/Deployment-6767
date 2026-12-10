@@ -53,7 +53,7 @@ public class MinimapTileSet : ScriptableObject
         _ => null
     };
 
-    /// <summary>Pixel width of one tile, used to warn about uneven (non-multiple) cell sizes.</summary>
+    /// <summary>Pixel width of one tile (from the floor sprite). Used to keep tile sizes a whole multiple of the art.</summary>
     public int TilePixelSize => floor != null ? Mathf.RoundToInt(floor.rect.width) : 0;
 
     void OnValidate()

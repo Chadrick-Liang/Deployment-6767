@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>One enemy the pod can release.</summary>
@@ -25,10 +24,10 @@ public class PodSpawnEntry
 ///
 /// Call Begin() from the encounter to start it, or tick Auto Start to test it on its own.
 ///
-/// Effects: while powered the pod is "being assembled": its Animator plays a shake that builds up (float parameter
-/// Build, 0..1, fed from here), with jolts that throw sparks, clank and flick a small warm light. It flashes white when the pod opens
-/// (with a steam burst and a small shake), then glows softly while open. The released clone glitches in
-/// (CloneGlitchFx). When the phase ends the encounter calls VentAndPowerDown(): steam, the light dies, the pod dims.
+/// Effects: while powered, the Animator plays a shake that builds up (float parameter Build, 0..1, set from here),
+/// with jolts that throw sparks and flick a small warm light. On opening it flashes white with steam and a shake,
+/// then glows softly. The clone glitches in (CloneGlitchFx). When the phase ends the encounter calls
+/// VentAndPowerDown(): steam, the light dies and the pod dims.
 /// </summary>
 public class SpawnPod : MonoBehaviour
 {
@@ -100,12 +99,6 @@ public class SpawnPod : MonoBehaviour
     [SerializeField, Min(0.1f)] private float ventTime = 1.4f;
     [SerializeField] private Color ventedTint = new Color(0.5f, 0.5f, 0.56f, 1f);
     [SerializeField] private AudioClip ventSound;
-
-    [Header("Events")]
-    public UnityEvent<MobBase> onSpawned = new UnityEvent<MobBase>();
-
-    /// <summary>Raised when the pod releases its clone (the encounter uses it to track the wave).</summary>
-    public event Action<SpawnPod, MobBase> Spawned;
 
     public PodState State { get; private set; } = PodState.Sealed;
     public bool Running => routine != null;
@@ -245,8 +238,6 @@ public class SpawnPod : MonoBehaviour
         EmitSteam(openSteam / 2);
         SpawnedMob = mob;
 
-        onSpawned.Invoke(mob);
-        Spawned?.Invoke(this, mob);
         return mob;
     }
 
@@ -388,7 +379,7 @@ public class SpawnPod : MonoBehaviour
         UpdateHalo(color, showHalo && openFlashIntensity > 0f ? final / openFlashIntensity * 1.5f : 0f);
     }
 
-    // Jolts get closer together as the build completes: sparks from a random edge, a clank, a light flick.
+    // Jolts get closer together as the build completes: sparks from a random edge, a small shake, a light flick.
     private void UpdateAssembly(float build)
     {
         if (Time.time < nextJolt) return;

@@ -9,7 +9,7 @@ public class Bullet : MonoBehaviour
     [Header("Bullet Settings")]
     [SerializeField] private float lifetime = 5f;
 
-    // skills related 
+    // Skill settings
     [Header("Ricochet")]
     [SerializeField] private LayerMask wallLayer;
 
@@ -32,7 +32,6 @@ public class Bullet : MonoBehaviour
     private float knockbackChance;
     private float knockbackDistance;
 
-    // audio and impact effects
     [Header("Audio")]
     [Tooltip("Plays when this bullet damages something (nail into an enemy, enemy shot into the player).")]
     [SerializeField] private AudioClip hitTargetSound;
@@ -85,7 +84,7 @@ public class Bullet : MonoBehaviour
              "The final hit that destroys the nail uses the size for the bounces it made.")]
     [SerializeField, Min(0f)] private float[] impactScalePerBounce = { 1.3f, 1.6f, 2f };
     
-    // for bullet explode when hit by wrench
+    // Explosion when the wrench destroys this bullet.
     [Header("Projectile Destruction")]
     [SerializeField] private Animator bulletAnimator;
     [SerializeField] private string explosionTrigger = "Explode";
@@ -162,7 +161,7 @@ private bool isExploding;
         rb.collisionDetectionMode =
             CollisionDetectionMode2D.Continuous;
 
-        // Keep trigger collision for enemy/boss damage
+        // Trigger collider for hits; walls are found by raycast in FixedUpdate.
         bulletCollider.isTrigger = true;
     }
 
@@ -268,11 +267,11 @@ private bool isExploding;
             {
                 Bounce(doorNormal, doorPoint);
                 if (impactOnRicochet)
-                    SpawnImpact(doorPoint, doorNormal);
+                    SpawnImpact(doorPoint);
             }
             else
             {
-                SpawnImpact(doorPoint, doorNormal);
+                SpawnImpact(doorPoint);
                 PlaySound(hitWallSound);
                 Destroy(gameObject);
             }
@@ -287,11 +286,11 @@ private bool isExploding;
             {
                 Bounce(hit.normal, hit.point);
                 if (impactOnRicochet)
-                    SpawnImpact(hit.point, hit.normal);
+                    SpawnImpact(hit.point);
             }
             else
             {
-                SpawnImpact(hit.point, hit.normal);
+                SpawnImpact(hit.point);
                 PlaySound(hitWallSound);
                 Destroy(gameObject);
             }
@@ -300,13 +299,12 @@ private bool isExploding;
         previousPosition = rb.position;
     }
 
-    // for magnetic nails skill
+    // Magnetic Nails: steer towards the nearest reachable enemy.
     private void UpdateHoming()
 {
     if (!homingEnabled)
         return;
 
-    // Find a target if we don't have one.
     if (homingTarget == null)
     {
         homingTarget = FindNearestEnemy();
@@ -315,7 +313,7 @@ private bool isExploding;
             return;
     }
 
-    // Check whether the target is still alive and nearby.
+    // Retarget if the current target died.
     MobBase mob = homingTarget.GetComponent<MobBase>();
 
     if (mob == null || mob.IsDead)
@@ -326,8 +324,8 @@ private bool isExploding;
             return;
     }
 
-    // Let go if the target can no longer be reached (e.g. it moved away), so the nail flies
-    // straight instead of curving after something it will miss. Checked every 3rd physics step.
+    // Every 3rd physics step, drop the target if the nail can no longer reach it,
+    // so it doesn't curve after something it will miss.
     if (++reachCheckCounter % 3 == 0 &&
         !CanReach(homingTarget, rb.position, currentDirection))
     {
@@ -348,7 +346,7 @@ private bool isExploding;
         }
     }
 
-    // Steer at the centre of the enemy's sprite, not its pivot (which is usually at its feet).
+    // Steer at the enemy's aim point, not its pivot (which is usually at its feet).
     Vector2 directionToTarget =
         AimPointOf(homingTarget) - rb.position;
 
@@ -394,16 +392,16 @@ transform.rotation = Quaternion.Euler(0f, 0f, rotationAngle);
 
 }
 
-// Centre of the target's sprite, falling back to its pivot. The renderer is cached per target.
+// Cached lookups for AimPointOf, reset when the target changes.
 private Transform aimCacheTarget;
 private SpriteRenderer aimCacheRenderer;
 private MobBase aimCacheMob;
 
-/// <summary>Centre of an enemy's sprite (what homing steers at). Not cached; for visuals.</summary>
+/// <summary>Where homing aims on a target: the mob's AimPoint, else its sprite centre, else its position. Not cached.</summary>
 public static Vector2 SpriteCentreOf(Transform target)
 {
     MobBase mob = target.GetComponent<MobBase>();
-    if (mob != null) return mob.AimPoint;   // enemies say where to aim (the hands aim at the hand, not the upper arm)
+    if (mob != null) return mob.AimPoint;   // mobs can define their own aim point
 
     SpriteRenderer sr = target.GetComponentInChildren<SpriteRenderer>();
     return sr != null && sr.enabled && sr.sprite != null ? (Vector2)sr.bounds.center : (Vector2)target.position;
@@ -436,8 +434,8 @@ private Transform FindNearestEnemy() => FindNearestEnemyFrom(rb.position, curren
 public Transform FindHomingTargetFrom(Vector2 from, Vector2 direction) =>
     homingEnabled ? FindNearestEnemyFrom(from, direction) : null;
 
-// Nearest valid enemy in range that this nail can actually reach from here (see CanReach).
-// Enemies it would only curve toward and miss are ignored, so the nail keeps flying straight.
+// Nearest valid enemy in range that the nail can actually reach (see CanReach).
+// Enemies it would curve toward and miss are ignored.
 private Transform FindNearestEnemyFrom(Vector2 from, Vector2 direction)
 {
     Collider2D[] nearby = Physics2D.OverlapCircleAll(
@@ -455,9 +453,8 @@ private Transform FindNearestEnemyFrom(Vector2 from, Vector2 direction)
         if (mob == null || mob.IsDead || candidates.Contains(mob))
             continue;
 
-        // Skip enemies known to be in a different room from where this nail was fired. If either room
-        // is unknown (no PlayerRoomTracker on the player, or a boss / spawned enemy never given a room),
-        // don't filter: CanReach below already rejects anything behind a wall or doorway.
+        // Skip enemies in a different room from where the nail was fired. If either room is
+        // unknown, don't filter; CanReach still rejects anything behind a wall or doorway.
         if (homingRoom != null && mob.Room != null && mob.Room != homingRoom)
             continue;
         
@@ -489,10 +486,9 @@ private const float ReachHitDistance = 0.25f;    // this close to the enemy's ce
 private int reachCheckCounter;
 
 /// <summary>
-/// Would a nail at 'from' flying 'direction' hit 'target' using this nail's homing (turn toward
-/// the target's centre by at most homingTurnSpeed per physics step)? False if it would miss, run
-/// into a wall or doorway first, or not get there within ReachCheckMaxDistance.
-/// Assumes the target stays where it is.
+/// Simulates this nail's homing from 'from' along 'direction' and returns true if it would hit
+/// 'target'. False if it would miss, hit a wall or doorway first, or not arrive within
+/// ReachCheckMaxDistance. Assumes the target doesn't move.
 /// </summary>
 public bool CanReach(Transform target, Vector2 from, Vector2 direction)
 {
@@ -580,7 +576,7 @@ private static bool TouchesAny(Collider2D[] colliders, Vector2 point)
     }
 
     /// <summary>Spawns this nail's wall impact ring (glow colour, bounce size) at a point.</summary>
-    public void SpawnImpactAt(Vector2 point, Vector2 normal) => SpawnImpact(point, normal);
+    public void SpawnImpactAt(Vector2 point) => SpawnImpact(point);
 
     /// <summary>Call before Launch: where this bullet sits in a multi-bullet volley.</summary>
     public void SetVolley(int index, int count)
@@ -638,12 +634,12 @@ private static bool TouchesAny(Collider2D[] colliders, Vector2 point)
         return found;
     }
 
-    private void SpawnImpact(Vector2 point, Vector2 normal)
+    private void SpawnImpact(Vector2 point)
     {
         if (wallImpactPrefab == null)
             return;
 
-        ShockImpact impact = ShockImpact.Spawn(wallImpactPrefab, point, normal);
+        ShockImpact impact = ShockImpact.Spawn(wallImpactPrefab, point);
         if (impact == null)
             return;
 
@@ -684,12 +680,11 @@ public bool PlayExplosion()
     if (bulletCollider != null)
         bulletCollider.enabled = false;
 
-    // Play destruction sound independently of this projectile.
+    // Played at this position, separate from the projectile.
     PlaySound(destroyedByWrenchSound);
 
-    // Projectiles without an explosion animation (e.g. the final boss hands' FireBall / PlasmaBolt / LightShard /
-    // VoidOrb, whose controllers only have their flight loop) would otherwise sit frozen in mid-air until the
-    // wait below times out. Pop them straight away instead.
+    // Projectiles with no explosion animation (e.g. the final boss hands' projectiles) would
+    // freeze in mid-air until the wait times out, so pop them straight away instead.
     if (!HasExplosionAnimation())
     {
         StartCoroutine(PopAndDestroy());
@@ -778,7 +773,7 @@ private IEnumerator DestroyAfterExplosion()
     Destroy(gameObject);
 }
 
-    // for defleting bullets using the deflect skill
+    // Sends an enemy bullet back at its shooter, now owned by newOwner. Returns false if it can't be deflected.
     public bool Deflect(GameObject newOwner, float damageMultiplier = 1f)
     {
     if (newOwner == null || owner == null)
@@ -793,41 +788,37 @@ private IEnumerator DestroyAfterExplosion()
     if (shooter != null && shooter.IsFinalBoss)
         return false;
 
-    // Remember the original enemy shooter.
     Transform originalShooter = owner.transform;
 
-    // Aim back at the shooter's aim point (same spot Magnetic Nails steer at), not its pivot:
-    // e.g. a Hand's pivot is at the shoulder, its aim point is on the forearm hitbox by the hand.
+    // Aim back at the shooter's aim point (where Magnetic Nails steer), not its pivot.
     Vector2 direction =
         (AimPointOf(originalShooter) - rb.position).normalized;
 
     if (direction.sqrMagnitude < 0.0001f)
         return false;
 
-    // Increase projectile damage.
+    // Multiplier never lowers damage.
     int originalDamage = damage;
 
     damage = Mathf.RoundToInt(
         damage * Mathf.Max(1f, damageMultiplier)
     );
 
-    // Transfer ownership to the Player.
     owner = newOwner;
 
-    // Recolour right away (same frame) so it reads as "the player's bullet now".
+    // Recolour right away so it looks like the player's bullet now.
     if (TryGetComponent(out SpriteRenderer bodySprite))
         bodySprite.color = deflectedColor;
     if (glow != null)
         glow.SetLayer("deflect", deflectedGlowColor, 1f, 50, GlowBlend.Tint);
 
-    // Redirect the projectile.
     currentDirection = direction;
     rb.linearVelocity = currentDirection * bulletSpeed;
 
-    // Reset ricochet tracking for now.
+    // Deflected bullets don't ricochet.
     bouncesRemaining = 0;
 
-    // Rotate the projectile to face its new direction.
+    // Face the new direction.
     float angle = Mathf.Atan2(
         direction.y,
         direction.x
@@ -867,11 +858,10 @@ private IEnumerator DestroyAfterExplosion()
             return;
 
         
-// Check whether this is the Player.
 PlayerHealth playerHealth =
     other.GetComponentInParent<PlayerHealth>();
 
-// Attempt projectile deflection before applying damage.
+// If it's the player, try to deflect before applying damage.
 if (playerHealth != null)
 {
     // Dashing player: the bullet flies straight through instead of being used up.
@@ -886,7 +876,6 @@ if (playerHealth != null)
     }
 }
 
-// Check for damageable targets.
 MonoBehaviour[] components =
     other.GetComponentsInParent<MonoBehaviour>();
 
@@ -902,7 +891,7 @@ MonoBehaviour[] components =
 
         hitEnemies.Add(enemyRoot);
 
-        // If this was our current target, find another one.
+        // Drop it as the homing target so the nail picks another.
 if (component is MobBase hitMob &&
     homingTarget == hitMob.transform)
 {
@@ -914,12 +903,10 @@ if (component is MobBase hitMob &&
         damageable.TakeDamage(damage);
         PlaySound(hitTargetSound);
 
-        // Wall Pin + Knockback (they stack):
-        // - Wall Pin: if the enemy is touching a wall behind it (along the nail's direction), the nail
-        //   pins it there (stun). A pinned nail stops here.
-        // - Otherwise Knockback rolls as normal and pushes the enemy along the nail's direction,
-        //   stopping at walls - so knockbacks can drive an enemy into a wall for the next nail to pin.
-        if (component is MobBase mob && !mob.IsDead && !mob.ImmuneToCrowdControl)   // bosses: no Wall Pin / Knockback
+        // Wall Pin: if the enemy is touching a wall behind it, the nail pins (stuns) it and stops.
+        // Otherwise Knockback may push the enemy along the nail's direction, up to a wall,
+        // so a later nail can pin it.
+        if (component is MobBase mob && !mob.IsDead && !mob.ImmuneToCrowdControl)   // CC-immune enemies (bosses) skip both
         {
             bool knockbackRolled =
                 knockbackChance > 0f &&
@@ -960,16 +947,11 @@ if (component is MobBase hitMob &&
     }
 }
 
-        // Not a damageable target. Only stop on solid obstacles
-        // (non-trigger colliders). Ignore unrelated trigger volumes
-        // such as room-encounter zones so the bullet keeps flying.
+        // Not damageable: stop only on solid (non-trigger) colliders,
+        // so trigger zones like room encounters don't block bullets.
         if (!other.isTrigger)
         {
-            Vector2 hitPoint = other.ClosestPoint(rb.position);
-            Vector2 hitNormal = rb.position - hitPoint;
-            if (hitNormal.sqrMagnitude < 0.0001f)
-                hitNormal = -currentDirection;
-            SpawnImpact(hitPoint, hitNormal);
+            SpawnImpact(other.ClosestPoint(rb.position));
 
             PlaySound(hitWallSound);
             Destroy(gameObject);

@@ -3,10 +3,9 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
-/// Extra punch for Boss 1's sword swing (the red arc itself is in the Slash animation frames):
-/// a quick red light flash over the arc and sparks where the blade scrapes the floor.
-/// Spawned by DashAttack's Swing feedback; it detaches from the boss but keeps following it.
-/// Offsets are for the boss facing right and are mirrored when it faces left.
+/// Extra punch for Boss 1's sword swing: a red light flash over the arc and sparks where the blade
+/// hits the floor. Spawned by DashAttack's swing feedback; unparents itself but follows the boss.
+/// Offsets are for facing right and get mirrored when facing left.
 /// </summary>
 public class SlashGlowFx : MonoBehaviour
 {

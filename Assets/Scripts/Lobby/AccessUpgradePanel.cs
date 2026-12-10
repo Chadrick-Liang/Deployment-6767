@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -12,7 +11,6 @@ public class AccessUpgradePanel : MonoBehaviour
     public GameObject upgradePanel;
 
     private bool playerInRange;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         if (promptText == null)
@@ -31,7 +29,7 @@ public class AccessUpgradePanel : MonoBehaviour
         if (PauseController.IsPaused || LorePanelUI.IsOpen) return;
         if (!playerInRange || Keyboard.current == null || !Keyboard.current.eKey.wasPressedThisFrame) return;
 
-        // Read the panel's real state, so closing it with Done or Esc doesn't desync this toggle.
+        // Toggle from the panel's real state, so closing it with Done or Esc doesn't desync this.
         upgradePanel.SetActive(!upgradePanel.activeSelf);
     }
 
@@ -56,23 +54,5 @@ public class AccessUpgradePanel : MonoBehaviour
     private void RefreshPrompt()
     {
         if (promptText != null) promptText.SetActive(playerInRange);
-    }
-    public void BuyUpgrade(int cost)
-    {
-        if (RAMManager.Instance == null)
-        {
-            Debug.LogError("[AccessUpgradePanel] No RAMManager found!");
-            return;
-        }
-
-        if (RAMManager.Instance.TrySpendRAM(cost))
-        {
-            Debug.Log($"Upgrade bought for {cost} RAM");
-            // apply the upgrade here
-        }
-        else
-        {
-            Debug.Log("Not enough RAM");
-        }
     }
 }

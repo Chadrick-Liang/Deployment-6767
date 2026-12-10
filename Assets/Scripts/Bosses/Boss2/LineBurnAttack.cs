@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Fires a laser left or right that leaves a trail of fire. Used when the player is in the lane
+// Fires a laser left or right that leaves a trail of fire. Only used when the player is in a lane.
 public class LineBurnAttack : WelderAttack
 {
     [Header("Prefabs")]
@@ -67,7 +67,7 @@ public class LineBurnAttack : WelderAttack
 
     protected override bool PlayerInRange() => LaneSideWithPlayer() != 0f;
 
-    // +1/-1 for the lane the player is in, 0 if neither
+    // +1 (right) or -1 (left) for the lane the player is in, 0 if neither.
     private float LaneSideWithPlayer()
     {
         if (Boss.Player == null) return 0f;
@@ -103,7 +103,7 @@ public class LineBurnAttack : WelderAttack
         StartCoroutine(ShowLaser(start, eye, side, laserLength));
         if (laserFx != null) laserFx.Play(eye, beamStartTime, extendTime + holdTime);   // flare light + sparks
 
-        // Hitbox grows outward, hits once, drops fire.
+        // The hitbox grows outward, hits each target once and drops fire along the way.
         yield return WaitUntilElapsed(start, beamStartTime);
 
         var hit = new HashSet<IDamageable>();
@@ -143,7 +143,7 @@ public class LineBurnAttack : WelderAttack
         return wall.collider != null ? wall.distance : maxLength;
     }
 
-    // yellow = damage lane, cyan = trigger lane, red = eye.
+    // Yellow = damage lane, cyan = trigger lane, red = eye.
     protected override void OnDrawGizmosSelected()
     {
         Vector2 center = GizmoCenter;

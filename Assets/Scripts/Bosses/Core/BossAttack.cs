@@ -5,11 +5,11 @@ using UnityEngine;
 using UnityEngine.Events;
 
 /// <summary>
-/// One "stage" of an attack (wind-up, dash, impact, ...) that you can dress up from the Inspector:
+/// One stage of an attack (wind-up, dash, impact...) set up in the Inspector. It can:
 ///   - fire an Animator trigger on the boss
-///   - play an effect (a DISABLED scene object, or a prefab)
-///   - invoke UnityEvents (sound effects, screen shake, ...)
-/// Every attack script exposes several of these, so you can change visuals without touching code.
+///   - play an effect (a disabled scene object, or a prefab)
+///   - invoke UnityEvents (sounds, screen shake...)
+/// Attack scripts expose several of these so visuals can change without code.
 /// </summary>
 [Serializable]
 public class AttackFeedback
@@ -30,7 +30,7 @@ public class AttackFeedback
     private GameObject instance;          // the running effect (scene object or spawned copy)
     private Coroutine removeRoutine;
 
-    /// <summary>Call once at startup: hides scene-object effects until they're needed.</summary>
+    /// <summary>Call once at startup. Hides scene-object effects until needed.</summary>
     public void Initialize()
     {
         if (effect != null && effect.scene.IsValid())
@@ -38,8 +38,8 @@ public class AttackFeedback
     }
 
     /// <summary>
-    /// Starts the stage. 'position' is where a spawned effect appears; 'parent' lets it follow the boss;
-    /// 'moveToPosition' also moves an existing scene-object effect to that position (e.g. slam impact point).
+    /// Starts the stage. 'position' is where a spawned effect appears, 'parent' lets it follow the boss,
+    /// and 'moveToPosition' also moves a scene-object effect to 'position'.
     /// </summary>
     public void Play(BossController boss, Vector2 position, Transform parent = null, bool moveToPosition = false)
     {
@@ -50,11 +50,11 @@ public class AttackFeedback
 
 
         if (effect == null) return;
-        RemoveEffect();   // restart cleanly if it's still running from before
+        RemoveEffect();   // restart cleanly if it's still running
 
         if (effect.scene.IsValid())
         {
-            // Scene object: toggle it off/on so its animation plays from the start.
+            // Scene object: toggle it off and on so its animation restarts.
             if (moveToPosition) effect.transform.position = position;
             effect.SetActive(false);
             effect.SetActive(true);
@@ -74,8 +74,8 @@ public class AttackFeedback
     }
 
     /// <summary>
-    /// Ends the stage: removes the effect if it has no timer
-    /// (effects with a duration remove themselves). force = remove no matter what (used when cancelling).
+    /// Ends the stage: removes the effect if it has no duration (timed effects remove themselves).
+    /// force = remove it anyway (used when cancelling).
     /// </summary>
     public void Stop(bool force = false)
     {
@@ -107,11 +107,11 @@ public class AttackFeedback
 }
 
 /// <summary>
-/// Base class for every boss attack. Put attack scripts on the SAME GameObject as BossController;
-/// the controller finds them automatically and picks one each cycle.
+/// Base class for every boss attack. Put attack scripts on the same GameObject as BossController;
+/// the controller finds them and picks one each cycle.
 ///
-/// To make a new attack: inherit from this, override Execute() (a coroutine that performs the
-/// whole attack) and Cancel() (clean-up if the boss dies mid-attack).
+/// To make a new attack, override Execute() (a coroutine for the whole attack)
+/// and Cancel() (clean-up if the boss dies mid-attack).
 /// </summary>
 public abstract class BossAttack : MonoBehaviour
 {
@@ -134,7 +134,7 @@ public abstract class BossAttack : MonoBehaviour
     [Header("Events")]
     [Tooltip("Invoked each time this attack damages a target (hit sound, screen shake...). Not used by attacks that only spawn projectiles.")]
     public UnityEvent onHitTarget = new UnityEvent();
-    /// <summary>Call whenever this attack damages a target: fires onHitTarget.</summary>
+    /// <summary>Call whenever this attack damages a target. Fires onHitTarget.</summary>
     protected void NotifyHit()
     {
         onHitTarget.Invoke();
@@ -177,12 +177,12 @@ public abstract class BossAttack : MonoBehaviour
     }
 
     /// <summary>
-    /// Extra per-frame condition for special cases (e.g. "player is in my hit box"). Default: always usable.
-    /// If no attack can be used, the boss keeps walking toward the player until one can.
+    /// Extra condition for special cases (e.g. "player is in my hit box"). Default: always usable.
+    /// If no attack is usable, the boss walks toward the player until one is.
     /// </summary>
     public virtual bool CanUseNow() => true;
 
-    /// <summary>Runs the attack, then starts its cooldown. Called by BossController.</summary>
+    /// <summary>Runs the attack, cuts its sound, then starts its cooldown. Called by BossController.</summary>
     public IEnumerator Run()
     {
         yield return Execute();
@@ -192,7 +192,7 @@ public abstract class BossAttack : MonoBehaviour
 
     private AudioSource attackSoundSource;
 
-    /// <summary>Plays the attack's one sound. It is cut off (short fade) when the attack ends or is cancelled.</summary>
+    /// <summary>Plays the attack's sound (replacing any previous one). It fades out quickly when the attack ends or is cancelled.</summary>
     protected void PlayAttackSound(AudioClip clip)
     {
         CutAttackSound();
@@ -212,13 +212,13 @@ public abstract class BossAttack : MonoBehaviour
         Boss = GetComponent<BossController>();
     }
 
-    // Unity calls this in the editor when the component is added; subclasses use it to set sensible defaults.
+    // Unity calls this in the editor when the component is added. Subclasses use it to set defaults.
     protected virtual void Reset() { }
 
     /// <summary>The whole attack, written as a coroutine. The controller waits for it to finish.</summary>
     public abstract IEnumerator Execute();
 
-    /// <summary>Called if the attack is interrupted (boss died). Remove telegraphs/effects and undo any state changes.</summary>
+    /// <summary>Called if the attack is interrupted (boss died). Removes telegraphs and effects and undoes state changes.</summary>
     public virtual void Cancel()
     {
         StopAllCoroutines();
@@ -234,13 +234,13 @@ public abstract class BossAttack : MonoBehaviour
         foreach (AttackFeedback f in feedbacks) f.Initialize();
     }
 
-    /// <summary>Stops every given feedback slot immediately. Handy inside Cancel().</summary>
+    /// <summary>Stops every given feedback slot now. Useful in Cancel().</summary>
     protected void ForceStopFeedbacks(params AttackFeedback[] feedbacks)
     {
         foreach (AttackFeedback f in feedbacks) f.Stop(true);
     }
 
-    /// <summary>Spawns a filled telegraph (and remembers it so Cancel/CloseTelegraph can remove it).</summary>
+    /// <summary>Spawns a fill telegraph and remembers it so Cancel/CloseTelegraph can remove it.</summary>
     protected Telegraph SpawnFillTelegraph(Vector2 position, float radius, Color color, Transform follow = null, bool showOuter = true)
     {
         CloseTelegraph();
@@ -256,7 +256,7 @@ public abstract class BossAttack : MonoBehaviour
 
     /// <summary>
     /// Grows a telegraph's fill from 0 to 1 over 'duration'.
-    /// If trackPlayerTime > 0 the telegraph follows the player for that long, then stays locked.
+    /// If trackPlayerTime > 0, it follows the player for that long, then stays put.
     /// </summary>
     protected IEnumerator FillTelegraph(Telegraph telegraph, float duration, float trackPlayerTime = 0f)
     {
@@ -275,8 +275,8 @@ public abstract class BossAttack : MonoBehaviour
     }
 
     /// <summary>
-    /// Damages every IDamageable inside the circle, once each (tracked in alreadyHit).
-    /// Only objects on the boss' Damage Layers are considered, and the boss never hurts itself.
+    /// Damages every IDamageable in the circle once (tracked in alreadyHit).
+    /// Only checks the boss' Damage Layers, and never hurts a boss.
     /// </summary>
     protected void DealAreaDamage(Vector2 center, float radius, int damage, HashSet<IDamageable> alreadyHit)
     {

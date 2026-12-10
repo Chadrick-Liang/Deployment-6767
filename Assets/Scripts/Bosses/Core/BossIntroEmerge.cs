@@ -4,12 +4,12 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
-/// Boss entrance: the boss stays hidden while the alarm goes off and stomps rumble from below, a glowing
-/// ring is welded into the floor (two mirrored copies of the arc "draw" animation), the floor plate drops away,
-/// and the boss rises out of the hole. Then a name card appears and the fight starts.
-/// The boss ends up standing at its spawn point (the hole sits just behind its feet).
-/// Put it on the boss next to BossController; BossController runs it before the first attack.
-/// The player can move during the intro but can't shoot (optional).
+/// Boss entrance: the boss stays hidden while the alarm sounds and stomps rumble from below, a ring is
+/// welded into the floor (two mirrored copies of the arc "draw" animation), the floor plate drops away,
+/// and the boss rises out of the hole. Then its name appears and the fight starts.
+/// The hole is centred on the room's RoomEncounter area (or the spawn point if none); the boss stands just in front of it.
+/// Put it on the boss next to BossController, which runs it before the first attack.
+/// The player can move during the intro but can't shoot.
 /// </summary>
 public class BossIntroEmerge : MonoBehaviour, IBossIntro
 {
@@ -93,7 +93,7 @@ public class BossIntroEmerge : MonoBehaviour, IBossIntro
         if (nameText != null) nameText.SetActive(false);
     }
 
-    // Runs before the player arrives: the boss waits underground, invisible and untouchable.
+    // The boss waits hidden and untouchable until the intro plays.
     private void Start() => Hide();
 
     private void OnDisable() => UnblockShooting();
@@ -134,7 +134,7 @@ public class BossIntroEmerge : MonoBehaviour, IBossIntro
         Transform room = transform.parent;
         float lip = holeRadius * holeAspect * lipFraction;
         Vector2 centre = boss.Position + new Vector2(0f, lip);
-        if (room != null)   // emerge in the middle of the room (centre of its RoomEncounter area)
+        if (room != null)   // emerge in the centre of the room's RoomEncounter area
         {
             RoomEncounter encounter = room.GetComponentInChildren<RoomEncounter>(true);
             BoxCollider2D area = encounter != null ? encounter.GetComponent<BoxCollider2D>() : null;
@@ -145,7 +145,7 @@ public class BossIntroEmerge : MonoBehaviour, IBossIntro
 
         BossArenaAlarm alarm = GetComponent<BossArenaAlarm>();
         if (alarm != null) alarm.Begin();
-        BlockShooting();   // the player can still move, but can't shoot until the fight starts
+        BlockShooting();   // no shooting until the fight starts
 
         // 1. Build-up: stomps from below.
         for (float t = 0f; t < buildUpTime; t += stompInterval)
@@ -155,7 +155,7 @@ public class BossIntroEmerge : MonoBehaviour, IBossIntro
             yield return new WaitForSeconds(stompInterval);
         }
 
-        // 2. Weld the ring: bottom half right-to-left, then the top half (rotated 180) left-to-right.
+        // 2. Weld the ring: one half, then the other half flipped 180 degrees.
         var arcs = new List<SpriteRenderer>();
         boss.PlaySfxFor(cutSound, arcDrawTime * 2f);
         yield return DrawHalf(centre, 1f, arcs, room);
@@ -243,9 +243,8 @@ public class BossIntroEmerge : MonoBehaviour, IBossIntro
     private IEnumerator DrawHalf(Vector2 centre, float sign, List<SpriteRenderer> arcs, Transform room)
     {
         if (arcPrefab == null) yield break;
-        // Scaled so the cut line traces the hole's edge (same width and flattening as the hole). Each half is
-        // a bit taller than half the hole and pushed towards the other by the same amount, so its far edge
-        // still lands on the rim while its ends overlap the other half's at the sides.
+        // Scale so the cut line traces the hole's edge. Each half is stretched by halfOverlap and shifted
+        // toward the other half by the same amount, so its far edge stays on the rim and the ends overlap.
         float sx = holeRadius * ringFit / arcArtRadius;
         float sy = (holeRadius * holeAspect * ringFit + halfOverlap) / arcArtDepth;
         Vector2 artCentre = new Vector2(sign * sx * arcArtCentre.x, sign * sy * arcArtCentre.y);

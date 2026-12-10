@@ -7,8 +7,7 @@ using UnityEngine;
 public enum DoorMask { None = 0, Up = 1, Right = 2, Down = 4, Left = 8 }
 
 /// <summary>
-/// Placeholder room categories. The generator only assigns Start / Boss / Normal as a
-/// sensible default - the room-metadata side is free to overwrite or extend this.
+/// Room categories. The generator marks one Start room, one Boss room and the rest Normal.
 /// </summary>
 public enum RoomType { Normal, Start, Boss }
 
@@ -81,11 +80,10 @@ public class DungeonSettings
 }
 
 /// <summary>
-/// Isaac-style frontier growth:
-///   start in the middle, pop a room off a queue, try to grow into each free neighbour
-///   (skip if occupied / out of bounds / too many neighbours / coin flip), stop at roomCount.
-///   Layouts that stall short of roomCount or lack dead ends are thrown away and retried.
-/// Then BFS from the start gives depth, and the deepest dead end becomes the boss room.
+/// Isaac-style layout growth: start in the middle, take rooms off a queue and try to grow into
+/// each free neighbour (skipped if taken, out of bounds, too crowded or by random chance) until
+/// roomCount is reached. Layouts that fall short or lack dead ends are retried.
+/// Then a BFS from the start gives each room's depth, and the deepest dead end becomes the boss room.
 /// </summary>
 public static class DungeonLayoutGenerator
 {
@@ -152,7 +150,7 @@ public static class DungeonLayoutGenerator
                 queue.Enqueue(node);
             }
 
-            // Isaac trick: if the queue dies early, keep the start room "alive" so growth can continue.
+            // If growth dies out with fewer than 3 rooms, try again from the start room.
             if (queue.Count == 0 && layout.rooms.Count < s.roomCount && layout.rooms.Count < 3)
                 queue.Enqueue(layout.start);
         }
@@ -188,7 +186,7 @@ public static class DungeonLayoutGenerator
             n.type = RoomType.Normal;
         }
 
-        // BFS depth from start (all edges cost 1, so BFS == Dijkstra here).
+        // BFS depth from the start room.
         var q = new Queue<RoomNode>();
         layout.start.depth = 0;
         q.Enqueue(layout.start);
@@ -199,7 +197,7 @@ public static class DungeonLayoutGenerator
                 if (c.depth < 0) { c.depth = n.depth + 1; q.Enqueue(c); }
         }
 
-        // Default tags: start, and boss = deepest dead end.
+        // Boss = deepest dead end (or deepest room if there are no dead ends).
         layout.start.type = RoomType.Start;
         RoomNode boss = null;
         foreach (RoomNode n in layout.Rooms)

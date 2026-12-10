@@ -22,7 +22,6 @@ public class PlayerXPUI : MonoBehaviour
 
     private void Start()
     {
-        // Automatically find the PlayerExperience if not assigned
         if (experience == null)
             experience = FindFirstObjectByType<PlayerExperience>();
 

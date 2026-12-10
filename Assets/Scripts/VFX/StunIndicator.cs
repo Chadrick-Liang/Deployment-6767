@@ -2,10 +2,8 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Looping "stunned" animation (e.g. circling birds) above an enemy's sprite. One per enemy: showing
-/// it again while it's up reuses the same one. It stays for as long as the enemy is actually stunned
-/// (so overlapping stuns from different skills share it) and removes itself when the stun ends or
-/// the enemy dies.
+/// Looping "stunned" animation above an enemy. One per enemy (showing it again reuses it).
+/// Stays while the enemy is stunned and removes itself when the stun ends or the enemy dies.
 /// </summary>
 public class StunIndicator : MonoBehaviour
 {
@@ -14,7 +12,7 @@ public class StunIndicator : MonoBehaviour
     private MobBase mob;
     private SpriteRenderer mobRenderer;
     private float heightOffset;
-    private float lift; // centre of the frame above the point where the drawing starts
+    private float lift; // height of the frame centre above the bottom of the drawing
 
     /// <param name="contentBottom">Fraction of the frame height (from the bottom) where the drawing starts.</param>
     /// <param name="iconWidth">Width of the animation in world units (the same on every enemy).</param>
@@ -43,7 +41,7 @@ public class StunIndicator : MonoBehaviour
             sr.sortingOrder = s.mobRenderer.sortingOrder + 20;
         }
 
-        // Fixed world size, so the icon looks the same on a small mob and a big boss.
+        // Fixed world size, so the icon is the same on small and big enemies.
         float frameWidth = sr.sprite != null ? sr.sprite.bounds.size.x : 1f;
         float scale = iconWidth / Mathf.Max(0.01f, frameWidth);
         go.transform.localScale = Vector3.one * scale;
@@ -65,7 +63,7 @@ public class StunIndicator : MonoBehaviour
         Follow();
     }
 
-    // Bottom of the drawing (not the frame) sits on top of the enemy's sprite.
+    // Puts the bottom of the drawing (not the frame) on top of the enemy's sprite.
     private void Follow()
     {
         if (mobRenderer != null)

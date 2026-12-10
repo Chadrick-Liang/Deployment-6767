@@ -684,7 +684,7 @@ public sealed class EndingCutsceneController : MonoBehaviour
             yield return FadeCanvasGroup(finalTitleGroup, 0f, 1f, 0.8f);
         }
 
-        // Pause on the current deployment, then tick over to the next one (6767 -> 6768).
+        // Pause on the current deployment number, then tick it up by one (e.g. 6767 -> 6768).
         yield return new WaitForSeconds(numberChangePause);
         yield return DeploymentNumberFx.Change(finalTitleText, FormatFinalTitle, current, current + 1, titleColor);
 

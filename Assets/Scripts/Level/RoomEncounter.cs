@@ -3,9 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Keeps a room's enemies inactive until the player enters, then tells its
-/// <see cref="RoomController"/> to lock the doors, and to reopen them once every enemy is dead.
-/// The encounter never touches doors directly.
+/// Keeps a room's enemies idle (AI off) until the player enters, then has its
+/// <see cref="RoomController"/> lock the doors and reopen them once every enemy is dead.
 /// </summary>
 [DisallowMultipleComponent]
 [RequireComponent(typeof(BoxCollider2D))]
@@ -21,7 +20,6 @@ public sealed class RoomEncounter : MonoBehaviour
     [Tooltip("Hand-built scenes only: used when no RoomController is found, to make one on this object.")]
     [SerializeField] private Door[] arenaDoors = Array.Empty<Door>();
 
-    // Enemies stay inactive until the player enters; the room's doors lock during the fight and reopen when it's cleared.
     private RoomController room;   // found in the parents (or made from Arena Doors in hand-built scenes)
 
     public bool Started { get; private set; }
@@ -77,15 +75,15 @@ public sealed class RoomEncounter : MonoBehaviour
     {
         UpdatePlayerRoom(other);
         
-        // Also handles a player that begins the scene already inside this room.
+        // Also catches a player who starts the scene already inside this room.
         if (EncounterRoom.IsPlayer(other))
             StartEncounter();
     }
 
     /// <summary>
-    /// Replace this encounter's enemies at runtime (used by <see cref="EnemySpawner"/>).
-    /// Any enemies previously registered (e.g. hand-placed in the room prefab) are destroyed,
-    /// and the new ones are kept inactive until the player enters. Ignored once the fight has started.
+    /// Replaces this encounter's enemies at runtime (used by <see cref="EnemySpawner"/>).
+    /// Old enemies (e.g. hand-placed in the prefab) are destroyed. The new ones are active
+    /// but their AI stays off until the player enters. Ignored once the fight has started.
     /// </summary>
     public void SetEnemies(IEnumerable<MobBase> newEnemies)
     {
@@ -129,7 +127,7 @@ public sealed class RoomEncounter : MonoBehaviour
 
     private System.Collections.IEnumerator WakeEnemiesAfterDelay()
     {
-        // Scaled time, so pausing / level-up screens hold the delay too.
+        // Scaled time, so pause and level-up screens hold the delay too.
         yield return new WaitForSeconds(wakeDelay);
         WakeEnemies();
     }
@@ -152,7 +150,7 @@ public sealed class RoomEncounter : MonoBehaviour
             room.CompleteCombat(true);   // reopen the doors
     }
 
-    // for assigning the room to enemies
+    // Tells each enemy which room it belongs to.
     private void AssignEnemyRooms()
 {
     foreach (MobBase enemy in enemies)
@@ -162,6 +160,7 @@ public sealed class RoomEncounter : MonoBehaviour
     }
 }
 
+    // Tells the player's room tracker it is now in this room.
     private void UpdatePlayerRoom(Collider2D other)
 {
     if (!EncounterRoom.IsPlayer(other))
@@ -180,8 +179,8 @@ public sealed class RoomEncounter : MonoBehaviour
 internal static class EncounterRoom
 {
     /// <summary>
-    /// Find the encounter's room: the assigned one, else a RoomController in the parents, else
-    /// (hand-built scenes) a new RoomController on the encounter itself using its legacy door list.
+    /// Finds the encounter's room: the assigned one, else a RoomController in the parents, else
+    /// (hand-built scenes) a new RoomController on the encounter made from its door list.
     /// </summary>
     public static RoomController Resolve(Component encounter, RoomController assigned, Door[] legacyDoors)
     {

@@ -1,10 +1,10 @@
 using UnityEngine;
 
 /// <summary>
-/// Light blue glowing circle on the ground showing the Wrench Full Spin's hit radius while it spins.
-/// WeaponAttackController calls Show(radius) when the spin starts, Pulse() on the impact frame and Hide()
-/// when it ends. Added to the Weapon at runtime if it isn't there; add it yourself to tweak the look.
-/// Built from ProceduralSprites, unlit so dark rooms don't dim it.
+/// Glowing circle on the ground showing the Wrench Full Spin's hit radius.
+/// WeaponAttackController calls Show(radius) at spin start, Pulse() on the impact frame and Hide() at the end.
+/// Added at runtime if missing; add it yourself to tweak the look.
+/// Unlit, so dark rooms don't dim it.
 /// </summary>
 public class FullSpinRangeIndicator : MonoBehaviour
 {
@@ -39,7 +39,7 @@ public class FullSpinRangeIndicator : MonoBehaviour
     private float pulseTimer = -1f;
     private float growTimer;
 
-    /// <summary>The circle is centred on this (the player root: Full Spin hits are measured from there).</summary>
+    /// <summary>Centres the circle on this (the player root, where Full Spin hits are measured from).</summary>
     public void SetFollowTarget(Transform target) => followTarget = target;
 
     public void Show(float hitRadius)
@@ -69,7 +69,7 @@ public class FullSpinRangeIndicator : MonoBehaviour
     {
         if (root != null) return;
 
-        // Not parented to the player, so sprite flipping / scaling never distorts the circle.
+        // Not parented to the player, so flipping / scaling never distorts the circle.
         root = new GameObject("Full Spin Range");
         fill = NewLayer("Fill", ProceduralSprites.SoftCircle, sortingOrder - 1);
         glow = NewLayer("Glow", ProceduralSprites.Ring, sortingOrder);
@@ -137,8 +137,8 @@ public class FullSpinRangeIndicator : MonoBehaviour
 
         float r = radius * scale;
 
-        // Sprites are 1 unit wide. Edge (ThinRing) line sits at 0.985 of its half-width,
-        // Glow (Ring) peaks at 0.88, Fill (SoftCircle) fades out to the edge.
+        // Sprites are 1 unit wide. Scale so each ring's bright line lands on r:
+        // ThinRing's line is at 0.985 of its half-width, Ring peaks at 0.88.
         edge.transform.localScale = Vector3.one * (r / (0.5f * 0.985f));
         glow.transform.localScale = Vector3.one * (r / (0.5f * 0.88f));
         fill.transform.localScale = Vector3.one * (r * 2f);

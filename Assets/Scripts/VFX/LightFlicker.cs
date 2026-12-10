@@ -3,11 +3,11 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
-/// Random flicker for a Light2D (and optional glow sprites that dim with it).
-/// WallLight preset: faint shimmer + occasional bursts of quick, sharp flickers.
-/// Object preset: slow drift + occasional soft dips that fade in and out.
-/// Every instance is randomly seeded and offset, so lights never flicker in sync.
-/// Pick Custom to tune the values by hand.
+/// Random flicker for a Light2D and optional glow sprites that dim with it.
+/// WallLight preset: shimmer, frequent sharp flickers and the odd outage.
+/// Object preset: slow drift and occasional soft dips.
+/// Each instance is randomly seeded so lights don't flicker in sync.
+/// Pick Custom to set the values by hand.
 /// </summary>
 [DisallowMultipleComponent]
 public class LightFlicker : MonoBehaviour
@@ -80,7 +80,7 @@ public class LightFlicker : MonoBehaviour
     void Awake()
     {
         if (targetLight == null) targetLight = GetComponentInChildren<Light2D>(true);
-        ApplyPreset(); // presets always use the values in this script
+        ApplyPreset(); // non-Custom presets overwrite the Inspector values
         Capture();
     }
 
@@ -111,7 +111,7 @@ public class LightFlicker : MonoBehaviour
 
     IEnumerator Bursts()
     {
-        // random start so identical prefabs don't sync up
+        // Random start delay so identical prefabs don't sync up.
         yield return new WaitForSeconds(Random.Range(0f, burstInterval.y));
         while (true)
         {
@@ -126,7 +126,7 @@ public class LightFlicker : MonoBehaviour
             }
             if (outageChance > 0f && Random.value < outageChance)
             {
-                // light dies, then sputters back to life
+                // Light dies, then sputters back on.
                 targetLevel = 0f;
                 yield return new WaitForSeconds(Random.Range(outageDuration.x, outageDuration.y));
                 int sputters = Random.Range(1, 4);

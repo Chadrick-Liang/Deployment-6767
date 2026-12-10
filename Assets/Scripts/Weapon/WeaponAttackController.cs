@@ -81,7 +81,6 @@ public class WeaponShoot : MonoBehaviour
     [SerializeField, Min(0)] private int maxBlocksPerSwing = 0;
     private int blocksThisSwing;
 
-    // special attack references
     [Header("Wrench Special Attack")]
     [SerializeField] private WrenchSpecialAttackData wrenchSpecialData;
     [SerializeField] private GameObject wrenchProjectilePrefab;
@@ -91,8 +90,8 @@ public class WeaponShoot : MonoBehaviour
     private WeaponData currentWeapon;
     private float nextAttackTime;
     private bool isMeleeAttacking;
-    // True only while the Full Spin body clip drives the attack. Normal swings are driven by
-    // WeaponSwing, which deals its own damage, so the body clip's events must be ignored then.
+    // True only during the Full Spin, which is driven by the body clip's events. Normal swings
+    // are driven by WeaponSwing (which deals its own damage), so those events are ignored then.
     private bool isFullSpinAttack;
     private Vector2 currentMeleeDirection = Vector2.right;
     private Vector3 rangedSpriteLocalPosition;
@@ -118,7 +117,7 @@ public class WeaponShoot : MonoBehaviour
     private float EffectiveMeleeAttackRate =>
         BaseAttackRate * ActiveWrenchAttackSpeedMultiplier;
 
-    // updated based on glass cannon skill and player stats
+    // Rolls attack damage from PlayerStats, scaled by the skill damage multiplier (Glass Cannon).
     private int RollDamage(float multiplier = 1f)
     {
         float glassCannonMultiplier = skillManager != null
@@ -164,7 +163,7 @@ public class WeaponShoot : MonoBehaviour
         weaponSwing != null &&
         weaponSwing.IsGuarding(bullet);
 
-    /// <summary>Deflect skill: send an enemy bullet back at its shooter. Called by WeaponSwing on arc contact.</summary>
+    /// <summary>Deflect skill: send an enemy bullet back at its shooter. Used by HandleMeleeProjectile.</summary>
     public bool TryDeflectBullet(Bullet bullet)
     {
         if (bullet == null ||
@@ -183,10 +182,9 @@ public class WeaponShoot : MonoBehaviour
     }
 
     /// <summary>
-    /// The one place enemy projectiles are stopped by the Wrench, for BOTH timing checks:
-    /// the slash arc touching the bullet (WeaponSwing) and the bullet reaching the player mid-swing /
-    /// mid-Full-Spin (PlayerHealth.TryDeflectProjectile). So Block and Deflect always share the same timing.
-    /// Deflect skill: send it back. Otherwise (no skill, or a bullet that can't be deflected): block it.
+    /// Handles every enemy projectile the wrench stops, whether the slash arc touched it (WeaponSwing)
+    /// or it reached the player mid-swing (PlayerHealth.TryDeflectProjectile).
+    /// With the Deflect skill it is sent back; otherwise, or if it can't be deflected, it is blocked.
     /// </summary>
     public bool HandleMeleeProjectile(Bullet bullet)
     {
@@ -216,11 +214,11 @@ public class WeaponShoot : MonoBehaviour
         return true;
     }
 
-    // speacial attack ui
+    // Used by the special attack UI.
     public WeaponData CurrentWeapon => currentWeapon;
     public event System.Action OnWeaponChanged;
 
-    // special attack variables
+    // Special attack state
     private SpecialAttackCharge specialCharge;
     private bool isWrenchAway;
     private bool hasRemainingWrenchWhileThrown;
@@ -237,7 +235,7 @@ public class WeaponShoot : MonoBehaviour
         Mouse.current.leftButton.isPressed &&
         currentWeapon != null;
 
-    // testing purposes -> allow weapon switching
+    // Used to tell which weapon is equipped and by SwitchWeapon (lobby weapon switch).
     [Header("Available Weapons")]
     [SerializeField] private WeaponData nailGunWeapon;
     [SerializeField] private WeaponData wrenchWeapon;
@@ -248,8 +246,8 @@ public class WeaponShoot : MonoBehaviour
              "The spin covers a whole circle, so the full bonus adds a lot of area.")]
     [SerializeField, Range(0f, 1f)] private float fullSpinRangeBonusShare = 1f;
 
-    // Full Spin hit radius: the wrench's finisher range plus part of the Wrench Range skill bonus.
-    // Used for both the hit check and the blue range circle, so they always match.
+    // Full Spin hit radius: finisher range plus a share of the Wrench Range bonus.
+    // Used by both the hit check and the blue range circle so they match.
     private float FullSpinRadius(MeleeWeaponData weapon) =>
         weapon.finisherAttackRange +
         (skillManager != null ? skillManager.MeleeRangeBonus * fullSpinRangeBonusShare : 0f);
@@ -286,8 +284,7 @@ public class WeaponShoot : MonoBehaviour
         if (bodyRenderer != null)
             bodyDefaultMaterial = bodyRenderer.sharedMaterial;
 
-        // Keeps older prefab and scene instances functional until they are
-        // resaved with the component explicitly attached.
+        // Fallback for older prefabs that don't have WeaponSwing attached.
         if (weaponSwing == null)
             weaponSwing = gameObject.AddComponent<WeaponSwing>();
 
@@ -332,17 +329,17 @@ public class WeaponShoot : MonoBehaviour
             return;
         }
 
-        // Melee weapons use individual clicks.
+        // Melee: one swing per click.
         if (currentWeapon is MeleeWeaponData)
         {
-            // Right-click activates the special attack.
+            // Right-click: throw the wrench (special attack).
             if (Mouse.current.rightButton.wasPressedThisFrame)
             {
                 HandleWrenchSpecialAttack();
             }
 
-            // A normal build has no wrench to attack with while it is away. Dual
-            // Wrench keeps one in hand and temporarily uses the single-wrench path.
+            // Can't swing while the only wrench is thrown. With Dual Wrench,
+            // one stays in hand and swings like a single wrench.
             if (!CanUseHeldWrench)
                 return;
 
@@ -354,8 +351,8 @@ public class WeaponShoot : MonoBehaviour
             return;
         }
 
-        // Ranged weapons retain hold-to-fire behaviour.
-        // Right-click activates the Nailgun special attack.
+        // Ranged: hold to fire.
+        // Right-click: Nailgun special attack.
         if (Mouse.current.rightButton.wasPressedThisFrame)
         {
             HandleNailGunSpecialAttack();
@@ -418,7 +415,7 @@ public class WeaponShoot : MonoBehaviour
         }
     }
 
-    // special melee attack method
+    // Wrench special attack: throw the wrench.
     private void HandleWrenchSpecialAttack()
     {
         // Prevent throwing during another attack or while wrench is away.
@@ -501,10 +498,8 @@ public class WeaponShoot : MonoBehaviour
             return;
         }
 
-        // Calculate special attack damage.
         int specialDamage = RollDamage(wrenchSpecialData.DamageMultiplier);
 
-        // Initialise the projectile.
         projectile.Initialize(
             direction,
             specialDamage,
@@ -528,8 +523,7 @@ public class WeaponShoot : MonoBehaviour
         isWrenchAway = true;
         wrenchReturnTime = 0f;
 
-        // A single-wrench build has thrown its only wrench. A dual-wrench build
-        // keeps the primary visible and attacks normally until the offhand returns.
+        // Hide the held wrench unless Dual Wrench left one in hand.
         if (weaponSprite != null)
             weaponSprite.enabled = hasRemainingWrenchWhileThrown;
         RefreshWrenchPresentation();
@@ -538,7 +532,7 @@ public class WeaponShoot : MonoBehaviour
             $"[Wrench Special] Thrown! Damage: {specialDamage}"
         );
     }
-    // 2 additional methods for special attack
+    // Non-boomerang wrench vanished: it comes back after RecoveryTime.
     private void OnWrenchProjectileDestroyed()
     {
         Debug.Log("[Wrench Special] Projectile disappeared. Recovery started!");
@@ -574,7 +568,7 @@ public class WeaponShoot : MonoBehaviour
         Debug.Log("[Wrench Special] Wrench returned!");
     }
 
-    // special ranged attack method
+    // Nailgun special attack: Overdrive (faster fire rate for a while).
     private void HandleNailGunSpecialAttack()
     {
         // Only allow the special while the Nailgun is equipped.
@@ -611,7 +605,7 @@ public class WeaponShoot : MonoBehaviour
             return;
         }
 
-        // Consume 10 charge.
+        // Start the cooldown.
         if (!specialCharge.TryStartCooldown())
             return;
 
@@ -633,7 +627,7 @@ public class WeaponShoot : MonoBehaviour
             " seconds."
         );
     }
-    // expiry method for special ranged attack
+    // Ends Overdrive when its time runs out.
     private void UpdateNailGunSpecialAttack()
     {
         if (!isNailGunSpecialActive)
@@ -684,7 +678,7 @@ public class WeaponShoot : MonoBehaviour
 
         Debug.Log("[WeaponShoot] Weapon selected: " + currentWeapon.weaponName);
 
-        // for special attack ui
+        // Lets the special attack UI update its icon.
         OnWeaponChanged?.Invoke();
     }
 
@@ -795,10 +789,9 @@ playerRoomTracker != null
 
         PlayAttackSound();
 
-        // for special range attack
         float attackRateMultiplier = 1f;
 
-        // Only apply the multiplier to the Nailgun.
+        // Overdrive only speeds up the Nailgun.
         if (isNailGunSpecialActive &&
             currentWeapon == nailGunWeapon)
         {
@@ -834,8 +827,7 @@ playerRoomTracker != null
             isMeleeAttacking = true;
             isFullSpinAttack = true;
 
-            // The full-spin body clip already contains the wrench artwork.
-            // Hide the standalone weapon so it is not drawn twice.
+            // The Full Spin body clip already draws the wrench, so hide the weapon sprite.
             if (weaponSprite != null)
                 weaponSprite.enabled = false;
             RefreshWrenchPresentation();
@@ -876,9 +868,8 @@ playerRoomTracker != null
                 ? (Vector2)weaponPivot.right
                 : Vector2.right;
 
-            // Aim from the player's centre: that's where the hit wedge is measured from.
-            // (Aiming from the hand, which sits off to the side, tilted the swing away from
-            // enemies close to the player, so some swings missed what the cursor was on.)
+            // Aim from the player's centre, where the swing is placed from. Aiming from the
+            // hand (off to the side) tilts the swing away from nearby enemies.
             if (weaponAim != null &&
                 weaponAim.TryGetPointerDirectionFrom(playerRoot.position, out Vector2 pointerDirection))
             {
@@ -944,9 +935,8 @@ if (!weaponSwing.TrySwing(
             ? skillSfxOutput
             : (gunAudioSource != null ? gunAudioSource.outputAudioMixerGroup : null);
 
-    // Extra layer on every wrench swing: Wrench Range (woosh). Skill sounds that belong to a hit
-    // (Dual Wrench, Electric Wrench) play from PlayWrenchSkillHitSounds instead, so a swing that
-    // hits nothing only makes the normal air swing sound.
+    // Extra sound on normal wrench swings: the Wrench Range woosh. Hit-only skill sounds
+    // (Dual Wrench, Electric Wrench) are in PlayWrenchSkillHitSounds.
     private void PlayWrenchSkillSwingSounds(bool normalSwing)
     {
         if (!(currentWeapon is MeleeWeaponData))
@@ -1009,23 +999,8 @@ if (!weaponSwing.TrySwing(
 
             return;
         }
-
-        // Normal first and second Wrench swings.
-        // int hits = meleeWeapon.AttackWithRange(
-        //     playerRoot.gameObject,
-        //     playerRoot,
-        //     currentMeleeDirection,
-        //     meleeWeapon.normalAttackRange + skillManager.MeleeRangeBonus,
-        //     RollWrenchDamage(),
-        //     ResolveElectricWrenchDamage,
-        //     ApplyElectricWrenchHit
-        // );
-
-        // if (hits > 0)
-        //     PlayMeleeHitSound(meleeWeapon, false);
     }
 
-    // Called by MeleeAnimationRelay at the end of the swing.
     // Called by MeleeAnimationRelay when a body melee clip ends. Only the Full Spin is
     // finished by its clip; normal swings are finished by WeaponSwing's callback.
     public void OnMeleeAnimationFinished()
@@ -1097,9 +1072,8 @@ if (!weaponSwing.TrySwing(
         playerAnimation?.ResetAttackPlaybackSpeed();
         SfxPlayer.StopLoop(ref electricWrenchLoop);
 
-        // Boss intros only disable this component to block attacks; the primary wrench
-        // stays visible then, so the offhand must too. Hide the offhand only when the
-        // whole Weapon object goes away (death, exit portal), like the primary does.
+        // Boss intros only disable this component, and the main wrench stays visible, so keep
+        // the offhand too. Hide it only when the whole Weapon object is disabled (death, exit portal).
         if (gameObject.activeInHierarchy)
             return;
 
@@ -1323,7 +1297,7 @@ if (!weaponSwing.TrySwing(
         PlayWeaponSfx(clip, gunAudioSource, hitPitchVariation);
     }
 
-    /// <summary>Called by PlayerHealth when a projectile is deflected.</summary>
+    /// <summary>Called by TryDeflectBullet when a projectile is deflected.</summary>
     public void PlayDeflectSound()
     {
         AudioSource source = deflectAudioSource != null ? deflectAudioSource : gunAudioSource;
@@ -1337,9 +1311,8 @@ if (!weaponSwing.TrySwing(
     }
 
     /// <summary>
-    /// One-shot through the same mixer group as 'source', with a random pitch per play. Each sound gets its own
-    /// short-lived AudioSource, so overlapping shots each keep their own pitch (PlayOneShot on one shared source
-    /// can't vary pitch per shot, and pitching the mixer group would bend every sound in it at once).
+    /// Plays a one-shot through 'source's mixer group with a random pitch. Uses SfxPlayer
+    /// (not PlayOneShot) so overlapping sounds can each have their own pitch.
     /// </summary>
     private void PlayWeaponSfx(AudioClip clip, AudioSource source, float pitchVariation)
     {

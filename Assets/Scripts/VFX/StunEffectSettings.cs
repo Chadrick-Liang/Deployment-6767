@@ -1,9 +1,8 @@
 using UnityEngine;
 
 /// <summary>
-/// How a stunned enemy looks: a tint on its sprite plus a looping animation (e.g. circling birds)
-/// above its head. One asset is shared by every skill that stuns (Wall Pin, Electric Wrench, ...)
-/// so they all look the same.
+/// How a stunned enemy looks: a sprite tint plus a looping animation above its head.
+/// One asset shared by every stunning skill so they all look the same.
 /// </summary>
 [CreateAssetMenu(fileName = "StunnedEffect", menuName = "VFX/Stun Effect Settings")]
 public class StunEffectSettings : ScriptableObject
@@ -21,7 +20,7 @@ public class StunEffectSettings : ScriptableObject
     [Tooltip("Extra height above the top of the enemy's sprite (world units). Negative = overlap the head.")]
     public float heightOffset = -0.05f;
 
-    /// <summary>Stuns the mob for 'duration' with this look.</summary>
+    /// <summary>Stuns the mob for 'duration' with this look. Skips dead or crowd-control-immune mobs.</summary>
     public void Apply(MobBase mob, float duration)
     {
         if (mob == null || mob.IsDead || mob.ImmuneToCrowdControl || duration <= 0f) return;

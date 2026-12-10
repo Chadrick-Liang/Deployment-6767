@@ -2,9 +2,9 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// Plays a sprite-sheet effect (e.g. the 6-frame SFX sheets) on a SpriteRenderer, without an Animator or prefab.
-///   SpriteFx.Spawn(...) - creates a new effect object in the world (impact, muzzle flash, beam, fire wall...).
-/// Assign the frames in the Inspector by expanding the sliced sheet and dragging its sprites into the array, in order.
+/// Plays a sprite-sheet animation on a new SpriteRenderer, without an Animator or prefab.
+/// Use SpriteFx.Spawn(...) to create one (impact, muzzle flash, beam, fire wall...).
+/// The frames come from the caller, in order.
 /// </summary>
 public class SpriteFx : MonoBehaviour
 {
@@ -19,8 +19,8 @@ public class SpriteFx : MonoBehaviour
     public SpriteRenderer Renderer => sr;
 
     /// <summary>
-    /// Spawns an effect. fps = frames per second. loop = repeat until Stop()/lifetime; otherwise plays once and removes itself.
-    /// lifetime > 0 removes it after that many seconds (with a short fade). sortingOrder is on the given sorting layer.
+    /// Spawns an effect. loop = repeat until Stop() or lifetime ends; otherwise it plays once and removes itself.
+    /// lifetime > 0 removes it after that many seconds, with a short fade.
     /// </summary>
     public static SpriteFx Spawn(Sprite[] frames, Vector2 position, float angleDeg, Vector2 scale, float fps = 12f,
                                  bool loop = false, float lifetime = 0f, string sortingLayer = "Default",

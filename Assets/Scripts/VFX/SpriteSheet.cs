@@ -2,8 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Cuts a sprite-sheet texture into a regular grid of frames at runtime (left-to-right, top-to-bottom),
-/// without touching the texture's import settings. Results are cached.
+/// Cuts a sprite sheet into a grid of frames at runtime (left to right, top to bottom). Results are cached.
 /// </summary>
 public static class SpriteSheet
 {

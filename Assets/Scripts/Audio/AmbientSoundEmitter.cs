@@ -2,8 +2,7 @@ using UnityEngine;
 using UnityEngine.Audio;
 
 /// <summary>
-/// Plays a random clip every few seconds: steam vents, drips, distant creaks, flickering lights...
-/// Drop one on any object (a room prefab, a vent, the scene's GameAudio object).
+/// Plays a random clip every few seconds (steam, drips, creaks...). Can go on any object.
 /// </summary>
 public class AmbientSoundEmitter : MonoBehaviour
 {

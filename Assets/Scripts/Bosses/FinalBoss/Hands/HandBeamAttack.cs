@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Charged beam (Plasma hand): pull back, a warning line tracks the player (the hand keeps backing away from them
-/// while it aims) and locks, then a laser fires along it,
-/// damaging every tick. The laser is the BeamRepeat frames stretched from the muzzle to Beam Length.
-/// The charge orb, laser and muzzle flare are placed in LateUpdate AFTER the IK has solved the arm (execution
-/// order 100), so they sit exactly on the muzzle instead of a frame behind it.
+/// Charged beam (Plasma hand): the hand pulls back, a warning line tracks the player (the hand keeps backing away
+/// while aiming) and then locks, and a laser fires along it, damaging every tick.
+/// The laser is the BeamRepeat frames stretched from the muzzle to Beam Length.
+/// Effects are placed in LateUpdate after the arm IK has run (execution order 100), so they sit exactly on the
+/// muzzle instead of a frame behind.
 /// </summary>
 [DefaultExecutionOrder(100)]
 public class HandBeamAttack : HandAttack

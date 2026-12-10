@@ -5,10 +5,10 @@ using UnityEngine.UI;
 /// <summary>
 /// Red border around the screen edges:
 ///   - flashes when the player takes damage, then fades out
-///   - pulses like a heartbeat while health is low (Low Health Percent of max HP or less), faster when critical,
-///     playing Pulse Sound on every beat so the sound and the flash stay in sync.
-/// Put it on a full-screen UI Image (raycast off) that uses the DamageVignette sprite.
-/// The pulse follows game time, so it holds still while the game is paused (skill screen).
+///   - pulses like a heartbeat while health is low, faster when critical,
+///     playing Pulse Sound on each beat.
+/// Put it on a full-screen UI Image that uses the DamageVignette sprite.
+/// The pulse uses game time, so it freezes while the game is paused.
 /// </summary>
 [RequireComponent(typeof(Image))]
 public class DamageVignette : MonoBehaviour
@@ -107,7 +107,7 @@ public class DamageVignette : MonoBehaviour
         SetAlpha(Mathf.Max(hurtAlpha, pulse));
     }
 
-    // HP at or below which a fraction of max HP counts as reached (always at least 1 HP).
+    // Turns a fraction of max HP into an HP value (at least 1).
     private int ThresholdHp(float fraction)
     {
         return Mathf.Max(1, Mathf.FloorToInt(playerHealth.Max * fraction));

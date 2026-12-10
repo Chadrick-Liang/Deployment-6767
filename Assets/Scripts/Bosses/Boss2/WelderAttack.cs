@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Base for welder attacks: triggers when the player is in its hit area. Visuals live in the prefabs
+// Base for welder attacks: only used when the player is in the hit area. Visuals live in the prefabs.
 public abstract class WelderAttack : BossAttack
 {
     private readonly List<GameObject> spawned = new List<GameObject>();
@@ -48,7 +48,7 @@ public abstract class WelderAttack : BossAttack
         while (Time.time - startTime < time) yield return null;
     }
 
-    /// <summary>Spawns a tracked prefab. lifetime 0 = removes itself.</summary>
+    /// <summary>Spawns a tracked prefab. lifetime 0 = the prefab removes itself.</summary>
     protected GameObject SpawnEffect(GameObject prefab, Vector2 position, float lifetime)
     {
         if (prefab == null) return null;

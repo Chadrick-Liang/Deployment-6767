@@ -9,15 +9,13 @@ public enum GlowBlend
     Multiply,
     /// <summary>Lerp RGBA toward the layer colour by strength (alpha included).</summary>
     Override,
-    /// <summary>Lerp RGB toward white by strength (hue kept, paler/brighter); alpha raised to at least the layer's alpha.</summary>
+    /// <summary>Lerp RGB toward white by strength; alpha raised to at least the layer's alpha.</summary>
     Brighten
 }
 
 /// <summary>
-/// Owns the colour of a bullet's glow sprite. Skills never write the colour directly:
-/// each one sets its own named layer, and layers are blended over the prefab's base
-/// glow colour in ascending 'order'. So effects stack (e.g. multi-nail tint, then the
-/// ricochet shift on top), and new skills just add another layer.
+/// Owns the colour of a bullet's glow sprite. Skills don't set the colour directly; each sets a
+/// named layer, and layers are blended over the base colour in ascending 'order' so effects stack.
 /// </summary>
 [DisallowMultipleComponent]
 public class NailGlow : MonoBehaviour
@@ -32,7 +30,7 @@ public class NailGlow : MonoBehaviour
         public float strength;
         public int order;
         public GlowBlend blend;
-        public int sequence; // tie-break: earlier SetLayer wins position
+        public int sequence; // tie-break for equal order: first added goes first
     }
 
     private readonly List<Layer> layers = new List<Layer>();
@@ -42,10 +40,10 @@ public class NailGlow : MonoBehaviour
 
     public Color CurrentColor { get; private set; }
 
-    /// <summary>Raised whenever the stacked glow colour changes (for effects that follow it, e.g. trails).</summary>
+    /// <summary>Raised when the glow colour is recalculated (e.g. so trails can follow it).</summary>
     public event System.Action<Color> Changed;
 
-    // Size pulse ("pop"), shared by any skill that wants a moment of emphasis.
+    // Size pulse ("pop") any skill can trigger.
     private Vector3 baseScale = Vector3.one;
     private float pulsePeak = 1f;
     private float pulseDuration;
@@ -78,8 +76,8 @@ public class NailGlow : MonoBehaviour
     }
 
     /// <summary>
-    /// Briefly scale the glow up to 'peakScale' times its size, then ease back over 'duration'.
-    /// A new pulse replaces a running one (the bigger peak wins if one is still near its start).
+    /// Scales the glow up to 'peakScale' times its size, then eases back over 'duration'.
+    /// Restarts any running pulse, keeping the larger of the new peak and its current size.
     /// </summary>
     public void Pulse(float peakScale, float duration)
     {

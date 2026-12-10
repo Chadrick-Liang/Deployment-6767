@@ -12,18 +12,16 @@ public enum PlayerStatType
 }
 
 /// <summary>
-/// Levelled player stats (each stat goes from level 1 to 5 on its own). x = the stat's level:
+/// Levelled player stats (each from level 1 to 5). x = the stat's level:
 ///   Defense       -> x, giving x / (x + 5) damage reduction (applied by PlayerHealth)
 ///   Health        -> 50 + 7(x - 1) max HP
-///   Attack Damage -> 3 + 0.5(x - 1) per hit
-///   Attack Speed  -> 2 + 0.5(x - 1) attacks per second (melee swing length = 1 / this)
+///   Attack Damage -> weapon's damage + 0.5(x - 1) per hit
+///   Attack Speed  -> 2 + 0.25(x - 1) attacks per second (replaces the weapon's attackRate)
 ///   Move Speed    -> 1 + 0.25(x - 1) x PlayerMovement's Move Speed
-/// Damage and attack speed replace the weapon assets' own damage / attackRate. Put it on the player ROOT,
-/// next to PlayerHealth.
+/// Put it on the player root, next to PlayerHealth.
 ///
-/// Level = base level (Starting Levels below, or carried from the previous stage) + lobby RAM upgrades
-/// (each tier bought = +1 level, read from SaveManager; weapon-specific upgrades only count for the weapon
-/// in hand), capped at Max Level.
+/// Level = base level (Starting Levels, or carried from the last stage) + lobby RAM upgrades
+/// (+1 per tier bought; weapon-specific upgrades only count for the weapon in hand), capped at Max Level.
 /// </summary>
 [RequireComponent(typeof(PlayerHealth))]
 public class PlayerStats : MonoBehaviour
@@ -49,8 +47,8 @@ public class PlayerStats : MonoBehaviour
     // Extra levels from lobby RAM upgrades, indexed by (int)PlayerStatType.
     private readonly int[] upgradeLevels = new int[Enum.GetValues(typeof(PlayerStatType)).Length];
 
-    // Damage stat can be fractional (3.5) but IDamageable takes ints. The leftover fraction
-    // carries into the next attack, so 3.5 deals 3, 4, 3, 4... (averages exactly 3.5).
+    // Damage can be fractional but IDamageable takes ints, so the fraction carries into the
+    // next attack (3.5 deals 3, 4, 3, 4...).
     private float damageRemainder;
 
     // ---- Stat values (from the final level: base + lobby upgrades) ----
@@ -60,7 +58,7 @@ public class PlayerStats : MonoBehaviour
     (weaponShoot != null && weaponShoot.CurrentWeapon != null
         ? weaponShoot.CurrentWeapon.damage
         : 1)
-    + 0.5f * (GetLevel(PlayerStatType.AttackDamage) - 1); // base damage + 0.5 per level
+    + 0.5f * (GetLevel(PlayerStatType.AttackDamage) - 1); // weapon damage (1 if none) + 0.5 per level
     public float AttackSpeed => 2f + 0.25f * (GetLevel(PlayerStatType.AttackSpeed) - 1);
     public float MovementSpeed => 1f + 0.25f * (GetLevel(PlayerStatType.MovementSpeed) - 1);
 
@@ -103,8 +101,7 @@ public class PlayerStats : MonoBehaviour
     // ---------------------------------------------------------------- lobby upgrades
 
     /// <summary>
-    /// Re-reads the lobby RAM upgrades (after buying one, or when the weapon changes) and applies any
-    /// level changes.
+    /// Re-reads lobby RAM upgrades (after a purchase or weapon change) and applies any level changes.
     /// </summary>
     public void RefreshUpgradeLevels()
     {
@@ -133,7 +130,7 @@ public class PlayerStats : MonoBehaviour
             upgradeLevels[(int)stat] = SaveManager.Instance.GetUpgradeLevels(stat, weapon);
     }
 
-    // The weapon in hand; before the weapon script has picked one, the run's weapon.
+    // The weapon in hand, or the run's weapon if none is equipped yet.
     private UpgradeWeapon CurrentWeaponKind()
     {
         WeaponData weapon = weaponShoot != null ? weaponShoot.CurrentWeapon : null;
@@ -208,8 +205,8 @@ public class PlayerStats : MonoBehaviour
     }
 
     /// <summary>
-    /// Whole damage for one attack: AttackDamage x multiplier, with the fractional part carried
-    /// over to the next call. Call once per attack.
+    /// Whole damage for one attack (AttackDamage x multiplier). The fraction carries over to
+    /// the next call, so call once per attack.
     /// </summary>
     public int RollAttackDamage(float multiplier = 1f)
     {

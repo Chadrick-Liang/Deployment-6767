@@ -136,7 +136,6 @@ public class RangedMob : MobBase
         Gizmos.DrawWireSphere(transform.position, shootRange + rangeBuffer);
     }
 
-    // for getting stunned skill
     protected override void OnStunStarted()
 {
     shooting = false;

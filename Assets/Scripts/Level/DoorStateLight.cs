@@ -2,10 +2,9 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
-/// Small ambient light on a door frame that shows the door's state:
-/// red while Locked (room in combat), cyan while Open. Fades between the two.
-/// Put it on the Door root; it drives the Light2D on a child (created by the setup, "StateLight").
-/// Locked doors also pulse gently so they read as "active / blocked".
+/// Small light on a door that shows its state: red and gently pulsing while Locked,
+/// cyan while Open, fading between the two.
+/// Put it on the Door root; it drives the Light2D on a child.
 /// </summary>
 [DisallowMultipleComponent]
 public class DoorStateLight : MonoBehaviour

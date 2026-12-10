@@ -2,12 +2,11 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Glow for a final-boss hand, the way Boss 1's slash glow works (an unlit glow sprite that follows the frame
-/// being shown), so it shines whatever the room lighting is:
-///   - Arm pieces: a soft glow over the arm's energy highlights (white for the light hand, purple for the void hand).
-///     The arm itself keeps its own lit look.
+/// Glow for a final-boss hand, like Boss 1's slash glow (an unlit glow sprite that follows the current frame),
+/// so it shines whatever the room lighting:
+///   - Arm pieces: a soft glow over the arm's energy highlights. The arm itself stays lit normally.
 ///   - Effects: every effect the hand spawns (HandAttack.PlayFx) and every projectile it fires is drawn unlit,
-///     with a soft glow layer behind it.
+///     with a glow or outline layer behind it.
 /// Glow frames are separate "_Glow" sheets sliced exactly like their art; Sources[i] glows with Glows[i].
 /// </summary>
 public class HandGlowSet : MonoBehaviour
@@ -87,16 +86,15 @@ public class HandGlowSet : MonoBehaviour
         foreach (Follower f in armGlows) if (f != null) f.Strength = k;
     }
 
-    /// <summary>Draws an effect unlit and gives it a glow layer behind it. Safe to call with null.</summary>
+    /// <summary>Draws an effect unlit with a glow (or outline) layer behind it. Safe to call with null.</summary>
     public void DecorateEffect(SpriteRenderer fx)
     {
         if (fx == null) return;
         if (effectMaterial != null) fx.sharedMaterial = effectMaterial;
         if (rainbowOutlineMaterial != null)
         {
-            // Art on the effect itself, outline + glow on a copy just behind it. Every effect's outline sits under
-            // every effect's art, so overlapping pieces (the fire wall's segments, a burst over a beam) merge into
-            // one shape with a single outline instead of each piece drawing its own edge through its neighbours.
+            // Art on the effect itself, outline + glow on a copy just behind it. Outlines sit under all effect art,
+            // so overlapping pieces (fire wall segments, a burst over a beam) merge into one outlined shape.
             fx.sharedMaterial = rainbowOutlineMaterial;
             SetFlags(fx, showArt: true, showOutline: false);
             if (fx.GetComponentInChildren<OutlinePass>() == null)

@@ -165,7 +165,6 @@ public class ShellTurretMob : MobBase
         Gizmos.DrawWireSphere(BodyCenter(), detectRange);
     }
 
-    // for getting stunned skill
     protected override void OnStunStarted()
 {
     SetMoveLoop(false);

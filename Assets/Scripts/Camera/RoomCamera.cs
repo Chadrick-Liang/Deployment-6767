@@ -3,13 +3,13 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 
 /// <summary>
-/// Room-locked camera (Binding of Isaac / Zelda style).
-/// Put this on the Main Camera (orthographic). The camera frames the whole room the player is in
-/// and stays still until the player walks into a different room, then slides (or snaps) over.
+/// Room-locked camera (Binding of Isaac / Zelda style). Put this on the Main Camera.
+/// It frames the room the player is in and stays still until the player walks into another room,
+/// then slides (or snaps) over.
 ///
-/// A "room" is any object with a Grid component that has a child Tilemap named <see cref="wallsName"/>.
-/// Its bounds are the Walls tilemap bounds, so this works for the Basic Room prefabs and for
-/// rooms spawned at runtime (the room list is refreshed whenever the player isn't inside a known room).
+/// A "room" is any object with a Grid that has a child Tilemap named <see cref="wallsName"/>; its bounds
+/// are that tilemap's bounds. The room list is rescanned when the player isn't inside any known room,
+/// so rooms spawned at runtime are picked up too.
 /// </summary>
 [RequireComponent(typeof(Camera))]
 public class RoomCamera : MonoBehaviour
@@ -39,8 +39,6 @@ public class RoomCamera : MonoBehaviour
     public bool pushPlayer = true;
     [Tooltip("How far inside the new room's edge the player is placed.")]
     public float pushInside = 1.5f;
-
-    public event System.Action<int, Bounds> RoomEntered;
 
     Camera cam;
     readonly List<Bounds> rooms = new List<Bounds>();
@@ -92,12 +90,9 @@ public class RoomCamera : MonoBehaviour
             float e = Mathf.SmoothStep(0f, 1f, t);
             transform.position = Vector3.Lerp(fromPos, toPos, e);
             cam.orthographicSize = Mathf.Lerp(fromSize, toSize, e);
-            // if (t >= 1f && pauseDuringTransition) Time.timeScale = 1f;
             if (t >= 1f)
             {
                 if (pauseDuringTransition) Time.timeScale = 1f;
-                Debug.Log("push code is invoked");
-                RoomEntered?.Invoke(currentRoom, rooms[currentRoom]); // to trigger the push code
             }
         }
     }
@@ -164,7 +159,6 @@ public class RoomCamera : MonoBehaviour
             transform.position = toPos;
             cam.orthographicSize = toSize;
             t = 1f;
-            RoomEntered?.Invoke(index, b);
             return;
         }
 
@@ -180,10 +174,7 @@ public class RoomCamera : MonoBehaviour
     void PushPlayerIntoRoom(Bounds from, Bounds to)
     {
         var push = target.GetComponent<RoomEntryPush>();
-        if (push == null) {
-            Debug.Log("push not found");
-            return;
-            }
+        if (push == null) return;
 
         Vector2 d = to.center - from.center;
         Vector2 pos = target.position;

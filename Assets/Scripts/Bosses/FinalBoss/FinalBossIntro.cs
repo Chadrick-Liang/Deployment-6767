@@ -7,21 +7,21 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Final boss entrance, played by FinalBossEncounter before phase 1:
-///   1. The room is dark from the moment the scene starts (room lights off, global lights way down;
+///   1. The room is dark from the start of the scene (room lights off, global lights way down;
 ///      the player keeps its own light).
-///   2. A pause in the dark, then the Director's eye sputters on and glows.
-///   3. The wall lights come back one by one in the alarm colour, nearest to the Director first,
-///      and the room's ambient light returns.
+///   2. A pause in the dark, then the Director's eye sputters on.
+///   3. The wall lights come on one by one in the alarm colour, nearest to the Director first,
+///      and the ambient light returns.
 ///   4. The Director retracts and his name appears.
 ///   5. The fight starts (shooting is blocked until then).
-/// The room stays in the alarm colour for the rest of the fight (untick Keep Alarm to fade back instead).
-/// Lights are switched off by colour, so LightFlicker can keep animating their intensity.
+/// The room stays in the alarm colour for the rest of the fight.
+/// Lights are dimmed by colour, so LightFlicker can keep animating their intensity.
 ///
-/// Phase 2 -> 3: the eye flashes red, faster and faster, while red "signal hijack" glitch bars streak across the
-/// screen; it ends with a red shockwave from the eye and the room dims.
-/// Phase 3 blackout: missiles that land near a wall light (DirectorMissileAttack aims some at them) break it -
-/// it sparks, flickers and dies. Each light lost darkens the room further, until only the Director's eye, the player
-/// and the attacks (which carry their own light) are left.
+/// Also runs the phase transitions:
+/// Phase 1 -> 2: eye flashes, flickering lights, falling debris, then the hands break through.
+/// Phase 2 -> 3: the eye flashes red faster and faster under a screen glitch, then a red shockwave and the room dims.
+/// Phase 3 blackout: missiles landing near a wall light break it. Each broken light darkens the room further,
+/// until only the Director's eye, the player and the attacks (which carry their own light) are left.
 /// </summary>
 public class FinalBossIntro : MonoBehaviour
 {
@@ -288,9 +288,8 @@ public class FinalBossIntro : MonoBehaviour
     // ---------------------------------------------------------------- phase 2 -> 3
 
     /// <summary>
-    /// The Director takes over: his eye flashes red faster and faster while red glitch bars streak across the screen
-    /// (his signal hijacking the room), then a red shockwave bursts from the eye and the room starts to go dark.
-    /// The eye stays lit; the Director keeps it glowing from here (DirectorBoss).
+    /// The eye flashes red faster and faster while glitch bars streak across the screen, then a red shockwave
+    /// bursts from the eye and the room starts to go dark. The eye stays lit; DirectorBoss keeps it glowing after this.
     /// </summary>
     private IEnumerator Phase3Transition()
     {
@@ -338,7 +337,7 @@ public class FinalBossIntro : MonoBehaviour
             yield return null;
         }
 
-        // The shockwave: the Director's signal floods the room and the darkness begins.
+        // The shockwave, then the darkness begins.
         if (shockwaveSound != null) SfxPlayer.Play(shockwaveSound, EyePos(offset), audioOutput, 0f);   // plays in full (not cut with the rings)
         DirectorFx.Ring(EyePos(offset), shockwaveColor, 1f, shockwaveSize, shockwaveTime, "Enemies", 45, thin: true);
         DirectorFx.Ring(EyePos(offset), new Color(shockwaveColor.r, shockwaveColor.g, shockwaveColor.b, shockwaveColor.a * 0.5f),
@@ -432,7 +431,7 @@ public class FinalBossIntro : MonoBehaviour
         return n > 0 ? sum / n : (Vector2)transform.position;
     }
 
-    // The light spits sparks and stutters (brighter than normal, then out), then dies for good.
+    // The light sparks and stutters for a moment, then dies for good.
     private IEnumerator BreakLight(LightState s)
     {
         s.broken = true;
@@ -751,7 +750,7 @@ public class FinalBossIntro : MonoBehaviour
 /// Screen-space "signal hijack" glitch for the phase 2 -> 3 transition, drawn over everything:
 ///   - Bars: horizontal streaks (with a red / cyan colour split) that last a few frames each.
 ///   - Static: scanlines over the whole screen that build up (SetStatic).
-///   - Tear: a thick band of broken signal across the screen (on each eye flash).
+///   - Tear: a thick band of broken signal across the screen.
 ///   - Tint: a short red wash over the screen.
 /// No camera movement.
 /// </summary>

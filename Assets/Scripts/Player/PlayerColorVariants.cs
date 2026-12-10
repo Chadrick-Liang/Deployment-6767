@@ -3,14 +3,14 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// The player's colour variants (skins), which ones are unlocked, and which one is selected. Saved in SaveData.
+/// The player's colour variants (skins): which are unlocked and which is selected. Saved in SaveData.
 ///
-/// - Beating the final boss unlocks a random variant the player doesn't own yet (FinalBossVictory); the Release cutscene shows it in a popup.
-/// - The lobby Skin Change Pod (SkinChangePod) cycles the selected variant through the unlocked ones.
+/// - Beating the final boss unlocks a random new variant (FinalBossVictory); the Release cutscene shows a popup.
+/// - The lobby SkinChangePod cycles through the unlocked variants.
 /// - SpriteHueShift on the player's Body applies the selected variant in every scene.
 ///
-/// To add a variant, add a line to <see cref="All"/>. Ids are what the save file stores: don't rename them once shipped.
-/// Colours: only the hue of each colour is used (the art's shading is kept); Saturation / Brightness scale the rest.
+/// To add a variant, add a line to <see cref="All"/>. Ids are stored in the save file, so don't rename them.
+/// Only each colour's hue is used (the art's shading is kept); Saturation / Brightness scale the rest.
 /// </summary>
 public static class PlayerColorVariants
 {
@@ -76,8 +76,8 @@ public static class PlayerColorVariants
     public static event Action<Variant> SelectionChanged;
 
     /// <summary>
-    /// Variant just unlocked by beating the final boss, waiting for the Release cutscene's "Skin Unlocked" popup.
-    /// Not saved (the unlock itself is); the cutscene clears it once shown.
+    /// Variant just unlocked by the final boss, waiting for the Release cutscene's "Skin Unlocked" popup.
+    /// Not saved (the unlock is); the cutscene clears it once shown.
     /// </summary>
     public static Variant PendingUnlockPopup { get; set; }
 
@@ -167,8 +167,8 @@ public static class PlayerColorVariants
     }
 
     /// <summary>
-    /// Applies a variant's colours to a material using a Sprite Hue Shift shader (e.g. the UI preview in the Skin Unlocked
-    /// popup). Uses the band hues set on the material, which default to the same values as SpriteHueShift.
+    /// Applies a variant's colours to a Sprite Hue Shift material (e.g. the Skin Unlocked popup preview).
+    /// Uses the band hues set on the material.
     /// </summary>
     public static void ApplyTo(Material target, Variant v)
     {

@@ -7,11 +7,11 @@ public class SpecialAttackCharge : MonoBehaviour, IAbilityCooldown
     private float cooldownDuration = 10f;
 
     private float cooldownEndTime;
-    // Length of the cooldown currently running (with the skill reduction applied when it started),
-    // so the pie always fills from empty to full, just faster at higher reduction levels.
+    // Length of the running cooldown, fixed when it started, so the UI pie
+    // always fills from empty to full.
     private float activeCooldownDuration;
 
-    // Reference to the PlayerSkillManager to access special skill cooldown reduction
+    // Source of the special attack cooldown reduction skill.
     private PlayerSkillManager skillManager;
 
     public bool IsReady => Time.time >= cooldownEndTime;

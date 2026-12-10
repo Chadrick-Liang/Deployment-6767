@@ -31,19 +31,16 @@ public class EnemyPoolEntry
 }
 
 /// <summary>
-/// Fills the Normal rooms of a generated dungeon with enemies, after LevelGeneration has built it.
+/// Fills the Normal rooms of a generated dungeon with enemies once LevelGeneration has built it.
 ///
 ///  1. Splits a stage XP budget across the Normal rooms (by weight, optionally favouring deeper rooms).
-///  2. For each room, repeatedly picks an affordable enemy from the pool and looks for a random position
-///     that passes validation (no obstacles, no overlap with other planned enemies, min spacing,
-///     away from the player and from doors). Nothing is instantiated until a position is accepted.
-///  3. Unspent budget (rooms that were full or had nothing affordable) is handed to other rooms.
-///  4. Spawned enemies are registered with each room's <see cref="RoomEncounter"/> (created if missing),
-///     so they stay inactive until the player enters and the doors lock/unlock as usual.
-///  5. If any bosses are listed, one is picked at random (by weight) and spawned in the boss room (at a child
-///     named "BossSpawnPoint" if the room has one, otherwise the room centre), registered with that room's
-///     RoomEncounter the same way. A boss that has been picked is not picked again for the rest of the run
-///     (as long as this component lives on). The boss is separate from the XP budget and the enemy pool.
+///  2. For each room, keeps picking affordable enemies and looking for a valid random spot
+///     (no obstacles, spaced from other enemies, away from the player and doors).
+///  3. Unspent budget is handed to rooms that still have space.
+///  4. Enemies are given to each room's <see cref="RoomEncounter"/> (created if missing),
+///     so their AI stays off until the player enters.
+///  5. If a Boss Pool is set, it picks a boss and spawns it in the boss room (at a child named
+///     "BossSpawnPoint" if there is one, otherwise near the room centre). The boss is not part of the XP budget.
 ///
 /// Put this on the same GameObject as LevelGeneration.
 /// </summary>
@@ -104,10 +101,10 @@ public sealed class EnemySpawner : MonoBehaviour
     [Header("Debug")]
     [SerializeField] bool logSummary = true;
 
-    /// <summary>Total xpReward of everything spawned by the last run.</summary>
+    /// <summary>XP spent on normal enemies in the last spawn pass (the boss is not counted).</summary>
     public int PlannedXp { get; private set; }
 
-    /// <summary>The spawned boss (null if there's no boss prefab, or after the boss has died).</summary>
+    /// <summary>The spawned boss (null if none was spawned or it has been destroyed).</summary>
     public MobBase Boss { get; private set; }
 
     // ---------------------------------------------------------------- internals
@@ -155,8 +152,8 @@ public sealed class EnemySpawner : MonoBehaviour
         StartCoroutine(DistributeWhenPhysicsReady());
     }
 
-    // The rooms were just created and moved this frame. Wait for the physics step so tilemap colliders
-    // exist, then sync transforms so Physics2D queries see everything at its final position.
+    // The rooms were only just created. Wait for a physics step so tilemap colliders exist,
+    // then sync transforms so physics queries see everything in place.
     IEnumerator DistributeWhenPhysicsReady()
     {
         yield return new WaitForFixedUpdate();
@@ -183,7 +180,7 @@ public sealed class EnemySpawner : MonoBehaviour
         filter.SetLayerMask(obstacleMask);
 
         SpawnNormalEnemies();
-        SpawnBoss(); // independent of the budget/pool, so it still spawns if those are empty
+        SpawnBoss(); // separate from the budget and pool, so it spawns even if those are empty
     }
 
     // ---------------------------------------------------------------- normal rooms
@@ -193,7 +190,7 @@ public sealed class EnemySpawner : MonoBehaviour
         if (stageXpBudget <= 0) return;
         if (!PreparePool()) return;
 
-        // ---- build a plan per Normal room ----
+        // ---- plan each Normal room ----
         int maxDepth = 1;
         foreach (GeneratedRoom r in generator.SpawnedRooms)
             if (r != null) maxDepth = Mathf.Max(maxDepth, r.node.depth);
@@ -218,12 +215,12 @@ public sealed class EnemySpawner : MonoBehaviour
         }
         if (plans.Count == 0) return;
 
-        plans.Sort((a, b) => a.room.node.depth.CompareTo(b.room.node.depth)); // leftovers flow outwards
+        plans.Sort((a, b) => a.room.node.depth.CompareTo(b.room.node.depth)); // nearest first, so leftovers pass to deeper rooms
 
         float totalWeight = 0f;
         foreach (RoomPlan plan in plans) totalWeight += plan.weight;
 
-        // ---- pass 1: each room spends its share (plus whatever earlier rooms left unspent) ----
+        // ---- pass 1: each room spends its share plus whatever earlier rooms left ----
         float allowance = 0f;
         int spent = 0;
         foreach (RoomPlan plan in plans)
@@ -234,8 +231,8 @@ public sealed class EnemySpawner : MonoBehaviour
                    TryPlace(plan, Eligible(plan, allowance - spent), false, out int gained))
                 spent += gained;
 
-            // Every Normal room gets at least one enemy (the cheapest allowed), even if that slightly exceeds
-            // the budget. Any overspend is taken out of later rooms.
+            // Every Normal room gets at least one enemy (the cheapest allowed), even over budget.
+            // Any overspend comes out of later rooms.
             if (plan.spawns.Count == 0 && plan.cap > 0 &&
                 TryPlace(plan, Eligible(plan, float.MaxValue), true, out int forced))
                 spent += forced;
@@ -259,7 +256,7 @@ public sealed class EnemySpawner : MonoBehaviour
             if (!progressed) break;
         }
 
-        // ---- instantiate: every position below has already passed validation ----
+        // ---- spawn: every position below has already been validated ----
         int enemyCount = 0;
         foreach (RoomPlan plan in plans)
         {
@@ -275,8 +272,7 @@ public sealed class EnemySpawner : MonoBehaviour
                 mobs.Add(Instantiate(prefab, pos, prefab.transform.rotation, plan.room.transform));
             }
 
-            // Registers them with the room and keeps them inactive until the player enters.
-            // Also removes any enemies that were hand-placed in the room prefab.
+            // Keeps them idle until the player enters, and removes any enemies hand-placed in the prefab.
             encounter.SetEnemies(mobs);
             enemyCount += mobs.Count;
         }
@@ -336,7 +332,7 @@ public sealed class EnemySpawner : MonoBehaviour
         return list;
     }
 
-    // Tries candidates one at a time (weighted random, or cheapest first); the first one that finds a valid spot wins.
+    // Tries candidates one by one (weighted random, or cheapest first); the first to find a valid spot wins.
     bool TryPlace(RoomPlan plan, List<int> candidates, bool cheapestFirst, out int cost)
     {
         cost = 0;
@@ -418,15 +414,15 @@ public sealed class EnemySpawner : MonoBehaviour
         Footprint fp = footprints[entry];
         Vector2 center = pos + fp.center;
 
-        // 1. Not too close to the player
+        // 1. Not too close to the player.
         if (player != null && Vector2.Distance(center, player.position) < playerClearance) return false;
 
-        // 2. Not too close to a door
+        // 2. Not too close to a door.
         foreach (Door door in plan.room.doors)
             if (door != null && Vector2.Distance(center, door.transform.position) < doorClearance) return false;
 
-        // 3. Minimum spacing from enemies already planned in this room.
-        //    (Planned enemies aren't instantiated yet, so physics can't see them. We check them ourselves.)
+        // 3. Spaced from enemies already planned in this room. They don't exist yet,
+        //    so physics can't see them and we check them by hand.
         foreach (Spawn other in plan.spawns)
         {
             Footprint ofp = footprints[other.entry];
@@ -434,7 +430,7 @@ public sealed class EnemySpawner : MonoBehaviour
             if (dist < fp.radius + ofp.radius + minSpacing) return false;
         }
 
-        // 4. The enemy's collider footprint must not overlap walls, decoration or anything else on the obstacle mask
+        // 4. The enemy's footprint must not overlap anything on the obstacle mask.
         return !OverlapsObstacle(center, fp);
     }
 
@@ -445,7 +441,7 @@ public sealed class EnemySpawner : MonoBehaviour
         return Physics2D.OverlapBox(center, size, 0f, filter, hitBuffer) > 0;
     }
 
-    // Reads the prefab's solid colliders (without instantiating it) and merges them into one box.
+    // Merges the prefab's solid colliders into one box, without instantiating it.
     static Footprint BuildFootprint(MobBase prefab)
     {
         Transform root = prefab.transform;
@@ -454,7 +450,7 @@ public sealed class EnemySpawner : MonoBehaviour
 
         foreach (Collider2D col in prefab.GetComponentsInChildren<Collider2D>(true))
         {
-            if (col.isTrigger) continue; // detection ranges and the like shouldn't block placement
+            if (col.isTrigger) continue; // triggers (e.g. detection ranges) don't block placement
 
             Vector3 scale = col.transform.lossyScale;
             scale = new Vector3(Mathf.Abs(scale.x), Mathf.Abs(scale.y), 1f);
@@ -503,7 +499,7 @@ public sealed class EnemySpawner : MonoBehaviour
         GeneratedRoom room = bossNode != null ? generator.GetRoom(bossNode.gridPos) : null;
         if (room == null)
         {
-            // Checked before picking, so a stage without a boss room doesn't use up a boss.
+            // Checked before picking so a stage with no boss room doesn't use up a boss.
             Debug.LogWarning("[Enemies] A boss pool is assigned, but the layout has no boss room.", this);
             return;
         }
@@ -515,7 +511,7 @@ public sealed class EnemySpawner : MonoBehaviour
             return;
         }
 
-        // A hand-placed spawn point wins. Otherwise use the room centre, or the nearest free spot if that's blocked.
+        // A hand-placed spawn point wins. Otherwise the room centre, or a random free spot if that's blocked.
         Transform point = room.transform.Find(BossSpawnPointName);
         Vector3 pos = point != null ? point.position : (Vector3)FindBossPosition(room, bossPrefab);
         pos.z = bossPrefab.transform.position.z;
@@ -524,8 +520,8 @@ public sealed class EnemySpawner : MonoBehaviour
         boss.name = bossPrefab.name;
         Boss = boss;
 
-        // Same hand-off as normal rooms: inactive until the player enters, doors lock, doors reopen when it dies.
-        // This also removes anything hand-placed in the boss room's encounter.
+        // Same as normal rooms: idle until the player enters, doors lock until it dies.
+        // Also removes anything hand-placed in the boss room's encounter.
         GetOrCreateEncounter(room).SetEnemies(new[] { boss });
 
         if (logSummary)

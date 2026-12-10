@@ -3,15 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Scene singleton for runtime questions about the generated dungeon:
-/// "which room is the player in?", "where is the boss room?", "what's north of this room?".
+/// Scene singleton that answers questions about the generated dungeon, such as which room the
+/// player is in or where the boss room is. It does not generate anything; <see cref="LevelGeneration"/> does.
+/// It indexes the rooms after <see cref="LevelGeneration.Generated"/> and raises <see cref="RoomChanged"/>
+/// when the player moves between rooms.
 ///
-/// It does NOT generate or spawn anything - <see cref="LevelGeneration"/> still does that.
-/// This listens for <see cref="LevelGeneration.Generated"/>, indexes the spawned rooms, and tracks
-/// the player's current room. Doors and encounters are left to their own subsystems; they can
-/// listen to <see cref="RoomChanged"/> if they need to.
-///
-/// Scene-scoped on purpose (no DontDestroyOnLoad): a restart reloads the scene and gets a fresh one.
+/// Not DontDestroyOnLoad on purpose: reloading the scene gives a fresh one.
 /// Put it on the same GameObject as LevelGeneration.
 /// </summary>
 [DefaultExecutionOrder(-100)] // Awake before LevelGeneration.Awake so we catch the first Generated event
@@ -57,8 +54,7 @@ public sealed class DungeonManager : MonoBehaviour
 
     void Start()
     {
-        // Covers the case where the dungeon was generated before we subscribed
-        // (e.g. something called Generate() early).
+        // In case the dungeon was generated before we subscribed.
         if (!IsReady && generator.Layout != null) HandleGenerated(generator);
     }
 
@@ -68,7 +64,7 @@ public sealed class DungeonManager : MonoBehaviour
         if (Instance == this) Instance = null;
     }
 
-    // Keeps the singleton correct when "Enter Play Mode Options" disables domain reload.
+    // Statics survive play sessions when domain reload is off.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetStatics() => Instance = null;
 
@@ -93,7 +89,7 @@ public sealed class DungeonManager : MonoBehaviour
 
     void Update()
     {
-        if (IsReady) UpdateCurrentRoom();   // track which room the player is in and raise RoomChanged
+        if (IsReady) UpdateCurrentRoom();   // raises RoomChanged when the player changes room
     }
 
     void UpdateCurrentRoom()
@@ -121,7 +117,7 @@ public sealed class DungeonManager : MonoBehaviour
     public GeneratedRoom GetRoomAt(Vector3 worldPos) =>
         generator != null && generator.Layout != null ? GetRoom(generator.WorldToGrid(worldPos)) : null;
 
-    /// <summary>World-space centre of a room (handy for spawning, minimap, teleports).</summary>
+    /// <summary>World-space centre of a room.</summary>
     public Vector3 RoomCentre(GeneratedRoom room) =>
         generator.GridToWorld(room.node.gridPos) + (Vector3)(generator.roomSize * 0.5f);
 }

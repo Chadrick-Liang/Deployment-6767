@@ -56,10 +56,9 @@ public class RoomPrefabGenerator : EditorWindow
 
                 EditorUtility.DisplayProgressBar("Generating rooms", $"{b.name}_{l.name}_{d.name}", (float)count / total);
 
-                // Root object
                 var root = new GameObject($"{b.name}_{l.name}_{d.name}");
 
-                // Instantiate as prefab instances so they stay linked
+                // Prefab instances, so they stay linked to the source prefabs.
                 var baseInst  = (GameObject)PrefabUtility.InstantiatePrefab(b, root.transform);
                 var lightInst = (GameObject)PrefabUtility.InstantiatePrefab(l, root.transform);
                 var decorInst = (GameObject)PrefabUtility.InstantiatePrefab(d, root.transform);

@@ -22,8 +22,8 @@ public class WeaponAim : MonoBehaviour
              "Place this Weapon object on the gun hand as seen facing RIGHT; that position is mirrored for left.")]
     [SerializeField] private bool followGunHand = true;
 
-    private Vector2 gunHandOffset; // this object's starting local position = the gun hand while facing right
-    private float weaponSpriteOffsetY; // the sprite's local Y while aiming right (puts the muzzle on the aim line)
+    private Vector2 gunHandOffset; // starting local position = gun hand position when facing right
+    private float weaponSpriteOffsetY; // sprite's local Y when aiming right (puts the muzzle on the aim line)
     private Transform firePoint;       // child of the weapon sprite; mirrored with it so bullets leave the nozzle
     private float firePointOffsetY;
     private WeaponSwing weaponSwing;
@@ -83,8 +83,8 @@ public class WeaponAim : MonoBehaviour
         if (weaponSwing == null)
             weaponSwing = GetComponent<WeaponSwing>();
 
-        // A melee swing owns the pivot until recovery finishes. This keeps
-        // later mouse movement from steering an attack that already began.
+        // Don't re-aim during a melee swing, so the mouse can't steer an attack
+        // that already started.
         if (weaponSwing != null && weaponSwing.IsSwinging)
             return;
 
@@ -107,9 +107,8 @@ public class WeaponAim : MonoBehaviour
 
         ApplySecondaryIdlePose(mouseWorldPosition, angle);
 
-        // Flip with the body (cursor left/right of the body's centre), not with the aim direction from the hand:
-        // the hand sits off to one side, so aiming nearly straight down used to flip the gun the opposite way
-        // to the player.
+        // Flip based on the cursor's side of the body, not the aim direction from the hand.
+        // The hand is off to one side, so aiming straight down could flip the gun the wrong way.
         ApplyWeaponPresentation(direction, IsCursorLeftOfBody(mouseWorldPosition));
     }
 
@@ -120,10 +119,9 @@ public class WeaponAim : MonoBehaviour
     }
 
     /// <summary>
-    /// Direction from a given point (e.g. the player's centre, where melee hits are measured from)
-    /// to the cursor. Use this instead of TryGetPointerDirection when the result must match a hit
-    /// check made from that point: the weapon sits off to the side, so aiming from it would tilt
-    /// the swing away from enemies close to the player.
+    /// Direction from the given point (e.g. the player's centre) to the cursor.
+    /// Use this when a hit check is made from that point, since aiming from the
+    /// weapon (which sits off to the side) would tilt the swing.
     /// </summary>
     public bool TryGetPointerDirectionFrom(Vector3 from, out Vector2 direction)
     {
@@ -174,8 +172,8 @@ public class WeaponAim : MonoBehaviour
         return true;
     }
 
-    // Same facing rule as PlayerFacing (cursor left of the body = face left), computed here rather than
-    // read from flipX so the gun and the sprite always flip on the same frame, whichever Update runs first.
+    // Same facing rule as PlayerFacing (cursor left of the body = face left). Worked out here instead of
+    // reading flipX so the gun and body always flip on the same frame.
     private void PlaceAtGunHand(Vector3 mouseWorldPosition)
     {
         Transform facingFrom = bodyRenderer != null ? bodyRenderer.transform : transform.parent;
@@ -227,16 +225,16 @@ public class WeaponAim : MonoBehaviour
         if (weaponRenderer == null)
             return;
 
-        // Rotating past 90 degrees turns the gun upside down. Flip only the
-        // weapon sprite so its grip remains below the barrel when aiming left.
+        // Aiming left turns the gun upside down, so flip the sprite to keep
+        // the grip below the barrel.
         weaponRenderer.flipY = aimingLeft;
 
         if (secondaryWeaponRenderer != null)
             secondaryWeaponRenderer.flipY = aimingLeft;
 
-        // flipY mirrors the art around the sprite's pivot, so the sprite's own
-        // offset has to be mirrored too, or the nozzle drifts off the FirePoint
-        // line when aiming left. Melee weapons sit at zero and are left alone.
+        // flipY mirrors around the sprite's pivot, so mirror the sprite's Y offset
+        // (and the FirePoint) too, or the nozzle drifts off the aim line.
+        // Melee weapons have no offset and are skipped.
         Transform spriteTransform = weaponRenderer.transform;
         Vector3 spritePos = spriteTransform.localPosition;
         if (Mathf.Abs(weaponSpriteOffsetY) > 0.0001f &&
@@ -260,18 +258,17 @@ public class WeaponAim : MonoBehaviour
 
         if (drawBehindWhenAimingUp && verticalDirection > sortingDirectionThreshold)
         {
-            // The character's hands pass behind their head while aiming upward.
+            // Hands pass behind the head when aiming up.
             weaponRenderer.sortingOrder = bodyRenderer.sortingOrder - 1;
         }
         else if (verticalDirection < -sortingDirectionThreshold)
         {
-            // Downward aiming keeps the weapon visibly in front of the body.
+            // In front of the body when aiming down.
             weaponRenderer.sortingOrder = bodyRenderer.sortingOrder + 1;
         }
         else
         {
-            // Keep horizontal aiming deterministic instead of retaining the
-            // sorting order from the player's previous aim direction.
+            // Also in front otherwise, so the order never sticks from a previous aim.
             weaponRenderer.sortingOrder = bodyRenderer.sortingOrder + 1;
         }
 
