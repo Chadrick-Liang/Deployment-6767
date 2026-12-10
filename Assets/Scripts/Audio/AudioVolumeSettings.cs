@@ -71,7 +71,22 @@ public class AudioVolumeSettings : MonoBehaviour
     }
 
     // Mixer values are applied in Start: AudioMixer.SetFloat is ignored in Awake.
-    private void Start() => ApplyAll();
+    // They are applied again a frame later and shortly after, because a scene's own audio setup
+    // (e.g. a mixer snapshot transition in a cutscene) can run in the same frame and the very first
+    // SetFloat after a scene load is not always picked up. Re-applying is harmless: it writes the saved values.
+    private void Start() => StartCoroutine(ApplyAtSceneStart());
+
+    private System.Collections.IEnumerator ApplyAtSceneStart()
+    {
+        ApplyAll();
+        yield return null;
+        ApplyAll();
+        yield return new WaitForSecondsRealtime(0.25f);
+        ApplyAll();
+    }
+
+    /// <summary>Re-sends the saved Master / Music / SFX volumes to the mixer (e.g. after a snapshot transition).</summary>
+    public void ReapplyAll() => ApplyAll();
 
     private void Hook(Slider slider, float value, UnityEngine.Events.UnityAction<float> handler)
     {

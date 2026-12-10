@@ -25,5 +25,9 @@ public class CutsceneAudioSnapshot : MonoBehaviour
             return;
         }
         snapshot.TransitionTo(transitionTime);
+
+        // Make sure the player's saved volumes win over whatever the snapshot sets.
+        var volume = FindFirstObjectByType<AudioVolumeSettings>();
+        if (volume != null) volume.ReapplyAll();
     }
 }
