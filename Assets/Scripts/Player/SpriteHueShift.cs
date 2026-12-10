@@ -98,16 +98,6 @@ public class SpriteHueShift : MonoBehaviour
 
     void OnValidate() => Apply();
 
-    /// <summary>Recolour the armor and glow bands. Pass null to leave a band at its original colour.</summary>
-    public void SetVariant(Color? armorColor, Color? glowColor)
-    {
-        armor.recolor = armorColor.HasValue;
-        if (armorColor.HasValue) armor.accent = armorColor.Value;
-        glow.recolor = glowColor.HasValue;
-        if (glowColor.HasValue) glow.accent = glowColor.Value;
-        Apply();
-    }
-
     public void Apply()
     {
         if (sr == null) sr = GetComponent<SpriteRenderer>();

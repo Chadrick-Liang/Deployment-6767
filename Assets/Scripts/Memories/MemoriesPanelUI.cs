@@ -47,7 +47,6 @@ public class MemoriesPanelUI : MonoBehaviour
     /// <summary>Index of the active (selected) slot, -1 if none.</summary>
     public int ActiveIndex { get; private set; } = -1;
     public MemoryData ActiveMemory => database != null ? database.Get(ActiveIndex) : null;
-    public bool IsActive(int index) => index == ActiveIndex;
 
     private void Awake()
     {

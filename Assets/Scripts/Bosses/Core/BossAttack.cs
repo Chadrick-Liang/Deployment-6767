@@ -248,14 +248,6 @@ public abstract class BossAttack : MonoBehaviour
         return activeTelegraph;
     }
 
-    /// <summary>Spawns a ring-only telegraph (range outline).</summary>
-    protected Telegraph SpawnOutlineTelegraph(Vector2 position, float radius, Color color, Transform follow = null)
-    {
-        CloseTelegraph();
-        activeTelegraph = Telegraph.SpawnOutline(position, radius, color, follow);
-        return activeTelegraph;
-    }
-
     protected void CloseTelegraph()
     {
         if (activeTelegraph != null) activeTelegraph.Close();

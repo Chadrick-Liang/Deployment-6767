@@ -85,8 +85,6 @@ namespace LobbyUpgrades
         }
         void HandleRAMChanged(int newRam) => Changed?.Invoke();
 
-        void RaiseChanged() => Changed?.Invoke();
-
         /// <summary>
         /// Tiers every upgrade starts with. Tier 1 = the stat's level 1, which the player always has, so it's
         /// owned from the start; buying tier 2 gives level 2, and so on.
@@ -197,9 +195,6 @@ namespace LobbyUpgrades
             }
             return total;
         }
-
-        // Hooks for your save system.
-        public Dictionary<string, int> ExportTiers() => new(owned);
 
         public void ImportTiers(IDictionary<string, int> data)
         {

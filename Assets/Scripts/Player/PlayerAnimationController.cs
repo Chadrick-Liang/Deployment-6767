@@ -32,10 +32,6 @@ public sealed class PlayerAnimationController : MonoBehaviour
     [Header("Movement")]
     [SerializeField, Min(0f)] private float movingThreshold = 0.05f;
 
-    [Header("Teleport")]
-    [SerializeField] private AudioSource teleportAudioSource;
-    [SerializeField] private AudioClip teleportAudioClip;
-
     private Rigidbody2D body;
     private PlayerMovement movement;
     private readonly HashSet<int> availableParameters = new HashSet<int>();
@@ -52,9 +48,6 @@ public sealed class PlayerAnimationController : MonoBehaviour
 
         body = GetComponent<Rigidbody2D>();
         movement = GetComponent<PlayerMovement>();
-
-        if (teleportAudioSource == null)
-            teleportAudioSource = GetComponent<AudioSource>();
 
         CacheAvailableParameters();
     }
@@ -100,16 +93,6 @@ public sealed class PlayerAnimationController : MonoBehaviour
         SetAttackPlaybackSpeed(1f);
     }
 
-    public void PlayTeleportIn()
-    {
-        PlayTeleport(TeleportInParameter);
-    }
-
-    public void PlayTeleportOut()
-    {
-        PlayTeleport(TeleportOutParameter);
-    }
-
     public void PlayDeath()
     {
         if (isDead)
@@ -125,25 +108,6 @@ public sealed class PlayerAnimationController : MonoBehaviour
         ResetTriggerIfAvailable(TeleportInParameter);
         ResetTriggerIfAvailable(TeleportOutParameter);
         SetTriggerIfAvailable(DieParameter);
-    }
-
-    private void PlayTeleport(int parameter)
-    {
-        if (isDead || animator == null || !availableParameters.Contains(parameter))
-            return;
-
-        ResetAttackPlaybackSpeed();
-        SetFloatIfAvailable(SpeedParameter, 0f);
-        ResetTriggerIfAvailable(ShootParameter);
-        ResetTriggerIfAvailable(HitParameter);
-        ResetTriggerIfAvailable(MeleeParameter);
-        ResetTriggerIfAvailable(FullSpinParameter);
-        ResetTriggerIfAvailable(TeleportInParameter);
-        ResetTriggerIfAvailable(TeleportOutParameter);
-        animator.SetTrigger(parameter);
-
-        if (teleportAudioSource != null && teleportAudioClip != null)
-            teleportAudioSource.PlayOneShot(teleportAudioClip);
     }
 
     private void CacheAvailableParameters()

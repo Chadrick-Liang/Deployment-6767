@@ -109,7 +109,6 @@ private bool isExploding;
     public int BounceCount { get; private set; }
     /// <summary>Total ricochets this bullet was launched with.</summary>
     public int MaxBounces { get; private set; }
-    public int BouncesRemaining => bouncesRemaining;
 
     /// <summary>How many enemies this bullet was launched able to pierce (0 = none).</summary>
     public int MaxPiercing { get; private set; }
@@ -118,7 +117,6 @@ private bool isExploding;
     public Transform HomingTarget => homingTarget;
     /// <summary>True while Magnetic Nails is active on this nail (whether or not it has a target yet).</summary>
     public bool IsHoming => homingEnabled;
-    public float HomingRadius => homingRadius;
     /// <summary>Where the nail is steering: the centre of the target's sprite.</summary>
     public Vector2 HomingAimPoint => homingTarget != null ? AimPointOf(homingTarget) : (Vector2)transform.position;
     public float HomingTurnSpeed => homingTurnSpeed;
@@ -790,7 +788,7 @@ private IEnumerator DestroyAfterExplosion()
     if (owner.transform.root == newOwner.transform.root)
         return false;
 
-    // Final boss projectiles (clones, hands) can't be deflected.
+    // Final boss (Director) projectiles can't be deflected.
     MobBase shooter = owner.GetComponent<MobBase>();
     if (shooter != null && shooter.IsFinalBoss)
         return false;
@@ -798,9 +796,10 @@ private IEnumerator DestroyAfterExplosion()
     // Remember the original enemy shooter.
     Transform originalShooter = owner.transform;
 
-    // Find the direction from the bullet to its original shooter.
+    // Aim back at the shooter's aim point (same spot Magnetic Nails steer at), not its pivot:
+    // e.g. a Hand's pivot is at the shoulder, its aim point is on the forearm hitbox by the hand.
     Vector2 direction =
-        ((Vector2)originalShooter.position - rb.position).normalized;
+        (AimPointOf(originalShooter) - rb.position).normalized;
 
     if (direction.sqrMagnitude < 0.0001f)
         return false;
@@ -844,7 +843,6 @@ private IEnumerator DestroyAfterExplosion()
 
     return true;
     }
-
 
     void OnTriggerEnter2D(Collider2D other)
     {
@@ -892,7 +890,6 @@ if (playerHealth != null)
 MonoBehaviour[] components =
     other.GetComponentsInParent<MonoBehaviour>();
 
-
         foreach (MonoBehaviour component in components)
 {
     if (component is IDamageable damageable)
@@ -922,7 +919,7 @@ if (component is MobBase hitMob &&
         //   pins it there (stun). A pinned nail stops here.
         // - Otherwise Knockback rolls as normal and pushes the enemy along the nail's direction,
         //   stopping at walls - so knockbacks can drive an enemy into a wall for the next nail to pin.
-        if (component is MobBase mob && !mob.IsDead && !mob.IsFinalBoss)   // final boss: no Wall Pin / Knockback
+        if (component is MobBase mob && !mob.IsDead && !mob.ImmuneToCrowdControl)   // bosses: no Wall Pin / Knockback
         {
             bool knockbackRolled =
                 knockbackChance > 0f &&

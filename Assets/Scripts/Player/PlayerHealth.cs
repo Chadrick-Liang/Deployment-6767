@@ -53,19 +53,12 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     [Header("Events")]
     [Tooltip("Invoked with (current health, max health) whenever health changes. Hook up your UI here.")]
     public UnityEvent<int, int> OnHealthChanged = new UnityEvent<int, int>();
-    /// <summary>
-    /// Raised (oldMax, newMax) just before OnHealthChanged when Health Boost raises max HP during play
-    /// (not on restore / initial setup). Lets the HUD play its boost effect instead of a damage effect.
-    /// </summary>
-    public event System.Action<int, int> MaxHealthBoosted;
     public UnityEvent OnDamaged = new UnityEvent();
     public UnityEvent OnHealed = new UnityEvent();
     public UnityEvent OnDied = new UnityEvent();
 
     public int Current { get; private set; }
     public int Max => maxHealth;
-    private int baseMaxHealth; // for health bonus skill
-    private float maxHealthBonus; // Health Boost skill percentage (0.2 = +20%)
     private bool started; // before Start, max-health changes just fill health to full
     public bool IsDead => Current <= 0;
 
@@ -279,13 +272,6 @@ public void SetDefense(float value)
 public void SetDefenseMultiplier(float multiplier)
 {
     defenseMultiplier = Mathf.Max(0f, multiplier);
-    ApplyDefense();
-}
-
-/// <summary>Adds to the base defense stat.</summary>
-public void AddDefense(float amount)
-{
-    baseDefense = Mathf.Max(0f, baseDefense + amount);
     ApplyDefense();
 }
 

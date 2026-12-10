@@ -40,7 +40,6 @@ public class NailGlow : MonoBehaviour
     private int nextSequence;
     private bool initialised;
 
-    public Color BaseColor => baseColor;
     public Color CurrentColor { get; private set; }
 
     /// <summary>Raised whenever the stacked glow colour changes (for effects that follow it, e.g. trails).</summary>
@@ -132,14 +131,6 @@ public class NailGlow : MonoBehaviour
 
         Refresh();
     }
-
-    public void ClearLayer(string id)
-    {
-        if (layers.RemoveAll(l => l.id == id) > 0)
-            Refresh();
-    }
-
-    public bool HasLayer(string id) => layers.Exists(l => l.id == id);
 
     private void Refresh()
     {

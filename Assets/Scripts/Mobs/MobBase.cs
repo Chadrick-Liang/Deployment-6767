@@ -104,10 +104,11 @@ public abstract class MobBase : MonoBehaviour, IDamageable, IStunnable, IRobotTa
     public int Max => maxHealth;
     public bool IsDead => isDead;
     /// <summary>
-    /// Final boss enemies (every phase: clones, hands, Director). They ignore Knockback and Wall Pin,
-    /// and their projectiles can't be deflected.
+    /// The final boss (Director). Its projectiles can't be deflected.
     /// </summary>
     public virtual bool IsFinalBoss => false;
+    /// <summary>Ignores every stun and knockback (Wall Pin, Electric Wrench, Knockback). True for all bosses.</summary>
+    public virtual bool ImmuneToCrowdControl => IsFinalBoss;
     public bool IsRobot => isRobot;
     public bool IsStunned => stunTimer > 0f;
     /// <summary>True while a knockback push is moving this mob.</summary>
@@ -649,7 +650,7 @@ if (isKnockedBack)
     /// <summary>Stun with a specific tint (e.g. Wall Pin uses grey instead of the default blue).</summary>
     public void Stun(float duration, Color tint)
 {
-    if (isDead || duration <= 0f)
+    if (isDead || ImmuneToCrowdControl || duration <= 0f)
         return;
 
     bool wasAlreadyStunned = IsStunned;
@@ -674,58 +675,6 @@ if (isKnockedBack)
 }
     protected virtual void OnStunStarted() { }
     protected virtual void OnStunEnded() { }
-
-
-    // check distance between mob and wall
-    public bool TryStunNearWall(
-    float maxDistance,
-    float duration,
-    LayerMask wallLayer)
-{
-    if (isDead || IsFinalBoss || maxDistance <= 0f || duration <= 0f)
-        return false;
-
-    if (body == null)
-        return false;
-
-    // Search around the enemy for nearby wall colliders.
-    Vector2 enemyCenter = body.bounds.center;
-
-    // Include the enemy's size in the search radius.
-    float searchRadius = maxDistance + body.bounds.extents.magnitude;
-
-    Collider2D[] nearbyWalls = Physics2D.OverlapCircleAll(
-        enemyCenter,
-        searchRadius,
-        wallLayer
-    );
-
-    foreach (Collider2D wall in nearbyWalls)
-    {
-        if (wall == null)
-            continue;
-
-        // Find the closest points between the enemy and wall.
-        Vector2 wallPoint = wall.ClosestPoint(enemyCenter);
-        Vector2 enemyPoint = body.ClosestPoint(wallPoint);
-
-        float distance = Vector2.Distance(enemyPoint, wallPoint);
-
-        if (distance <= maxDistance)
-        {
-            Stun(duration);
-
-            Debug.Log(
-                $"[Wall Pin] {name} stunned! " +
-                $"Wall distance: {distance:F2}"
-            );
-
-            return true;
-        }
-    }
-
-    return false;
-}
 
     // ---- Wall Pin support ----
 
@@ -763,7 +712,7 @@ if (isKnockedBack)
     // get thrown back method
     public void ApplyKnockback(Vector2 direction, float distance)
 {
-    if (isDead || IsFinalBoss || IsStunned || isKnockedBack ||
+    if (isDead || ImmuneToCrowdControl || IsStunned || isKnockedBack ||
         distance <= 0f || direction.sqrMagnitude < 0.0001f)
         return;
 

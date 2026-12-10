@@ -83,7 +83,7 @@ public class ArcAttack : WelderAttack
     private IEnumerator BurnThenExtinguish(GameObject fx, HazardArea arc, float start)
     {
         yield return WaitUntilElapsed(start, fireStartTime);
-        FireZone zone = SpawnFire(arc, fireDamage, tickInterval, fireDuration, null, true);
+        SpawnFire(arc, fireDamage, tickInterval, fireDuration, null, true);
 
         yield return WaitUntilElapsed(start, fireStartTime + fireDuration);
         if (fx == null) yield break;

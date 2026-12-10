@@ -6,7 +6,7 @@ using UnityEngine.Rendering.Universal;
 /// <summary>
 /// Turns the boss room into "alarm" mode when the fight starts: every light in the room fades to the alarm
 /// colour (optionally strobing first), the map's base light dims a little, and an alarm sound plays.
-/// An intro can call PowerDown() first to switch the room's lights off one by one (and darken the whole map);
+/// An intro can call BlackoutNow() first to switch the room's lights off (and darken the whole map);
 /// Begin() then brings them back in the alarm colour. When the boss dies everything fades back to normal.
 /// Put it on the boss (the boss must be a child of its room). Without an intro the fight start calls Begin().
 /// </summary>
@@ -24,7 +24,7 @@ public class BossArenaAlarm : MonoBehaviour
     [Range(0f, 1f)] [SerializeField] private float ambientMultiplier = 0.7f;
     [SerializeField, Min(0.01f)] private float restoreTime = 2f;
 
-    [Header("Power down (used by intros)")]
+    [Header("Blackout (used by intros)")]
     [Tooltip("Global lights are multiplied by this once every room light is off (0 = pitch black).")]
     [Range(0f, 1f)] [SerializeField] private float blackoutAmbient = 0.12f;
 
@@ -42,13 +42,11 @@ public class BossArenaAlarm : MonoBehaviour
     private BossController boss;
     private AudioSource siren;
     private bool collected, active, fromDark;
-    private int offCount;          // the first offCount lights are switched off (power down)
+    private int offCount;          // the first offCount lights are switched off (blackout)
     private float weight;          // 0 = normal colours, 1 = full alarm colour
     private float strobe = 1f;
     private float blackout = 1f;   // multiplier on global lights (1 = normal)
     private float blackoutAtBegin = 1f;
-
-    public float BlackoutAmbient => blackoutAmbient;
 
     private void Awake()
     {
@@ -61,26 +59,6 @@ public class BossArenaAlarm : MonoBehaviour
         BossController.BossDied -= OnBossDied;
     }
 
-    /// <summary>Switches the room lights off one by one (interval seconds apart) and darkens the map's global lights.</summary>
-    public IEnumerator PowerDown(float interval)
-    {
-        Collect();
-        int n = lights.Count;
-        if (n == 0)
-        {
-            for (float t = 0f; t < 0.5f; t += Time.deltaTime) { blackout = Mathf.Lerp(1f, blackoutAmbient, t / 0.5f); Apply(); yield return null; }
-        }
-        for (int i = 0; i < n; i++)
-        {
-            offCount = i + 1;
-            blackout = Mathf.Lerp(1f, blackoutAmbient, (i + 1f) / n);
-            Apply();
-            yield return new WaitForSeconds(interval);
-        }
-        blackout = blackoutAmbient;
-        Apply();
-    }
-
     /// <summary>Switches every room light off and darkens the global lights immediately (no fade).</summary>
     public void BlackoutNow()
     {
@@ -90,7 +68,7 @@ public class BossArenaAlarm : MonoBehaviour
         Apply();
     }
 
-    /// <summary>Starts the alarm (safe to call more than once). After PowerDown the lights come back straight in the alarm colour.</summary>
+    /// <summary>Starts the alarm (safe to call more than once). After BlackoutNow the lights come back straight in the alarm colour.</summary>
     public void Begin()
     {
         if (active) return;
@@ -113,11 +91,8 @@ public class BossArenaAlarm : MonoBehaviour
             if (l.lightType == Light2D.LightType.Global) continue;
             if (l.transform.IsChildOf(transform)) continue;                       // the boss' own lights
             if (l.GetComponentInParent<DoorStateLight>() != null) continue;       // door lights keep showing lock state
-            if (l.GetComponentInParent<BossExitPortal>() != null) continue;
             lights.Add(new LightState { light = l, color = l.color });
         }
-        // Power down sweeps across the room from left to right.
-        lights.Sort((a, b) => a.light.transform.position.x.CompareTo(b.light.transform.position.x));
 
         // Also tint the glow sprites driven by LightFlicker (lamp halos).
         foreach (LightFlicker f in room.GetComponentsInChildren<LightFlicker>(true))

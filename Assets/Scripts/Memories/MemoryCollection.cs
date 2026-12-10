@@ -46,12 +46,6 @@ public static class MemoryCollection
         return true;
     }
 
-    public static void Forget(MemoryData memory)
-    {
-        if (memory == null || string.IsNullOrEmpty(memory.Id)) return;
-        if (runIds.Remove(memory.Id)) Changed?.Invoke();
-    }
-
     /// <summary>Clears every collected memory (called when a new run starts).</summary>
     public static void ResetAll()
     {

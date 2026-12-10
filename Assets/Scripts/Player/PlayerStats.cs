@@ -165,9 +165,6 @@ public class PlayerStats : MonoBehaviour
         _ => throw new ArgumentOutOfRangeException(nameof(stat))
     };
 
-    /// <summary>Extra levels this stat gets from lobby RAM upgrades (before the Max Level cap).</summary>
-    public int GetUpgradeLevel(PlayerStatType stat) => upgradeLevels[(int)stat];
-
     public bool IsMaxed(PlayerStatType stat) => GetLevel(stat) >= MaxLevel;
 
     /// <summary>Raises a stat by one level. Returns false if it is already maxed.</summary>

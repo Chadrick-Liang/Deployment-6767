@@ -18,6 +18,4 @@ public class GeneratedRoom : MonoBehaviour
 
     [Tooltip("The chest spawned in this room, or null if it didn't get one.")]
     public GameObject chest;
-
-    public Door GetDoor(DoorDirection d) => doors[(int)d];
 }

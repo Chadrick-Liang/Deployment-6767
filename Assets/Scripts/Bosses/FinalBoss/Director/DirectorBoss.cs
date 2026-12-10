@@ -11,7 +11,7 @@ using UnityEngine;
 /// </summary>
 public class DirectorBoss : BossController
 {
-    // Final boss (every phase): immune to Knockback and Wall Pin, projectiles can't be deflected.
+    // The final boss: its projectiles can't be deflected (stun/knockback immunity comes from BossController).
     public override bool IsFinalBoss => true;
 
     [Header("Director")]

@@ -225,6 +225,9 @@ public class BossController : MobBase
         lastWalkCycleTime = now;
     }
 
+    // Bosses can't be stunned or knocked back (Wall Pin, Electric Wrench, Knockback).
+    public override bool ImmuneToCrowdControl => true;
+
     // Only flash the main sprite (not attack effects parented under the boss).
     protected override SpriteRenderer[] GetFlashRenderers()
     {

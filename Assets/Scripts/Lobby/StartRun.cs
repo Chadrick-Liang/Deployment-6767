@@ -65,8 +65,6 @@ public class StartRun : MonoBehaviour
         // Wait one frame for the Animator to enter the new state
         yield return null;
 
-        // Wait for the duration of the active animation state
-        float duration = animator.GetCurrentAnimatorStateInfo(0).length;
         yield return new WaitForSeconds(1.1f);
 
         Debug.Log("Animation finished!");

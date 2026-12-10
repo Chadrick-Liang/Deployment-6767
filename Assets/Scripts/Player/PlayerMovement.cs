@@ -98,8 +98,6 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
 
     /// <summary>Trigger over the body that attacks hit. Aim at this.</summary>
     public Collider2D Hurtbox => hurtbox;
-    /// <summary>Solid collider at the feet that collides with the world.</summary>
-    public Collider2D Feet => feet;
 
     /// <summary>True while a dash is in progress (enemy projectiles pass through the player).</summary>
     public bool IsDashing => isDashing;
@@ -183,7 +181,6 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
         {
             TryDash();
         }
-
 
     }
 
@@ -480,7 +477,5 @@ public class PlayerMovement : MonoBehaviour, IAbilityCooldown, IAbilityCharges
         if (rb != null)
             rb.linearVelocity = Vector2.zero;
     }
-
-
 
 }

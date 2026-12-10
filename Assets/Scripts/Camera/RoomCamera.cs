@@ -50,9 +50,6 @@ public class RoomCamera : MonoBehaviour
     float fromSize, toSize;
     float t = 1f;
 
-    public bool IsTransitioning => t < 1f;
-    public Bounds CurrentRoomBounds => currentRoom >= 0 ? rooms[currentRoom] : default;
-
     void Awake()
     {
         cam = GetComponent<Camera>();

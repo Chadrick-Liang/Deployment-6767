@@ -104,9 +104,6 @@ public sealed class EnemySpawner : MonoBehaviour
     [Header("Debug")]
     [SerializeField] bool logSummary = true;
 
-    /// <summary>Set before the dungeon is generated to change the budget (e.g. from a stage manager).</summary>
-    public int StageXpBudget { get => stageXpBudget; set => stageXpBudget = Mathf.Max(0, value); }
-
     /// <summary>Total xpReward of everything spawned by the last run.</summary>
     public int PlannedXp { get; private set; }
 

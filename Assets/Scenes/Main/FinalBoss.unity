@@ -693,7 +693,7 @@ MonoBehaviour:
   eyeIdleLevel: 0.6
   eyeBreath: 0.12
   eyeBreathSpeed: 0.6
-  eyeFlashRingColor: {r: 1, g: 0.15, b: 0.2, a: 0.85}
+  eyeFlashRingColor: {r: 0.3254902, g: 0.7960785, b: 0.8745099, a: 0.85}
   eyeFlashSound: {fileID: 8300000, guid: 77b10d1f8b6ab9447b66882e2500c50c, type: 3}
   dieState: Dying
   riseSpeed: 8
@@ -832,7 +832,7 @@ MonoBehaviour:
   eyeOffset: {x: 0, y: 1.6}
   eyeLight: {fileID: 919873266}
   eyeLightIntensity: 3
-  beamColor: {r: 1, g: 0.18, b: 0.25, a: 0.9}
+  beamColor: {r: 0, g: 0.8591698, b: 0.8745098, a: 1}
   coreColor: {r: 1, g: 0.85, b: 0.9, a: 1}
   beamWidth: 0.16
   beamJitter: 0.18
@@ -3246,6 +3246,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 030b57dfc42fdc84aa3465342740af9d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+--- !u!114 &1638049385 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4087690161746160687, guid: cc89f070a52082047bb358cbc50d3d58, type: 3}
+  m_PrefabInstance: {fileID: 1656891444}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c86d74f7ec0e506458396f8d98986530, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponShoot
 --- !u!114 &1638049386 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6973954415223716445, guid: cc89f070a52082047bb358cbc50d3d58, type: 3}
@@ -4798,6 +4809,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6348756253144860657, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1638049385}
     - target: {fileID: 7128321581519126166, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
       propertyPath: playerHealth
       value: 

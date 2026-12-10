@@ -26,8 +26,6 @@ public class ShellTurretMob : MobBase
     private int shotsFired;
     private bool facingLeft;
 
-    public bool InShell => state == State.Hidden;
-
     protected override void Awake()
     {
         base.Awake();
@@ -147,7 +145,6 @@ public class ShellTurretMob : MobBase
         Bullet bullet = Instantiate(bulletPrefab, spawnPos, Quaternion.Euler(0f, 0f, angle));
         bullet.Launch(dir, bulletSpeed, damage, gameObject);
     }
-
 
     private bool PlayerInRange()
     {

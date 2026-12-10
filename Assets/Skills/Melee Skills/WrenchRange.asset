@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: WrenchRange
   m_EditorClassIdentifier: Assembly-CSharp::MeleeRangeSkill
   skillName: Wrench Range
-  description: Increase wrench range by a few units.
+  description: Increase wrench range by a few units per level.
   skillIcon: {fileID: 486496869025946002, guid: 7a154d184a2ea46548fcef7f7ab6a522, type: 3}
   skillCategory: 1
   maxLevel: 3

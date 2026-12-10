@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: MagneticNails
   m_EditorClassIdentifier: Assembly-CSharp::MagneticNailsSkill
   skillName: MagneticNails
-  description: Increases the chance for your bullets to home in on robots.
+  description: 30%/60%/100% chance for your bullets to home in on robots.
   skillIcon: {fileID: 5470401634089937681, guid: e6eb06db5c82542aa80b6f7de25c6a83, type: 3}
   skillCategory: 2
   maxLevel: 3

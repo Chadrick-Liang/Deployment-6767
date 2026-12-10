@@ -48,7 +48,6 @@ public sealed class ReleaseCutsceneController : MonoBehaviour
     [SerializeField] private Shader skinPreviewShader;
 
     [Header("UI")]
-    [SerializeField] private UnityEngine.UI.Image backgroundImage;
     [SerializeField] private UnityEngine.UI.Image doorsImage;
     [SerializeField] private UnityEngine.UI.Image directorImage;
     [SerializeField] private CanvasGroup subtitleGroup;

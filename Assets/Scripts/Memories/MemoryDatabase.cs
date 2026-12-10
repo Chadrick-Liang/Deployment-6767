@@ -15,11 +15,4 @@ public class MemoryDatabase : ScriptableObject
 
     public MemoryData Get(int index) =>
         index >= 0 && index < memories.Count ? memories[index] : null;
-
-    public MemoryData FindById(string id)
-    {
-        foreach (MemoryData m in memories)
-            if (m != null && m.Id == id) return m;
-        return null;
-    }
 }

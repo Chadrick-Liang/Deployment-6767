@@ -24,7 +24,7 @@ public class StunEffectSettings : ScriptableObject
     /// <summary>Stuns the mob for 'duration' with this look.</summary>
     public void Apply(MobBase mob, float duration)
     {
-        if (mob == null || mob.IsDead || duration <= 0f) return;
+        if (mob == null || mob.IsDead || mob.ImmuneToCrowdControl || duration <= 0f) return;
 
         mob.Stun(duration, tint);
         StunIndicator.Show(mob, animation, iconWidth, contentBottom, heightOffset);

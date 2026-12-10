@@ -84,8 +84,6 @@ public class SpriteOutlineGlow : MonoBehaviour
     float lightBaseIntensity;
     bool lightCached;
 
-    public bool IsFlameOn => flameRequested;
-
     /// <summary>Turn flame mode on/off. Safe to call every frame.</summary>
     public void SetFlame(bool on) => flameRequested = on;
 

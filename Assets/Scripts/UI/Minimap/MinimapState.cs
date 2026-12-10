@@ -22,7 +22,6 @@ public sealed class MinimapState
     readonly Dictionary<Vector2Int, MinimapRoomStatus> status = new Dictionary<Vector2Int, MinimapRoomStatus>();
 
     public Vector2Int? Current { get; private set; }
-    public IEnumerable<Vector2Int> Positions => nodes.Keys;
 
     public MinimapState(DungeonLayout layout)
     {

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SpecialCooldownReduction
   m_EditorClassIdentifier: Assembly-CSharp::SpecialCooldownSkill
   skillName: Special Cooldown Reduction
-  description: Allows player to reduce their special attack cooldown time.
+  description: Reduce special attack cooldown by 1.5/3/5 s.
   skillIcon: {fileID: 8897110849376996946, guid: 42b50d9ea64714976bde564696321b29, type: 3}
   skillCategory: 0
   maxLevel: 3

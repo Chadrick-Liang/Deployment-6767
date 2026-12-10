@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: PiercingShot
   m_EditorClassIdentifier: Assembly-CSharp::PiercingShotSkill
   skillName: PiercingShot
-  description: Pierces through enemies and hits more enemies depending on level.
+  description: Nails pierce through 1/2/3 enemies.
   skillIcon: {fileID: 3593010978959663065, guid: e6eb06db5c82542aa80b6f7de25c6a83, type: 3}
   skillCategory: 2
   maxLevel: 3

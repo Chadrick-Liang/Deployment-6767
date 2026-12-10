@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: XPBoost
   m_EditorClassIdentifier: Assembly-CSharp::XPBoostSkill
   skillName: XP Boost
-  description: Gain more XP by a certain multiplier.
+  description: Gain 10%/20%/30% more XP.
   skillIcon: {fileID: 3441021439136511794, guid: 92b449fa1be9d43c38da682a45bd2929, type: 3}
   skillCategory: 0
   maxLevel: 3

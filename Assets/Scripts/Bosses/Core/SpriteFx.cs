@@ -3,8 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// Plays a sprite-sheet effect (e.g. the 6-frame SFX sheets) on a SpriteRenderer, without an Animator or prefab.
-///   SpriteFx.Spawn(...)  - creates a new effect object in the world (impact, muzzle flash, beam, fire wall...).
-///   SpriteFx.Attach(...) - animates an existing SpriteRenderer (e.g. a projectile's sprite).
+///   SpriteFx.Spawn(...) - creates a new effect object in the world (impact, muzzle flash, beam, fire wall...).
 /// Assign the frames in the Inspector by expanding the sliced sheet and dragging its sprites into the array, in order.
 /// </summary>
 public class SpriteFx : MonoBehaviour
@@ -40,29 +39,17 @@ public class SpriteFx : MonoBehaviour
         if (color.HasValue) sr.color = color.Value;
 
         SpriteFx fx = go.AddComponent<SpriteFx>();
-        fx.Init(sr, frames, fps, loop, destroyWhenDone: true);
+        fx.Init(sr, frames, fps, loop);
         if (lifetime > 0f) fx.StopAfter(lifetime);
         return fx;
     }
 
-    /// <summary>Animates an existing SpriteRenderer with these frames (looping). Doesn't destroy anything.</summary>
-    public static SpriteFx Attach(SpriteRenderer target, Sprite[] frames, float fps = 12f)
-    {
-        if (target == null || frames == null || frames.Length == 0) return null;
-        SpriteFx fx = target.gameObject.AddComponent<SpriteFx>();
-        fx.Init(target, frames, fps, true, destroyWhenDone: false);
-        return fx;
-    }
-
-    private bool destroyWhenDone;
-
-    private void Init(SpriteRenderer renderer, Sprite[] f, float fps, bool repeat, bool destroyWhenDone)
+    private void Init(SpriteRenderer renderer, Sprite[] f, float fps, bool repeat)
     {
         sr = renderer;
         frames = f;
         frameTime = 1f / Mathf.Max(1f, fps);
         loop = repeat;
-        this.destroyWhenDone = destroyWhenDone;
         index = 0;
         timer = 0f;
         sr.sprite = frames[0];
@@ -83,7 +70,7 @@ public class SpriteFx : MonoBehaviour
                 else
                 {
                     index = frames.Length - 1;
-                    if (destroyWhenDone) Destroy(gameObject);
+                    Destroy(gameObject);
                     enabled = false;
                     return;
                 }

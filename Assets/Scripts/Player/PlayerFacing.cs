@@ -12,9 +12,6 @@ public class PlayerFacing : MonoBehaviour
     public AudioClip[] footstepClips;
     [Range(0f, 0.5f)] public float footstepPitchVariation = 0.1f;
 
-    public bool IsFacingLeft =>
-    spriteRenderer != null && spriteRenderer.flipX;
-
     void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();

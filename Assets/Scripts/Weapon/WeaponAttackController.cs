@@ -143,7 +143,6 @@ public class WeaponShoot : MonoBehaviour
     private PlayerAnimationController playerAnimation;
 
     public bool IsRangedWeapon => currentWeapon is RangedWeaponData;
-    public bool IsMeleeAttacking => isMeleeAttacking;
     // Full Spin has no slash arc: any enemy bullet that reaches the player mid-spin is deflected.
     // Normal swings deflect only on contact with the drawn slash arc (see WeaponSwing).
     public bool CanDeflect =>
@@ -216,7 +215,6 @@ public class WeaponShoot : MonoBehaviour
         blocksThisSwing++;
         return true;
     }
-
 
     // speacial attack ui
     public WeaponData CurrentWeapon => currentWeapon;
@@ -576,7 +574,6 @@ public class WeaponShoot : MonoBehaviour
         Debug.Log("[Wrench Special] Wrench returned!");
     }
 
-
     // special ranged attack method
     private void HandleNailGunSpecialAttack()
     {
@@ -650,8 +647,6 @@ public class WeaponShoot : MonoBehaviour
 
         Debug.Log("[Nailgun Special] OVERDRIVE ENDED!");
     }
-
-
 
     public void SetWeapon(WeaponData newWeapon)
     {
@@ -1030,7 +1025,6 @@ if (!weaponSwing.TrySwing(
         //     PlayMeleeHitSound(meleeWeapon, false);
     }
 
-
     // Called by MeleeAnimationRelay at the end of the swing.
     // Called by MeleeAnimationRelay when a body melee clip ends. Only the Full Spin is
     // finished by its clip; normal swings are finished by WeaponSwing's callback.
@@ -1087,7 +1081,6 @@ if (!weaponSwing.TrySwing(
             " seconds."
         );
     }
-
 
     // Swap the body to the bright (unlit) material for the Full Spin, and back.
     private void SetFullSpinBodyLook(bool spinning)

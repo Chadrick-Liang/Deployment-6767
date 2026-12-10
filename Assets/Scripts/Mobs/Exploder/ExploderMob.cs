@@ -19,7 +19,6 @@ public class ExploderMob : MobBase
 
     private bool fuseLit;
     private bool exploded;
-    private float explodeAt;
     private float fuseRemaining;
 
     protected override void Awake()

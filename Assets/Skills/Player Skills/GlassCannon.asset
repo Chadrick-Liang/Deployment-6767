@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: GlassCannon
   m_EditorClassIdentifier: Assembly-CSharp::GlassCannonSkill
   skillName: Glass Cannon
-  description: Take 50% more damage, deal 100% more damage.
+  description: Deal double damage but take 50% more damage.
   skillIcon: {fileID: -2524790757754581902, guid: 92b2fe0dab8bf43189f0aa1ce95487fb, type: 3}
+  skillCategory: 0
   maxLevel: 1
-  playstyleSkills: []
   damageDealtMultiplier: 2
   damageTakenMultiplier: 1.5

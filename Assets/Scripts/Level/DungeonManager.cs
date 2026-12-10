@@ -115,27 +115,11 @@ public sealed class DungeonManager : MonoBehaviour
 
     // ---------------------------------------------------------------- queries
 
-    public bool TryGetRoom(Vector2Int gridPos, out GeneratedRoom room) => roomsByGrid.TryGetValue(gridPos, out room);
-
     public GeneratedRoom GetRoom(Vector2Int gridPos) => roomsByGrid.TryGetValue(gridPos, out var r) ? r : null;
 
     /// <summary>The room containing a world position, or null if it's outside every room.</summary>
     public GeneratedRoom GetRoomAt(Vector3 worldPos) =>
         generator != null && generator.Layout != null ? GetRoom(generator.WorldToGrid(worldPos)) : null;
-
-    /// <summary>The room connected to <paramref name="room"/> on side <paramref name="dir"/>, or null if that side is a wall.</summary>
-    public GeneratedRoom GetNeighbour(GeneratedRoom room, DoorDirection dir)
-    {
-        if (room == null || room.node == null || !room.node.HasDoor(dir)) return null;
-        return GetRoom(room.node.gridPos + RoomNode.ToOffset(dir));
-    }
-
-    public IEnumerable<GeneratedRoom> RoomsOfType(RoomType type)
-    {
-        foreach (GeneratedRoom room in roomsByGrid.Values)
-            if (room.node.type == type) yield return room;
-    }
-
 
     /// <summary>World-space centre of a room (handy for spawning, minimap, teleports).</summary>
     public Vector3 RoomCentre(GeneratedRoom room) =>
