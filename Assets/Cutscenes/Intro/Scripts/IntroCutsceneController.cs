@@ -100,6 +100,8 @@ public sealed class IntroCutsceneController : MonoBehaviour
     private float hologramFade;
     private float hologramAnimationClock;
     private Coroutine sequence;
+    private AudioSource scanSource;
+    private Coroutine scanSweep;
 
     private static readonly Vector2 HologramPosition = new(-410f, 48f);
     private static readonly Vector2 HologramSize = new(360f, 340f);
@@ -119,6 +121,12 @@ public sealed class IntroCutsceneController : MonoBehaviour
         {
             hologramScanline.gameObject.SetActive(false);
         }
+
+        scanSource = gameObject.AddComponent<AudioSource>();
+        scanSource.playOnAwake = false;
+        scanSource.loop = false;
+        scanSource.spatialBlend = 0f;
+        scanSource.outputAudioMixerGroup = effectsSource != null ? effectsSource.outputAudioMixerGroup : null;
     }
 
     private void Start()
@@ -149,6 +157,7 @@ public sealed class IntroCutsceneController : MonoBehaviour
         if ((keyboard != null && (keyboard.spaceKey.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame)) ||
             (mouse != null && mouse.leftButton.wasPressedThisFrame))
         {
+            StopScan();
             skipCurrentLine = true;
         }
 
@@ -161,6 +170,7 @@ public sealed class IntroCutsceneController : MonoBehaviour
 
             voiceSource.Stop();
             effectsSource.Stop();
+            StopScan();
             StartCoroutine(FinishCutscene());
         }
     }
@@ -206,10 +216,13 @@ public sealed class IntroCutsceneController : MonoBehaviour
                 yield return FadeCanvasGroup(blackOverlay, blackOverlay.alpha, 0.62f, 0.45f);
                 break;
             case 2:
-                effectsSource.PlayOneShot(environmentalScanClip, 0.4f);
+                if (environmentalScanClip != null)
+                {
+                    scanSource.PlayOneShot(environmentalScanClip, 0.4f);
+                }
                 scanline.gameObject.SetActive(true);
                 float scanDuration = environmentalScanClip != null ? environmentalScanClip.length : 1.25f;
-                StartCoroutine(SweepScanline(scanDuration));
+                scanSweep = StartCoroutine(SweepScanline(scanDuration));
                 yield return FadeCanvasGroup(blackOverlay, blackOverlay.alpha, 0f, 1.15f);
                 break;
             case 6:
@@ -450,6 +463,26 @@ public sealed class IntroCutsceneController : MonoBehaviour
         }
 
         scanline.gameObject.SetActive(false);
+        scanSweep = null;
+    }
+
+    private void StopScan()
+    {
+        if (scanSweep != null)
+        {
+            StopCoroutine(scanSweep);
+            scanSweep = null;
+        }
+
+        if (scanSource != null)
+        {
+            scanSource.Stop();
+        }
+
+        if (scanline != null)
+        {
+            scanline.gameObject.SetActive(false);
+        }
     }
 
     private static IEnumerator FadeCanvasGroup(CanvasGroup group, float from, float to, float duration)

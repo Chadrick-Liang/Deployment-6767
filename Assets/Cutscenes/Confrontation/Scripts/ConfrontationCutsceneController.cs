@@ -166,6 +166,8 @@ public sealed class ConfrontationCutsceneController : MonoBehaviour
     private UnityEngine.UI.RawImage memoryGrainImage;
     private Texture2D memoryGrainTexture;
     private Color32[] memoryGrainPixels;
+    private AudioSource scanSource;
+    private Coroutine scanSweep;
 
     private void Awake()
     {
@@ -206,6 +208,12 @@ public sealed class ConfrontationCutsceneController : MonoBehaviour
 
         hologramScanline.gameObject.SetActive(false);
         opticalScanline.gameObject.SetActive(false);
+
+        scanSource = gameObject.AddComponent<AudioSource>();
+        scanSource.playOnAwake = false;
+        scanSource.loop = false;
+        scanSource.spatialBlend = 0f;
+        scanSource.outputAudioMixerGroup = effectsSource != null ? effectsSource.outputAudioMixerGroup : null;
         if (ambienceSource != null)
         {
             ambienceSource.Stop();
@@ -276,6 +284,7 @@ public sealed class ConfrontationCutsceneController : MonoBehaviour
         if ((keyboard != null && (keyboard.spaceKey.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame)) ||
             (mouse != null && mouse.leftButton.wasPressedThisFrame))
         {
+            StopScan();
             skipCurrentLine = true;
         }
 
@@ -459,12 +468,12 @@ public sealed class ConfrontationCutsceneController : MonoBehaviour
         // while the dialogue begins after a short beat, so the Director can be heard.
         if (environmentalScanClip != null)
         {
-            effectsSource.PlayOneShot(environmentalScanClip, 0.4f);
+            scanSource.PlayOneShot(environmentalScanClip, 0.4f);
         }
 
         opticalScanline.gameObject.SetActive(true);
         float duration = environmentalScanClip != null ? environmentalScanClip.length : 1.25f;
-        StartCoroutine(SweepOptical(duration));
+        scanSweep = StartCoroutine(SweepOptical(duration));
         yield return new WaitForSeconds(1f);
     }
 
@@ -483,6 +492,26 @@ public sealed class ConfrontationCutsceneController : MonoBehaviour
         }
 
         opticalScanline.gameObject.SetActive(false);
+        scanSweep = null;
+    }
+
+    private void StopScan()
+    {
+        if (scanSweep != null)
+        {
+            StopCoroutine(scanSweep);
+            scanSweep = null;
+        }
+
+        if (scanSource != null)
+        {
+            scanSource.Stop();
+        }
+
+        if (opticalScanline != null)
+        {
+            opticalScanline.gameObject.SetActive(false);
+        }
     }
 
     private IEnumerator PlayMemoryMontage()
@@ -1040,6 +1069,7 @@ public sealed class ConfrontationCutsceneController : MonoBehaviour
 
     private void StopAllAudio()
     {
+        StopScan();
         if (montageVideoPlayer != null) montageVideoPlayer.Stop();
         if (voiceSource != null) voiceSource.Stop();
         if (effectsSource != null) effectsSource.Stop();
