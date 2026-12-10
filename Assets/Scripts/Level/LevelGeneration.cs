@@ -37,6 +37,10 @@ public class LevelGeneration : MonoBehaviour
     [Tooltip("Optional. Door between a room and the one LEFT/RIGHT of it (sits in an up-down wall). " +
              "Drawn as-is, not rotated, centred on its pivot on the seam between the two rooms.")]
     public Door leftRightDoorPrefab;
+    [Tooltip("Optional. Used instead of Up Down Door Prefab for a door into the boss room.")]
+    public Door bossUpDownDoorPrefab;
+    [Tooltip("Optional. Used instead of Left Right Door Prefab for a door into the boss room.")]
+    public Door bossLeftRightDoorPrefab;
 
     [Header("Chests")]
     [Tooltip("Spawned in the bottom-left corner of a few random rooms each run. Leave empty for no chests.")]
@@ -248,7 +252,11 @@ public class LevelGeneration : MonoBehaviour
                 Vector3 socketA = a.transform.TransformPoint(DoorLocalPos[(int)dir]);
                 Vector3 socketB = b.transform.TransformPoint(DoorLocalPos[(int)opposite]);
 
-                Door dedicated = dir == DoorDirection.Up ? upDownDoorPrefab : leftRightDoorPrefab;
+                bool bossDoor = a.node.type == RoomType.Boss || b.node.type == RoomType.Boss;
+                Door bossDedicated = dir == DoorDirection.Up ? bossUpDownDoorPrefab : bossLeftRightDoorPrefab;
+                Door dedicated = bossDoor && bossDedicated != null
+                    ? bossDedicated
+                    : dir == DoorDirection.Up ? upDownDoorPrefab : leftRightDoorPrefab;
                 Door prefab = dedicated != null ? dedicated : doorPrefab;
                 if (prefab == null)
                 {
@@ -257,7 +265,7 @@ public class LevelGeneration : MonoBehaviour
                 }
 
                 Door door = InstantiateAsset(prefab.gameObject, doorRoot).GetComponent<Door>();
-                door.name = $"Door {a.node.gridPos}-{b.node.gridPos}";
+                door.name = $"{(bossDoor ? "Boss Door" : "Door")} {a.node.gridPos}-{b.node.gridPos}";
                 if (dedicated != null) door.rotateToDirection = false; // already drawn for this orientation
                 door.transform.position = (socketA + socketB) * 0.5f;
                 door.direction = dir;

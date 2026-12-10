@@ -1,88 +1,57 @@
-
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>
+/// Swaps the special attack slot's icon to the current weapon's special attack icon.
+/// The cooldown itself (pie, dimming, ready flash and pop) is drawn by the AbilityCooldownUI
+/// on the slot's AbilityCooldown child, exactly like the dash slot, so it looks the same.
+/// </summary>
 public class SpecialAttackCooldownUI : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private SpecialAttackCharge specialAttackCharge;
     [SerializeField] private WeaponShoot weaponShoot;
 
     [Header("UI")]
-    [SerializeField] private Image pieFill;
+    [Tooltip("The slot's icon. AbilityCooldownUI copies this sprite into its cooldown pie.")]
     [SerializeField] private Image iconImage;
-    [SerializeField] private Image flashImage;
-    [SerializeField] private Transform popTarget;
 
-    [Header("Animation")]
-    [SerializeField] private float popDuration = 0.2f;
-    [SerializeField] private float flashDuration = 0.35f;
-    [SerializeField] private float popScale = 1.2f;
-
-    private Vector3 originalScale;
-    private float popTimer;
-    private float flashTimer;
-    private bool wasReady;
-
-    private void Awake()
-    {
-        // This UI lives in the GameUI prefab, which can't keep links to a scene's Player,
-        // so find them when they aren't set (otherwise the icon never shows the weapon's sprite).
-        if (weaponShoot == null) weaponShoot = FindFirstObjectByType<WeaponShoot>();
-        if (specialAttackCharge == null) specialAttackCharge = FindFirstObjectByType<SpecialAttackCharge>();
-
-        if (popTarget != null)
-            originalScale = popTarget.localScale;
-
-        if (pieFill != null)
-            pieFill.fillAmount = 1f;
-
-        if (flashImage != null)
-            flashImage.enabled = false;
-    }
+    private bool subscribed;
 
     private void OnEnable()
     {
-        if (weaponShoot != null)
-            weaponShoot.OnWeaponChanged += UpdateWeaponIcon;
-
+        TrySubscribe();
         UpdateWeaponIcon();
     }
 
     private void OnDisable()
     {
-        if (weaponShoot != null)
+        if (weaponShoot != null && subscribed)
             weaponShoot.OnWeaponChanged -= UpdateWeaponIcon;
-    }
-
-    private void Start()
-    {
-        wasReady = specialAttackCharge != null &&
-                   specialAttackCharge.IsAbilityReady;
+        subscribed = false;
     }
 
     private void Update()
     {
-        if (specialAttackCharge == null)
-            return;
+        // This UI lives in the GameUI prefab, which can't keep links to a scene's Player,
+        // so keep looking until the player's WeaponShoot exists.
+        if (!subscribed)
+        {
+            TrySubscribe();
+            UpdateWeaponIcon();
+        }
+    }
 
-        bool isReady = specialAttackCharge.IsAbilityReady;
-        float progress = specialAttackCharge.CooldownProgress;
+    private void TrySubscribe()
+    {
+        if (subscribed) return;
 
-        if (pieFill != null)
-            pieFill.fillAmount = progress;
+        if (weaponShoot == null)
+            weaponShoot = FindFirstObjectByType<WeaponShoot>();
 
-        if (iconImage != null)
-            iconImage.color = isReady
-                ? Color.white
-                : new Color(1f, 1f, 1f, 0.45f);
+        if (weaponShoot == null) return;
 
-        if (isReady && !wasReady)
-            PlayReadyAnimation();
-
-        wasReady = isReady;
-
-        UpdateAnimations();
+        weaponShoot.OnWeaponChanged += UpdateWeaponIcon;
+        subscribed = true;
     }
 
     private void UpdateWeaponIcon()
@@ -92,49 +61,7 @@ public class SpecialAttackCooldownUI : MonoBehaviour
 
         WeaponData weapon = weaponShoot.CurrentWeapon;
 
-        if (weapon != null)
+        if (weapon != null && weapon.specialAttackIcon != null)
             iconImage.sprite = weapon.specialAttackIcon;
-    }
-
-    private void PlayReadyAnimation()
-    {
-        popTimer = popDuration;
-        flashTimer = flashDuration;
-
-        if (flashImage != null)
-            flashImage.enabled = true;
-    }
-
-    private void UpdateAnimations()
-    {
-        if (popTarget != null && popTimer > 0f)
-        {
-            popTimer -= Time.deltaTime;
-
-            float t = 1f - Mathf.Clamp01(popTimer / popDuration);
-            float scale = Mathf.Lerp(popScale, 1f, t);
-
-            popTarget.localScale = originalScale * scale;
-        }
-        else if (popTarget != null)
-        {
-            popTarget.localScale = originalScale;
-        }
-
-        if (flashTimer > 0f)
-        {
-            flashTimer -= Time.deltaTime;
-
-            if (flashImage != null)
-            {
-                Color color = flashImage.color;
-                color.a = Mathf.Clamp01(flashTimer / flashDuration);
-                flashImage.color = color;
-            }
-        }
-        else if (flashImage != null)
-        {
-            flashImage.enabled = false;
-        }
     }
 }

@@ -14,6 +14,10 @@ public sealed class RoomEncounter : MonoBehaviour
     [Header("Encounter")]
     [SerializeField] private MobBase[] enemies = Array.Empty<MobBase>();
 
+    [Tooltip("Seconds after the player enters before the enemies start moving and attacking. " +
+             "The doors still lock straight away.")]
+    [SerializeField, Min(0f)] private float wakeDelay = 0.75f;
+
     [Tooltip("Hand-built scenes only: used when no RoomController is found, to make one on this object.")]
     [SerializeField] private Door[] arenaDoors = Array.Empty<Door>();
 
@@ -23,6 +27,11 @@ public sealed class RoomEncounter : MonoBehaviour
     public bool Started { get; private set; }
     public bool Cleared { get; private set; }
     public RoomController Room => room;
+    public float WakeDelay
+    {
+        get => wakeDelay;
+        set => wakeDelay = Mathf.Max(0f, value);
+    }
 
     public int LivingEnemyCount
     {
@@ -106,12 +115,30 @@ public sealed class RoomEncounter : MonoBehaviour
         if (room != null)
             room.BeginCombat(lockDoors: true);
 
-        foreach (MobBase enemy in enemies)
-            if (enemy != null)
-                enemy.gameObject.GetComponent<MobBase>().ToggleAI = true;
-
         if (LivingEnemyCount == 0)
+        {
             CompleteEncounter();
+            return;
+        }
+
+        if (wakeDelay > 0f)
+            StartCoroutine(WakeEnemiesAfterDelay());
+        else
+            WakeEnemies();
+    }
+
+    private System.Collections.IEnumerator WakeEnemiesAfterDelay()
+    {
+        // Scaled time, so pausing / level-up screens hold the delay too.
+        yield return new WaitForSeconds(wakeDelay);
+        WakeEnemies();
+    }
+
+    private void WakeEnemies()
+    {
+        foreach (MobBase enemy in enemies)
+            if (enemy != null && !enemy.IsDead)
+                enemy.ToggleAI = true;
     }
 
     private void CompleteEncounter()

@@ -5690,7 +5690,7 @@ MonoBehaviour:
   extinguishTime: 0.72
   animationTrigger: ArcAttack
   fireStartTime: 0.9
-  fireDuration: 5
+  fireDuration: 3
   recoveryTime: 0.7
   radius: 1.8
   originOffset: {x: 0, y: -0.3}
@@ -5769,7 +5769,7 @@ MonoBehaviour:
   laneTolerance: 0.2
   fireSpacing: 1
   fireRadius: 0.5
-  fireDuration: 4
+  fireDuration: 2
   fireTickDamage: 5
   fireTickInterval: 0.5
   laserSound: {fileID: 8300000, guid: 46464c3557a556146bd7ba2cb9523450, type: 3}

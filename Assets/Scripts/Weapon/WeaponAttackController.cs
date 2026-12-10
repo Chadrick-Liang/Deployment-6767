@@ -244,6 +244,18 @@ public class WeaponShoot : MonoBehaviour
     [SerializeField] private WeaponData nailGunWeapon;
     [SerializeField] private WeaponData wrenchWeapon;
 
+    private FullSpinRangeIndicator fullSpinRange;
+
+    [Tooltip("Share of the Wrench Range skill's bonus the Full Spin radius gets (0.5 = half). " +
+             "The spin covers a whole circle, so the full bonus adds a lot of area.")]
+    [SerializeField, Range(0f, 1f)] private float fullSpinRangeBonusShare = 1f;
+
+    // Full Spin hit radius: the wrench's finisher range plus part of the Wrench Range skill bonus.
+    // Used for both the hit check and the blue range circle, so they always match.
+    private float FullSpinRadius(MeleeWeaponData weapon) =>
+        weapon.finisherAttackRange +
+        (skillManager != null ? skillManager.MeleeRangeBonus * fullSpinRangeBonusShare : 0f);
+
     private void Awake()
     {
         playerAnimation = GetComponentInParent<PlayerAnimationController>();
@@ -256,6 +268,12 @@ public class WeaponShoot : MonoBehaviour
 
         if (weaponAim == null)
             weaponAim = GetComponent<WeaponAim>();
+
+        // Light blue circle showing the Full Spin's hit radius (added at runtime if not set up).
+        fullSpinRange = GetComponent<FullSpinRangeIndicator>();
+        if (fullSpinRange == null)
+            fullSpinRange = gameObject.AddComponent<FullSpinRangeIndicator>();
+        fullSpinRange.SetFollowTarget(transform.root);
 
         if (weaponSwing == null)
             weaponSwing = GetComponent<WeaponSwing>();
@@ -496,7 +514,16 @@ public class WeaponShoot : MonoBehaviour
             wrenchSpecialData.MaxTravelDistance,
             wrenchSpecialData.RotationSpeed,
             meleeWeapon.EnemyLayers,
-            OnWrenchProjectileDestroyed
+            wrenchSpecialData.ReturnsToPlayer
+                ? OnWrenchProjectileCaught
+                : OnWrenchProjectileDestroyed,
+            // Boomerang flies back to the player's weapon pivot.
+            wrenchSpecialData.ReturnsToPlayer
+                ? (weaponPivot != null ? weaponPivot : transform)
+                : null,
+            wrenchSpecialData.ReturnSpeedMultiplier,
+            wrenchSpecialData.HitsOnReturn,
+            wrenchSpecialData.CatchDistance
         );
 
         hasRemainingWrenchWhileThrown = throwingFromDualWield;
@@ -520,6 +547,14 @@ public class WeaponShoot : MonoBehaviour
 
         wrenchReturnTime =
             Time.time + wrenchSpecialData.RecoveryTime;
+    }
+
+    // Boomerang caught: the wrench is back in hand right away (UpdateWrenchRecovery restores it).
+    private void OnWrenchProjectileCaught()
+    {
+        Debug.Log("[Wrench Special] Boomerang caught!");
+
+        wrenchReturnTime = Time.time;
     }
 
     private void UpdateWrenchRecovery()
@@ -630,6 +665,8 @@ public class WeaponShoot : MonoBehaviour
         nextAttackTime = 0f;
         isMeleeAttacking = false;
         isFullSpinAttack = false;
+        if (fullSpinRange != null)
+            fullSpinRange.Hide();
         weaponSwing?.CancelSwing();
         playerAnimation?.ResetAttackPlaybackSpeed();
         weaponGlint?.Stop();
@@ -815,6 +852,10 @@ playerRoomTracker != null
 
             if (currentWeapon is MeleeWeaponData spinWeapon)
             {
+                // Same radius ApplyMeleeDamage hits with.
+                if (fullSpinRange != null)
+                    fullSpinRange.Show(FullSpinRadius(spinWeapon));
+
                 SfxPlayer.StopLoop(ref fullSpinLoop);
                 fullSpinLoop = SfxPlayer.StartLoop(spinWeapon.fullSpinLoopSound, transform,
                     gunAudioSource != null ? gunAudioSource.outputAudioMixerGroup : null);
@@ -953,17 +994,20 @@ if (!weaponSwing.TrySwing(
 
             Debug.Log(
                 $"[Full Spin] 360 attack! Damage: {fullSpinDamage}, " +
-                $"Radius: {meleeWeapon.finisherAttackRange}"
+                $"Radius: {FullSpinRadius(meleeWeapon)}"
             );
 
             int spinHits = meleeWeapon.AttackInCircle(
                 playerRoot.gameObject,
                 playerRoot,
-                meleeWeapon.finisherAttackRange,
+                FullSpinRadius(meleeWeapon),
                 fullSpinDamage,
                 ResolveElectricWrenchDamage,
                 ApplyElectricWrenchHit
             );
+
+            if (fullSpinRange != null)
+                fullSpinRange.Pulse();
 
             if (spinHits > 0)
                 PlayMeleeHitSound(meleeWeapon, true);
@@ -999,6 +1043,8 @@ if (!weaponSwing.TrySwing(
     public void FinishMeleeAttack()
     {
         SetFullSpinBodyLook(false);
+        if (fullSpinRange != null)
+            fullSpinRange.Hide();
         isMeleeAttacking = false;
         isFullSpinAttack = false;
         playerAnimation?.ResetAttackPlaybackSpeed();

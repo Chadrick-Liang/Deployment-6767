@@ -19,7 +19,7 @@ MonoBehaviour:
   damage: 2
   attackRate: 2
   normalAttackRange: 1
-  finisherAttackRange: 3
+  finisherAttackRange: 2
   hitRadius: 0.5
   enemyLayers:
     serializedVersion: 2

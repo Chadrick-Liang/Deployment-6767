@@ -13,7 +13,11 @@ MonoBehaviour:
   m_Name: WrenchSpecialAttack
   m_EditorClassIdentifier: Assembly-CSharp::WrenchSpecialAttackData
   damageMultiplier: 3
-  recoveryTime: 3
+  recoveryTime: 1.5
   projectileSpeed: 12
   maxTravelDistance: 6
   rotationSpeed: 720
+  returnsToPlayer: 1
+  returnSpeedMultiplier: 1.25
+  hitsOnReturn: 1
+  catchDistance: 0.4

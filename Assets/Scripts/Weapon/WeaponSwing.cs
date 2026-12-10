@@ -48,8 +48,6 @@ public sealed class WeaponSwing : MonoBehaviour
     [SerializeField] private Color slashColor = Color.white;
     [Tooltip("Diagonal angle used by each half of the Dual Wrench X slash.")]
     [SerializeField, Range(20f, 70f)] private float dualSlashAngle = 45f;
-    [Tooltip("Local X distance from the slash sprite pivot to the visible arc centre.")]
-    [SerializeField, Min(0f)] private float dualSlashArtworkCenterOffset = 0.82f;
     [Header("Slash Placement (single slash = dual main stroke)")]
     [Tooltip("Place the single-wrench slash exactly like the Dual Wrench main stroke, so switching between " +
              "one and two wrenches only adds the second stroke. Off = the old single slash placement.")]

@@ -14,10 +14,33 @@ public class SaveManager : MonoBehaviour
     /// </summary>
     public static SaveManager GetOrCreate()
     {
-        if (Instance == null)
-            new GameObject("SaveManager").AddComponent<SaveManager>(); // Awake sets Instance and loads the save
+        if (Instance != null)
+            return Instance;
+
+        // Quitting / leaving play mode: the SaveManager may already be destroyed while other objects are still
+        // shutting down (e.g. OnTriggerExit2D firing as colliders get destroyed, which refreshes a lobby prompt).
+        // Never spawn a new one then: Unity warns "Some objects were not cleaned up when closing the scene".
+        // The destroyed component's C# data is still readable, so hand that back.
+        if (quitting)
+            return ReferenceEquals(Instance, null) ? null : Instance;
+
+        new GameObject("SaveManager").AddComponent<SaveManager>(); // Awake sets Instance and loads the save
         return Instance;
     }
+
+    private static bool quitting;
+
+    // Reset statics for "Enter Play Mode" without a domain reload, and watch for quitting / leaving play mode.
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        Instance = null;
+        quitting = false;
+        Application.quitting -= OnQuitting;
+        Application.quitting += OnQuitting;
+    }
+
+    private static void OnQuitting() => quitting = true;
 
     /// <summary>Where the save file lives (also used to edit it while the game isn't running).</summary>
     public static string SaveFilePath =>

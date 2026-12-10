@@ -98,6 +98,8 @@ public sealed class EnemySpawner : MonoBehaviour
     [Header("Encounter trigger (only for rooms that don't already have a RoomEncounter)")]
     [Tooltip("The auto-created trigger is the room size minus this inset on every side.")]
     [SerializeField, Min(0f)] float triggerInset = 1.5f;
+    [Tooltip("Seconds after the player enters a room before its enemies start moving and attacking.")]
+    [SerializeField, Min(0f)] float enemyWakeDelay = 0.75f;
 
     [Header("Debug")]
     [SerializeField] bool logSummary = true;
@@ -573,7 +575,9 @@ public sealed class EnemySpawner : MonoBehaviour
                                Mathf.Max(1f, generator.roomSize.y - triggerInset * 2f));
 
         // Awake finds the room's RoomController in the parents.
-        return go.AddComponent<RoomEncounter>();
+        RoomEncounter encounter = go.AddComponent<RoomEncounter>();
+        encounter.WakeDelay = enemyWakeDelay;
+        return encounter;
     }
 
     void Shuffle<T>(IList<T> list)
