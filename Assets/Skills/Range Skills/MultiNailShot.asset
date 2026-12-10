@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: MultiNailShot
   m_EditorClassIdentifier: Assembly-CSharp::MultiNailSkill
   skillName: Multi-Nail Shot
-  description: Fire additional nails with every shot.
+  description: Each level fires one more nail with every shot. Extra nails deal 50% damage.
   skillIcon: {fileID: 5330787073039630821, guid: d1008aa068d8383449317715154a7830, type: 3}
   skillCategory: 2
-  maxLevel: 3
+  maxLevel: 2
   playstyleSkills: []
-  nailsPerLevel: 020000000300000004000000
+  extraNailsPerLevel: 1
+  extraNailDamageMultiplier: 0.5

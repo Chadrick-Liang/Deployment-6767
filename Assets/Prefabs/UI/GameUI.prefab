@@ -18816,10 +18816,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: GameOverCanvas
       objectReference: {fileID: 0}
-    - target: {fileID: 3067897086798721786, guid: b2217aaef3144674fbdecdb44669b9a7, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 6645505089931713281, guid: b2217aaef3144674fbdecdb44669b9a7, type: 3}
       propertyPath: m_Pivot.x
       value: 0

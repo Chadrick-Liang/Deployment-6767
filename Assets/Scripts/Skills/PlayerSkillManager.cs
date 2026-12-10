@@ -12,6 +12,8 @@ public class PlayerSkillManager : MonoBehaviour
 
     // ranged skills related
     public int MultiNailCount { get; private set; }
+    /// <summary>Damage of Multi-Nail's extra nails compared to the main one (1 = same).</summary>
+    public float MultiNailExtraDamageMultiplier { get; private set; } = 1f;
     public int RicochetCount { get; private set; }
     public int PiercingCount { get; private set; }
     public float WallPinStunDuration { get; private set; }
@@ -78,6 +80,11 @@ public class PlayerSkillManager : MonoBehaviour
     public void SetMultiNailCount(int count)
     {
         MultiNailCount = Mathf.Max(0, count);
+    }
+
+    public void SetMultiNailExtraDamageMultiplier(float multiplier)
+    {
+        MultiNailExtraDamageMultiplier = Mathf.Clamp01(multiplier);
     }
 
     public void SetRicochetCount(int count)

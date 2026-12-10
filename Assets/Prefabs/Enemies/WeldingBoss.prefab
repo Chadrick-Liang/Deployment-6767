@@ -5598,7 +5598,7 @@ MonoBehaviour:
   isRobot: 1
   stunnedTint: {r: 0.35, g: 0.85, b: 1, a: 1}
   maxHealth: 150
-  moveSpeed: 1.5
+  moveSpeed: 2
   damage: 3
   xpReward: 10
   ramReward: 0

@@ -741,8 +741,8 @@ public class WeaponShoot : MonoBehaviour
                 knockbackDistance,
 playerRoomTracker != null
     ? playerRoomTracker.CurrentRoom
-    : null
-
+    : null,
+                skillManager.MultiNailCount > 0 ? skillManager.MultiNailExtraDamageMultiplier : 1f
             );
         }
         else if (currentWeapon is RangedWeaponData plainRanged)

@@ -43,11 +43,16 @@ public void AttackWithBulletCount(
     float homingChance = 0f,
     float knockbackChance = 0f,
     float knockbackDistance = 0f,
-    RoomController homingRoom = null
+    RoomController homingRoom = null,
+    float extraBulletDamageMultiplier = 1f   // Multi-Nail: nails after the first (index 0) deal this much
 
 )
 {
         int bulletDamage = damageAmount >= 0 ? damageAmount : damage;
+        // Extra nails: rounded, but never below 1 so they always do something.
+        int extraBulletDamage = extraBulletDamageMultiplier >= 1f
+            ? bulletDamage
+            : Mathf.Max(1, Mathf.RoundToInt(bulletDamage * extraBulletDamageMultiplier));
 
         if (bulletPrefab == null || attackOrigin == null)
             return;
@@ -56,12 +61,14 @@ public void AttackWithBulletCount(
 
         for (int i = 0; i < count; i++)
         {
+            // The main nail (index 0) takes the middle slot of the fan, so with an odd count it flies straight.
+            int slot = (i + count / 2) % count;
             float offset = count == 1
                 ? Random.Range(-spreadAngle / 2f, spreadAngle / 2f)
                 : Mathf.Lerp(
                     -spreadAngle / 2f,
                     spreadAngle / 2f,
-                    (float)i / (count - 1)
+                    (float)slot / (count - 1)
                 );
 
             Vector2 bulletDirection =
@@ -83,7 +90,7 @@ public void AttackWithBulletCount(
                 bullet.Launch(
                     bulletDirection,
                     bulletSpeed,
-                    bulletDamage,
+                    i == 0 ? bulletDamage : extraBulletDamage,
                     owner,
                     ricochetCount,
                     piercingCount,
