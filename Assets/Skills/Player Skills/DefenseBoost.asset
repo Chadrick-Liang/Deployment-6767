@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: DefenseBoost
   m_EditorClassIdentifier: Assembly-CSharp::DefenseBoostSkill
   skillName: DefenseBoost
-  description: Increase defense by a certain multiplier
+  description: Increase defense by a certain multiplier.
   skillIcon: {fileID: -2701818915754415745, guid: c3eaa8b5fcf3c45bb9396654106fb6a8, type: 3}
   skillCategory: 0
   maxLevel: 3
