@@ -307,58 +307,32 @@ private void ApplyDefense()
     /// </summary>
     public void SetBaseMaxHealth(int value, bool playSound = true)
     {
-        baseMaxHealth = Mathf.Max(1, value);
-        RecalculateMaxHealth(playSound, raiseCurrentWithMax: true);
-    }
+    int newMaxHealth = Mathf.Max(1, value);
+    int difference = newMaxHealth - maxHealth;
 
-    // Health Boost skill: raises max HP only. Current HP is kept as-is (no heal).
-    public void SetMaxHealthBonus(float percentage, bool playSound = true)
+    maxHealth = newMaxHealth;
+
+    if (!started)
     {
-        maxHealthBonus = Mathf.Max(0f, percentage);
-        RecalculateMaxHealth(playSound, raiseCurrentWithMax: false);
+        Current = maxHealth;
     }
-
-    private void RecalculateMaxHealth(bool playSound, bool raiseCurrentWithMax)
+    else if (!IsDead)
     {
-        // Calculate bonus from the BASE maximum HP
-        int bonus = Mathf.CeilToInt(
-            baseMaxHealth * maxHealthBonus
-        );
-
-        int newMaxHealth = baseMaxHealth + bonus;
-
-        // Find how much maximum health changed
-        int difference = newMaxHealth - maxHealth;
-
-        maxHealth = newMaxHealth;
-
-        // Base max HP increases (PlayerStats) also raise current HP by the same amount;
-        // Health Boost does not. When max HP decreases, current HP is clamped.
-        // Before Start (initial setup from PlayerStats), just begin at full health.
-        if (!started)
-        {
-            Current = maxHealth;
-        }
-        else if (!IsDead)
-        {
-            Current = Mathf.Clamp(
-                Current + (raiseCurrentWithMax ? Mathf.Max(0, difference) : 0),
-                0,
-                maxHealth
-            );
-        }
-
-        if (!raiseCurrentWithMax && started && playSound && difference > 0)
-            MaxHealthBoosted?.Invoke(maxHealth - difference, maxHealth);
-
-        // Update the health UI
-        OnHealthChanged.Invoke(Current, maxHealth);
-
-        Debug.Log(
-            $"Health: {Current}/{maxHealth}"
+        // Lobby Health upgrades also restore the increase in max HP.
+        // Never allow current HP to exceed the new maximum.
+        Current = Mathf.Clamp(
+            Current + Mathf.Max(0, difference),
+            0,
+            maxHealth
         );
     }
 
+    OnHealthChanged.Invoke(Current, maxHealth);
+
+    Debug.Log($"Health: {Current}/{maxHealth}");
+    }
+
+    
 
     /// <summary>
     /// A hostile projectile reached the player: the Wrench stops it if the timing is right.

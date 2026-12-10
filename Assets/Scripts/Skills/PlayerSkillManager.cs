@@ -53,7 +53,7 @@ public class PlayerSkillManager : MonoBehaviour
 
     // player skills related
     public int DashCount { get; private set; }
-    public float HealthBonus { get; private set; }
+    private int appliedHealthBoostLevel; // changed for health boost skill
     public float DamageDealtMultiplier { get; private set; } = 1f;
     public float DamageTakenMultiplier { get; private set; } = 1f;
     public float SpecialCooldownReduction { get; private set; }
@@ -144,14 +144,17 @@ public class PlayerSkillManager : MonoBehaviour
     {
         DashCount = Mathf.Max(0, count);
     }
-    public void SetHealthBonus(float percentage)
+    public void ApplyHealthBoost(int level, int healPerLevel)
     {
-        HealthBonus = Mathf.Max(0f, percentage);
+    int levelsGained = Mathf.Max(0, level - appliedHealthBoostLevel);
 
-        if (playerHealth != null)
-        {
-            playerHealth.SetMaxHealthBonus(HealthBonus, playSound: !restoring);
-        }
+    appliedHealthBoostLevel = level;
+
+    // Don't heal when restoring skills from a previous stage.
+    if (!restoring && playerHealth != null && levelsGained > 0)
+    {
+        playerHealth.Heal(levelsGained * healPerLevel);
+    }
     }
     public void SetDamageDealtMultiplier(float multiplier)
     {

@@ -67,5 +67,5 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "Deployment 6767.slnx"
+    "dotnet.defaultSolution": "demo.slnx"
 }
