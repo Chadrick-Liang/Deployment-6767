@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: HealthBoost
   m_EditorClassIdentifier: Assembly-CSharp::HealthBoostSkill
   skillName: HealthBoost
-  description: Increase your health by 10 HP by level up.
+  description: Heal 10 HP now, and heal 10 more HP every time you level up. Stacks per level.
   skillIcon: {fileID: 6957810163071524479, guid: 7ba7ea8990710f44f8459faa056c68a8, type: 3}
   skillCategory: 0
   maxLevel: 3

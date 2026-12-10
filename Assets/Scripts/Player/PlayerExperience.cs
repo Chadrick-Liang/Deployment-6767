@@ -83,9 +83,11 @@ Debug.Log(
             CurrentXP -= XPToNextLevel;
             Level++;
 
-            // level up, can insert heal here 
-            Debug.Log("Heal by " + (playerHealth.Max * percentageHealthIncreasePerLevel).ToString() + ", max health is now" + playerHealth.Max.ToString());
-            playerHealth.Heal((int)(playerHealth.Max*percentageHealthIncreasePerLevel)); //explicit casting to drop the decimal 
+            // Level-up heal: a percentage of max HP, plus the Health Boost skill's bonus.
+            int levelUpHeal = (int)(playerHealth.Max * percentageHealthIncreasePerLevel); // explicit cast drops the decimal
+            int healthBoostBonus = skillManager != null ? skillManager.LevelUpHealBonus : 0;
+            Debug.Log($"[XP] Level-up heal: {levelUpHeal} + Health Boost {healthBoostBonus} (max HP {playerHealth.Max})");
+            playerHealth.Heal(levelUpHeal + healthBoostBonus);
 
             XPToNextLevel = Mathf.Max(
                 1,

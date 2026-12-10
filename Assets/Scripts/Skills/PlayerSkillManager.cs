@@ -54,6 +54,8 @@ public class PlayerSkillManager : MonoBehaviour
     // player skills related
     public int DashCount { get; private set; }
     private int appliedHealthBoostLevel; // changed for health boost skill
+    /// <summary>Health Boost: extra HP healed on every level-up, added to the normal level-up heal.</summary>
+    public int LevelUpHealBonus { get; private set; }
     public float DamageDealtMultiplier { get; private set; } = 1f;
     public float DamageTakenMultiplier { get; private set; } = 1f;
     public float SpecialCooldownReduction { get; private set; }
@@ -144,11 +146,14 @@ public class PlayerSkillManager : MonoBehaviour
     {
         DashCount = Mathf.Max(0, count);
     }
-    public void ApplyHealthBoost(int level, int healPerLevel)
+    public void ApplyHealthBoost(int level, int healPerLevel, int levelUpHealPerLevel)
     {
     int levelsGained = Mathf.Max(0, level - appliedHealthBoostLevel);
 
     appliedHealthBoostLevel = level;
+
+    // Passive: every level-up heals this much more (PlayerExperience). Also kept when restoring.
+    LevelUpHealBonus = Mathf.Max(0, level) * Mathf.Max(0, levelUpHealPerLevel);
 
     // Don't heal when restoring skills from a previous stage.
     if (!restoring && playerHealth != null && levelsGained > 0)
