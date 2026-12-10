@@ -154,7 +154,9 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         int dealt = Mathf.FloorToInt(reduced + 0.0001f); // epsilon guards float error (0.9999 -> 1)
         damageRemainder = Mathf.Max(0f, reduced - dealt);
 
+        int healthBefore = Current;
         Current = Mathf.Max(0, Current - dealt);
+        CurrentRun.RecordDamageTaken(healthBefore - Current);   // HP actually lost (after defense, no overkill)
         Debug.Log("Player health at " + Current.ToString());
         OnHealthChanged.Invoke(Current, maxHealth);
 
@@ -259,6 +261,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         foreach (Behaviour b in disableOnDeath)
             if (b != null) b.enabled = false;
 
+        CurrentRun.FinishRun(won: false);   // stop the run clock
         OnDied.Invoke();
 
         if (destroyOnDeath)

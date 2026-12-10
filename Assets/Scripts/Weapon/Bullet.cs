@@ -399,10 +399,14 @@ transform.rotation = Quaternion.Euler(0f, 0f, rotationAngle);
 // Centre of the target's sprite, falling back to its pivot. The renderer is cached per target.
 private Transform aimCacheTarget;
 private SpriteRenderer aimCacheRenderer;
+private MobBase aimCacheMob;
 
 /// <summary>Centre of an enemy's sprite (what homing steers at). Not cached; for visuals.</summary>
 public static Vector2 SpriteCentreOf(Transform target)
 {
+    MobBase mob = target.GetComponent<MobBase>();
+    if (mob != null) return mob.AimPoint;   // enemies say where to aim (the hands aim at the hand, not the upper arm)
+
     SpriteRenderer sr = target.GetComponentInChildren<SpriteRenderer>();
     return sr != null && sr.enabled && sr.sprite != null ? (Vector2)sr.bounds.center : (Vector2)target.position;
 }
@@ -412,8 +416,12 @@ private Vector2 AimPointOf(Transform target)
     if (target != aimCacheTarget)
     {
         aimCacheTarget = target;
-        aimCacheRenderer = target.GetComponentInChildren<SpriteRenderer>();
+        aimCacheMob = target.GetComponent<MobBase>();
+        aimCacheRenderer = aimCacheMob == null ? target.GetComponentInChildren<SpriteRenderer>() : null;
     }
+
+    if (aimCacheMob != null)
+        return aimCacheMob.AimPoint;
 
     if (aimCacheRenderer != null && aimCacheRenderer.enabled && aimCacheRenderer.sprite != null)
         return aimCacheRenderer.bounds.center;
@@ -466,10 +474,10 @@ private Transform FindNearestEnemyFrom(Vector2 from, Vector2 direction)
         candidates.Add(mob);
     }
 
-    // Nearest first; take the first one the nail can reach.
+    // Nearest first (measured to where the nail would aim, not the pivot); take the first one it can reach.
     candidates.Sort((a, b) =>
-        Vector2.Distance(from, a.transform.position).CompareTo(
-        Vector2.Distance(from, b.transform.position)));
+        Vector2.Distance(from, a.AimPoint).CompareTo(
+        Vector2.Distance(from, b.AimPoint)));
 
     foreach (MobBase mob in candidates)
         if (CanReach(mob.transform, from, direction))

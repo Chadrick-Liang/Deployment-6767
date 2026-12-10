@@ -438,6 +438,7 @@ public class SkillSelectionUI : MonoBehaviour
         SkillData selectedSkill = choice.AssignedSkill;
 
         skillManager.UpgradeSkill(selectedSkill);
+        CurrentRun.RecordSkillTaken(selectedSkill, skillManager.GetSkillLevel(selectedSkill));
 
         Debug.Log(
             $"[SkillSelection] Selected {selectedSkill.skillName}"

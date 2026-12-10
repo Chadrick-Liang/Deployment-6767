@@ -130,6 +130,7 @@ GameObject:
   - component: {fileID: 1112608}
   - component: {fileID: 1112607}
   - component: {fileID: 1112609}
+  - component: {fileID: 1112610}
   m_Layer: 0
   m_Name: Hand
   m_TagString: Untagged
@@ -233,6 +234,52 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!61 &1112610
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1112606}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.044862986, y: -1.3317038}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.51721716, y: 0.97853833}
+    oldSize: {x: 2.6057143, y: 2.7828572}
+    newSize: {x: 2.4666667, y: 2.6466668}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 2.6057143, y: 2.7828572}
+  m_EdgeRadius: 0
 --- !u!1 &107567739
 GameObject:
   m_ObjectHideFlags: 0
@@ -1299,6 +1346,7 @@ GameObject:
   - component: {fileID: 756734599}
   - component: {fileID: 756734600}
   - component: {fileID: 756734601}
+  - component: {fileID: 756734602}
   m_Layer: 0
   m_Name: Hand
   m_TagString: Untagged
@@ -1402,6 +1450,52 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!61 &756734602
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 756734598}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.096496224, y: -1.2076641}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5391201, y: 0.95629627}
+    oldSize: {x: 2.4666667, y: 2.6466668}
+    newSize: {x: 2.4666667, y: 2.6466668}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 2.4666667, y: 2.6466668}
+  m_EdgeRadius: 0
 --- !u!1 &782489267
 GameObject:
   m_ObjectHideFlags: 0
@@ -4218,6 +4312,7 @@ MonoBehaviour:
   startOnSceneLoad: 1
   startDelay: 0.4
   delayBetweenPhases: 2
+  maxDeathSequenceWait: 10
   intro: {fileID: 2038042820}
   nextSceneName: ReleaseCutscene
   room: {fileID: 2038042821}
@@ -4559,6 +4654,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1022128254288937658, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1022128254288937658, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1165465525217060288, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
       propertyPath: skillManager
       value: 
@@ -4569,6 +4672,14 @@ PrefabInstance:
       objectReference: {fileID: 1638049386}
     - target: {fileID: 2473966325143502030, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
       propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2680481140189535991, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2680481140189535991, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2772573770500760092, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
@@ -4583,10 +4694,42 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.x
       value: 102.35693
       objectReference: {fileID: 0}
+    - target: {fileID: 3344743623684900278, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3344743623684900278, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3344743623684900278, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3825201938658946969, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3825201938658946969, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3825201938658946969, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4535974034146587372, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
       propertyPath: skillManager
       value: 
       objectReference: {fileID: 1638049383}
+    - target: {fileID: 4772295376071699942, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4772295376071699942, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5222699195241880534, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
       propertyPath: cooldownSource
       value: 
@@ -4671,6 +4814,18 @@ PrefabInstance:
       propertyPath: specialAttackCharge
       value: 
       objectReference: {fileID: 1638049373}
+    - target: {fileID: 8372433378581376842, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8372433378581376842, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8372433378581376842, guid: 890cfadcbade2c243b759afd054f5485, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 409267648106317259, guid: 890cfadcbade2c243b759afd054f5485, type: 3}

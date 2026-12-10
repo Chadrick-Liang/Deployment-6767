@@ -1,0 +1,4875 @@
+fileFormatVersion: 2
+guid: dd1aa9aaf4dc8c34f87ecfda63ff6f75
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2106107127342412334
+    second: Damage-Report_0
+  - first:
+      213: 4858076561520737614
+    second: Damage-Report_1
+  - first:
+      213: -3146226607364069140
+    second: Damage-Report_2
+  - first:
+      213: -4412457293825125142
+    second: Damage-Report_3
+  - first:
+      213: -638228920930897857
+    second: Damage-Report_4
+  - first:
+      213: 3993667260836821933
+    second: Damage-Report_5
+  - first:
+      213: 8747516432759018081
+    second: Damage-Report_6
+  - first:
+      213: 7943133203516377320
+    second: Damage-Report_7
+  - first:
+      213: 830245347001574693
+    second: Damage-Report_8
+  - first:
+      213: -5279379390125220776
+    second: Damage-Report_9
+  - first:
+      213: -7074899660980399722
+    second: Damage-Report_10
+  - first:
+      213: -7222231696491532602
+    second: Damage-Report_11
+  - first:
+      213: 8266821961457479551
+    second: Damage-Report_12
+  - first:
+      213: -3042124392962064770
+    second: Damage-Report_13
+  - first:
+      213: 2664300062011152038
+    second: Damage-Report_14
+  - first:
+      213: 6752332082166225294
+    second: Damage-Report_15
+  - first:
+      213: -8508563954905726155
+    second: Damage-Report_16
+  - first:
+      213: 4268764545590632372
+    second: Damage-Report_17
+  - first:
+      213: 6978092778504897114
+    second: Damage-Report_18
+  - first:
+      213: -6931199815997705171
+    second: Damage-Report_19
+  - first:
+      213: 7200642085178976792
+    second: Damage-Report_20
+  - first:
+      213: 6912276527482483319
+    second: Damage-Report_21
+  - first:
+      213: 72050737378578862
+    second: Damage-Report_22
+  - first:
+      213: -8497066350124121690
+    second: Damage-Report_23
+  - first:
+      213: -7784384819471898870
+    second: Damage-Report_24
+  - first:
+      213: 8504707309713477833
+    second: Damage-Report_25
+  - first:
+      213: -8000264155141604146
+    second: Damage-Report_26
+  - first:
+      213: -896816834131042963
+    second: Damage-Report_27
+  - first:
+      213: -3158584629625493454
+    second: Damage-Report_28
+  - first:
+      213: 8409473174118621007
+    second: Damage-Report_29
+  - first:
+      213: -771652684354021537
+    second: Damage-Report_30
+  - first:
+      213: 3505447257577242215
+    second: Damage-Report_31
+  - first:
+      213: -6299753043190339155
+    second: Damage-Report_32
+  - first:
+      213: -7821071094681808005
+    second: Damage-Report_33
+  - first:
+      213: -8188379166829345315
+    second: Damage-Report_34
+  - first:
+      213: -1460626242545822832
+    second: Damage-Report_35
+  - first:
+      213: -3032190178954526632
+    second: Damage-Report_36
+  - first:
+      213: -3331133345815150481
+    second: Damage-Report_37
+  - first:
+      213: 7062219746143118107
+    second: Damage-Report_38
+  - first:
+      213: 1382094504017709268
+    second: Damage-Report_39
+  - first:
+      213: -2650476666922447384
+    second: Damage-Report_40
+  - first:
+      213: -845100915807865168
+    second: Damage-Report_41
+  - first:
+      213: 2757763430340493880
+    second: Damage-Report_42
+  - first:
+      213: 3010318249744064406
+    second: Damage-Report_43
+  - first:
+      213: -4726345376707276994
+    second: Damage-Report_44
+  - first:
+      213: -2831274169432808524
+    second: Damage-Report_45
+  - first:
+      213: -5121326636417921472
+    second: Damage-Report_46
+  - first:
+      213: -4319606967877579797
+    second: Damage-Report_47
+  - first:
+      213: -7867880170413373262
+    second: Damage-Report_48
+  - first:
+      213: 3848276590625779938
+    second: Damage-Report_49
+  - first:
+      213: 4015313824364668201
+    second: Damage-Report_50
+  - first:
+      213: -5473901435208969260
+    second: Damage-Report_51
+  - first:
+      213: 3442965714947847121
+    second: Damage-Report_52
+  - first:
+      213: -3561080013682264675
+    second: Damage-Report_53
+  - first:
+      213: -5261151606307986700
+    second: Damage-Report_54
+  - first:
+      213: -3726532322962864327
+    second: Damage-Report_55
+  - first:
+      213: 3047354736900766093
+    second: Damage-Report_56
+  - first:
+      213: 2569933287116477983
+    second: Damage-Report_57
+  - first:
+      213: 53930225873997586
+    second: Damage-Report_58
+  - first:
+      213: -5239797269086275334
+    second: Damage-Report_59
+  - first:
+      213: -7030805860959222969
+    second: Damage-Report_60
+  - first:
+      213: -6975060416077137807
+    second: Damage-Report_61
+  - first:
+      213: 5980303868423679179
+    second: Damage-Report_62
+  - first:
+      213: -475513495797993721
+    second: Damage-Report_63
+  - first:
+      213: -5761602732635369684
+    second: Damage-Report_64
+  - first:
+      213: -4920251371428304369
+    second: Damage-Report_65
+  - first:
+      213: 3861601987791317241
+    second: Damage-Report_66
+  - first:
+      213: 5996153503013888331
+    second: Damage-Report_67
+  - first:
+      213: 7825656436447578397
+    second: Damage-Report_68
+  - first:
+      213: -1358191047243852657
+    second: Damage-Report_69
+  - first:
+      213: -8872344809570192923
+    second: Damage-Report_70
+  - first:
+      213: 2604114339283530753
+    second: Damage-Report_71
+  - first:
+      213: -8761281881033678718
+    second: Damage-Report_72
+  - first:
+      213: 3559052106770932926
+    second: Damage-Report_73
+  - first:
+      213: -8190182622173914228
+    second: Damage-Report_74
+  - first:
+      213: -6944546145592715033
+    second: Damage-Report_75
+  - first:
+      213: 6834836736268254658
+    second: Damage-Report_76
+  - first:
+      213: -3540308070181862707
+    second: Damage-Report_77
+  - first:
+      213: 5335689158196473905
+    second: Damage-Report_78
+  - first:
+      213: 506841341899166152
+    second: Damage-Report_79
+  - first:
+      213: 3455928951026790590
+    second: Damage-Report_80
+  - first:
+      213: -3641894733979045465
+    second: Damage-Report_81
+  - first:
+      213: 6188104852564151066
+    second: Damage-Report_82
+  - first:
+      213: 9048239446414058489
+    second: Damage-Report_83
+  - first:
+      213: -5262841979638111921
+    second: Damage-Report_84
+  - first:
+      213: 7599564367220125294
+    second: Damage-Report_85
+  - first:
+      213: 2736857583604408808
+    second: Damage-Report_86
+  - first:
+      213: 1098022237049738827
+    second: Damage-Report_87
+  - first:
+      213: 2189667080696021045
+    second: Damage-Report_88
+  - first:
+      213: 961295116529023547
+    second: Damage-Report_89
+  - first:
+      213: -8920761333995447630
+    second: Damage-Report_90
+  - first:
+      213: 8879032319628631612
+    second: Damage-Report_91
+  - first:
+      213: -5187428453771706810
+    second: Damage-Report_92
+  - first:
+      213: -4937008085717934358
+    second: Damage-Report_93
+  - first:
+      213: -8086210035456896297
+    second: Damage-Report_94
+  - first:
+      213: 7336550647674823225
+    second: Damage-Report_95
+  - first:
+      213: -2127820127233946907
+    second: Damage-Report_96
+  - first:
+      213: 4484610641537419804
+    second: Damage-Report_97
+  - first:
+      213: -7236099695171706358
+    second: Damage-Report_98
+  - first:
+      213: -8185220959497363196
+    second: Damage-Report_99
+  - first:
+      213: -8873440533379017863
+    second: Damage-Report_100
+  - first:
+      213: 5813013931879091624
+    second: Damage-Report_101
+  - first:
+      213: -488329452872514950
+    second: Damage-Report_102
+  - first:
+      213: -554847994281387489
+    second: Damage-Report_103
+  - first:
+      213: -7303415927910480361
+    second: Damage-Report_104
+  - first:
+      213: -3189044390197118080
+    second: Damage-Report_105
+  - first:
+      213: 6151015661210802641
+    second: Damage-Report_106
+  - first:
+      213: 8464119035046020975
+    second: Damage-Report_107
+  - first:
+      213: -764929124136528943
+    second: Damage-Report_108
+  - first:
+      213: 3522658169664519411
+    second: Damage-Report_109
+  - first:
+      213: 3032929641703698104
+    second: Damage-Report_110
+  - first:
+      213: 6310232038958137507
+    second: Damage-Report_111
+  - first:
+      213: -9016064074153849838
+    second: Damage-Report_112
+  - first:
+      213: 8061826529084641749
+    second: Damage-Report_113
+  - first:
+      213: -8051408585636063389
+    second: Damage-Report_114
+  - first:
+      213: 8058130152043885986
+    second: Damage-Report_115
+  - first:
+      213: -3019001316290154248
+    second: Damage-Report_116
+  - first:
+      213: -4503821297974454110
+    second: Damage-Report_117
+  - first:
+      213: 4169931175674332675
+    second: Damage-Report_118
+  - first:
+      213: 3614805574416165589
+    second: Damage-Report_119
+  - first:
+      213: -4618789812022812449
+    second: Damage-Report_120
+  - first:
+      213: 1003676863990917264
+    second: Damage-Report_121
+  - first:
+      213: 6715881187937661093
+    second: Damage-Report_122
+  - first:
+      213: -4665657887819155480
+    second: Damage-Report_123
+  - first:
+      213: 8546101831873042933
+    second: Damage-Report_124
+  - first:
+      213: 1596701261792457961
+    second: Damage-Report_125
+  - first:
+      213: -3891048154117400809
+    second: Damage-Report_126
+  - first:
+      213: -1729839019523866692
+    second: Damage-Report_127
+  - first:
+      213: 6108734291558593292
+    second: Damage-Report_128
+  - first:
+      213: -7951508867154034883
+    second: Damage-Report_129
+  - first:
+      213: -8020852691970663750
+    second: Damage-Report_130
+  - first:
+      213: 1658984449843160790
+    second: Damage-Report_131
+  - first:
+      213: 2594239476691577585
+    second: Damage-Report_132
+  - first:
+      213: -7065414198024213253
+    second: Damage-Report_133
+  - first:
+      213: 3143602434191387805
+    second: Damage-Report_134
+  - first:
+      213: 988849128304789972
+    second: Damage-Report_135
+  - first:
+      213: -3183184878724807494
+    second: Damage-Report_136
+  - first:
+      213: -1470176897004152278
+    second: Damage-Report_137
+  - first:
+      213: -3168000215974865088
+    second: Damage-Report_138
+  - first:
+      213: -7182083773528319359
+    second: Damage-Report_139
+  - first:
+      213: 7596768229475597448
+    second: Damage-Report_140
+  - first:
+      213: 3619163586284442264
+    second: Damage-Report_141
+  - first:
+      213: -718755602012323066
+    second: Damage-Report_142
+  - first:
+      213: -2984340340211875657
+    second: Damage-Report_143
+  - first:
+      213: 6442847974871505195
+    second: Damage-Report_144
+  - first:
+      213: -7129849225817355499
+    second: Damage-Report_145
+  - first:
+      213: -136529891402535145
+    second: Damage-Report_146
+  - first:
+      213: 4625290354805982305
+    second: Damage-Report_147
+  - first:
+      213: 7853133347513475387
+    second: Damage-Report_148
+  - first:
+      213: -2522644860110979693
+    second: Damage-Report_149
+  - first:
+      213: 8272861769181202050
+    second: Damage-Report_150
+  - first:
+      213: 2264395653782570124
+    second: Damage-Report_151
+  - first:
+      213: 1289781107565493451
+    second: Damage-Report_152
+  - first:
+      213: -2711915630570080815
+    second: Damage-Report_153
+  - first:
+      213: 3132054667707747117
+    second: Damage-Report_154
+  - first:
+      213: 777428684925178542
+    second: Damage-Report_155
+  - first:
+      213: -6151301286589476210
+    second: Damage-Report_156
+  - first:
+      213: -8597359002504944117
+    second: Damage-Report_157
+  - first:
+      213: -8005473730184638767
+    second: Damage-Report_158
+  - first:
+      213: -1394074300481954638
+    second: Damage-Report_159
+  - first:
+      213: 4247163185574804222
+    second: Damage-Report_160
+  - first:
+      213: -7605774029246962302
+    second: Damage-Report_161
+  - first:
+      213: -6194458708629423887
+    second: Damage-Report_162
+  - first:
+      213: 5490255421155920062
+    second: Damage-Report_163
+  - first:
+      213: -2560398999186631282
+    second: Damage-Report_164
+  - first:
+      213: 7083513803739803281
+    second: Damage-Report_165
+  - first:
+      213: 2628492123893731498
+    second: Damage-Report_166
+  - first:
+      213: -2179226201409025297
+    second: Damage-Report_167
+  - first:
+      213: 2002293528617700781
+    second: Damage-Report_168
+  - first:
+      213: 2094386432640974416
+    second: Damage-Report_169
+  - first:
+      213: 1433881158306360800
+    second: Damage-Report_170
+  - first:
+      213: 1175190839779394756
+    second: Damage-Report_171
+  - first:
+      213: -5308081928736388874
+    second: Damage-Report_172
+  - first:
+      213: -3311509381282528034
+    second: Damage-Report_173
+  - first:
+      213: -1477659052721740037
+    second: Damage-Report_174
+  - first:
+      213: -1235212105835523618
+    second: Damage-Report_175
+  - first:
+      213: -7100628755229306956
+    second: Damage-Report_176
+  - first:
+      213: 4887143420567242642
+    second: Damage-Report_177
+  - first:
+      213: 9189295504498278611
+    second: Damage-Report_178
+  - first:
+      213: 8524226599327254230
+    second: Damage-Report_179
+  - first:
+      213: -6913392157716442292
+    second: Damage-Report_180
+  - first:
+      213: 6360787651421362079
+    second: Damage-Report_181
+  - first:
+      213: 7721449748737648647
+    second: Damage-Report_182
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Damage-Report_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 2172
+        height: 721
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e22b92016456a3d10800000000000000
+      internalID: 2106107127342412334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_1
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 711
+        width: 22
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4d381db4ea5b6340800000000000000
+      internalID: 4858076561520737614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_2
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 717
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce8ae2de19b5654d0800000000000000
+      internalID: -3146226607364069140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_3
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 719
+        width: 13
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae4d8fe287dc3c2c0800000000000000
+      internalID: -4412457293825125142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_4
+      rect:
+        serializedVersion: 2
+        x: 1434
+        y: 719
+        width: 7
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f30788a8d2e8427f0800000000000000
+      internalID: -638228920930897857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_5
+      rect:
+        serializedVersion: 2
+        x: 1965
+        y: 698
+        width: 23
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dab3941e63b5c6730800000000000000
+      internalID: 3993667260836821933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_6
+      rect:
+        serializedVersion: 2
+        x: 2047
+        y: 702
+        width: 44
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1625e7969db656970800000000000000
+      internalID: 8747516432759018081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_7
+      rect:
+        serializedVersion: 2
+        x: 1102
+        y: 707
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e84437609dab3e60800000000000000
+      internalID: 7943133203516377320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_8
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 691
+        width: 29
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52523788ebf958b00800000000000000
+      internalID: 830245347001574693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_9
+      rect:
+        serializedVersion: 2
+        x: 1439
+        y: 707
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85c51118a60ebb6b0800000000000000
+      internalID: -5279379390125220776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_10
+      rect:
+        serializedVersion: 2
+        x: 1985
+        y: 707
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6915bb52e38e0dd90800000000000000
+      internalID: -7074899660980399722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_11
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 693
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ce2e0d798a75cb90800000000000000
+      internalID: -7222231696491532602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_12
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 691
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7f221246c6a9b270800000000000000
+      internalID: 8266821961457479551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_13
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 691
+        width: 31
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7ef1f28bf338c5d0800000000000000
+      internalID: -3042124392962064770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_14
+      rect:
+        serializedVersion: 2
+        x: 1166
+        y: 693
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a6d9335ace79f420800000000000000
+      internalID: 2664300062011152038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_15
+      rect:
+        serializedVersion: 2
+        x: 1472
+        y: 693
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e89ddfad04a15bd50800000000000000
+      internalID: 6752332082166225294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_16
+      rect:
+        serializedVersion: 2
+        x: 1954
+        y: 691
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 533c62fc9228be980800000000000000
+      internalID: -8508563954905726155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_17
+      rect:
+        serializedVersion: 2
+        x: 1957
+        y: 693
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bf16b1ccb2bd3b30800000000000000
+      internalID: 4268764545590632372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_18
+      rect:
+        serializedVersion: 2
+        x: 1975
+        y: 693
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a52c088196a27d060800000000000000
+      internalID: 6978092778504897114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_19
+      rect:
+        serializedVersion: 2
+        x: 1987
+        y: 693
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d24343c8d7e6fcf90800000000000000
+      internalID: -6931199815997705171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_20
+      rect:
+        serializedVersion: 2
+        x: 1995
+        y: 693
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81a22d963d1dde360800000000000000
+      internalID: 7200642085178976792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_21
+      rect:
+        serializedVersion: 2
+        x: 2033
+        y: 691
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7723dd101e65def50800000000000000
+      internalID: 6912276527482483319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_22
+      rect:
+        serializedVersion: 2
+        x: 2067
+        y: 689
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea1514f83c9fff000800000000000000
+      internalID: 72050737378578862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_23
+      rect:
+        serializedVersion: 2
+        x: 2082
+        y: 677
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a14de78c2b541a80800000000000000
+      internalID: -8497066350124121690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_24
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 675
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a072f68004f48f390800000000000000
+      internalID: -7784384819471898870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_25
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 677
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c0d3220d3ac60670800000000000000
+      internalID: 8504707309713477833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_26
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 675
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecc7e7b532a59f090800000000000000
+      internalID: -8000264155141604146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_27
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 683
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6d570547dddd83f0800000000000000
+      internalID: -896816834131042963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_28
+      rect:
+        serializedVersion: 2
+        x: 957
+        y: 675
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 238e926a3047a24d0800000000000000
+      internalID: -3158584629625493454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_29
+      rect:
+        serializedVersion: 2
+        x: 975
+        y: 675
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4f548beb4374b470800000000000000
+      internalID: 8409473174118621007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_30
+      rect:
+        serializedVersion: 2
+        x: 1037
+        y: 676
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f571a13d8f98a45f0800000000000000
+      internalID: -771652684354021537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_31
+      rect:
+        serializedVersion: 2
+        x: 1770
+        y: 672
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76e32c645b9d5a030800000000000000
+      internalID: 3505447257577242215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_32
+      rect:
+        serializedVersion: 2
+        x: 1840
+        y: 675
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da924f71cf7c298a0800000000000000
+      internalID: -6299753043190339155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_33
+      rect:
+        serializedVersion: 2
+        x: 1888
+        y: 675
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b735a66f649f57390800000000000000
+      internalID: -7821071094681808005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_34
+      rect:
+        serializedVersion: 2
+        x: 2116
+        y: 673
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd58dea18880d5e80800000000000000
+      internalID: -8188379166829345315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_35
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 676
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 093517fcb20dabbe0800000000000000
+      internalID: -1460626242545822832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_36
+      rect:
+        serializedVersion: 2
+        x: 806
+        y: 667
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 850ccf3f81f7be5d0800000000000000
+      internalID: -3032190178954526632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_37
+      rect:
+        serializedVersion: 2
+        x: 1907
+        y: 667
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f60ca3ffedf65c1d0800000000000000
+      internalID: -3331133345815150481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_38
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 659
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b132c9e117b020260800000000000000
+      internalID: 7062219746143118107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_39
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 659
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d8cef5f0af2e2310800000000000000
+      internalID: 1382094504017709268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_40
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 661
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ed40a6a38d973bd0800000000000000
+      internalID: -2650476666922447384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_41
+      rect:
+        serializedVersion: 2
+        x: 1864
+        y: 659
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b63ae1d1399544f0800000000000000
+      internalID: -845100915807865168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_42
+      rect:
+        serializedVersion: 2
+        x: 1077
+        y: 637
+        width: 8
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83202088a3b854620800000000000000
+      internalID: 2757763430340493880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_43
+      rect:
+        serializedVersion: 2
+        x: 1084
+        y: 636
+        width: 6
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69fded0bf7cc6c920800000000000000
+      internalID: 3010318249744064406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_44
+      rect:
+        serializedVersion: 2
+        x: 1526
+        y: 642
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3f8d8fcbe5a86eb0800000000000000
+      internalID: -4726345376707276994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_45
+      rect:
+        serializedVersion: 2
+        x: 835
+        y: 633
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b3e735c42b45b8d0800000000000000
+      internalID: -2831274169432808524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_46
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 628
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04e4091ee846de8b0800000000000000
+      internalID: -5121326636417921472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_47
+      rect:
+        serializedVersion: 2
+        x: 2003
+        y: 626
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bebca56595cad04c0800000000000000
+      internalID: -4319606967877579797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_48
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 602
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b8cb2bbbacafc290800000000000000
+      internalID: -7867880170413373262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_49
+      rect:
+        serializedVersion: 2
+        x: 477
+        y: 598
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e073bd8b23d76530800000000000000
+      internalID: 3848276590625779938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_50
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 602
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 925a8f236a249b730800000000000000
+      internalID: 4015313824364668201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_51
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 602
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d35eda85abc804b0800000000000000
+      internalID: -5473901435208969260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_52
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 602
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d3b05d731fd7cf20800000000000000
+      internalID: 3442965714947847121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_53
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 606
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d95b9bf4890849ec0800000000000000
+      internalID: -3561080013682264675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_54
+      rect:
+        serializedVersion: 2
+        x: 1703
+        y: 600
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f269842d72acf6b0800000000000000
+      internalID: -5261151606307986700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_55
+      rect:
+        serializedVersion: 2
+        x: 2009
+        y: 604
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93789c5a892b84cc0800000000000000
+      internalID: -3726532322962864327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_56
+      rect:
+        serializedVersion: 2
+        x: 2059
+        y: 606
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d89f295dcf06a4a20800000000000000
+      internalID: 3047354736900766093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_57
+      rect:
+        serializedVersion: 2
+        x: 2067
+        y: 602
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f16970365bc3aa320800000000000000
+      internalID: 2569933287116477983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_58
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 594
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21f40e331499fb000800000000000000
+      internalID: 53930225873997586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_59
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 577
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af8fc0935208847b0800000000000000
+      internalID: -5239797269086275334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_60
+      rect:
+        serializedVersion: 2
+        x: 1731
+        y: 568
+        width: 14
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7438accf15f8d6e90800000000000000
+      internalID: -7030805860959222969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_61
+      rect:
+        serializedVersion: 2
+        x: 1768
+        y: 586
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17875dcc18b933f90800000000000000
+      internalID: -6975060416077137807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_62
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 580
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcca94eeeae4ef250800000000000000
+      internalID: 5980303868423679179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_63
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 574
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70f6e05bef2a669f0800000000000000
+      internalID: -475513495797993721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_64
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 128
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2f495847dcaa00b0800000000000000
+      internalID: -5761602732635369684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_65
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 130
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0a23604271c7bbb0800000000000000
+      internalID: -4920251371428304369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_66
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 134
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f86e3a5c8a279530800000000000000
+      internalID: 3861601987791317241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_67
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 108
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b416bdd87dd963350800000000000000
+      internalID: 5996153503013888331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_68
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 114
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1905bc11115a9c60800000000000000
+      internalID: 7825656436447578397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_69
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 91
+        width: 27
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f841ae3407cb62de0800000000000000
+      internalID: -1358191047243852657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_70
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 95
+        width: 11
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e1b9c447691fd480800000000000000
+      internalID: -8872344809570192923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_71
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 112
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 104fe73c13ca32420800000000000000
+      internalID: 2604114339283530753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_72
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 77
+        width: 39
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 280ebe76c8ca96680800000000000000
+      internalID: -8761281881033678718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_73
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 79
+        width: 70
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb4ef21d80b446130800000000000000
+      internalID: 3559052106770932926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_74
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 77
+        width: 27
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8b1fbf6c40a65e80800000000000000
+      internalID: -8190182622173914228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_75
+      rect:
+        serializedVersion: 2
+        x: 1287
+        y: 77
+        width: 19
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e853a9031400af90800000000000000
+      internalID: -6944546145592715033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_76
+      rect:
+        serializedVersion: 2
+        x: 1347
+        y: 79
+        width: 40
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cd3f039cc73ade50800000000000000
+      internalID: 6834836736268254658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_77
+      rect:
+        serializedVersion: 2
+        x: 1384
+        y: 106
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc28c59419c4edec0800000000000000
+      internalID: -3540308070181862707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_78
+      rect:
+        serializedVersion: 2
+        x: 1782
+        y: 85
+        width: 43
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 130343a050d2c0a40800000000000000
+      internalID: 5335689158196473905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_79
+      rect:
+        serializedVersion: 2
+        x: 2122
+        y: 103
+        width: 17
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c1d16dd389a80700800000000000000
+      internalID: 506841341899166152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_80
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 85
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb0b0f6121de5ff20800000000000000
+      internalID: 3455928951026790590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_81
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 84
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a130d7f804657dc0800000000000000
+      internalID: -3641894733979045465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_82
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 93
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1b05f1d39090e550800000000000000
+      internalID: 6188104852564151066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_83
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 98
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f3ef2e36ddc19d70800000000000000
+      internalID: 9048239446414058489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_84
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 93
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4128ae6a11a6f6b0800000000000000
+      internalID: -5262841979638111921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_85
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 99
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6e2fdb1783177960800000000000000
+      internalID: 7599564367220125294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_86
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 92
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e12397c8754bf520800000000000000
+      internalID: 2736857583604408808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_87
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 87
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4654d23865fc3f00800000000000000
+      internalID: 1098022237049738827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_88
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 95
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 530c049cb92436e10800000000000000
+      internalID: 2189667080696021045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_89
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 96
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3ab709b0d4375d00800000000000000
+      internalID: 961295116529023547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_90
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 95
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ba5929b4d6133480800000000000000
+      internalID: -8920761333995447630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_91
+      rect:
+        serializedVersion: 2
+        x: 515
+        y: 81
+        width: 35
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3e5da00ad8a83b70800000000000000
+      internalID: 8879032319628631612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_92
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 91
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64efe233e4d8208b0800000000000000
+      internalID: -5187428453771706810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_93
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 93
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aee1d8dad493c7bb0800000000000000
+      internalID: -4937008085717934358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_94
+      rect:
+        serializedVersion: 2
+        x: 1068
+        y: 7
+        width: 77
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d29469b0d208cf80800000000000000
+      internalID: -8086210035456896297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_95
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 79
+        width: 36
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 932e15f71f9a0d560800000000000000
+      internalID: 7336550647674823225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_96
+      rect:
+        serializedVersion: 2
+        x: 1215
+        y: 77
+        width: 41
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ea4b423ed67872e0800000000000000
+      internalID: -2127820127233946907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_97
+      rect:
+        serializedVersion: 2
+        x: 1305
+        y: 76
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1a46c43e998c3e30800000000000000
+      internalID: 4484610641537419804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_98
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 85
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a026afd6aa5349b90800000000000000
+      internalID: -7236099695171706358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_99
+      rect:
+        serializedVersion: 2
+        x: 1687
+        y: 87
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 401e31d87e0486e80800000000000000
+      internalID: -8185220959497363196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_100
+      rect:
+        serializedVersion: 2
+        x: 1821
+        y: 93
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 973146039d43bd480800000000000000
+      internalID: -8873440533379017863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_101
+      rect:
+        serializedVersion: 2
+        x: 1848
+        y: 59
+        width: 52
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8adcc045f59fba050800000000000000
+      internalID: 5813013931879091624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_102
+      rect:
+        serializedVersion: 2
+        x: 1906
+        y: 93
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a724c2c23fa1939f0800000000000000
+      internalID: -488329452872514950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_103
+      rect:
+        serializedVersion: 2
+        x: 1939
+        y: 97
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1a158c50b8cc48f0800000000000000
+      internalID: -554847994281387489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_104
+      rect:
+        serializedVersion: 2
+        x: 1955
+        y: 23
+        width: 59
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71647f1a8ed05aa90800000000000000
+      internalID: -7303415927910480361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_105
+      rect:
+        serializedVersion: 2
+        x: 2013
+        y: 99
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08b395df50d3eb3d0800000000000000
+      internalID: -3189044390197118080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_106
+      rect:
+        serializedVersion: 2
+        x: 2053
+        y: 95
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d99556872ccc5550800000000000000
+      internalID: 6151015661210802641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_107
+      rect:
+        serializedVersion: 2
+        x: 2063
+        y: 99
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f674a84ea67967570800000000000000
+      internalID: 8464119035046020975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_108
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 85
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d3dd7da30d6265f0800000000000000
+      internalID: -764929124136528943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_109
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 77
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fc3bf301fef2e030800000000000000
+      internalID: 3522658169664519411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_110
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 75
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8be6082a071271a20800000000000000
+      internalID: 3032929641703698104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_111
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 65
+        width: 33
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a0836c3b92729750800000000000000
+      internalID: 6310232038958137507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_112
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 77
+        width: 24
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21c06e36e7180e280800000000000000
+      internalID: -9016064074153849838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_113
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 75
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d119eac38c51ef60800000000000000
+      internalID: 8061826529084641749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_114
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 79
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 367d1afac86a34090800000000000000
+      internalID: -8051408585636063389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_115
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 83
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a5b072fdaa34df60800000000000000
+      internalID: 8058130152043885986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_116
+      rect:
+        serializedVersion: 2
+        x: 1207
+        y: 83
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f0b6165c4a5a16d0800000000000000
+      internalID: -3019001316290154248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_117
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 76
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a8d46a44663f71c0800000000000000
+      internalID: -4503821297974454110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_118
+      rect:
+        serializedVersion: 2
+        x: 1685
+        y: 87
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30645ef9f429ed930800000000000000
+      internalID: 4169931175674332675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_119
+      rect:
+        serializedVersion: 2
+        x: 2027
+        y: 79
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5da6d23948e5a2230800000000000000
+      internalID: 3614805574416165589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_120
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 47
+        width: 29
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd0ef2a2323c6efb0800000000000000
+      internalID: -4618789812022812449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_121
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 31
+        width: 35
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 098e4734ac6cded00800000000000000
+      internalID: 1003676863990917264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_122
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 33
+        width: 32
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a0b0c0bb5a933d50800000000000000
+      internalID: 6715881187937661093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_123
+      rect:
+        serializedVersion: 2
+        x: 473
+        y: 63
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e73a09eed0404fb0800000000000000
+      internalID: -4665657887819155480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_124
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 62
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f99b1f365ad99670800000000000000
+      internalID: 8546101831873042933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_125
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 63
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e4be81865f982610800000000000000
+      internalID: 1596701261792457961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_126
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 49
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71794e9c158300ac0800000000000000
+      internalID: -3891048154117400809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_127
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 45
+        width: 30
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbf7baaa3906ef7e0800000000000000
+      internalID: -1729839019523866692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_128
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 63
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c03f893097596c450800000000000000
+      internalID: 6108734291558593292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_129
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 39
+        width: 25
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3f3ae070d096a190800000000000000
+      internalID: -7951508867154034883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_130
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 55
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aba5a5319f430b090800000000000000
+      internalID: -8020852691970663750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_131
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 63
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d66cc44195e50710800000000000000
+      internalID: 1658984449843160790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_132
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 49
+        width: 10
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fa2f762f07900420800000000000000
+      internalID: 2594239476691577585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_133
+      rect:
+        serializedVersion: 2
+        x: 1261
+        y: 43
+        width: 45
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfce3c7983b92fd90800000000000000
+      internalID: -7065414198024213253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_134
+      rect:
+        serializedVersion: 2
+        x: 1319
+        y: 53
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9ce70522c150ab20800000000000000
+      internalID: 3143602434191387805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_135
+      rect:
+        serializedVersion: 2
+        x: 1365
+        y: 61
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d9cf050b0919bd00800000000000000
+      internalID: 988849128304789972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_136
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 72
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab48631d73e03d3d0800000000000000
+      internalID: -3183184878724807494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_137
+      rect:
+        serializedVersion: 2
+        x: 1474
+        y: 65
+        width: 10
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2ad419c6e1e89be0800000000000000
+      internalID: -1470176897004152278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_138
+      rect:
+        serializedVersion: 2
+        x: 2043
+        y: 55
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 047157e96900904d0800000000000000
+      internalID: -3168000215974865088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_139
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 31
+        width: 34
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18a5fbb3cdc145c90800000000000000
+      internalID: -7182083773528319359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_140
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 55
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88cbdde84742d6960800000000000000
+      internalID: 7596768229475597448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_141
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 47
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89253884b1ad93230800000000000000
+      internalID: 3619163586284442264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_142
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 47
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 603cbbd86977606f0800000000000000
+      internalID: -718755602012323066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_143
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 37
+        width: 23
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b08dc4b54e7596d0800000000000000
+      internalID: -2984340340211875657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_144
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 29
+        width: 55
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b299f04f818996950800000000000000
+      internalID: 6442847974871505195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_145
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 53
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51b001997efad0d90800000000000000
+      internalID: -7129849225817355499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_146
+      rect:
+        serializedVersion: 2
+        x: 1165
+        y: 55
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71faab189c2fa1ef0800000000000000
+      internalID: -136529891402535145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_147
+      rect:
+        serializedVersion: 2
+        x: 1213
+        y: 45
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16440456215503040800000000000000
+      internalID: 4625290354805982305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_148
+      rect:
+        serializedVersion: 2
+        x: 1287
+        y: 23
+        width: 47
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b31a0500c2febfc60800000000000000
+      internalID: 7853133347513475387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_149
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 45
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39dbe928dd3cdfcd0800000000000000
+      internalID: -2522644860110979693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_150
+      rect:
+        serializedVersion: 2
+        x: 1390
+        y: 12
+        width: 49
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28684f392fb1fc270800000000000000
+      internalID: 8272861769181202050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_151
+      rect:
+        serializedVersion: 2
+        x: 1768
+        y: 33
+        width: 17
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8406ae89dfbc6f10800000000000000
+      internalID: 2264395653782570124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_152
+      rect:
+        serializedVersion: 2
+        x: 1816
+        y: 54
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcc7372751936e110800000000000000
+      internalID: 1289781107565493451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_153
+      rect:
+        serializedVersion: 2
+        x: 1840
+        y: 47
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d57a033a175d5ad0800000000000000
+      internalID: -2711915630570080815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_154
+      rect:
+        serializedVersion: 2
+        x: 1848
+        y: 47
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2b03dd302b477b20800000000000000
+      internalID: 3132054667707747117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_155
+      rect:
+        serializedVersion: 2
+        x: 2010
+        y: 45
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea21a2b154bf9ca00800000000000000
+      internalID: 777428684925178542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_156
+      rect:
+        serializedVersion: 2
+        x: 2100
+        y: 49
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e825e62221032aaa0800000000000000
+      internalID: -6151301286589476210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_157
+      rect:
+        serializedVersion: 2
+        x: 2106
+        y: 45
+        width: 33
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b06af29b98b00b880800000000000000
+      internalID: -8597359002504944117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_158
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 17
+        width: 11
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1de8f95ae08d6e090800000000000000
+      internalID: -8005473730184638767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_159
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 33
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bc95415fc047ace0800000000000000
+      internalID: -1394074300481954638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_160
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 31
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efa7d433a64f0fa30800000000000000
+      internalID: 4247163185574804222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_161
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 33
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 285e7d841dcd27690800000000000000
+      internalID: -7605774029246962302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_162
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 28
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f87158cf9cd80aa0800000000000000
+      internalID: -6194458708629423887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_163
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 31
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb84928873e413c40800000000000000
+      internalID: 5490255421155920062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_164
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 33
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8517320da2a77cd0800000000000000
+      internalID: -2560398999186631282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_165
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 34
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19eac714642bd4260800000000000000
+      internalID: 7083513803739803281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_166
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 33
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa0199b09a74a7420800000000000000
+      internalID: 2628492123893731498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_167
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 7
+        width: 63
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fea8acbd055d1c1e0800000000000000
+      internalID: -2179226201409025297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_168
+      rect:
+        serializedVersion: 2
+        x: 925
+        y: 31
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dad425d0b5399cb10800000000000000
+      internalID: 2002293528617700781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_169
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 7
+        width: 42
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05e76fb2d51c01d10800000000000000
+      internalID: 2094386432640974416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_170
+      rect:
+        serializedVersion: 2
+        x: 1046
+        y: 37
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ede9f2015b26e310800000000000000
+      internalID: 1433881158306360800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_171
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 9
+        width: 36
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c40854a7dd1f4010800000000000000
+      internalID: 1175190839779394756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_172
+      rect:
+        serializedVersion: 2
+        x: 1197
+        y: 29
+        width: 25
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f84ff6fb97e556b0800000000000000
+      internalID: -5308081928736388874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_173
+      rect:
+        serializedVersion: 2
+        x: 1221
+        y: 23
+        width: 41
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed4084a43c72b02d0800000000000000
+      internalID: -3311509381282528034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_174
+      rect:
+        serializedVersion: 2
+        x: 1263
+        y: 31
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf66167abec4e7be0800000000000000
+      internalID: -1477659052721740037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_175
+      rect:
+        serializedVersion: 2
+        x: 1267
+        y: 25
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed159695225abdee0800000000000000
+      internalID: -1235212105835523618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_176
+      rect:
+        serializedVersion: 2
+        x: 1357
+        y: 29
+        width: 26
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bf02a294cf757d90800000000000000
+      internalID: -7100628755229306956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_177
+      rect:
+        serializedVersion: 2
+        x: 1436
+        y: 7
+        width: 31
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2974c4d3c0f92d340800000000000000
+      internalID: 4887143420567242642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_178
+      rect:
+        serializedVersion: 2
+        x: 1891
+        y: 29
+        width: 23
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d0c6b9039fe68f70800000000000000
+      internalID: 9189295504498278611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_179
+      rect:
+        serializedVersion: 2
+        x: 2011
+        y: 35
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d646d5cde22c4670800000000000000
+      internalID: 8524226599327254230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_180
+      rect:
+        serializedVersion: 2
+        x: 1014
+        y: 17
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4317561672be00a0800000000000000
+      internalID: -6913392157716442292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_181
+      rect:
+        serializedVersion: 2
+        x: 1671
+        y: 23
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9759a60bae064850800000000000000
+      internalID: 6360787651421362079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Damage-Report_182
+      rect:
+        serializedVersion: 2
+        x: 1697
+        y: 15
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7086980f2a9182b60800000000000000
+      internalID: 7721449748737648647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Damage-Report_0: 2106107127342412334
+      Damage-Report_1: 4858076561520737614
+      Damage-Report_10: -7074899660980399722
+      Damage-Report_100: -8873440533379017863
+      Damage-Report_101: 5813013931879091624
+      Damage-Report_102: -488329452872514950
+      Damage-Report_103: -554847994281387489
+      Damage-Report_104: -7303415927910480361
+      Damage-Report_105: -3189044390197118080
+      Damage-Report_106: 6151015661210802641
+      Damage-Report_107: 8464119035046020975
+      Damage-Report_108: -764929124136528943
+      Damage-Report_109: 3522658169664519411
+      Damage-Report_11: -7222231696491532602
+      Damage-Report_110: 3032929641703698104
+      Damage-Report_111: 6310232038958137507
+      Damage-Report_112: -9016064074153849838
+      Damage-Report_113: 8061826529084641749
+      Damage-Report_114: -8051408585636063389
+      Damage-Report_115: 8058130152043885986
+      Damage-Report_116: -3019001316290154248
+      Damage-Report_117: -4503821297974454110
+      Damage-Report_118: 4169931175674332675
+      Damage-Report_119: 3614805574416165589
+      Damage-Report_12: 8266821961457479551
+      Damage-Report_120: -4618789812022812449
+      Damage-Report_121: 1003676863990917264
+      Damage-Report_122: 6715881187937661093
+      Damage-Report_123: -4665657887819155480
+      Damage-Report_124: 8546101831873042933
+      Damage-Report_125: 1596701261792457961
+      Damage-Report_126: -3891048154117400809
+      Damage-Report_127: -1729839019523866692
+      Damage-Report_128: 6108734291558593292
+      Damage-Report_129: -7951508867154034883
+      Damage-Report_13: -3042124392962064770
+      Damage-Report_130: -8020852691970663750
+      Damage-Report_131: 1658984449843160790
+      Damage-Report_132: 2594239476691577585
+      Damage-Report_133: -7065414198024213253
+      Damage-Report_134: 3143602434191387805
+      Damage-Report_135: 988849128304789972
+      Damage-Report_136: -3183184878724807494
+      Damage-Report_137: -1470176897004152278
+      Damage-Report_138: -3168000215974865088
+      Damage-Report_139: -7182083773528319359
+      Damage-Report_14: 2664300062011152038
+      Damage-Report_140: 7596768229475597448
+      Damage-Report_141: 3619163586284442264
+      Damage-Report_142: -718755602012323066
+      Damage-Report_143: -2984340340211875657
+      Damage-Report_144: 6442847974871505195
+      Damage-Report_145: -7129849225817355499
+      Damage-Report_146: -136529891402535145
+      Damage-Report_147: 4625290354805982305
+      Damage-Report_148: 7853133347513475387
+      Damage-Report_149: -2522644860110979693
+      Damage-Report_15: 6752332082166225294
+      Damage-Report_150: 8272861769181202050
+      Damage-Report_151: 2264395653782570124
+      Damage-Report_152: 1289781107565493451
+      Damage-Report_153: -2711915630570080815
+      Damage-Report_154: 3132054667707747117
+      Damage-Report_155: 777428684925178542
+      Damage-Report_156: -6151301286589476210
+      Damage-Report_157: -8597359002504944117
+      Damage-Report_158: -8005473730184638767
+      Damage-Report_159: -1394074300481954638
+      Damage-Report_16: -8508563954905726155
+      Damage-Report_160: 4247163185574804222
+      Damage-Report_161: -7605774029246962302
+      Damage-Report_162: -6194458708629423887
+      Damage-Report_163: 5490255421155920062
+      Damage-Report_164: -2560398999186631282
+      Damage-Report_165: 7083513803739803281
+      Damage-Report_166: 2628492123893731498
+      Damage-Report_167: -2179226201409025297
+      Damage-Report_168: 2002293528617700781
+      Damage-Report_169: 2094386432640974416
+      Damage-Report_17: 4268764545590632372
+      Damage-Report_170: 1433881158306360800
+      Damage-Report_171: 1175190839779394756
+      Damage-Report_172: -5308081928736388874
+      Damage-Report_173: -3311509381282528034
+      Damage-Report_174: -1477659052721740037
+      Damage-Report_175: -1235212105835523618
+      Damage-Report_176: -7100628755229306956
+      Damage-Report_177: 4887143420567242642
+      Damage-Report_178: 9189295504498278611
+      Damage-Report_179: 8524226599327254230
+      Damage-Report_18: 6978092778504897114
+      Damage-Report_180: -6913392157716442292
+      Damage-Report_181: 6360787651421362079
+      Damage-Report_182: 7721449748737648647
+      Damage-Report_19: -6931199815997705171
+      Damage-Report_2: -3146226607364069140
+      Damage-Report_20: 7200642085178976792
+      Damage-Report_21: 6912276527482483319
+      Damage-Report_22: 72050737378578862
+      Damage-Report_23: -8497066350124121690
+      Damage-Report_24: -7784384819471898870
+      Damage-Report_25: 8504707309713477833
+      Damage-Report_26: -8000264155141604146
+      Damage-Report_27: -896816834131042963
+      Damage-Report_28: -3158584629625493454
+      Damage-Report_29: 8409473174118621007
+      Damage-Report_3: -4412457293825125142
+      Damage-Report_30: -771652684354021537
+      Damage-Report_31: 3505447257577242215
+      Damage-Report_32: -6299753043190339155
+      Damage-Report_33: -7821071094681808005
+      Damage-Report_34: -8188379166829345315
+      Damage-Report_35: -1460626242545822832
+      Damage-Report_36: -3032190178954526632
+      Damage-Report_37: -3331133345815150481
+      Damage-Report_38: 7062219746143118107
+      Damage-Report_39: 1382094504017709268
+      Damage-Report_4: -638228920930897857
+      Damage-Report_40: -2650476666922447384
+      Damage-Report_41: -845100915807865168
+      Damage-Report_42: 2757763430340493880
+      Damage-Report_43: 3010318249744064406
+      Damage-Report_44: -4726345376707276994
+      Damage-Report_45: -2831274169432808524
+      Damage-Report_46: -5121326636417921472
+      Damage-Report_47: -4319606967877579797
+      Damage-Report_48: -7867880170413373262
+      Damage-Report_49: 3848276590625779938
+      Damage-Report_5: 3993667260836821933
+      Damage-Report_50: 4015313824364668201
+      Damage-Report_51: -5473901435208969260
+      Damage-Report_52: 3442965714947847121
+      Damage-Report_53: -3561080013682264675
+      Damage-Report_54: -5261151606307986700
+      Damage-Report_55: -3726532322962864327
+      Damage-Report_56: 3047354736900766093
+      Damage-Report_57: 2569933287116477983
+      Damage-Report_58: 53930225873997586
+      Damage-Report_59: -5239797269086275334
+      Damage-Report_6: 8747516432759018081
+      Damage-Report_60: -7030805860959222969
+      Damage-Report_61: -6975060416077137807
+      Damage-Report_62: 5980303868423679179
+      Damage-Report_63: -475513495797993721
+      Damage-Report_64: -5761602732635369684
+      Damage-Report_65: -4920251371428304369
+      Damage-Report_66: 3861601987791317241
+      Damage-Report_67: 5996153503013888331
+      Damage-Report_68: 7825656436447578397
+      Damage-Report_69: -1358191047243852657
+      Damage-Report_7: 7943133203516377320
+      Damage-Report_70: -8872344809570192923
+      Damage-Report_71: 2604114339283530753
+      Damage-Report_72: -8761281881033678718
+      Damage-Report_73: 3559052106770932926
+      Damage-Report_74: -8190182622173914228
+      Damage-Report_75: -6944546145592715033
+      Damage-Report_76: 6834836736268254658
+      Damage-Report_77: -3540308070181862707
+      Damage-Report_78: 5335689158196473905
+      Damage-Report_79: 506841341899166152
+      Damage-Report_8: 830245347001574693
+      Damage-Report_80: 3455928951026790590
+      Damage-Report_81: -3641894733979045465
+      Damage-Report_82: 6188104852564151066
+      Damage-Report_83: 9048239446414058489
+      Damage-Report_84: -5262841979638111921
+      Damage-Report_85: 7599564367220125294
+      Damage-Report_86: 2736857583604408808
+      Damage-Report_87: 1098022237049738827
+      Damage-Report_88: 2189667080696021045
+      Damage-Report_89: 961295116529023547
+      Damage-Report_9: -5279379390125220776
+      Damage-Report_90: -8920761333995447630
+      Damage-Report_91: 8879032319628631612
+      Damage-Report_92: -5187428453771706810
+      Damage-Report_93: -4937008085717934358
+      Damage-Report_94: -8086210035456896297
+      Damage-Report_95: 7336550647674823225
+      Damage-Report_96: -2127820127233946907
+      Damage-Report_97: 4484610641537419804
+      Damage-Report_98: -7236099695171706358
+      Damage-Report_99: -8185220959497363196
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

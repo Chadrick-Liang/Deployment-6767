@@ -159,7 +159,12 @@ public class DirectorBoss : BossController
     protected override void WalkTowardPlayer(float minDistance = -1f) => Stop();
 
     // Defeated: play the Die animation, then rise until he's above the top of the screen, then remove him.
-    protected override void RemoveAfterDeath() => StartCoroutine(RiseAway());
+    // The run clock stops on the kill itself, not when the fight completes (that waits for the level-up pick).
+    protected override void RemoveAfterDeath()
+    {
+        CurrentRun.FinishRun(won: true);
+        StartCoroutine(RiseAway());
+    }
 
     private IEnumerator RiseAway()
     {

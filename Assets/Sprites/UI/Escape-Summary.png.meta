@@ -1,0 +1,2249 @@
+fileFormatVersion: 2
+guid: 8ab2c96895cf761448acf6ad0e17f3a9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1434442960151915763
+    second: Escape-Summary_0
+  - first:
+      213: 2412396140718098329
+    second: Escape-Summary_1
+  - first:
+      213: 2679113295032701934
+    second: Escape-Summary_2
+  - first:
+      213: -7353889372071337753
+    second: Escape-Summary_3
+  - first:
+      213: 4654422001341308844
+    second: Escape-Summary_4
+  - first:
+      213: -6008127578027762060
+    second: Escape-Summary_5
+  - first:
+      213: 4845308848883164328
+    second: Escape-Summary_6
+  - first:
+      213: -5546935656138417817
+    second: Escape-Summary_7
+  - first:
+      213: -9074351469708141991
+    second: Escape-Summary_8
+  - first:
+      213: 1724987546987682587
+    second: Escape-Summary_9
+  - first:
+      213: -2543696555540171409
+    second: Escape-Summary_10
+  - first:
+      213: 3143964146698510795
+    second: Escape-Summary_11
+  - first:
+      213: -6470472058743266967
+    second: Escape-Summary_12
+  - first:
+      213: -2434616250309961948
+    second: Escape-Summary_13
+  - first:
+      213: 3149808313595954718
+    second: Escape-Summary_14
+  - first:
+      213: 9119236011614909922
+    second: Escape-Summary_15
+  - first:
+      213: 2592325268181935021
+    second: Escape-Summary_16
+  - first:
+      213: 2816645026317112536
+    second: Escape-Summary_17
+  - first:
+      213: -518497800938906381
+    second: Escape-Summary_18
+  - first:
+      213: -1480817916918399460
+    second: Escape-Summary_19
+  - first:
+      213: -931600170596728806
+    second: Escape-Summary_20
+  - first:
+      213: -6913645987371818644
+    second: Escape-Summary_21
+  - first:
+      213: -5879506715859666471
+    second: Escape-Summary_22
+  - first:
+      213: -325552077094233457
+    second: Escape-Summary_23
+  - first:
+      213: -7462484931238267409
+    second: Escape-Summary_24
+  - first:
+      213: 4518568570914587297
+    second: Escape-Summary_25
+  - first:
+      213: 3124282709762113060
+    second: Escape-Summary_26
+  - first:
+      213: 6854135854445934434
+    second: Escape-Summary_27
+  - first:
+      213: -5029646988942253183
+    second: Escape-Summary_28
+  - first:
+      213: 428626305256800033
+    second: Escape-Summary_29
+  - first:
+      213: -4595215523401706317
+    second: Escape-Summary_30
+  - first:
+      213: 2693344634445536990
+    second: Escape-Summary_31
+  - first:
+      213: -4463264662762026743
+    second: Escape-Summary_32
+  - first:
+      213: 1468272284585878848
+    second: Escape-Summary_33
+  - first:
+      213: -1786255390989362224
+    second: Escape-Summary_34
+  - first:
+      213: -3519495171641281255
+    second: Escape-Summary_35
+  - first:
+      213: -5052433545856337142
+    second: Escape-Summary_36
+  - first:
+      213: -4362824909558984798
+    second: Escape-Summary_37
+  - first:
+      213: 9145930151017325699
+    second: Escape-Summary_38
+  - first:
+      213: 9067875059186485473
+    second: Escape-Summary_39
+  - first:
+      213: 5990176078057333930
+    second: Escape-Summary_40
+  - first:
+      213: 6258434399220790150
+    second: Escape-Summary_41
+  - first:
+      213: 2489331230656883698
+    second: Escape-Summary_42
+  - first:
+      213: -3016656066558572791
+    second: Escape-Summary_43
+  - first:
+      213: -1692989483804017642
+    second: Escape-Summary_44
+  - first:
+      213: 7858588480540462466
+    second: Escape-Summary_45
+  - first:
+      213: 6150950902690128922
+    second: Escape-Summary_46
+  - first:
+      213: -1323851821911233841
+    second: Escape-Summary_47
+  - first:
+      213: 7375646738270655442
+    second: Escape-Summary_48
+  - first:
+      213: -2208354188993444807
+    second: Escape-Summary_49
+  - first:
+      213: -284382371872346117
+    second: Escape-Summary_50
+  - first:
+      213: 585883612634775674
+    second: Escape-Summary_51
+  - first:
+      213: 748552272010820494
+    second: Escape-Summary_52
+  - first:
+      213: 7844944524574895692
+    second: Escape-Summary_53
+  - first:
+      213: -6510059222264781152
+    second: Escape-Summary_54
+  - first:
+      213: -2749379126561710573
+    second: Escape-Summary_55
+  - first:
+      213: -5110144309909043732
+    second: Escape-Summary_56
+  - first:
+      213: 8713754087787538662
+    second: Escape-Summary_57
+  - first:
+      213: 4859472094149788895
+    second: Escape-Summary_58
+  - first:
+      213: -6464206512641476458
+    second: Escape-Summary_59
+  - first:
+      213: -6136820758254025880
+    second: Escape-Summary_60
+  - first:
+      213: -7272323167094981187
+    second: Escape-Summary_61
+  - first:
+      213: -283392191461252850
+    second: Escape-Summary_62
+  - first:
+      213: 1569517004731078903
+    second: Escape-Summary_63
+  - first:
+      213: 7332930579391362696
+    second: Escape-Summary_64
+  - first:
+      213: 5229529116531674191
+    second: Escape-Summary_65
+  - first:
+      213: 7961820582641751011
+    second: Escape-Summary_66
+  - first:
+      213: 6141575151373307368
+    second: Escape-Summary_67
+  - first:
+      213: 2168827630570955408
+    second: Escape-Summary_68
+  - first:
+      213: -7219091203871413162
+    second: Escape-Summary_69
+  - first:
+      213: 6230181453396477084
+    second: Escape-Summary_70
+  - first:
+      213: -8700389849850093691
+    second: Escape-Summary_71
+  - first:
+      213: 4548368947286551322
+    second: Escape-Summary_72
+  - first:
+      213: -5135312204170140949
+    second: Escape-Summary_73
+  - first:
+      213: -3968928860431162182
+    second: Escape-Summary_74
+  - first:
+      213: -8845764772001849425
+    second: Escape-Summary_75
+  - first:
+      213: 8828331733925333918
+    second: Escape-Summary_76
+  - first:
+      213: 7951532719306757016
+    second: Escape-Summary_77
+  - first:
+      213: -7637690839004592506
+    second: Escape-Summary_78
+  - first:
+      213: 8283237076880641215
+    second: Escape-Summary_79
+  - first:
+      213: -5535198553855950588
+    second: Escape-Summary_80
+  - first:
+      213: 1127492766744939895
+    second: Escape-Summary_81
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Escape-Summary_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 2172
+        height: 721
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d03d59d4ab5d71ce0800000000000000
+      internalID: -1434442960151915763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_1
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 711
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9978601328d8a7120800000000000000
+      internalID: 2412396140718098329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_2
+      rect:
+        serializedVersion: 2
+        x: 1207
+        y: 719
+        width: 9
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee35377e85f1e2520800000000000000
+      internalID: 2679113295032701934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_3
+      rect:
+        serializedVersion: 2
+        x: 1207
+        y: 701
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e0ea24249cb1f990800000000000000
+      internalID: -7353889372071337753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_4
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 677
+        width: 26
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caf16b86624d79040800000000000000
+      internalID: 4654422001341308844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_5
+      rect:
+        serializedVersion: 2
+        x: 1101
+        y: 691
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47e5d6adcc7de9ca0800000000000000
+      internalID: -6008127578027762060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_6
+      rect:
+        serializedVersion: 2
+        x: 1158
+        y: 707
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a4ecbcf9befd3340800000000000000
+      internalID: 4845308848883164328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_7
+      rect:
+        serializedVersion: 2
+        x: 1158
+        y: 699
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 769dbefd8635503b0800000000000000
+      internalID: -5546935656138417817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_8
+      rect:
+        serializedVersion: 2
+        x: 1237
+        y: 699
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95a90019a6d611280800000000000000
+      internalID: -9074351469708141991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_9
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 695
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1b5c2cd80360f710800000000000000
+      internalID: 1724987546987682587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_10
+      rect:
+        serializedVersion: 2
+        x: 1132
+        y: 693
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f65b4a6b579f2bcd0800000000000000
+      internalID: -2543696555540171409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_11
+      rect:
+        serializedVersion: 2
+        x: 1215
+        y: 693
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc16786ebba91ab20800000000000000
+      internalID: 3143964146698510795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_12
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 677
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9616481d1f34436a0800000000000000
+      internalID: -6470472058743266967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_13
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 683
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42791e36b61863ed0800000000000000
+      internalID: -2434616250309961948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_14
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 675
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e16857a09fd56bb20800000000000000
+      internalID: 3149808313595954718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_15
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 677
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e5b14736d80e8e70800000000000000
+      internalID: 9119236011614909922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_16
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 677
+        width: 20
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da3e040c81ac9f320800000000000000
+      internalID: 2592325268181935021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_17
+      rect:
+        serializedVersion: 2
+        x: 1770
+        y: 675
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d4900c6abbb61720800000000000000
+      internalID: 2816645026317112536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_18
+      rect:
+        serializedVersion: 2
+        x: 1707
+        y: 644
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fc17364ffcedc8f0800000000000000
+      internalID: -518497800938906381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_19
+      rect:
+        serializedVersion: 2
+        x: 1351
+        y: 579
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1e7b0543f3137be0800000000000000
+      internalID: -1480817916918399460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_20
+      rect:
+        serializedVersion: 2
+        x: 1158
+        y: 116
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1083e6a49a4213f0800000000000000
+      internalID: -931600170596728806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_21
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 81
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c61e5e3ca9bcd00a0800000000000000
+      internalID: -6913645987371818644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_22
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 95
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d939aafacbc76ea0800000000000000
+      internalID: -5879506715859666471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_23
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 95
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8a58e85c186b7bf0800000000000000
+      internalID: -325552077094233457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_24
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 93
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe576d33e7def6890800000000000000
+      internalID: -7462484931238267409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_25
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 93
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a2cb92cc2e25be30800000000000000
+      internalID: 4518568570914587297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_26
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 93
+        width: 22
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42ef345429eab5b20800000000000000
+      internalID: 3124282709762113060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_27
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 77
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 267b48eae38ce1f50800000000000000
+      internalID: 6854135854445934434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_28
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 81
+        width: 27
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 183eb7636ba133ab0800000000000000
+      internalID: -5029646988942253183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_29
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 78
+        width: 24
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12f383a8a59c2f500800000000000000
+      internalID: 428626305256800033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_30
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 95
+        width: 25
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b4d745f3d38a30c0800000000000000
+      internalID: -4595215523401706317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_31
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 77
+        width: 39
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ede94d1dcaea06520800000000000000
+      internalID: 2693344634445536990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_32
+      rect:
+        serializedVersion: 2
+        x: 961
+        y: 74
+        width: 36
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9090485cf6c4f02c0800000000000000
+      internalID: -4463264662762026743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_33
+      rect:
+        serializedVersion: 2
+        x: 969
+        y: 96
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 045ea441dd9506410800000000000000
+      internalID: 1468272284585878848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_34
+      rect:
+        serializedVersion: 2
+        x: 1076
+        y: 95
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dbd3f59f22f537e0800000000000000
+      internalID: -1786255390989362224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_35
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 85
+        width: 28
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9157e99d9cd382fc0800000000000000
+      internalID: -3519495171641281255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_36
+      rect:
+        serializedVersion: 2
+        x: 1213
+        y: 91
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0b37ff757622e9b0800000000000000
+      internalID: -5052433545856337142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_37
+      rect:
+        serializedVersion: 2
+        x: 1239
+        y: 71
+        width: 25
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2afc2882cd12473c0800000000000000
+      internalID: -4362824909558984798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_38
+      rect:
+        serializedVersion: 2
+        x: 1263
+        y: 81
+        width: 13
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3842cefd30fdcee70800000000000000
+      internalID: 9145930151017325699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_39
+      rect:
+        serializedVersion: 2
+        x: 1281
+        y: 83
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e84f6a925097dd70800000000000000
+      internalID: 9067875059186485473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_40
+      rect:
+        serializedVersion: 2
+        x: 1285
+        y: 79
+        width: 9
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa466aad761612350800000000000000
+      internalID: 5990176078057333930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_41
+      rect:
+        serializedVersion: 2
+        x: 1319
+        y: 95
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 683f3af6dec6ad650800000000000000
+      internalID: 6258434399220790150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_42
+      rect:
+        serializedVersion: 2
+        x: 1343
+        y: 95
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fbe693b091eb8220800000000000000
+      internalID: 2489331230656883698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_43
+      rect:
+        serializedVersion: 2
+        x: 1357
+        y: 93
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 907cf375a4fa226d0800000000000000
+      internalID: -3016656066558572791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_44
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 91
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61cb369c80b4188e0800000000000000
+      internalID: -1692989483804017642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_45
+      rect:
+        serializedVersion: 2
+        x: 1404
+        y: 81
+        width: 25
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28d479226905f0d60800000000000000
+      internalID: 7858588480540462466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_46
+      rect:
+        serializedVersion: 2
+        x: 1436
+        y: 94
+        width: 19
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a14a6b1c1419c5550800000000000000
+      internalID: 6150950902690128922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_47
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 61
+        width: 47
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fca2ab338cbb0ade0800000000000000
+      internalID: -1323851821911233841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_48
+      rect:
+        serializedVersion: 2
+        x: 1496
+        y: 89
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d3146f61af8b5660800000000000000
+      internalID: 7375646738270655442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_49
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 97
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 934ccc2c0995a51e0800000000000000
+      internalID: -2208354188993444807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_50
+      rect:
+        serializedVersion: 2
+        x: 1679
+        y: 75
+        width: 30
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bff6a205dbbad0cf0800000000000000
+      internalID: -284382371872346117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_51
+      rect:
+        serializedVersion: 2
+        x: 1711
+        y: 61
+        width: 95
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7081d2aa0a712800800000000000000
+      internalID: 585883612634775674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_52
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 81
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8b340d4354636a00800000000000000
+      internalID: 748552272010820494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_53
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 83
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4eaee51b77dedc60800000000000000
+      internalID: 7844944524574895692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_54
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 61
+        width: 40
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a6e62e01af97a5a0800000000000000
+      internalID: -6510059222264781152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_55
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 83
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31e5a60504e38d9d0800000000000000
+      internalID: -2749379126561710573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_56
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 74
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce543e823de1519b0800000000000000
+      internalID: -5110144309909043732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_57
+      rect:
+        serializedVersion: 2
+        x: 1001
+        y: 85
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e82fa6ec297de870800000000000000
+      internalID: 8713754087787538662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_58
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 87
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd4c8bf7f10507340800000000000000
+      internalID: 4859472094149788895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_59
+      rect:
+        serializedVersion: 2
+        x: 1183
+        y: 83
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 698fc33fc668a46a0800000000000000
+      internalID: -6464206512641476458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_60
+      rect:
+        serializedVersion: 2
+        x: 1293
+        y: 71
+        width: 9
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 863860ed802a5daa0800000000000000
+      internalID: -6136820758254025880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_61
+      rect:
+        serializedVersion: 2
+        x: 1325
+        y: 74
+        width: 26
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbdb5752c94831b90800000000000000
+      internalID: -7272323167094981187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_62
+      rect:
+        serializedVersion: 2
+        x: 1430
+        y: 76
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0125d7ad40311cf0800000000000000
+      internalID: -283392191461252850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_63
+      rect:
+        serializedVersion: 2
+        x: 1627
+        y: 79
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f85eef666b08c510800000000000000
+      internalID: 1569517004731078903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_64
+      rect:
+        serializedVersion: 2
+        x: 1639
+        y: 79
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 886b83ba28dc3c560800000000000000
+      internalID: 7332930579391362696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_65
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 77
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4cce653605039840800000000000000
+      internalID: 5229529116531674191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_66
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 77
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e351c9e2a11e7e60800000000000000
+      internalID: 7961820582641751011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_67
+      rect:
+        serializedVersion: 2
+        x: 985
+        y: 69
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8edc8fa8f024b3550800000000000000
+      internalID: 6141575151373307368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_68
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 63
+        width: 26
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 092eb333d39391e10800000000000000
+      internalID: 2168827630570955408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_69
+      rect:
+        serializedVersion: 2
+        x: 1353
+        y: 76
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65ce8186cc2a0db90800000000000000
+      internalID: -7219091203871413162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_70
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 64
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c948cefd50d067650800000000000000
+      internalID: 6230181453396477084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_71
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 49
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58f55483781024780800000000000000
+      internalID: -8700389849850093691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_72
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 53
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1bae62957d0f1f30800000000000000
+      internalID: 4548368947286551322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_73
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 49
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be2e5b322c4bbb8b0800000000000000
+      internalID: -5135312204170140949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_74
+      rect:
+        serializedVersion: 2
+        x: 883
+        y: 49
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab4643fca388be8c0800000000000000
+      internalID: -3968928860431162182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_75
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 34
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faf5a268ec78d3580800000000000000
+      internalID: -8845764772001849425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_76
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 33
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9b8defffe8848a70800000000000000
+      internalID: 8828331733925333918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_77
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 39
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 893dc2211e4895e60800000000000000
+      internalID: 7951532719306757016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_78
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 38
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68640ece5a8710690800000000000000
+      internalID: -7637690839004592506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_79
+      rect:
+        serializedVersion: 2
+        x: 825
+        y: 37
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbcc0d52c38f3f270800000000000000
+      internalID: 8283237076880641215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_80
+      rect:
+        serializedVersion: 2
+        x: 1804
+        y: 17
+        width: 29
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4010924fd360f23b0800000000000000
+      internalID: -5535198553855950588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Escape-Summary_81
+      rect:
+        serializedVersion: 2
+        x: 1705
+        y: 23
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77d87a892b8a5af00800000000000000
+      internalID: 1127492766744939895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Escape-Summary_0: -1434442960151915763
+      Escape-Summary_1: 2412396140718098329
+      Escape-Summary_10: -2543696555540171409
+      Escape-Summary_11: 3143964146698510795
+      Escape-Summary_12: -6470472058743266967
+      Escape-Summary_13: -2434616250309961948
+      Escape-Summary_14: 3149808313595954718
+      Escape-Summary_15: 9119236011614909922
+      Escape-Summary_16: 2592325268181935021
+      Escape-Summary_17: 2816645026317112536
+      Escape-Summary_18: -518497800938906381
+      Escape-Summary_19: -1480817916918399460
+      Escape-Summary_2: 2679113295032701934
+      Escape-Summary_20: -931600170596728806
+      Escape-Summary_21: -6913645987371818644
+      Escape-Summary_22: -5879506715859666471
+      Escape-Summary_23: -325552077094233457
+      Escape-Summary_24: -7462484931238267409
+      Escape-Summary_25: 4518568570914587297
+      Escape-Summary_26: 3124282709762113060
+      Escape-Summary_27: 6854135854445934434
+      Escape-Summary_28: -5029646988942253183
+      Escape-Summary_29: 428626305256800033
+      Escape-Summary_3: -7353889372071337753
+      Escape-Summary_30: -4595215523401706317
+      Escape-Summary_31: 2693344634445536990
+      Escape-Summary_32: -4463264662762026743
+      Escape-Summary_33: 1468272284585878848
+      Escape-Summary_34: -1786255390989362224
+      Escape-Summary_35: -3519495171641281255
+      Escape-Summary_36: -5052433545856337142
+      Escape-Summary_37: -4362824909558984798
+      Escape-Summary_38: 9145930151017325699
+      Escape-Summary_39: 9067875059186485473
+      Escape-Summary_4: 4654422001341308844
+      Escape-Summary_40: 5990176078057333930
+      Escape-Summary_41: 6258434399220790150
+      Escape-Summary_42: 2489331230656883698
+      Escape-Summary_43: -3016656066558572791
+      Escape-Summary_44: -1692989483804017642
+      Escape-Summary_45: 7858588480540462466
+      Escape-Summary_46: 6150950902690128922
+      Escape-Summary_47: -1323851821911233841
+      Escape-Summary_48: 7375646738270655442
+      Escape-Summary_49: -2208354188993444807
+      Escape-Summary_5: -6008127578027762060
+      Escape-Summary_50: -284382371872346117
+      Escape-Summary_51: 585883612634775674
+      Escape-Summary_52: 748552272010820494
+      Escape-Summary_53: 7844944524574895692
+      Escape-Summary_54: -6510059222264781152
+      Escape-Summary_55: -2749379126561710573
+      Escape-Summary_56: -5110144309909043732
+      Escape-Summary_57: 8713754087787538662
+      Escape-Summary_58: 4859472094149788895
+      Escape-Summary_59: -6464206512641476458
+      Escape-Summary_6: 4845308848883164328
+      Escape-Summary_60: -6136820758254025880
+      Escape-Summary_61: -7272323167094981187
+      Escape-Summary_62: -283392191461252850
+      Escape-Summary_63: 1569517004731078903
+      Escape-Summary_64: 7332930579391362696
+      Escape-Summary_65: 5229529116531674191
+      Escape-Summary_66: 7961820582641751011
+      Escape-Summary_67: 6141575151373307368
+      Escape-Summary_68: 2168827630570955408
+      Escape-Summary_69: -7219091203871413162
+      Escape-Summary_7: -5546935656138417817
+      Escape-Summary_70: 6230181453396477084
+      Escape-Summary_71: -8700389849850093691
+      Escape-Summary_72: 4548368947286551322
+      Escape-Summary_73: -5135312204170140949
+      Escape-Summary_74: -3968928860431162182
+      Escape-Summary_75: -8845764772001849425
+      Escape-Summary_76: 8828331733925333918
+      Escape-Summary_77: 7951532719306757016
+      Escape-Summary_78: -7637690839004592506
+      Escape-Summary_79: 8283237076880641215
+      Escape-Summary_8: -9074351469708141991
+      Escape-Summary_80: -5535198553855950588
+      Escape-Summary_81: 1127492766744939895
+      Escape-Summary_9: 1724987546987682587
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

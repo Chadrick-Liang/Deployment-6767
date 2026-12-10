@@ -355,6 +355,33 @@ public class HandBoss : BossController
         var box = forearmSprite.gameObject.AddComponent<BoxCollider2D>();
         box.offset = b.center;
         box.size = (Vector2)b.size * forearmHitboxScale;
+        forearmHitbox = box;
+    }
+
+    private BoxCollider2D forearmHitbox;
+    private const float AimInset = 0.15f;   // how far inside the forearm box the aim point sits
+
+    /// <summary>
+    /// Homing shots steer at the hand, not the first sprite under the root (the upper arm, which can't be hit).
+    /// The hand sprite has no hitbox of its own, so unless one is added they aim at the spot on the forearm
+    /// hitbox closest to the hand (the wrist end), which they can actually hit.
+    /// </summary>
+    public override Vector2 AimPoint
+    {
+        get
+        {
+            if (handSprite == null) return base.AimPoint;
+            Vector2 hand = handSprite.bounds.center;
+
+            Collider2D handHitbox = handSprite.GetComponent<Collider2D>();
+            if (handHitbox != null && handHitbox.enabled) return hand;
+            if (forearmHitbox == null || !forearmHitbox.enabled) return hand;
+
+            // ClosestPoint lands on the box's edge; nudge it inside so a nail flying at it really overlaps.
+            Vector2 edge = forearmHitbox.ClosestPoint(hand);
+            Vector2 inward = (Vector2)forearmHitbox.bounds.center - edge;
+            return inward.sqrMagnitude > AimInset * AimInset ? edge + inward.normalized * AimInset : edge;
+        }
     }
 
     protected override SpriteRenderer[] GetFlashRenderers() => GetComponentsInChildren<SpriteRenderer>(true);

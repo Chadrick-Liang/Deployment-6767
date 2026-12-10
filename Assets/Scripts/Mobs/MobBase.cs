@@ -87,6 +87,19 @@ public abstract class MobBase : MonoBehaviour, IDamageable, IStunnable, IRobotTa
     private int wallLayerMask;
     [SerializeField, Min(0f)] private float wallPadding = 0.02f;
 
+  // for the homing shot
+    public virtual Vector2 AimPoint
+    {
+        get
+        {
+            if (aimRenderer == null) aimRenderer = GetComponentInChildren<SpriteRenderer>();
+            return aimRenderer != null && aimRenderer.enabled && aimRenderer.sprite != null
+                ? (Vector2)aimRenderer.bounds.center
+                : (Vector2)transform.position;
+        }
+    }
+    private SpriteRenderer aimRenderer;
+
     public int Current => currentHealth;
     public int Max => maxHealth;
     public bool IsDead => isDead;
@@ -371,11 +384,15 @@ if (isKnockedBack)
     {
         if (isDead || Invulnerable || amount <= 0) return;
 
+        int healthBefore = currentHealth;
         currentHealth = Mathf.Max(0, currentHealth - amount);
+        CurrentRun.RecordDamageDealt(healthBefore - currentHealth);   // overkill not counted
         OnHealthChanged.Invoke(currentHealth, maxHealth);
 
         if (currentHealth <= 0)
         {
+            // Counted here, not in Die(): an Exploder blowing itself up also calls Die() but isn't a kill.
+            CurrentRun.RecordEnemyKilled(this is BossController);
             PlayHitAudio(deathSound != null ? deathSound : hurtSound);
             Die();
             return;

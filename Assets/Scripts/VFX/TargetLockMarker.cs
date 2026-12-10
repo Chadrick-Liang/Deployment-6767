@@ -3,7 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// One crosshair marker per targeted enemy, shared by every nail homing on it (reference counted).
-/// Appears when the first nail locks on, sits on the centre of the enemy's sprite, and disappears
+/// Appears when the first nail locks on, sits on the enemy's aim point (MobBase.AimPoint), and disappears
 /// as soon as no nail targets it any more or the enemy dies. Created by MagneticNailVisual.
 /// </summary>
 public class TargetLockMarker : MonoBehaviour
@@ -31,7 +31,9 @@ public class TargetLockMarker : MonoBehaviour
         TargetLockMarker m = go.AddComponent<TargetLockMarker>();
         m.target = target;
         m.mob = target.GetComponentInParent<MobBase>();
-        m.targetRenderer = target.GetComponentInChildren<SpriteRenderer>();
+        // Bosses: sort against their main sprite (the hand, for the final boss hands), not the first one found.
+        if (m.mob is BossController boss && boss.MainSprite != null) m.targetRenderer = boss.MainSprite;
+        else m.targetRenderer = target.GetComponentInChildren<SpriteRenderer>();
         m.refCount = 1;
 
         SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
@@ -76,6 +78,14 @@ public class TargetLockMarker : MonoBehaviour
 
     private Vector3 TargetCentre()
     {
+        // Same spot the nails steer at (MobBase.AimPoint), so the cross sits where the shots go.
+        if (mob != null)
+        {
+            Vector3 aim = mob.AimPoint;
+            aim.z = target.position.z;
+            return aim;
+        }
+
         if (targetRenderer != null && targetRenderer.enabled && targetRenderer.sprite != null)
         {
             Vector3 c = targetRenderer.bounds.center;

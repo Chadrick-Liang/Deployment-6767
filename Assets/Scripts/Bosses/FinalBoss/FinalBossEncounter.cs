@@ -23,6 +23,9 @@ public class FinalBossEncounter : MonoBehaviour
     [SerializeField, Min(0f)] private float startDelay = 1.5f;
     [Tooltip("Pause between one phase ending and the next starting.")]
     [SerializeField, Min(0f)] private float delayBetweenPhases = 2f;
+    [Tooltip("After the last boss dies, wait up to this many seconds for its death sequence (the Director's Die " +
+             "animation and rise off screen) to finish before the fight completes.")]
+    [SerializeField, Min(0f)] private float maxDeathSequenceWait = 10f;
     [Tooltip("Optional entrance played before phase 1 (it retracts the Director itself). Empty = no intro.")]
     [SerializeField] private FinalBossIntro intro;
     [Tooltip("Optional scene to load after the fight is successfully completed. Empty = stay in this scene.")]
@@ -117,6 +120,9 @@ public class FinalBossEncounter : MonoBehaviour
         yield return RunPhase(1, Phase1Pods());
         yield return RunPhase(2, PhaseBosses(phase2Bosses));
         yield return RunPhase(3, PhaseBosses(phase3Bosses));
+
+        // Dead isn't gone: let the Director finish his Die animation and rise away (he destroys himself after).
+        yield return WaitUntilRemoved(phase3Bosses, maxDeathSequenceWait);
 
         // Killing the Director usually levels the player up: finish the skill pick before the victory sequence.
         while (SkillSelectionUI.IsSelecting)
@@ -254,6 +260,24 @@ public class FinalBossEncounter : MonoBehaviour
     }
 
     // ---------------------------------------------------------------- helpers
+
+    /// <summary>Waits until every boss in the list has been destroyed, or <paramref name="timeout"/> seconds pass.</summary>
+    private static IEnumerator WaitUntilRemoved(List<MobBase> bosses, float timeout)
+    {
+        float waited = 0f;
+        while (waited < timeout && AnyRemaining(bosses))
+        {
+            waited += Time.deltaTime;
+            yield return null;
+        }
+    }
+
+    private static bool AnyRemaining(List<MobBase> mobs)
+    {
+        foreach (MobBase m in mobs)
+            if (m != null && m.gameObject.activeInHierarchy) return true;   // destroyed objects compare equal to null
+        return false;
+    }
 
     private static bool AnyAlive(List<MobBase> mobs)
     {

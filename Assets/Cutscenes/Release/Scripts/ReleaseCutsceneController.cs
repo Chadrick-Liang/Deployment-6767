@@ -340,6 +340,19 @@ public sealed class ReleaseCutsceneController : MonoBehaviour
         yield return FadeCanvasGroup(finalTitleGroup, 0f, 1f, 1.1f);
         yield return new WaitForSeconds(3f);
 
+        // Escape Summary: the run's stats, before the skin reward. Needs the GameOverCanvas prefab in this scene.
+        // Skipped when the cutscene is played on its own (no won run to show).
+        RunStats lastRun = CurrentRun.LastRunStats;
+        GameOverUI summary = FindFirstObjectByType<GameOverUI>(FindObjectsInactive.Include);
+        if (summary != null && lastRun != null && lastRun.won)
+        {
+            yield return summary.ShowEscapeSummary(lastRun);
+        }
+        else if (summary == null)
+        {
+            Debug.LogWarning("[ReleaseCutscene] No GameOverUI in the scene, so the Escape Summary is skipped.", this);
+        }
+
         // Skin reward from beating the final boss (FinalBossVictory queued it). None if every skin was already owned
         // or the cutscene was played on its own.
         PlayerColorVariants.Variant unlocked = PlayerColorVariants.PendingUnlockPopup;

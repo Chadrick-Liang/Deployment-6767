@@ -36,6 +36,10 @@ public class RunState
     /// <summary>Indexed by (int)PlayerStatType.</summary>
     public int[] statLevels;
 
+    // ---- Stats
+    /// <summary>Kills, damage, loops and skill picks for this run (shown on end-of-run screens).</summary>
+    public RunStats stats = new();
+
     // ---- UI
     /// <summary>Show the "DEPLOYMENT n -> n+1" banner over the player when the next MainMap starts.</summary>
     public bool showRoundBanner;
@@ -57,6 +61,66 @@ public static class CurrentRun
 {
     public static RunState State { get; private set; }
     public static bool Active => State != null;
+
+    /// <summary>
+    /// The current run's stats. Starts a run if there is none (e.g. playing MainMap directly), like CaptureFrom.
+    /// </summary>
+    public static RunStats Stats
+    {
+        get
+        {
+            if (State == null) State = NewState();
+            return State.stats;
+        }
+    }
+
+    /// <summary>
+    /// Stats of the run that just ended (End, or replaced by StartNew), so screens shown after the run
+    /// (release cutscene, lobby) can still read them. Null until a run has ended this session.
+    /// </summary>
+    public static RunStats LastRunStats { get; private set; }
+
+    // ---- Stat recording (called by MobBase, PlayerHealth, SkillSelectionUI)
+
+    public static void RecordEnemyKilled(bool isBoss)
+    {
+        if (isBoss) Stats.bossesKilled++;
+        else Stats.mobsKilled++;
+    }
+
+    public static void RecordDamageDealt(int amount)
+    {
+        if (amount > 0) Stats.damageDealt += amount;
+    }
+
+    public static void RecordDamageTaken(int amount)
+    {
+        if (amount > 0) Stats.damageTaken += amount;
+    }
+
+    public static void RecordSkillTaken(SkillData skill, int newLevel)
+    {
+        if (skill != null) Stats.skillsTaken.Add(new SkillPick { skill = skill, level = newLevel });
+    }
+
+    /// <summary>Stops the run clock. <paramref name="won"/>: the Director was killed (false = the player died).</summary>
+    public static void FinishRun(bool won)
+    {
+        RunStats stats = Stats;
+        if (stats.finished) return;
+        stats.finished = true;
+        stats.won = won;
+        Debug.Log($"[CurrentRun] Run {(won ? "won" : "lost")} in {stats.FormattedRunTime}.");
+    }
+
+    private static void ArchiveStats()
+    {
+        if (State != null)
+        {
+            LastRunStats = State.stats.Clone();
+            Debug.Log($"[CurrentRun] Run ended. {LastRunStats}");
+        }
+    }
 
     // The loop count survives deaths, new runs and quitting (saved in SaveData): only beating the final boss
     // resets it (ResetLoops). Mob health does not: every new run starts at x1 and climbs with the loops cleared in that run.
@@ -92,6 +156,7 @@ public static class CurrentRun
     public static void StartNew(WeaponData weapon = null)
     {
         WeaponData keepWeapon = weapon != null ? weapon : Weapon;
+        ArchiveStats();
         State = NewState(keepWeapon);   // keeps the loop count (see ResetLoops)
         MemoryCollection.ResetAll();   // memories only count within one run
         Debug.Log($"[CurrentRun] New run ({(keepWeapon != null ? keepWeapon.name : "default weapon")}), loop {State.loopCount}.");
@@ -148,6 +213,7 @@ public static class CurrentRun
             State = NewState();
 
         State.loopCount++;
+        State.stats.loopsCleared++;
         // Linear per stage, as in the design doc: with 1.5 per loop, stage 1 = x1, stage 2 = x1.5,
         // stage 3 = x2 (each loop adds the same step instead of compounding 1.5, 2.25, 3.4...).
         // Counted from this run's start (x1 after a death), not from the kept loop count.
@@ -179,6 +245,7 @@ public static class CurrentRun
     /// <summary>Ends the run (back to the lobby). The loop count is kept; see ResetLoops.</summary>
     public static void End()
     {
+        ArchiveStats();
         State = null;
     }
 
@@ -199,5 +266,6 @@ public static class CurrentRun
     private static void ResetOnPlay()
     {
         State = null;   // the loop count lives in the save file, so it is not reset here
+        LastRunStats = null;
     }
 }
