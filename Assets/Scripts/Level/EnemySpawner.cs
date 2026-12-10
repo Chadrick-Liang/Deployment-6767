@@ -304,7 +304,7 @@ public sealed class EnemySpawner : MonoBehaviour
             EnemyPoolEntry e = pool[i];
             if (e == null || e.prefab == null) continue;
 
-            costs[i] = e.prefab.XpReward;
+            costs[i] = e.prefab.SpawnCost;
             if (costs[i] <= 0)
             {
                 Debug.LogWarning($"[Enemies] {e.prefab.name} has 0 XP and is skipped (it would be free to spawn).", this);

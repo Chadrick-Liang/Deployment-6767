@@ -60,12 +60,13 @@ public class PlayerXPUI : MonoBehaviour
         experience.OnLevelUp.RemoveListener(UpdateLevel);
     }
 
-    private void UpdateXP(int current, int required)
+    private void UpdateXP(float current, int required)
     {
-        targetFill = Mathf.Clamp01((float)current / Mathf.Max(1, required));
+        targetFill = Mathf.Clamp01(current / Mathf.Max(1, required));
 
+        // Rounded down for the text, so it never reads "20 / 20" before the level-up actually happens.
         if (xpText != null)
-            xpText.text = $"{current} / {required} XP";
+            xpText.text = $"{Mathf.FloorToInt(current + 0.0001f)} / {required} XP";
     }
 
     private void UpdateLevel(int level)

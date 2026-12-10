@@ -29,7 +29,7 @@ public class RunState
     // ---- Player progress (only valid once captured at the end of a stage)
     public bool hasPlayerProgress;
     public int level = 1;
-    public int currentXP;
+    public float currentXP;
     /// <summary>Player HP at the end of the previous stage (-1 = not captured, start at full).</summary>
     public int currentHealth = -1;
     public List<RunSkillEntry> skills = new();

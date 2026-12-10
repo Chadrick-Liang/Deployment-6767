@@ -21,8 +21,11 @@ public abstract class MobBase : MonoBehaviour, IDamageable, IStunnable, IRobotTa
     [SerializeField] protected int damage = 5;
 
     [Header("Rewards")]
-    [SerializeField, Min(0)] protected int xpReward = 1;
-    public int XpReward => xpReward;
+    [Tooltip("XP given on death. Can be fractional (e.g. 0.5).")]
+    [SerializeField, Min(0f)] protected float xpReward = 1f;
+    public float XpReward => xpReward;
+    /// <summary>What this mob costs from the EnemySpawner's whole-number XP budget (fractional XP rounds up, 0 = free).</summary>
+    public int SpawnCost => xpReward > 0f ? Mathf.CeilToInt(xpReward - 0.0001f) : 0;
     [SerializeField, Min(0)] protected int ramReward = 0;
 
     [Header("Damage Flash")]

@@ -143,7 +143,7 @@ public class BossController : MobBase
 
         // Boss-flavoured defaults when the component is first added.
         maxHealth = 100;
-        xpReward = 10;
+        xpReward = 10f;
         flashCount = 1;
         flashDuration = 0.16f;
     }

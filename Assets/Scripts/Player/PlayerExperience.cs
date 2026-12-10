@@ -13,11 +13,11 @@ public class PlayerExperience : MonoBehaviour
 
     [Header("Events")]
     public UnityEvent<int> OnLevelUp = new();
-    public UnityEvent<int, int> OnXPChanged = new();
-    public UnityEvent<int> OnXPGained = new(); // for special attack
+    public UnityEvent<float, int> OnXPChanged = new();   // (current XP, XP needed for the next level)
+    public UnityEvent<float> OnXPGained = new(); // for special attack
 
     public int Level { get; private set; }
-    public int CurrentXP { get; private set; }
+    public float CurrentXP { get; private set; }
     public int XPToNextLevel { get; private set; }
     private PlayerSkillManager skillManager; // for XP multiplier skill
     private PlayerHealth playerHealth;
@@ -29,14 +29,14 @@ public class PlayerExperience : MonoBehaviour
 
 
         Level = Mathf.Max(1, startingLevel);
-        CurrentXP = 0;
+        CurrentXP = 0f;
 
         // Looped from a boss via "Next Stage": keep the previous stage's level and XP.
         RunState progress = CurrentRun.PlayerProgress;
         if (progress != null)
         {
             Level = Mathf.Max(1, progress.level);
-            CurrentXP = Mathf.Max(0, progress.currentXP);
+            CurrentXP = Mathf.Max(0f, progress.currentXP);
         }
 
         XPToNextLevel = Mathf.Max(1,
@@ -51,36 +51,30 @@ public class PlayerExperience : MonoBehaviour
         OnXPChanged.Invoke(CurrentXP, XPToNextLevel);
     }
 
-    public void AddXP(int amount)
+    public void AddXP(float amount)
     {
-        if (amount <= 0)
+        if (amount <= 0f)
             return;
 
-        // Apply XP multiplier from skills if available
+        // Apply XP multiplier from skills if available (XP Boost).
         float multiplier = skillManager != null
-    ? skillManager.XPMultiplier
-    : 1f;
+            ? skillManager.XPMultiplier
+            : 1f;
 
-int bonusXP = Mathf.RoundToInt(amount * multiplier);
-
-CurrentXP += bonusXP;
-OnXPGained.Invoke(bonusXP);
-
-Debug.Log(
-    $"[XP Boost] Base XP: {amount} | " +
-    $"Multiplier: x{multiplier:0.##} | " +
-    $"Final XP: {bonusXP}"
-);
+        float gained = amount * multiplier;
+        CurrentXP += gained;
+        OnXPGained.Invoke(gained);
 
         Debug.Log(
-            $"[XP] +{amount} XP | " +
-            $"{CurrentXP}/{XPToNextLevel}"
+            $"[XP] +{amount:0.##} XP x{multiplier:0.##} = +{gained:0.##} | " +
+            $"{CurrentXP:0.##}/{XPToNextLevel}"
         );
 
-        // Allow multiple level-ups if enough XP is gained
-        while (CurrentXP >= XPToNextLevel)
+        // Allow multiple level-ups if enough XP is gained.
+        // The epsilon stops float error (e.g. 19.99999 instead of 20) from leaving the bar one hair short.
+        while (CurrentXP + 0.0001f >= XPToNextLevel)
         {
-            CurrentXP -= XPToNextLevel;
+            CurrentXP = Mathf.Max(0f, CurrentXP - XPToNextLevel);
             Level++;
 
             // Level-up heal: a percentage of max HP, plus the Health Boost skill's bonus.
