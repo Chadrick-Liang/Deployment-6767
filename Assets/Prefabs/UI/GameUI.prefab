@@ -7029,11 +7029,12 @@ MonoBehaviour:
   playerHealth: {fileID: 0}
   hurtFlashAlpha: 0.5
   hurtFadeTime: 0.5
-  lowHealthThreshold: 1
+  lowHealthPercent: 0.15
+  criticalHealthPercent: 0.1
   pulseMinAlpha: 0.12
   pulseMaxAlpha: 0.5
   pulseRate: 1
-  pulseRateAtOneHp: 1
+  pulseRateCritical: 1
   pulseSound: {fileID: 8300000, guid: 876870147289d3b4f96ec38d1416ac02, type: 3}
   audioOutput: {fileID: 197411963061678019, guid: e5c02df9ff3d1d441b8f0b00e22780d2, type: 2}
   firstBeatOnly: 1
@@ -14158,15 +14159,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8a5b4f89016646c59c1608cf486cfd1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpecialAttackCooldownUI
-  specialAttackCharge: {fileID: 0}
   weaponShoot: {fileID: 0}
-  pieFill: {fileID: 2496917726415980100}
   iconImage: {fileID: 8385280802281490816}
-  flashImage: {fileID: 1582119320777370681}
-  popTarget: {fileID: 3816552072495618253}
-  popDuration: 0.2
-  flashDuration: 0.35
-  popScale: 1.2
 --- !u!114 &8688881741793808296
 MonoBehaviour:
   m_ObjectHideFlags: 0

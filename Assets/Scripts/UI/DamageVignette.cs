@@ -5,7 +5,7 @@ using UnityEngine.UI;
 /// <summary>
 /// Red border around the screen edges:
 ///   - flashes when the player takes damage, then fades out
-///   - pulses like a heartbeat while health is low (Low Health Threshold or less), faster at 1 HP,
+///   - pulses like a heartbeat while health is low (Low Health Percent of max HP or less), faster when critical,
 ///     playing Pulse Sound on every beat so the sound and the flash stay in sync.
 /// Put it on a full-screen UI Image (raycast off) that uses the DamageVignette sprite.
 /// The pulse follows game time, so it holds still while the game is paused (skill screen).
@@ -22,14 +22,16 @@ public class DamageVignette : MonoBehaviour
     [SerializeField, Min(0.01f)] private float hurtFadeTime = 0.5f;
 
     [Header("Low Health Pulse")]
-    [Tooltip("The border pulses while health is at or below this.")]
-    [SerializeField, Min(1)] private int lowHealthThreshold = 2;
+    [Tooltip("The border pulses while health is at or below this fraction of max HP (0.2 = 20%).")]
+    [SerializeField, Range(0.01f, 1f)] private float lowHealthPercent = 0.2f;
+    [Tooltip("Below this fraction of max HP the pulse uses the faster Critical rate.")]
+    [SerializeField, Range(0.01f, 1f)] private float criticalHealthPercent = 0.1f;
     [SerializeField, Range(0f, 1f)] private float pulseMinAlpha = 0.12f;
     [SerializeField, Range(0f, 1f)] private float pulseMaxAlpha = 0.6f;
     [Tooltip("Beats per second at the threshold.")]
     [SerializeField, Min(0.1f)] private float pulseRate = 1.1f;
-    [Tooltip("Beats per second at 1 HP.")]
-    [SerializeField, Min(0.1f)] private float pulseRateAtOneHp = 1.6f;
+    [Tooltip("Beats per second at or below Critical Health Percent.")]
+    [SerializeField, Min(0.1f)] private float pulseRateCritical = 1.6f;
 
     [Header("Low Health Sound")]
     [Tooltip("Plays on every pulse (heartbeat, alarm beep...), in sync with the flash.")]
@@ -79,11 +81,12 @@ public class DamageVignette : MonoBehaviour
         hurtAlpha = Mathf.MoveTowards(hurtAlpha, 0f, hurtFlashAlpha * Time.unscaledDeltaTime / hurtFadeTime);
 
         float pulse = 0f;
-        bool low = playerHealth != null && !playerHealth.IsDead && playerHealth.Current <= lowHealthThreshold;
+        bool low = playerHealth != null && !playerHealth.IsDead && playerHealth.Current > 0
+                   && playerHealth.Current <= ThresholdHp(lowHealthPercent);
 
         if (low)
         {
-            float rate = playerHealth.Current <= 1 ? pulseRateAtOneHp : pulseRate;
+            float rate = playerHealth.Current <= ThresholdHp(criticalHealthPercent) ? pulseRateCritical : pulseRate;
             float previous = phase;
             phase += Time.deltaTime * rate;
 
@@ -102,6 +105,12 @@ public class DamageVignette : MonoBehaviour
 
         wasLow = low;
         SetAlpha(Mathf.Max(hurtAlpha, pulse));
+    }
+
+    // HP at or below which a fraction of max HP counts as reached (always at least 1 HP).
+    private int ThresholdHp(float fraction)
+    {
+        return Mathf.Max(1, Mathf.FloorToInt(playerHealth.Max * fraction));
     }
 
     // ------------------------------------------------------------ pulse sound
