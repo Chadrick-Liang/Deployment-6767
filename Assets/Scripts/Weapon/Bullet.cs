@@ -689,10 +689,12 @@ public bool PlayExplosion()
     // Play destruction sound independently of this projectile.
     PlaySound(destroyedByWrenchSound);
 
-    // Fallback if this particular projectile has no Animator.
-    if (bulletAnimator == null)
+    // Projectiles without an explosion animation (e.g. the final boss hands' FireBall / PlasmaBolt / LightShard /
+    // VoidOrb, whose controllers only have their flight loop) would otherwise sit frozen in mid-air until the
+    // wait below times out. Pop them straight away instead.
+    if (!HasExplosionAnimation())
     {
-        Destroy(gameObject);
+        StartCoroutine(PopAndDestroy());
         return true;
     }
 
@@ -703,6 +705,46 @@ public bool PlayExplosion()
 
     return true;
 }
+private bool HasExplosionAnimation()
+{
+    if (bulletAnimator == null || bulletAnimator.runtimeAnimatorController == null || !bulletAnimator.isActiveAndEnabled)
+        return false;
+
+    bool hasTrigger = false;
+    foreach (AnimatorControllerParameter p in bulletAnimator.parameters)
+        if (p.type == AnimatorControllerParameterType.Trigger && p.name == explosionTrigger) { hasTrigger = true; break; }
+
+    return hasTrigger && bulletAnimator.HasState(0, Animator.StringToHash(explosionStateName));
+}
+
+// Quick shrink + fade where it was stopped, for projectiles that have no explosion animation.
+private IEnumerator PopAndDestroy()
+{
+    const float duration = 0.12f;
+    Vector3 startScale = transform.localScale;
+    SpriteRenderer[] renderers = GetComponentsInChildren<SpriteRenderer>();
+    Color[] startColors = new Color[renderers.Length];
+    for (int i = 0; i < renderers.Length; i++) startColors[i] = renderers[i].color;
+
+    float t = 0f;
+    while (t < duration)
+    {
+        t += Time.deltaTime;
+        float k = Mathf.Clamp01(t / duration);
+        transform.localScale = startScale * Mathf.Lerp(1f, 1.4f, k);
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            if (renderers[i] == null) continue;
+            Color c = startColors[i];
+            c.a *= 1f - k;
+            renderers[i].color = c;
+        }
+        yield return null;
+    }
+
+    Destroy(gameObject);
+}
+
 private IEnumerator DestroyAfterExplosion()
 {
     // Wait until the Animator enters the explosion state.
