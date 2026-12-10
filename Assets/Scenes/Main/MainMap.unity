@@ -2976,7 +2976,7 @@ MonoBehaviour:
   masterSlider: {fileID: 1847642358}
   musicSlider: {fileID: 1559090770}
   sfxSlider: {fileID: 218006701}
-  masterFullDb: -3
+  masterFullDb: -10
   musicFullDb: 0
   sfxFullDb: 0
   pauseMasterDuckDb: -10

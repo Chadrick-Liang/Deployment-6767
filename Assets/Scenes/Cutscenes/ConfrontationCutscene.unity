@@ -1623,7 +1623,7 @@ MonoBehaviour:
   masterSlider: {fileID: 0}
   musicSlider: {fileID: 0}
   sfxSlider: {fileID: 0}
-  masterFullDb: -3
+  masterFullDb: -10
   musicFullDb: 0
   sfxFullDb: 0
   pauseMasterDuckDb: -10

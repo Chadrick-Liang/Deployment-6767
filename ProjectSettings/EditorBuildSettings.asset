@@ -23,7 +23,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Cutscenes/EndingCutscene.unity
     guid: 4d280b3ade2852d43b24a8ad03848df0
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Lobby (Temp).unity
     guid: dff033cfd6c1a35439e2c3a639ac7f08
   - enabled: 1

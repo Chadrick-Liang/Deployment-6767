@@ -810,7 +810,7 @@ MonoBehaviour:
   masterSlider: {fileID: 0}
   musicSlider: {fileID: 0}
   sfxSlider: {fileID: 0}
-  masterFullDb: -3
+  masterFullDb: -10
   musicFullDb: 0
   sfxFullDb: 0
   pauseMasterDuckDb: -10
@@ -864,7 +864,6 @@ MonoBehaviour:
   lineGapSeconds: 0.25
   skinPreviewSprite: {fileID: -467307283419413426, guid: fb7f046dc3b4f4c428326778688be96d, type: 3}
   skinPreviewShader: {fileID: 4800000, guid: 11108efe220642ec95af7b75145545c8, type: 3}
-  backgroundImage: {fileID: 1159121618}
   doorsImage: {fileID: 494728479}
   directorImage: {fileID: 2019203596}
   subtitleGroup: {fileID: 106118870}
